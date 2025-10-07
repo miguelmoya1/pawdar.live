@@ -1,0 +1,12 @@
+# import "../common.gql"
+# import "./user.gql"
+# import "./pet.gql"
+
+type Report {
+  id: ID!
+  pet: Pet!
+  reporter: User!
+  reportType: ReportType!
+  message: String!
+  createdAt: Timestamp!
+}

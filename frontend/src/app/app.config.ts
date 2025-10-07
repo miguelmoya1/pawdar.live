@@ -1,0 +1,115 @@
+import { provideHttpClient, withFetch } from '@angular/common/http';
+import {
+  ApplicationConfig,
+  inject,
+  isDevMode,
+  provideAppInitializer,
+  provideBrowserGlobalErrorListeners,
+  provideZonelessChangeDetection,
+} from '@angular/core';
+import {
+  getAnalytics,
+  provideAnalytics,
+  ScreenTrackingService,
+  UserTrackingService,
+} from '@angular/fire/analytics';
+import { initializeApp, provideFirebaseApp } from '@angular/fire/app';
+import { connectAuthEmulator, getAuth, provideAuth } from '@angular/fire/auth';
+import { connectFirestoreEmulator, getFirestore, provideFirestore } from '@angular/fire/firestore';
+import { connectFunctionsEmulator, getFunctions, provideFunctions } from '@angular/fire/functions';
+import { getMessaging, provideMessaging } from '@angular/fire/messaging';
+import { connectStorageEmulator, getStorage, provideStorage } from '@angular/fire/storage';
+import { provideClientHydration, withIncrementalHydration } from '@angular/platform-browser';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
+import { provideTranslateService } from '@ngx-translate/core';
+import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
+import { routes } from './app.routes';
+import { DEFAULT_LANG, LANG_STORAGE_KEY } from './constants/i18n';
+import { ADSENSE_SERVICE, THEME_SERVICE, type AdsenseService } from './services';
+
+const HOST = 'localhost';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideBrowserGlobalErrorListeners(),
+    provideZonelessChangeDetection(),
+    provideRouter(routes, withComponentInputBinding()),
+    provideClientHydration(withIncrementalHydration()),
+    // Enable fetch-based HTTP client on the server so translation JSON and other
+    // asset HTTP requests work during SSR/prerender (fixes 404/Unable to handle request for /i18n/en.json)
+    provideHttpClient(withFetch()),
+    provideTranslateService({
+      loader: provideTranslateHttpLoader({
+        prefix: './i18n/',
+        suffix: '.json',
+      }),
+      fallbackLang: DEFAULT_LANG,
+      lang:
+        (typeof localStorage !== 'undefined' && localStorage.getItem(LANG_STORAGE_KEY)) ||
+        DEFAULT_LANG,
+    }),
+    provideFirebaseApp(() =>
+      initializeApp({
+        projectId: 'pawdar-6379f',
+        appId: '1:532914901023:web:f8c5faf887982000c9452a',
+        storageBucket: 'pawdar-6379f.firebasestorage.app',
+        apiKey: 'AIzaSyAfGGhEACySwEhUYD3ZAamJNplB8AMBjIg',
+        authDomain: 'pawdar-6379f.firebaseapp.com',
+        messagingSenderId: '532914901023',
+        measurementId: 'G-TPN9E0PMR5',
+      }),
+    ),
+    ScreenTrackingService,
+    UserTrackingService,
+    provideAnalytics(() => getAnalytics()),
+    provideAuth(() => {
+      const auth = getAuth();
+      if (isDevMode()) {
+        connectAuthEmulator(auth, `http://${HOST}:9099`);
+      }
+      return auth;
+    }),
+    provideFirestore(() => {
+      const firestore = getFirestore();
+      if (isDevMode()) {
+        connectFirestoreEmulator(firestore, HOST, 8080);
+      }
+      return firestore;
+    }),
+    provideStorage(() => {
+      const storage = getStorage();
+
+      if (isDevMode()) {
+        connectStorageEmulator(storage, HOST, 9199);
+      }
+      return storage;
+    }),
+    provideFunctions(() => {
+      const functions = getFunctions(undefined, 'europe-west1');
+      if (isDevMode()) {
+        connectFunctionsEmulator(functions, HOST, 5001);
+      }
+      return functions;
+    }),
+    provideAppInitializer(() => {
+      // non-blocking init for AdSense
+      try {
+        const svc = inject<AdsenseService>(ADSENSE_SERVICE);
+        svc.init();
+      } catch {
+        // ignore in non-browser/test contexts
+      }
+    }),
+
+    provideAppInitializer(() => {
+      // non-blocking theme init (set data-theme early via service)
+      try {
+        const theme = inject(THEME_SERVICE);
+        theme.init();
+      } catch {
+        // ignore in non-browser/test contexts
+      }
+    }),
+    provideMessaging(() => getMessaging()),
+  ],
+};

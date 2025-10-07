@@ -1,0 +1,36 @@
+name: CI - Run Tests in Parallel
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Dependencies
+        run: yarn
+
+      - name: Run App Tests
+        run: yarn test:ci
+
+  tests-summary:
+    runs-on: ubuntu-latest
+    needs:
+      - test
+    steps:
+      - name: All tests passed
+        run: echo "✅ All test suites passed successfully!"

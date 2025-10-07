@@ -1,0 +1,16 @@
+# import "../common.gql"
+# import "./notification.gql"
+
+type User {
+  id: ID!
+  name: String!
+  email: String!
+  role: UserRole!
+  createdAt: Timestamp!
+  
+  """
+  Subcolección de notificaciones para el usuario.
+  Se puede paginar para obtener resultados.
+  """
+  notifications(first: Int = 10, after: String): [Notification!]
+}

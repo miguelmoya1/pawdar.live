@@ -1,0 +1,50 @@
+# import "./types/user.gql"
+# import "./types/pet.gql"
+# import "./types/sighting.gql"
+# import "./types/report.gql"
+
+"""
+Define las entradas para las mutaciones, desacoplando los argumentos.
+"""
+input CreateUserInput {
+  name: String!
+  email: String!
+}
+
+input CreatePetInput {
+  name: String!
+  description: String!
+  type: PetType!
+  breed: String
+  color: String
+  size: PetSize
+  sex: PetSex
+  birthDate: Timestamp
+  imageUrl: String
+}
+
+input ReportSightingInput {
+  petId: ID!
+  location: GeoPoint!
+  notes: String
+}
+
+extend type Mutation {
+  createUser(input: CreateUserInput!): User
+  createReport(petId: ID!, reportType: ReportType!, message: String!): Report
+}
+
+mutation createPet(input: CreatePetInput!) @auth(level: USER) {
+  pet_insert(data: {
+    name: $input.name,
+    description: $input.description,
+    type: $input.type,
+    breed: $input.breed,
+    color: $input.color,
+    size: $input.size,
+    sex: $input.sex,
+    birthDate: $input.birthDate,
+    imageUrl: $input.imageUrl,
+    # ownerId: $context.auth.uid # Asigna el usuario autenticado como propietario
+  })
+}

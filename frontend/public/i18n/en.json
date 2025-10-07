@@ -1,0 +1,320 @@
+{
+  "DOG": "Dog",
+  "CAT": "Cat",
+  "BIRD": "Bird",
+  "RODENT": "Rodent",
+  "OTHER": "Other",
+  "ADMIN": {
+    "TITLE": "Admin",
+    "SUBTITLE": "Moderation and reports",
+    "REPORTS": {
+      "TITLE": "Latest reports",
+      "REFRESH": "Refresh",
+      "LOADING": "Loading reports…",
+      "EMPTY": "No reports found",
+      "MARK_INAPPROPRIATE": "Mark inappropriate",
+      "NO_VIOLATION": "Does not violate",
+      "RESOLVED_REMOVED": "Resolved as removed",
+      "CONFIRM_TITLE": "Remove pet as inappropriate?",
+      "CONFIRM_DESC": "This will remove the pet from listings. The owner will be notified.",
+      "OPTIONAL_NOTE": "Optional note for the owner",
+      "CONFIRM_DISMISS_TITLE": "Dismiss report?",
+      "CONFIRM_DISMISS_DESC": "This will delete the report and keep the pet as is."
+    }
+  },
+  "COMMON": {
+    "CANCEL": "Cancel",
+    "CONFIRM": "Confirm",
+    "CLOSE": "Close",
+    "CONFIRM_DELETE": "Delete",
+    "CONFIRM_ACTION": "Confirm",
+    "LOGIN_REQUIRED_ACTION": "You must be signed in to perform this action",
+    "LOADING": "Loading…",
+    "REFRESH_IN": "Refresh in {{ seconds }}s",
+    "VIEW_ALL": "View all",
+    "MARK_ALL_READ": "Mark all as read",
+    "GO_NOTIFICATIONS": "Go to notifications",
+    "REQUIRED": "This field is required",
+    "MIN_LENGTH": "Too short"
+  },
+  "PROFILE": {
+    "TITLE": "Profile",
+    "USER": "User",
+    "NOT_EMAIL_PROVIDER": "This user does not have an email provider",
+    "NO_DESCRIPTION": "No description"
+  },
+  "OWNED_PETS": {
+    "NO_PETS": "No owned pets",
+    "MY_PETS": "My Pets",
+    "NO_PETS_DESCRIPTION": "You don't have any pets yet. You can add one from the Pets page using the floating button at the bottom.",
+    "ADD_PET": "Add Pet",
+    "UNDER_REVIEW": "This listing is temporarily hidden while under review.",
+    "ARCHIVED": "This listing was archived by moderation and is no longer visible to others."
+  },
+  "NOTIFICATIONS": {
+    "TAB": "Notifications",
+    "EMPTY": "You have no notifications yet.",
+    "TYPE": {
+      "PET_REMOVED": "Removed by moderation"
+    },
+    "VIEW_GUIDELINES": "View guidelines"
+  },
+  "NEW_PET": {
+    "TITLE": "New Pet"
+  },
+  "PETS": {
+    "TABS": {
+      "LIST": "List",
+      "MAP": "Map"
+    },
+    "FILTER": {
+      "ALL": "All",
+      "MISSING": "Missing",
+      "FOUND": "Found"
+    },
+    "EMPTY": "No pets to show",
+    "EMPTY_DESCRIPTION": "If you don't see any pets here, try adjusting the filters or check back later.",
+    "SEARCH_HERE": "Search this area",
+    "SEARCH_IN": "Search in {{ seconds }}s",
+    "ERROR": "Couldn't load pets",
+    "ERROR_DESCRIPTION": "Please try again later."
+  },
+  "EDIT_PET": {
+    "TITLE": "Edit Pet"
+  },
+  "PET_FORM": {
+    "NAME": "Name",
+    "TYPE": "Type",
+    "STATUS": "Status",
+    "BREED": "Breed",
+    "BREED_REQUIRED": "Breed is required",
+    "BIRTHDATE": "Birth date",
+    "BIRTHDATE_REQUIRED": "Birth date is required",
+    "IMAGE": "Image",
+    "IMAGE_ADD": "Add image",
+    "IMAGE_CHANGE": "Change",
+    "IMAGE_HINT": "Formats: JPG, PNG, WEBP or GIF. Max size: {{ max }}.",
+    "IMAGE_ALT_EMPTY": "No image",
+    "IMAGE_ALT_CURRENT": "Current image",
+    "CLICK_TO_UPLOAD": "Click to upload",
+    "DESCRIPTION": "Description",
+    "COLOR": "Color",
+    "COLOR_REQUIRED": "Color is required",
+    "SEX": "Sex",
+    "SEX_REQUIRED": "Sex is required",
+    "SEX_MALE": "Male",
+    "SEX_FEMALE": "Female",
+    "SIZE": "Size",
+    "SIZE_REQUIRED": "Size is required",
+    "SIZE_SMALL": "Small",
+    "SIZE_MEDIUM": "Medium",
+    "SIZE_LARGE": "Large",
+    "LOCATION": "Location",
+    "CREATE": "Create Pet",
+    "EDIT": "Edit Pet",
+    "NAME_REQUIRED": "Name is required",
+    "TYPE_REQUIRED": "Type is required",
+    "IMAGE_REQUIRED": "Image is required",
+    "IMAGE_TOO_LARGE": "Image exceeds the maximum size of {{ max }}",
+    "IMAGE_TYPE_INVALID": "Invalid image type. Allowed: JPG, PNG, WEBP, GIF",
+    "DESCRIPTION_REQUIRED": "Description is required",
+    "LOCATION_REQUIRED": "Location is required"
+  },
+  "PET_CARD": {
+    "I_FOUND_PET": "I found this pet!",
+    "IS_MY_PET": "That's my pet!",
+    "REPORT": "Report"
+  },
+  "MARK_AS_MISSING": {
+    "LAST_SEEN_LOCATION": "Last known location",
+    "LAST_SEEN_LOCATION_HINT": "Please provide the last known location of the pet.",
+    "CONFIRM": "Confirm",
+    "CANCEL": "Cancel"
+  },
+  "UPDATE_STATUS": {
+    "STATUS": "Status",
+    "LOCATION": "Location",
+    "LOCATION_HINT": "Move the map to set the location.",
+    "CANCEL": "Cancel",
+    "CONFIRM": "Confirm"
+  },
+  "CREATE_REPORT": {
+    "TITLE": "Report this pet",
+    "REASON": "Reason",
+    "MESSAGE": "Details",
+    "CANCEL": "Cancel",
+    "CREATE": "Submit report",
+    "REASONS": {
+      "SPAM": "Spam or advertising",
+      "INAPPROPRIATE": "Inappropriate content",
+      "DUPLICATE": "Duplicate listing",
+      "OTHER": "Other"
+    }
+  },
+  "PET_DETAIL": {
+    "PET_IMAGE_ALT": "Profile picture of {{ name }}",
+    "DETAILS": "Details",
+    "BREED": "Breed",
+    "AGE": "Age",
+    "YEARS": "years",
+    "SEX": "Sex",
+    "COLOR": "Color",
+    "SIZE": "Size",
+    "TYPE": "Type",
+    "LAST_SEEN": "Last seen",
+    "LAST_SEEN_LOCATION": "Last seen location",
+    "DESCRIPTION": "Description",
+    "I_FOUND_PET": "I found {{ name }}!",
+    "SIGHTINGS": "Sightings",
+    "NO_SIGHTINGS": "No sightings yet.",
+    "EDIT": "Edit pet",
+    "CHANGE_STATUS": "Change status",
+    "REPORT": "Report listing",
+    "DELETE": "Delete pet",
+    "DELETE_CONFIRM_TITLE": "Delete pet",
+    "DELETE_CONFIRM": "Are you sure you want to delete \"{{ name }}\"?",
+    "NOT_FOUND": "Pet not available",
+    "NOT_FOUND_DESC": "This pet does not exist, was removed or its status has changed (maybe already safe).",
+    "BACK_TO_PETS": "Back to pets",
+    "VIEW_IMAGE": "View image of {{ name }}"
+  },
+  "PET": {
+    "STATUS": {
+      "MISSING": "Missing",
+      "FOUND": "Found",
+      "SAFE": "Safe"
+    }
+  },
+  "CREATE_SIGHTING": {
+    "MESSAGE": "Message",
+    "LOCATION": "Location",
+    "LOCATION_HINT": "Select the sighting location on the map.",
+    "CREATE": "Create",
+    "CANCEL": "Cancel"
+  },
+  "NOTIFY": {
+    "PET_CREATED": "Pet created successfully",
+    "PET_UPDATED": "Pet updated successfully",
+    "PET_DELETED": "Pet deleted successfully",
+    "PET_SAFE": "Pet marked as safe",
+    "PET_MISSING": "Pet marked as missing",
+    "PET_FOUND": "Pet marked as found",
+    "SIGHTING_CREATED": "Sighting reported",
+    "SIGHTING_OWN_PET": "You can't report a sighting for your own pet",
+    "REPORT_CREATED": "Report submitted",
+    "REPORT_LOGIN_REQUIRED": "Please sign in to submit a report",
+    "ERROR": "Something went wrong"
+  },
+  "SETTINGS": {
+    "TITLE": "Settings",
+    "LANGUAGE": "Language",
+    "THEME": "Theme",
+    "THEME_SYSTEM": "Use system setting",
+    "THEME_LIGHT": "Light",
+    "THEME_DARK": "Dark",
+    "LOGOUT": "Log out",
+    "LOGOUT_DESCRIPTION": "Sign out of your account on this device. You can sign in again anytime."
+  },
+  "LANG": {
+    "EN": "English",
+    "ES": "Spanish"
+  },
+  "GUIDELINES": {
+    "TITLE": "Community Guidelines",
+    "INTRO": "We want Pawdar to be helpful and safe. These rules help keep listings useful and respectful.",
+    "SECTIONS": {
+      "RULES_TITLE": "What’s not allowed",
+      "NOT_ALLOWED_1": "Spam, scams, or misleading information.",
+      "NOT_ALLOWED_2": "Inappropriate or offensive content.",
+      "NOT_ALLOWED_3": "Duplicate or mass postings.",
+      "NOT_ALLOWED_4": "Personal data or doxxing.",
+      "MODERATION_TITLE": "How moderation works",
+      "MODERATION_1": "Reports are reviewed by moderators.",
+      "MODERATION_2": "Listings that violate the rules may be removed.",
+      "MODERATION_3": "We may notify owners about actions taken.",
+      "APPEALS_TITLE": "Questions or appeals",
+      "APPEALS_DESC": "If you think we made a mistake, contact support with your listing ID."
+    }
+  },
+  "LANDING": {
+    "NAV": {
+      "FEATURES": "Features",
+      "HOW": "How it works",
+      "COMMUNITY": "Community"
+    },
+    "HERO": {
+      "TITLE": "The community that helps you find your pet.",
+      "SUBTITLE": "Get real-time alerts and connect with a network of volunteers in your area. Never lose hope of seeing your best friend again."
+    },
+    "CTA": {
+      "START_NOW": "Start Searching Now",
+      "OPEN_APP": "Open App",
+      "TITLE": "Join the community that cares for ours.",
+      "SUBTITLE": "Have peace of mind knowing that if something happens, you won't be alone in the search.",
+      "OPEN_WEB": "Open Web App"
+    },
+    "FEATURES": {
+      "TITLE": "A tool for every moment",
+      "SUBTITLE": "Everything you need for an effective and coordinated search.",
+      "REALTIME": {
+        "TITLE": "Real-time Alerts",
+        "DESC": "When your pet is lost, every second counts. We instantly notify Pawdar users in your area."
+      },
+      "MAP": {
+        "TITLE": "Sightings Map",
+        "DESC": "See all sightings reports on an interactive map to focus your search on the most likely areas."
+      },
+      "COMMUNITY": {
+        "TITLE": "Community Network",
+        "DESC": "Pawdar is more than an app, it's a community of animal lovers willing to help. Together we are stronger."
+      }
+    },
+    "HOW": {
+      "TITLE": "Find your pet in 3 simple steps",
+      "STEP1": {
+        "TITLE": "Create a Profile",
+        "DESC": "Add key details and photos of your pet. The more information, the easier it is to recognize."
+      },
+      "STEP2": {
+        "TITLE": "Report the Loss",
+        "DESC": "With one click, trigger an alert sent to users near the last known location."
+      },
+      "STEP3": {
+        "TITLE": "Receive Sightings",
+        "DESC": "Get real-time notifications with the location and photos from people who have seen your pet."
+      }
+    },
+    "COMMUNITY": {
+      "TITLE": "You can be the hero in their story.",
+      "DESC": "Pawdar is a network built by and for the community. Every active user is another chance for a pet to come home. Join today and be part of the largest support network in your area. Your participation is what makes this work.",
+      "CTA": "Join the Community"
+    },
+    "FOOTER": {
+      "ALL_RIGHTS": "All rights reserved.",
+      "TERMS": "Terms of Service",
+      "PRIVACY": "Privacy Policy",
+      "CONTACT": "Contact"
+    }
+  },
+  "NOTIFICATION_CENTER": {
+    "TITLE": "Push Notifications",
+    "PROMPT": "You haven't enabled notifications yet. Want to get updates about your pets?",
+    "BLOCKED": "You've blocked notifications for this site.",
+    "BLOCKED_HELP": "Enable them from your browser settings to receive alerts.",
+    "ENABLED": "Notifications enabled.",
+    "GRANTED_NOT_ENABLED": "Allowed but not fully activated. Tap to finish setup.",
+    "ENABLE": "Enable notifications",
+    "DISABLE": "Disable notifications",
+    "REFRESH": "Refresh token",
+    "SOFT_PROMPT_TITLE": "Get instant updates",
+    "SOFT_PROMPT_DESC": "Want us to alert you immediately if someone comments about {{ name }}?",
+    "SOFT_PROMPT_ACCEPT": "Yes, notify me",
+    "SOFT_PROMPT_DECLINE": "No, thanks"
+  },
+  "notifications": {
+    "enabled": "Notifications enabled",
+    "granted_not_enabled": "Permission granted. Enable delivery to finish.",
+    "blocked_help": "Notifications are blocked in your browser settings.",
+    "prompt": "Enable notifications to receive important updates."
+  }
+}

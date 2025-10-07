@@ -1,0 +1,315 @@
+{
+  "DOG": "Perro",
+  "CAT": "Gato",
+  "BIRD": "Pájaro",
+  "RODENT": "Roedor",
+  "OTHER": "Otro",
+  "ADMIN": {
+    "TITLE": "Admin",
+    "SUBTITLE": "Moderación y denuncias",
+    "REPORTS": {
+      "TITLE": "Últimas denuncias",
+      "REFRESH": "Actualizar",
+      "LOADING": "Cargando denuncias…",
+      "EMPTY": "No se encontraron denuncias",
+      "MARK_INAPPROPRIATE": "Marcar como inapropiada",
+      "NO_VIOLATION": "No incumple las reglas",
+      "RESOLVED_REMOVED": "Resuelto: eliminada",
+      "CONFIRM_TITLE": "¿Eliminar publicación por inapropiada?",
+      "CONFIRM_DESC": "Esto eliminará la mascota del listado. Se notificará al propietario.",
+      "OPTIONAL_NOTE": "Nota opcional para el propietario",
+      "CONFIRM_DISMISS_TITLE": "¿Descartar denuncia?",
+      "CONFIRM_DISMISS_DESC": "Se eliminará la denuncia y la mascota seguirá igual."
+    }
+  },
+  "COMMON": {
+    "CANCEL": "Cancelar",
+    "CONFIRM": "Confirmar",
+    "CLOSE": "Cerrar",
+    "CONFIRM_DELETE": "Eliminar",
+    "CONFIRM_ACTION": "Confirmar",
+    "LOGIN_REQUIRED_ACTION": "Debes iniciar sesión para realizar esta acción",
+    "LOADING": "Cargando…",
+    "REFRESH_IN": "Actualizar en {{ seconds }}s",
+    "VIEW_ALL": "Ver todas",
+    "MARK_ALL_READ": "Marcar todo como leído",
+    "GO_NOTIFICATIONS": "Ir a notificaciones",
+    "REQUIRED": "Este campo es obligatorio",
+    "MIN_LENGTH": "Demasiado corto"
+  },
+  "PROFILE": {
+    "TITLE": "Perfil",
+    "USER": "Usuario",
+    "NOT_EMAIL_PROVIDER": "Este usuario no tiene un proveedor de correo electrónico",
+    "NO_DESCRIPTION": "Sin descripción"
+  },
+  "OWNED_PETS": {
+    "NO_PETS": "No hay mascotas propias",
+    "MY_PETS": "Mis Mascotas",
+    "NO_PETS_DESCRIPTION": "Aún no tienes mascotas. Puedes añadir una desde la página de Mascotas usando el botón flotante de abajo.",
+    "ADD_PET": "Agregar Mascota",
+    "UNDER_REVIEW": "Esta publicación está temporalmente oculta mientras se revisa.",
+    "ARCHIVED": "Esta publicación fue archivada por moderación y ya no es visible para otros."
+  },
+  "NOTIFICATIONS": {
+    "TAB": "Notificaciones",
+    "EMPTY": "No tienes notificaciones aún.",
+    "TYPE": {
+      "PET_REMOVED": "Eliminada por moderación"
+    },
+    "VIEW_GUIDELINES": "Ver normas"
+  },
+  "NEW_PET": {
+    "TITLE": "Nueva Mascota"
+  },
+  "PETS": {
+    "TABS": {
+      "LIST": "Lista",
+      "MAP": "Mapa"
+    },
+    "FILTER": {
+      "ALL": "Todos",
+      "MISSING": "Perdidos",
+      "FOUND": "Encontrados"
+    },
+    "EMPTY": "No hay mascotas",
+    "EMPTY_DESCRIPTION": "Si no ves mascotas aquí, prueba a ajustar los filtros o vuelve más tarde.",
+    "SEARCH_HERE": "Buscar en esta zona",
+    "SEARCH_IN": "Buscar en {{ seconds }}s",
+    "ERROR": "No se pudieron cargar las mascotas",
+    "ERROR_DESCRIPTION": "Inténtalo de nuevo más tarde."
+  },
+  "EDIT_PET": {
+    "TITLE": "Editar Mascota"
+  },
+  "PET_FORM": {
+    "NAME": "Nombre",
+    "STATUS": "Estado",
+    "BIRTHDATE": "Fecha de nacimiento",
+    "BIRTHDATE_REQUIRED": "La fecha de nacimiento es obligatoria",
+    "BREED": "Raza",
+    "BREED_REQUIRED": "La raza es obligatoria",
+    "IMAGE": "Imagen",
+    "IMAGE_ADD": "Añadir imagen",
+    "IMAGE_CHANGE": "Cambiar",
+    "IMAGE_HINT": "Formatos: JPG, PNG, WEBP o GIF. Tamaño máx: {{ max }}.",
+    "IMAGE_ALT_EMPTY": "Sin imagen",
+    "IMAGE_ALT_CURRENT": "Imagen actual",
+    "CLICK_TO_UPLOAD": "Haz clic para subir",
+    "IMAGE_REQUIRED": "La imagen es obligatoria",
+    "IMAGE_TOO_LARGE": "La imagen supera el tamaño máximo de {{ max }}",
+    "IMAGE_TYPE_INVALID": "Tipo de imagen no válido. Permitidos: JPG, PNG, WEBP, GIF",
+    "DESCRIPTION": "Descripción",
+    "COLOR": "Color",
+    "COLOR_REQUIRED": "El color es obligatorio",
+    "SEX": "Sexo",
+    "SEX_REQUIRED": "El sexo es obligatorio",
+    "SEX_MALE": "Macho",
+    "SEX_FEMALE": "Hembra",
+    "SIZE": "Tamaño",
+    "SIZE_REQUIRED": "El tamaño es obligatorio",
+    "SIZE_SMALL": "Pequeño",
+    "SIZE_MEDIUM": "Mediano",
+    "SIZE_LARGE": "Grande",
+    "LOCATION": "Ubicación",
+    "CREATE": "Crear Mascota",
+    "EDIT": "Editar Mascota"
+  },
+  "PET_CARD": {
+    "I_FOUND_PET": "¡He encontrado esta mascota!",
+    "IS_MY_PET": "¡Es mi mascota!",
+    "REPORT": "Denunciar"
+  },
+  "MARK_AS_MISSING": {
+    "LAST_SEEN_LOCATION": "Última ubicación conocida",
+    "LAST_SEEN_LOCATION_HINT": "Proporcione la última ubicación conocida de la mascota.",
+    "CONFIRM": "Confirmar",
+    "CANCEL": "Cancelar"
+  },
+  "UPDATE_STATUS": {
+    "STATUS": "Estado",
+    "LOCATION": "Ubicación",
+    "LOCATION_HINT": "Mueve el mapa para indicar la ubicación.",
+    "CANCEL": "Cancelar",
+    "CONFIRM": "Confirmar"
+  },
+  "CREATE_REPORT": {
+    "TITLE": "Denunciar esta publicación",
+    "REASON": "Motivo",
+    "MESSAGE": "Detalles",
+    "CANCEL": "Cancelar",
+    "CREATE": "Enviar denuncia",
+    "REASONS": {
+      "SPAM": "Spam o publicidad",
+      "INAPPROPRIATE": "Contenido inapropiado",
+      "DUPLICATE": "Publicación duplicada",
+      "OTHER": "Otro"
+    }
+  },
+  "PET_DETAIL": {
+    "PET_IMAGE_ALT": "Foto de perfil de {{ name }}",
+    "DETAILS": "Detalles",
+    "BREED": "Raza",
+    "AGE": "Edad",
+    "YEARS": "años",
+    "SEX": "Sexo",
+    "COLOR": "Color",
+    "SIZE": "Tamaño",
+    "TYPE": "Tipo",
+    "LAST_SEEN": "Última vez visto",
+    "LAST_SEEN_LOCATION": "Última ubicación conocida",
+    "DESCRIPTION": "Descripción",
+    "I_FOUND_PET": "¡He encontrado a {{ name }}!",
+    "SIGHTINGS": "Avistamientos",
+    "NO_SIGHTINGS": "Aún no hay avistamientos.",
+    "EDIT": "Editar mascota",
+    "CHANGE_STATUS": "Cambiar estado",
+    "REPORT": "Denunciar publicación",
+    "DELETE": "Eliminar mascota",
+    "DELETE_CONFIRM_TITLE": "Eliminar mascota",
+    "DELETE_CONFIRM": "¿Seguro que quieres eliminar \"{{ name }}\"?",
+    "NOT_FOUND": "Mascota no disponible",
+    "NOT_FOUND_DESC": "Esta mascota no existe, fue eliminada o su estado ha cambiado (quizás ya está a salvo).",
+    "BACK_TO_PETS": "Volver a mascotas",
+    "VIEW_IMAGE": "Ver imagen de {{ name }}"
+  },
+  "CREATE_SIGHTING": {
+    "MESSAGE": "Mensaje",
+    "LOCATION": "Ubicación",
+    "LOCATION_HINT": "Selecciona en el mapa la ubicación del avistamiento.",
+    "CREATE": "Crear",
+    "CANCEL": "Cancelar"
+  },
+  "PET": {
+    "STATUS": {
+      "MISSING": "Perdido",
+      "FOUND": "Encontrado",
+      "SAFE": "Seguro"
+    }
+  },
+  "NOTIFY": {
+    "PET_CREATED": "Mascota creada correctamente",
+    "PET_UPDATED": "Mascota actualizada correctamente",
+    "PET_DELETED": "Mascota eliminada correctamente",
+    "PET_SAFE": "Mascota marcada como segura",
+    "PET_MISSING": "Mascota marcada como perdida",
+    "PET_FOUND": "Mascota marcada como encontrada",
+    "SIGHTING_CREATED": "Avistamiento reportado",
+    "SIGHTING_OWN_PET": "No puedes reportar un avistamiento de tu propia mascota",
+    "REPORT_CREATED": "Denuncia enviada",
+    "REPORT_LOGIN_REQUIRED": "Inicia sesión para enviar una denuncia",
+    "ERROR": "Algo salió mal"
+  },
+  "SETTINGS": {
+    "TITLE": "Configuración",
+    "LANGUAGE": "Idioma",
+    "THEME": "Tema",
+    "THEME_SYSTEM": "Usar configuración del sistema",
+    "THEME_LIGHT": "Claro",
+    "THEME_DARK": "Oscuro",
+    "LOGOUT": "Cerrar sesión",
+    "LOGOUT_DESCRIPTION": "Cierra tu sesión en este dispositivo. Podrás iniciar sesión de nuevo cuando quieras."
+  },
+  "LANG": {
+    "EN": "Inglés",
+    "ES": "Español"
+  },
+  "GUIDELINES": {
+    "TITLE": "Normas de la comunidad",
+    "INTRO": "Queremos que Pawdar sea útil y seguro. Estas normas ayudan a mantener las publicaciones útiles y respetuosas.",
+    "SECTIONS": {
+      "RULES_TITLE": "Qué no está permitido",
+      "NOT_ALLOWED_1": "Spam, estafas o información engañosa.",
+      "NOT_ALLOWED_2": "Contenido inapropiado u ofensivo.",
+      "NOT_ALLOWED_3": "Publicaciones duplicadas o masivas.",
+      "NOT_ALLOWED_4": "Datos personales o doxxing.",
+      "MODERATION_TITLE": "Cómo funciona la moderación",
+      "MODERATION_1": "Las denuncias son revisadas por moderadores.",
+      "MODERATION_2": "Las publicaciones que infrinjan las normas pueden ser eliminadas.",
+      "MODERATION_3": "Podemos notificar a los propietarios sobre las acciones tomadas.",
+      "APPEALS_TITLE": "Dudas o apelaciones",
+      "APPEALS_DESC": "Si crees que cometimos un error, contacta con soporte indicando el ID de tu publicación."
+    }
+  },
+  "LANDING": {
+    "NAV": {
+      "FEATURES": "Características",
+      "HOW": "Cómo Funciona",
+      "COMMUNITY": "Comunidad"
+    },
+    "HERO": {
+      "TITLE": "La comunidad que te ayuda a encontrar a tu mascota.",
+      "SUBTITLE": "Recibe alertas en tiempo real y conéctate con una red de voluntarios en tu zona. Nunca pierdas la esperanza de volver a ver a tu mejor amigo."
+    },
+    "CTA": {
+      "START_NOW": "Empezar a Buscar Ahora",
+      "OPEN_APP": "Abrir App",
+      "TITLE": "Únete a la comunidad que cuida de los nuestros.",
+      "SUBTITLE": "Ten la tranquilidad de saber que, si algo pasa, no estarás solo en la búsqueda.",
+      "OPEN_WEB": "Abrir Aplicación Web"
+    },
+    "FEATURES": {
+      "TITLE": "Una herramienta para cada momento",
+      "SUBTITLE": "Todo lo que necesitas para una búsqueda efectiva y coordinada.",
+      "REALTIME": {
+        "TITLE": "Alertas en Tiempo Real",
+        "DESC": "Cuando tu mascota se pierde, cada segundo cuenta. Notificamos instantáneamente a los usuarios de Pawdar en tu zona."
+      },
+      "MAP": {
+        "TITLE": "Mapa de Avistamientos",
+        "DESC": "Visualiza en un mapa interactivo todos los reportes de avistamientos para enfocar tu búsqueda en las zonas más probables."
+      },
+      "COMMUNITY": {
+        "TITLE": "Red de la Comunidad",
+        "DESC": "Pawdar es más que una app, es una comunidad de amantes de los animales dispuestos a ayudar. Juntos somos más fuertes."
+      }
+    },
+    "HOW": {
+      "TITLE": "Encuentra a tu mascota en 3 simples pasos",
+      "STEP1": {
+        "TITLE": "Crea un Perfil",
+        "DESC": "Añade fotos y detalles clave de tu mascota. Cuanta más información, más fácil será reconocerla."
+      },
+      "STEP2": {
+        "TITLE": "Reporta la Pérdida",
+        "DESC": "Con un solo clic, activa una alerta que se envía a todos los usuarios cercanos a la última ubicación conocida."
+      },
+      "STEP3": {
+        "TITLE": "Recibe Avistamientos",
+        "DESC": "Recibe notificaciones en tiempo real con la ubicación y fotos de personas que han visto a tu mascota."
+      }
+    },
+    "COMMUNITY": {
+      "TITLE": "Tú puedes ser el héroe en su historia.",
+      "DESC": "Pawdar es una red construida por y para la comunidad. Cada usuario activo es una oportunidad más para que una mascota vuelva a casa. Únete hoy y forma parte de la red de ayuda más grande de tu zona. Tu participación es lo que hace que esto funcione.",
+      "CTA": "Forma Parte de la Comunidad"
+    },
+    "FOOTER": {
+      "ALL_RIGHTS": "Todos los derechos reservados.",
+      "TERMS": "Términos de Servicio",
+      "PRIVACY": "Política de Privacidad",
+      "CONTACT": "Contacto"
+    }
+  },
+  "NOTIFICATION_CENTER": {
+    "TITLE": "Notificaciones Push",
+    "PROMPT": "Aún no has activado las notificaciones. ¿Quieres recibir novedades sobre tus mascotas?",
+    "BLOCKED": "Has bloqueado las notificaciones para este sitio.",
+    "BLOCKED_HELP": "Actívalas desde la configuración del navegador para recibir alertas.",
+    "ENABLED": "Notificaciones activadas.",
+    "GRANTED_NOT_ENABLED": "Permiso concedido pero no completado. Pulsa para terminar.",
+    "ENABLE": "Activar notificaciones",
+    "DISABLE": "Desactivar notificaciones",
+    "REFRESH": "Refrescar token",
+    "SOFT_PROMPT_TITLE": "Recibe actualizaciones al instante",
+    "SOFT_PROMPT_DESC": "¿Quieres que te avisemos si alguien comenta sobre {{ name }}?",
+    "SOFT_PROMPT_ACCEPT": "Sí, avisarme",
+    "SOFT_PROMPT_DECLINE": "No, gracias"
+  },
+  "notifications": {
+    "enabled": "Notificaciones activadas",
+    "granted_not_enabled": "Permiso concedido. Activa la recepción para terminar.",
+    "blocked_help": "Las notificaciones están bloqueadas en tu navegador.",
+    "prompt": "Activa las notificaciones para recibir novedades importantes."
+  }
+}

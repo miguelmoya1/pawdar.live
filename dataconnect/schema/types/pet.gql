@@ -1,0 +1,24 @@
+type Pet {
+  id: ID!
+  owner: User!
+  name: String!
+  description: String!
+  type: PetType!
+  breed: String
+  color: String
+  size: PetSize
+  sex: PetSex
+  status: PetStatus!
+  birthDate: Timestamp
+  location: GeoPoint
+  lastLocationUpdate: Timestamp
+
+  imageUrl: String
+
+  isUnderReview: Boolean
+  geohash: String
+  createdAt: Timestamp!
+  deletedAt: Timestamp
+
+  sightings(first: Int = 10, after: String): [Sighting!]
+}

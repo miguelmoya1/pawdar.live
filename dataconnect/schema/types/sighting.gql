@@ -1,0 +1,10 @@
+# import "../common.gql"
+# import "./user.gql"
+
+type Sighting {
+  id: ID!
+  sighter: User!
+  location: GeoPoint!
+  timestamp: Timestamp!
+  notes: String
+}

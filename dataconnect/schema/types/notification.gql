@@ -1,0 +1,9 @@
+# import "../common.gql"
+
+type Notification {
+  id: ID!
+  message: String!
+  isRead: Boolean!
+  createdAt: Timestamp!
+  type: NotificationType!
+}
