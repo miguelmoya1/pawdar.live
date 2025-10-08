@@ -6,8 +6,8 @@ generate:
       packageJsonDir: ..\..\functions
       react: false
       angular: false
-    - outputDir: ..\..\frontend\src\dataconnect-generated
+    - outputDir: ..\..\src\dataconnect-generated
       package: "@dataconnect/generated"
-      packageJsonDir: ..\..\frontend
+      packageJsonDir: ..\..
       react: false
       angular: true
