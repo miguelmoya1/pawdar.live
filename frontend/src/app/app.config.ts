@@ -15,6 +15,8 @@ import {
 } from '@angular/fire/analytics';
 import { initializeApp, provideFirebaseApp } from '@angular/fire/app';
 import { connectAuthEmulator, getAuth, provideAuth } from '@angular/fire/auth';
+import { getDataConnect, provideDataConnect } from '@angular/fire/data-connect';
+import { getDatabase, provideDatabase } from '@angular/fire/database';
 import { connectFirestoreEmulator, getFirestore, provideFirestore } from '@angular/fire/firestore';
 import { connectFunctionsEmulator, getFunctions, provideFunctions } from '@angular/fire/functions';
 import { getMessaging, provideMessaging } from '@angular/fire/messaging';
@@ -52,11 +54,14 @@ export const appConfig: ApplicationConfig = {
       initializeApp({
         projectId: 'pawdar-6379f',
         appId: '1:532914901023:web:f8c5faf887982000c9452a',
+        databaseURL: 'https://pawdar-6379f-default-rtdb.europe-west1.firebasedatabase.app',
         storageBucket: 'pawdar-6379f.firebasestorage.app',
         apiKey: 'AIzaSyAfGGhEACySwEhUYD3ZAamJNplB8AMBjIg',
         authDomain: 'pawdar-6379f.firebaseapp.com',
         messagingSenderId: '532914901023',
         measurementId: 'G-TPN9E0PMR5',
+        // projectNumber: '532914901023',
+        // version: '2',
       }),
     ),
     ScreenTrackingService,
@@ -111,5 +116,9 @@ export const appConfig: ApplicationConfig = {
       }
     }),
     provideMessaging(() => getMessaging()),
+    provideDatabase(() => getDatabase()),
+    provideDataConnect(() =>
+      getDataConnect({ connector: 'example', location: 'europe-west1', service: 'frontend' }),
+    ),
   ],
 };
