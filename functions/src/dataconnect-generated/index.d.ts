@@ -135,6 +135,7 @@ export interface GetCurrentUserData {
     email: string;
     username: string;
     role: UserRole;
+    fcmTokens: string[];
     createdAt: TimestampString;
   } & User_Key;
 }
@@ -457,126 +458,6 @@ export interface User_Key {
   __typename?: 'User_Key';
 }
 
-interface GetCurrentUserRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (): QueryRef<GetCurrentUserData, undefined>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect): QueryRef<GetCurrentUserData, undefined>;
-  operationName: string;
-}
-export const getCurrentUserRef: GetCurrentUserRef;
-
-export function getCurrentUser(): QueryPromise<GetCurrentUserData, undefined>;
-export function getCurrentUser(dc: DataConnect): QueryPromise<GetCurrentUserData, undefined>;
-
-interface GetMyPetsRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (vars: GetMyPetsVariables): QueryRef<GetMyPetsData, GetMyPetsVariables>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect, vars: GetMyPetsVariables): QueryRef<GetMyPetsData, GetMyPetsVariables>;
-  operationName: string;
-}
-export const getMyPetsRef: GetMyPetsRef;
-
-export function getMyPets(vars: GetMyPetsVariables): QueryPromise<GetMyPetsData, GetMyPetsVariables>;
-export function getMyPets(dc: DataConnect, vars: GetMyPetsVariables): QueryPromise<GetMyPetsData, GetMyPetsVariables>;
-
-interface GetPetByIdRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (vars: GetPetByIdVariables): QueryRef<GetPetByIdData, GetPetByIdVariables>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect, vars: GetPetByIdVariables): QueryRef<GetPetByIdData, GetPetByIdVariables>;
-  operationName: string;
-}
-export const getPetByIdRef: GetPetByIdRef;
-
-export function getPetById(vars: GetPetByIdVariables): QueryPromise<GetPetByIdData, GetPetByIdVariables>;
-export function getPetById(dc: DataConnect, vars: GetPetByIdVariables): QueryPromise<GetPetByIdData, GetPetByIdVariables>;
-
-interface GetPetByIdForOwnerRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (vars: GetPetByIdForOwnerVariables): QueryRef<GetPetByIdForOwnerData, GetPetByIdForOwnerVariables>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect, vars: GetPetByIdForOwnerVariables): QueryRef<GetPetByIdForOwnerData, GetPetByIdForOwnerVariables>;
-  operationName: string;
-}
-export const getPetByIdForOwnerRef: GetPetByIdForOwnerRef;
-
-export function getPetByIdForOwner(vars: GetPetByIdForOwnerVariables): QueryPromise<GetPetByIdForOwnerData, GetPetByIdForOwnerVariables>;
-export function getPetByIdForOwner(dc: DataConnect, vars: GetPetByIdForOwnerVariables): QueryPromise<GetPetByIdForOwnerData, GetPetByIdForOwnerVariables>;
-
-interface GetAllPetsNearbyRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (vars: GetAllPetsNearbyVariables): QueryRef<GetAllPetsNearbyData, GetAllPetsNearbyVariables>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect, vars: GetAllPetsNearbyVariables): QueryRef<GetAllPetsNearbyData, GetAllPetsNearbyVariables>;
-  operationName: string;
-}
-export const getAllPetsNearbyRef: GetAllPetsNearbyRef;
-
-export function getAllPetsNearby(vars: GetAllPetsNearbyVariables): QueryPromise<GetAllPetsNearbyData, GetAllPetsNearbyVariables>;
-export function getAllPetsNearby(dc: DataConnect, vars: GetAllPetsNearbyVariables): QueryPromise<GetAllPetsNearbyData, GetAllPetsNearbyVariables>;
-
-interface GetMissingPetsNearbyRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (vars: GetMissingPetsNearbyVariables): QueryRef<GetMissingPetsNearbyData, GetMissingPetsNearbyVariables>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect, vars: GetMissingPetsNearbyVariables): QueryRef<GetMissingPetsNearbyData, GetMissingPetsNearbyVariables>;
-  operationName: string;
-}
-export const getMissingPetsNearbyRef: GetMissingPetsNearbyRef;
-
-export function getMissingPetsNearby(vars: GetMissingPetsNearbyVariables): QueryPromise<GetMissingPetsNearbyData, GetMissingPetsNearbyVariables>;
-export function getMissingPetsNearby(dc: DataConnect, vars: GetMissingPetsNearbyVariables): QueryPromise<GetMissingPetsNearbyData, GetMissingPetsNearbyVariables>;
-
-interface GetSightingsByPetRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (vars: GetSightingsByPetVariables): QueryRef<GetSightingsByPetData, GetSightingsByPetVariables>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect, vars: GetSightingsByPetVariables): QueryRef<GetSightingsByPetData, GetSightingsByPetVariables>;
-  operationName: string;
-}
-export const getSightingsByPetRef: GetSightingsByPetRef;
-
-export function getSightingsByPet(vars: GetSightingsByPetVariables): QueryPromise<GetSightingsByPetData, GetSightingsByPetVariables>;
-export function getSightingsByPet(dc: DataConnect, vars: GetSightingsByPetVariables): QueryPromise<GetSightingsByPetData, GetSightingsByPetVariables>;
-
-interface GetMyNotificationsRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (vars: GetMyNotificationsVariables): QueryRef<GetMyNotificationsData, GetMyNotificationsVariables>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect, vars: GetMyNotificationsVariables): QueryRef<GetMyNotificationsData, GetMyNotificationsVariables>;
-  operationName: string;
-}
-export const getMyNotificationsRef: GetMyNotificationsRef;
-
-export function getMyNotifications(vars: GetMyNotificationsVariables): QueryPromise<GetMyNotificationsData, GetMyNotificationsVariables>;
-export function getMyNotifications(dc: DataConnect, vars: GetMyNotificationsVariables): QueryPromise<GetMyNotificationsData, GetMyNotificationsVariables>;
-
-interface GetUnreadNotificationsCountRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (vars: GetUnreadNotificationsCountVariables): QueryRef<GetUnreadNotificationsCountData, GetUnreadNotificationsCountVariables>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect, vars: GetUnreadNotificationsCountVariables): QueryRef<GetUnreadNotificationsCountData, GetUnreadNotificationsCountVariables>;
-  operationName: string;
-}
-export const getUnreadNotificationsCountRef: GetUnreadNotificationsCountRef;
-
-export function getUnreadNotificationsCount(vars: GetUnreadNotificationsCountVariables): QueryPromise<GetUnreadNotificationsCountData, GetUnreadNotificationsCountVariables>;
-export function getUnreadNotificationsCount(dc: DataConnect, vars: GetUnreadNotificationsCountVariables): QueryPromise<GetUnreadNotificationsCountData, GetUnreadNotificationsCountVariables>;
-
-interface GetPendingReportsRef {
-  /* Allow users to create refs without passing in DataConnect */
-  (): QueryRef<GetPendingReportsData, undefined>;
-  /* Allow users to pass in custom DataConnect instances */
-  (dc: DataConnect): QueryRef<GetPendingReportsData, undefined>;
-  operationName: string;
-}
-export const getPendingReportsRef: GetPendingReportsRef;
-
-export function getPendingReports(): QueryPromise<GetPendingReportsData, undefined>;
-export function getPendingReports(dc: DataConnect): QueryPromise<GetPendingReportsData, undefined>;
-
 interface UpsertUserRef {
   /* Allow users to create refs without passing in DataConnect */
   (vars: UpsertUserVariables): MutationRef<UpsertUserData, UpsertUserVariables>;
@@ -756,4 +637,124 @@ export const dismissReportRef: DismissReportRef;
 
 export function dismissReport(vars: DismissReportVariables): MutationPromise<DismissReportData, DismissReportVariables>;
 export function dismissReport(dc: DataConnect, vars: DismissReportVariables): MutationPromise<DismissReportData, DismissReportVariables>;
+
+interface GetCurrentUserRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (): QueryRef<GetCurrentUserData, undefined>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect): QueryRef<GetCurrentUserData, undefined>;
+  operationName: string;
+}
+export const getCurrentUserRef: GetCurrentUserRef;
+
+export function getCurrentUser(): QueryPromise<GetCurrentUserData, undefined>;
+export function getCurrentUser(dc: DataConnect): QueryPromise<GetCurrentUserData, undefined>;
+
+interface GetMyPetsRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: GetMyPetsVariables): QueryRef<GetMyPetsData, GetMyPetsVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: GetMyPetsVariables): QueryRef<GetMyPetsData, GetMyPetsVariables>;
+  operationName: string;
+}
+export const getMyPetsRef: GetMyPetsRef;
+
+export function getMyPets(vars: GetMyPetsVariables): QueryPromise<GetMyPetsData, GetMyPetsVariables>;
+export function getMyPets(dc: DataConnect, vars: GetMyPetsVariables): QueryPromise<GetMyPetsData, GetMyPetsVariables>;
+
+interface GetPetByIdRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: GetPetByIdVariables): QueryRef<GetPetByIdData, GetPetByIdVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: GetPetByIdVariables): QueryRef<GetPetByIdData, GetPetByIdVariables>;
+  operationName: string;
+}
+export const getPetByIdRef: GetPetByIdRef;
+
+export function getPetById(vars: GetPetByIdVariables): QueryPromise<GetPetByIdData, GetPetByIdVariables>;
+export function getPetById(dc: DataConnect, vars: GetPetByIdVariables): QueryPromise<GetPetByIdData, GetPetByIdVariables>;
+
+interface GetPetByIdForOwnerRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: GetPetByIdForOwnerVariables): QueryRef<GetPetByIdForOwnerData, GetPetByIdForOwnerVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: GetPetByIdForOwnerVariables): QueryRef<GetPetByIdForOwnerData, GetPetByIdForOwnerVariables>;
+  operationName: string;
+}
+export const getPetByIdForOwnerRef: GetPetByIdForOwnerRef;
+
+export function getPetByIdForOwner(vars: GetPetByIdForOwnerVariables): QueryPromise<GetPetByIdForOwnerData, GetPetByIdForOwnerVariables>;
+export function getPetByIdForOwner(dc: DataConnect, vars: GetPetByIdForOwnerVariables): QueryPromise<GetPetByIdForOwnerData, GetPetByIdForOwnerVariables>;
+
+interface GetAllPetsNearbyRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: GetAllPetsNearbyVariables): QueryRef<GetAllPetsNearbyData, GetAllPetsNearbyVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: GetAllPetsNearbyVariables): QueryRef<GetAllPetsNearbyData, GetAllPetsNearbyVariables>;
+  operationName: string;
+}
+export const getAllPetsNearbyRef: GetAllPetsNearbyRef;
+
+export function getAllPetsNearby(vars: GetAllPetsNearbyVariables): QueryPromise<GetAllPetsNearbyData, GetAllPetsNearbyVariables>;
+export function getAllPetsNearby(dc: DataConnect, vars: GetAllPetsNearbyVariables): QueryPromise<GetAllPetsNearbyData, GetAllPetsNearbyVariables>;
+
+interface GetMissingPetsNearbyRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: GetMissingPetsNearbyVariables): QueryRef<GetMissingPetsNearbyData, GetMissingPetsNearbyVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: GetMissingPetsNearbyVariables): QueryRef<GetMissingPetsNearbyData, GetMissingPetsNearbyVariables>;
+  operationName: string;
+}
+export const getMissingPetsNearbyRef: GetMissingPetsNearbyRef;
+
+export function getMissingPetsNearby(vars: GetMissingPetsNearbyVariables): QueryPromise<GetMissingPetsNearbyData, GetMissingPetsNearbyVariables>;
+export function getMissingPetsNearby(dc: DataConnect, vars: GetMissingPetsNearbyVariables): QueryPromise<GetMissingPetsNearbyData, GetMissingPetsNearbyVariables>;
+
+interface GetSightingsByPetRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: GetSightingsByPetVariables): QueryRef<GetSightingsByPetData, GetSightingsByPetVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: GetSightingsByPetVariables): QueryRef<GetSightingsByPetData, GetSightingsByPetVariables>;
+  operationName: string;
+}
+export const getSightingsByPetRef: GetSightingsByPetRef;
+
+export function getSightingsByPet(vars: GetSightingsByPetVariables): QueryPromise<GetSightingsByPetData, GetSightingsByPetVariables>;
+export function getSightingsByPet(dc: DataConnect, vars: GetSightingsByPetVariables): QueryPromise<GetSightingsByPetData, GetSightingsByPetVariables>;
+
+interface GetMyNotificationsRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: GetMyNotificationsVariables): QueryRef<GetMyNotificationsData, GetMyNotificationsVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: GetMyNotificationsVariables): QueryRef<GetMyNotificationsData, GetMyNotificationsVariables>;
+  operationName: string;
+}
+export const getMyNotificationsRef: GetMyNotificationsRef;
+
+export function getMyNotifications(vars: GetMyNotificationsVariables): QueryPromise<GetMyNotificationsData, GetMyNotificationsVariables>;
+export function getMyNotifications(dc: DataConnect, vars: GetMyNotificationsVariables): QueryPromise<GetMyNotificationsData, GetMyNotificationsVariables>;
+
+interface GetUnreadNotificationsCountRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: GetUnreadNotificationsCountVariables): QueryRef<GetUnreadNotificationsCountData, GetUnreadNotificationsCountVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: GetUnreadNotificationsCountVariables): QueryRef<GetUnreadNotificationsCountData, GetUnreadNotificationsCountVariables>;
+  operationName: string;
+}
+export const getUnreadNotificationsCountRef: GetUnreadNotificationsCountRef;
+
+export function getUnreadNotificationsCount(vars: GetUnreadNotificationsCountVariables): QueryPromise<GetUnreadNotificationsCountData, GetUnreadNotificationsCountVariables>;
+export function getUnreadNotificationsCount(dc: DataConnect, vars: GetUnreadNotificationsCountVariables): QueryPromise<GetUnreadNotificationsCountData, GetUnreadNotificationsCountVariables>;
+
+interface GetPendingReportsRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (): QueryRef<GetPendingReportsData, undefined>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect): QueryRef<GetPendingReportsData, undefined>;
+  operationName: string;
+}
+export const getPendingReportsRef: GetPendingReportsRef;
+
+export function getPendingReports(): QueryPromise<GetPendingReportsData, undefined>;
+export function getPendingReports(dc: DataConnect): QueryPromise<GetPendingReportsData, undefined>;
 

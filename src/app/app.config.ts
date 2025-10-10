@@ -22,7 +22,6 @@ import {
   provideDataConnect,
 } from '@angular/fire/data-connect';
 import { connectDatabaseEmulator, getDatabase, provideDatabase } from '@angular/fire/database';
-import { connectFirestoreEmulator, getFirestore, provideFirestore } from '@angular/fire/firestore';
 import { connectFunctionsEmulator, getFunctions, provideFunctions } from '@angular/fire/functions';
 import { getMessaging, provideMessaging } from '@angular/fire/messaging';
 import { connectStorageEmulator, getStorage, provideStorage } from '@angular/fire/storage';
@@ -100,14 +99,6 @@ export const appConfig: ApplicationConfig = {
         connectAuthEmulator(auth, `http://${HOST}:9099`);
       }
       return auth;
-    }),
-    provideFirestore(() => {
-      const firestore = getFirestore();
-
-      if (isDevMode()) {
-        connectFirestoreEmulator(firestore, HOST, 8080);
-      }
-      return firestore;
     }),
     provideStorage(() => {
       const storage = getStorage();

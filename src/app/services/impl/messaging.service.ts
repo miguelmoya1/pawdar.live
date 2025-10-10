@@ -1,13 +1,7 @@
 import { effect, inject, Injectable, signal } from '@angular/core';
-import {
-  arrayRemove,
-  arrayUnion,
-  doc,
-  Firestore,
-  getDoc,
-  updateDoc,
-} from '@angular/fire/firestore';
+import { executeMutation, executeQuery } from '@angular/fire/data-connect';
 import { getMessaging, getToken, onMessage } from '@angular/fire/messaging';
+import { getCurrentUserRef, updateUserFcmTokensRef } from '@dataconnect/generated';
 import { AUTH_SERVICE } from '../../features/auth';
 import type {
   MessagingPermissionState,
@@ -22,7 +16,6 @@ const VAPID_KEY = undefined as string | undefined;
 
 @Injectable({ providedIn: 'root' })
 export class MessagingServiceImpl implements MessagingService {
-  readonly #firestore = inject(Firestore);
   readonly #auth = inject(AUTH_SERVICE);
   readonly #state = signal<MessagingState>(this.#initial());
 
@@ -227,18 +220,39 @@ export class MessagingServiceImpl implements MessagingService {
   async #saveTokenToUser(token: string) {
     const user = this.#auth.userResource.value();
     if (!user) return;
-    const ref = doc(this.#firestore, 'users', user.uid);
-    await updateDoc(ref, { fcmTokens: arrayUnion(token) });
+
+    try {
+      // Get current tokens from Data Connect
+      const { data } = await executeQuery(getCurrentUserRef());
+      const currentTokens = ((data?.user as any)?.fcmTokens as string[] | undefined) ?? [];
+
+      // Add token if not already present
+      if (!currentTokens.includes(token)) {
+        await executeMutation(updateUserFcmTokensRef({ fcmTokens: [...currentTokens, token] }));
+      }
+    } catch (error) {
+      console.error('[MessagingService] Failed to save token to user:', error);
+      throw error;
+    }
   }
 
   async #removeTokenFromUser(token: string) {
     const user = this.#auth.userResource.value();
     if (!user) return;
-    const ref = doc(this.#firestore, 'users', user.uid);
-    const snap = await getDoc(ref);
-    if (!snap.exists()) return;
+
     try {
-      await updateDoc(ref, { fcmTokens: arrayRemove(token) });
-    } catch {}
+      // Get current tokens from Data Connect
+      const { data } = await executeQuery(getCurrentUserRef());
+      const currentTokens = ((data?.user as any)?.fcmTokens as string[] | undefined) ?? [];
+
+      // Remove token if present
+      if (currentTokens.includes(token)) {
+        const newTokens = currentTokens.filter((t: string) => t !== token);
+        await executeMutation(updateUserFcmTokensRef({ fcmTokens: newTokens }));
+      }
+    } catch (error) {
+      console.error('[MessagingService] Failed to remove token from user:', error);
+      // Don't throw on cleanup failures
+    }
   }
 }

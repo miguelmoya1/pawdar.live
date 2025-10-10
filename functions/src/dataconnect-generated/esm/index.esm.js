@@ -37,116 +37,6 @@ export const connectorConfig = {
   location: 'europe-west1'
 };
 
-export const getCurrentUserRef = (dc) => {
-  const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
-  dcInstance._useGeneratedSdk();
-  return queryRef(dcInstance, 'GetCurrentUser');
-}
-getCurrentUserRef.operationName = 'GetCurrentUser';
-
-export function getCurrentUser(dc) {
-  return executeQuery(getCurrentUserRef(dc));
-}
-
-export const getMyPetsRef = (dcOrVars, vars) => {
-  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
-  dcInstance._useGeneratedSdk();
-  return queryRef(dcInstance, 'GetMyPets', inputVars);
-}
-getMyPetsRef.operationName = 'GetMyPets';
-
-export function getMyPets(dcOrVars, vars) {
-  return executeQuery(getMyPetsRef(dcOrVars, vars));
-}
-
-export const getPetByIdRef = (dcOrVars, vars) => {
-  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
-  dcInstance._useGeneratedSdk();
-  return queryRef(dcInstance, 'GetPetById', inputVars);
-}
-getPetByIdRef.operationName = 'GetPetById';
-
-export function getPetById(dcOrVars, vars) {
-  return executeQuery(getPetByIdRef(dcOrVars, vars));
-}
-
-export const getPetByIdForOwnerRef = (dcOrVars, vars) => {
-  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
-  dcInstance._useGeneratedSdk();
-  return queryRef(dcInstance, 'GetPetByIdForOwner', inputVars);
-}
-getPetByIdForOwnerRef.operationName = 'GetPetByIdForOwner';
-
-export function getPetByIdForOwner(dcOrVars, vars) {
-  return executeQuery(getPetByIdForOwnerRef(dcOrVars, vars));
-}
-
-export const getAllPetsNearbyRef = (dcOrVars, vars) => {
-  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
-  dcInstance._useGeneratedSdk();
-  return queryRef(dcInstance, 'GetAllPetsNearby', inputVars);
-}
-getAllPetsNearbyRef.operationName = 'GetAllPetsNearby';
-
-export function getAllPetsNearby(dcOrVars, vars) {
-  return executeQuery(getAllPetsNearbyRef(dcOrVars, vars));
-}
-
-export const getMissingPetsNearbyRef = (dcOrVars, vars) => {
-  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
-  dcInstance._useGeneratedSdk();
-  return queryRef(dcInstance, 'GetMissingPetsNearby', inputVars);
-}
-getMissingPetsNearbyRef.operationName = 'GetMissingPetsNearby';
-
-export function getMissingPetsNearby(dcOrVars, vars) {
-  return executeQuery(getMissingPetsNearbyRef(dcOrVars, vars));
-}
-
-export const getSightingsByPetRef = (dcOrVars, vars) => {
-  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
-  dcInstance._useGeneratedSdk();
-  return queryRef(dcInstance, 'GetSightingsByPet', inputVars);
-}
-getSightingsByPetRef.operationName = 'GetSightingsByPet';
-
-export function getSightingsByPet(dcOrVars, vars) {
-  return executeQuery(getSightingsByPetRef(dcOrVars, vars));
-}
-
-export const getMyNotificationsRef = (dcOrVars, vars) => {
-  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
-  dcInstance._useGeneratedSdk();
-  return queryRef(dcInstance, 'GetMyNotifications', inputVars);
-}
-getMyNotificationsRef.operationName = 'GetMyNotifications';
-
-export function getMyNotifications(dcOrVars, vars) {
-  return executeQuery(getMyNotificationsRef(dcOrVars, vars));
-}
-
-export const getUnreadNotificationsCountRef = (dcOrVars, vars) => {
-  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
-  dcInstance._useGeneratedSdk();
-  return queryRef(dcInstance, 'GetUnreadNotificationsCount', inputVars);
-}
-getUnreadNotificationsCountRef.operationName = 'GetUnreadNotificationsCount';
-
-export function getUnreadNotificationsCount(dcOrVars, vars) {
-  return executeQuery(getUnreadNotificationsCountRef(dcOrVars, vars));
-}
-
-export const getPendingReportsRef = (dc) => {
-  const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
-  dcInstance._useGeneratedSdk();
-  return queryRef(dcInstance, 'GetPendingReports');
-}
-getPendingReportsRef.operationName = 'GetPendingReports';
-
-export function getPendingReports(dc) {
-  return executeQuery(getPendingReportsRef(dc));
-}
-
 export const upsertUserRef = (dcOrVars, vars) => {
   const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
   dcInstance._useGeneratedSdk();
@@ -310,5 +200,115 @@ dismissReportRef.operationName = 'DismissReport';
 
 export function dismissReport(dcOrVars, vars) {
   return executeMutation(dismissReportRef(dcOrVars, vars));
+}
+
+export const getCurrentUserRef = (dc) => {
+  const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'GetCurrentUser');
+}
+getCurrentUserRef.operationName = 'GetCurrentUser';
+
+export function getCurrentUser(dc) {
+  return executeQuery(getCurrentUserRef(dc));
+}
+
+export const getMyPetsRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'GetMyPets', inputVars);
+}
+getMyPetsRef.operationName = 'GetMyPets';
+
+export function getMyPets(dcOrVars, vars) {
+  return executeQuery(getMyPetsRef(dcOrVars, vars));
+}
+
+export const getPetByIdRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'GetPetById', inputVars);
+}
+getPetByIdRef.operationName = 'GetPetById';
+
+export function getPetById(dcOrVars, vars) {
+  return executeQuery(getPetByIdRef(dcOrVars, vars));
+}
+
+export const getPetByIdForOwnerRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'GetPetByIdForOwner', inputVars);
+}
+getPetByIdForOwnerRef.operationName = 'GetPetByIdForOwner';
+
+export function getPetByIdForOwner(dcOrVars, vars) {
+  return executeQuery(getPetByIdForOwnerRef(dcOrVars, vars));
+}
+
+export const getAllPetsNearbyRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'GetAllPetsNearby', inputVars);
+}
+getAllPetsNearbyRef.operationName = 'GetAllPetsNearby';
+
+export function getAllPetsNearby(dcOrVars, vars) {
+  return executeQuery(getAllPetsNearbyRef(dcOrVars, vars));
+}
+
+export const getMissingPetsNearbyRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'GetMissingPetsNearby', inputVars);
+}
+getMissingPetsNearbyRef.operationName = 'GetMissingPetsNearby';
+
+export function getMissingPetsNearby(dcOrVars, vars) {
+  return executeQuery(getMissingPetsNearbyRef(dcOrVars, vars));
+}
+
+export const getSightingsByPetRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'GetSightingsByPet', inputVars);
+}
+getSightingsByPetRef.operationName = 'GetSightingsByPet';
+
+export function getSightingsByPet(dcOrVars, vars) {
+  return executeQuery(getSightingsByPetRef(dcOrVars, vars));
+}
+
+export const getMyNotificationsRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'GetMyNotifications', inputVars);
+}
+getMyNotificationsRef.operationName = 'GetMyNotifications';
+
+export function getMyNotifications(dcOrVars, vars) {
+  return executeQuery(getMyNotificationsRef(dcOrVars, vars));
+}
+
+export const getUnreadNotificationsCountRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'GetUnreadNotificationsCount', inputVars);
+}
+getUnreadNotificationsCountRef.operationName = 'GetUnreadNotificationsCount';
+
+export function getUnreadNotificationsCount(dcOrVars, vars) {
+  return executeQuery(getUnreadNotificationsCountRef(dcOrVars, vars));
+}
+
+export const getPendingReportsRef = (dc) => {
+  const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'GetPendingReports');
+}
+getPendingReportsRef.operationName = 'GetPendingReports';
+
+export function getPendingReports(dc) {
+  return executeQuery(getPendingReportsRef(dc));
 }
 

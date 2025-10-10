@@ -5,6 +5,7 @@ query GetCurrentUser @auth(level: USER) {
     email
     username
     role
+    fcmTokens
     createdAt
   }
 }

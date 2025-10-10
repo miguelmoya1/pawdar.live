@@ -124,6 +124,7 @@ export interface GetCurrentUserData {
     email: string;
     username: string;
     role: UserRole;
+    fcmTokens: string[];
     createdAt: TimestampString;
   } & User_Key;
 }
