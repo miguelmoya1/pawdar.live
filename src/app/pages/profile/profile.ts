@@ -55,13 +55,6 @@ export class Profile {
       this.#toolbarService.showNotificationsIcon.set(true);
       this.#toolbarService.showSettingsIcon.set(true);
 
-      console.log({
-        value: this.ownedPetsResource.hasValue() ? this.ownedPetsResource.value() : null,
-        hasValue: this.ownedPetsResource.hasValue(),
-        isLoading: this.ownedPetsResource.isLoading(),
-        error: this.ownedPetsResource.error(),
-      });
-
       cleanup(() => {
         this.#toolbarService.reset();
       });

@@ -99,7 +99,13 @@ import { PetFormFields } from '../../services/pet-form/pet-form.service.contract
 
           <mat-form-field appearance="outline">
             <mat-label>{{ 'PET_FORM.SEX' | translate }}</mat-label>
-            <mat-select name="sex" [control]="form().sex">
+            <!-- TODO: mat-select doesn't implement FormValueControl yet in Material v21-next.
+                 Using manual binding as workaround. When fixed, use: [control]="form().sex" -->
+            <mat-select
+              name="sex"
+              [value]="form().sex().value()"
+              (valueChange)="form().sex().value.set($event)"
+            >
               @for (s of sexOptions; track s) {
                 <mat-option [value]="s">
                   {{ 'PET_FORM.SEX_' + s.toUpperCase() | translate }}
@@ -114,7 +120,13 @@ import { PetFormFields } from '../../services/pet-form/pet-form.service.contract
 
           <mat-form-field appearance="outline">
             <mat-label>{{ 'PET_FORM.SIZE' | translate }}</mat-label>
-            <mat-select name="size" [control]="form().size">
+            <!-- TODO: mat-select doesn't implement FormValueControl yet in Material v21-next.
+                 Using manual binding as workaround. When fixed, use: [control]="form().size" -->
+            <mat-select
+              name="size"
+              [value]="form().size().value()"
+              (valueChange)="form().size().value.set($event)"
+            >
               @for (s of sizeOptions; track s) {
                 <mat-option [value]="s">
                   {{ 'PET_FORM.SIZE_' + s.toUpperCase() | translate }}
@@ -129,7 +141,13 @@ import { PetFormFields } from '../../services/pet-form/pet-form.service.contract
 
           <mat-form-field class="sm:col-span-2" appearance="outline">
             <mat-label>{{ 'PET_FORM.TYPE' | translate }}</mat-label>
-            <mat-select name="type" [control]="form().type">
+            <!-- TODO: mat-select doesn't implement FormValueControl yet in Material v21-next.
+                 Using manual binding as workaround. When fixed, use: [control]="form().type" -->
+            <mat-select
+              name="type"
+              [value]="form().type().value()"
+              (valueChange)="form().type().value.set($event)"
+            >
               @for (type of petOptions; track type) {
                 <mat-option [value]="type">{{ type | translate }}</mat-option>
               }

@@ -4,40 +4,19 @@ import {
   Component,
   computed,
   ElementRef,
-  forwardRef,
-  inject,
+  model,
   signal,
   viewChild,
 } from '@angular/core';
-import {
-  AbstractControl,
-  ControlValueAccessor,
-  FormsModule,
-  NG_VALIDATORS,
-  NG_VALUE_ACCESSOR,
-  ValidationErrors,
-  Validator,
-} from '@angular/forms';
+import { FormValueControl } from '@angular/forms/signals';
 import { MatError } from '@angular/material/form-field';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-image-form',
-  imports: [NgOptimizedImage, FormsModule, TranslatePipe, MatError],
+  imports: [NgOptimizedImage, TranslatePipe, MatError],
   host: { class: 'block' },
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [
-    {
-      provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => ImageForm),
-      multi: true,
-    },
-    {
-      provide: NG_VALIDATORS,
-      useExisting: forwardRef(() => ImageForm),
-      multi: true,
-    },
-  ],
   template: `
     <div class="flex flex-col items-center">
       <div class="relative w-32 h-32 sm:w-40 sm:h-40">
@@ -45,12 +24,9 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
           type="button"
           class="group relative w-full h-full overflow-hidden rounded-full border border-outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-60 disabled:cursor-not-allowed"
           (click)="openFilePicker()"
-          [disabled]="disabled()"
           [style.outline-color]="'var(--mat-sys-primary)'"
           [attr.aria-label]="
-            isEmpty()
-              ? ('PET_FORM.IMAGE_ADD' | translate)
-              : ('PET_FORM.IMAGE_CHANGE' | translate)
+            isEmpty() ? ('PET_FORM.IMAGE_ADD' | translate) : ('PET_FORM.IMAGE_CHANGE' | translate)
           "
           [attr.aria-invalid]="hasError() ? 'true' : 'false'"
         >
@@ -80,12 +56,8 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
                   d="M12 4.5a.75.75 0 0 1 .75.75V11h5.75a.75.75 0 0 1 0 1.5H12.75v5.75a.75.75 0 0 1-1.5 0V12.5H5.5a.75.75 0 0 1 0-1.5h5.75V5.25A.75.75 0 0 1 12 4.5Z"
                 />
               </svg>
-              <span class="mt-2 text-sm font-medium">{{
-                'PET_FORM.IMAGE_ADD' | translate
-              }}</span>
-              <span class="text-xs text-muted">{{
-                'PET_FORM.CLICK_TO_UPLOAD' | translate
-              }}</span>
+              <span class="mt-2 text-sm font-medium">{{ 'PET_FORM.IMAGE_ADD' | translate }}</span>
+              <span class="text-xs text-muted">{{ 'PET_FORM.CLICK_TO_UPLOAD' | translate }}</span>
             </div>
           } @else {
             <div
@@ -127,123 +99,75 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
       }
 
       @if (hasError()) {
-        <mat-error>{{
-          error()?.key | translate: error()?.params || {}
-        }}</mat-error>
+        <mat-error>{{ error()?.key | translate: error()?.params || {} }}</mat-error>
       }
     </div>
   `,
 })
-export class ImageForm implements ControlValueAccessor, Validator {
-  readonly #disabled = signal(false);
-  protected readonly fileInput =
-    viewChild.required<ElementRef<HTMLInputElement>>('fileInput');
+export class ImageForm implements FormValueControl<string | File | null> {
+  // Required by FormValueControl: model signal synced with the bound FieldTree
+  readonly value = model<string | File | null>(null);
 
-  readonly #currentValue = signal<string | File | null>(null);
+  // Required by FormValueControl: explicitly not defining 'checked' for non-checkbox controls
+  readonly checked?: undefined;
+
+  protected readonly fileInput = viewChild.required<ElementRef<HTMLInputElement>>('fileInput');
+
   readonly #errorMessage = signal<{
     key: string;
     params?: Record<string, unknown>;
   } | null>(null);
-  readonly #i18n = inject(TranslateService);
 
+  // Computed properties for template
   protected readonly preview = computed(() => {
-    const value = this.#currentValue();
+    const val = this.value();
 
-    if (value instanceof File) {
-      return URL.createObjectURL(value);
+    if (val instanceof File) {
+      return URL.createObjectURL(val);
     }
 
-    if (typeof value === 'string') {
-      return value;
+    if (typeof val === 'string') {
+      return val;
     }
 
     return '/imgs/profile.png';
   });
 
-  protected readonly isEmpty = computed(() => this.#currentValue() === null);
-  protected readonly disabled = computed(() => this.#disabled());
+  protected readonly isEmpty = computed(() => this.value() === null);
   protected readonly hasError = computed(() => this.#errorMessage() !== null);
   protected readonly error = computed(() => this.#errorMessage());
 
-  #onChange: (file: File | null) => void = () => {};
-  #onTouched: () => void = () => {};
-
   protected openFilePicker() {
-    if (this.#disabled()) {
-      return;
-    }
-
     this.fileInput()?.nativeElement.click();
   }
 
   protected onFileChange(event: Event) {
-    if (this.#disabled()) {
-      return;
-    }
-
-    this.#onTouched();
-
     const input = event.target as HTMLInputElement;
+
     if (input.files && input.files.length > 0) {
       const file = input.files[0];
       const validationError = this.#validateFile(file);
+
       if (validationError) {
         this.#errorMessage.set(validationError);
-        this.#currentValue.set(null);
-        this.#onChange(null);
+        this.value.set(null);
         // Clear the input so the same file can be re-selected after fixing
         input.value = '';
       } else {
         this.#errorMessage.set(null);
-        this.#currentValue.set(file);
-        this.#onChange(file);
+        this.value.set(file);
       }
     } else {
-      this.#currentValue.set(null);
-      this.#onChange(null);
+      this.value.set(null);
     }
-  }
-
-  writeValue(_obj: any) {
-    this.#currentValue.set(_obj);
-    // Reset error when value is programmatically set
-    this.#errorMessage.set(null);
-  }
-
-  registerOnChange(_fn: any) {
-    this.#onChange = _fn;
-  }
-
-  registerOnTouched(_fn: any) {
-    this.#onTouched = _fn;
-  }
-
-  setDisabledState?(_isDisabled: boolean) {
-    this.#disabled.set(_isDisabled);
-  }
-
-  // Validator implementation to propagate internal errors to the parent control
-  validate(_control: AbstractControl): ValidationErrors | null {
-    const err = this.#errorMessage();
-    if (err) {
-      return { image: { message: this.#i18n.instant(err.key, err.params) } };
-    }
-    return null;
   }
 
   // Internal helpers
   readonly #MAX_BYTES = 2 * 1024 * 1024; // 2 MB
   protected readonly MAX_LABEL = '2 MB';
-  readonly #ALLOWED = new Set([
-    'image/jpeg',
-    'image/png',
-    'image/webp',
-    'image/gif',
-  ]);
+  readonly #ALLOWED = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
 
-  #validateFile(
-    file: File,
-  ): { key: string; params?: Record<string, unknown> } | null {
+  #validateFile(file: File): { key: string; params?: Record<string, unknown> } | null {
     if (!this.#ALLOWED.has(file.type)) {
       return { key: 'PET_FORM.IMAGE_TYPE_INVALID' };
     }
@@ -255,6 +179,4 @@ export class ImageForm implements ControlValueAccessor, Validator {
     }
     return null;
   }
-
-  // Note: External form control errors (e.g., required) are not surfaced here to avoid cycles.
 }
