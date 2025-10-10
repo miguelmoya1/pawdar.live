@@ -17,6 +17,7 @@ import { initializeApp, provideFirebaseApp } from '@angular/fire/app';
 import { connectAuthEmulator, getAuth, provideAuth } from '@angular/fire/auth';
 import {
   connectDataConnectEmulator,
+  DataConnect,
   getDataConnect,
   provideDataConnect,
 } from '@angular/fire/data-connect';
@@ -30,11 +31,14 @@ import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { connectorConfig } from '@dataconnect/generated';
 import { provideTranslateService } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
+import {
+  provideTanStackQuery,
+  QueryClient,
+  withDevtools,
+} from '@tanstack/angular-query-experimental';
 import { routes } from './app.routes';
 import { DEFAULT_LANG, LANG_STORAGE_KEY } from './constants/i18n';
 import { ADSENSE_SERVICE, THEME_SERVICE, type AdsenseService } from './services';
-
-// const queryClient = new QueryClient();
 
 const HOST = 'localhost';
 
@@ -82,10 +86,7 @@ export const appConfig: ApplicationConfig = {
         (typeof window !== 'undefined' && window.location.hostname === 'localhost') ||
         (typeof process !== 'undefined' && process.env?.['NODE_ENV'] !== 'production');
 
-      console.log('isLocalDev', isLocalDev, isDevMode());
-
       if (isLocalDev || isDevMode()) {
-        console.log('[DataConnect] Connecting to emulator at localhost:9399');
         connectDataConnectEmulator(dc, 'localhost', 9399);
       }
 
@@ -94,6 +95,7 @@ export const appConfig: ApplicationConfig = {
     provideAnalytics(() => getAnalytics()),
     provideAuth(() => {
       const auth = getAuth();
+
       if (isDevMode()) {
         connectAuthEmulator(auth, `http://${HOST}:9099`);
       }
@@ -101,6 +103,7 @@ export const appConfig: ApplicationConfig = {
     }),
     provideFirestore(() => {
       const firestore = getFirestore();
+
       if (isDevMode()) {
         connectFirestoreEmulator(firestore, HOST, 8080);
       }
@@ -116,6 +119,7 @@ export const appConfig: ApplicationConfig = {
     }),
     provideFunctions(() => {
       const functions = getFunctions(undefined, 'europe-west1');
+
       if (isDevMode()) {
         connectFunctionsEmulator(functions, HOST, 5001);
       }
@@ -136,17 +140,23 @@ export const appConfig: ApplicationConfig = {
       } catch {
         // ignore in non-browser/test contexts
       }
+
+      // Force Data Connect initialization
+      try {
+        inject(DataConnect);
+      } catch {
+        // ignore in non-browser/test contexts
+      }
     }),
     provideMessaging(() => getMessaging()),
     provideDatabase(() => {
       const db = getDatabase();
 
-      console.log('isDevMode()', isDevMode());
       if (isDevMode()) {
         connectDatabaseEmulator(db, HOST, 9000);
       }
       return db;
     }),
-    // provideTanStackQuery(queryClient),
+    provideTanStackQuery(new QueryClient(), withDevtools()),
   ],
 };
