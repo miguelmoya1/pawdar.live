@@ -1850,7 +1850,6 @@ The `UpdatePetLocation` mutation requires an argument of type `UpdatePetLocation
 ```typescript
 export interface UpdatePetLocationVariables {
   petId: UUIDString;
-  geohash?: string | null;
   latitude?: number | null;
   longitude?: number | null;
 }
@@ -1873,7 +1872,6 @@ import { connectorConfig, updatePetLocation, UpdatePetLocationVariables } from '
 // The `UpdatePetLocation` mutation requires an argument of type `UpdatePetLocationVariables`:
 const updatePetLocationVars: UpdatePetLocationVariables = {
   petId: ..., 
-  geohash: ..., // optional
   latitude: ..., // optional
   longitude: ..., // optional
 };
@@ -1882,7 +1880,7 @@ const updatePetLocationVars: UpdatePetLocationVariables = {
 // You can use the `await` keyword to wait for the promise to resolve.
 const { data } = await updatePetLocation(updatePetLocationVars);
 // Variables can be defined inline as well.
-const { data } = await updatePetLocation({ petId: ..., geohash: ..., latitude: ..., longitude: ..., });
+const { data } = await updatePetLocation({ petId: ..., latitude: ..., longitude: ..., });
 
 // You can also pass in a `DataConnect` instance to the action shortcut function.
 const dataConnect = getDataConnect(connectorConfig);
@@ -1906,7 +1904,6 @@ import { connectorConfig, updatePetLocationRef, UpdatePetLocationVariables } fro
 // The `UpdatePetLocation` mutation requires an argument of type `UpdatePetLocationVariables`:
 const updatePetLocationVars: UpdatePetLocationVariables = {
   petId: ..., 
-  geohash: ..., // optional
   latitude: ..., // optional
   longitude: ..., // optional
 };
@@ -1914,7 +1911,7 @@ const updatePetLocationVars: UpdatePetLocationVariables = {
 // Call the `updatePetLocationRef()` function to get a reference to the mutation.
 const ref = updatePetLocationRef(updatePetLocationVars);
 // Variables can be defined inline as well.
-const ref = updatePetLocationRef({ petId: ..., geohash: ..., latitude: ..., longitude: ..., });
+const ref = updatePetLocationRef({ petId: ..., latitude: ..., longitude: ..., });
 
 // You can also pass in a `DataConnect` instance to the `MutationRef` function.
 const dataConnect = getDataConnect(connectorConfig);
@@ -1968,7 +1965,6 @@ The `MarkPetAsMissing` mutation requires an argument of type `MarkPetAsMissingVa
 ```typescript
 export interface MarkPetAsMissingVariables {
   petId: UUIDString;
-  geohash?: string | null;
   latitude?: number | null;
   longitude?: number | null;
 }
@@ -1991,7 +1987,6 @@ import { connectorConfig, markPetAsMissing, MarkPetAsMissingVariables } from '@d
 // The `MarkPetAsMissing` mutation requires an argument of type `MarkPetAsMissingVariables`:
 const markPetAsMissingVars: MarkPetAsMissingVariables = {
   petId: ..., 
-  geohash: ..., // optional
   latitude: ..., // optional
   longitude: ..., // optional
 };
@@ -2000,7 +1995,7 @@ const markPetAsMissingVars: MarkPetAsMissingVariables = {
 // You can use the `await` keyword to wait for the promise to resolve.
 const { data } = await markPetAsMissing(markPetAsMissingVars);
 // Variables can be defined inline as well.
-const { data } = await markPetAsMissing({ petId: ..., geohash: ..., latitude: ..., longitude: ..., });
+const { data } = await markPetAsMissing({ petId: ..., latitude: ..., longitude: ..., });
 
 // You can also pass in a `DataConnect` instance to the action shortcut function.
 const dataConnect = getDataConnect(connectorConfig);
@@ -2024,7 +2019,6 @@ import { connectorConfig, markPetAsMissingRef, MarkPetAsMissingVariables } from 
 // The `MarkPetAsMissing` mutation requires an argument of type `MarkPetAsMissingVariables`:
 const markPetAsMissingVars: MarkPetAsMissingVariables = {
   petId: ..., 
-  geohash: ..., // optional
   latitude: ..., // optional
   longitude: ..., // optional
 };
@@ -2032,7 +2026,7 @@ const markPetAsMissingVars: MarkPetAsMissingVariables = {
 // Call the `markPetAsMissingRef()` function to get a reference to the mutation.
 const ref = markPetAsMissingRef(markPetAsMissingVars);
 // Variables can be defined inline as well.
-const ref = markPetAsMissingRef({ petId: ..., geohash: ..., latitude: ..., longitude: ..., });
+const ref = markPetAsMissingRef({ petId: ..., latitude: ..., longitude: ..., });
 
 // You can also pass in a `DataConnect` instance to the `MutationRef` function.
 const dataConnect = getDataConnect(connectorConfig);
@@ -2086,7 +2080,6 @@ The `MarkPetAsFound` mutation requires an argument of type `MarkPetAsFoundVariab
 ```typescript
 export interface MarkPetAsFoundVariables {
   petId: UUIDString;
-  geohash?: string | null;
   latitude?: number | null;
   longitude?: number | null;
 }
@@ -2109,7 +2102,6 @@ import { connectorConfig, markPetAsFound, MarkPetAsFoundVariables } from '@datac
 // The `MarkPetAsFound` mutation requires an argument of type `MarkPetAsFoundVariables`:
 const markPetAsFoundVars: MarkPetAsFoundVariables = {
   petId: ..., 
-  geohash: ..., // optional
   latitude: ..., // optional
   longitude: ..., // optional
 };
@@ -2118,7 +2110,7 @@ const markPetAsFoundVars: MarkPetAsFoundVariables = {
 // You can use the `await` keyword to wait for the promise to resolve.
 const { data } = await markPetAsFound(markPetAsFoundVars);
 // Variables can be defined inline as well.
-const { data } = await markPetAsFound({ petId: ..., geohash: ..., latitude: ..., longitude: ..., });
+const { data } = await markPetAsFound({ petId: ..., latitude: ..., longitude: ..., });
 
 // You can also pass in a `DataConnect` instance to the action shortcut function.
 const dataConnect = getDataConnect(connectorConfig);
@@ -2142,7 +2134,6 @@ import { connectorConfig, markPetAsFoundRef, MarkPetAsFoundVariables } from '@da
 // The `MarkPetAsFound` mutation requires an argument of type `MarkPetAsFoundVariables`:
 const markPetAsFoundVars: MarkPetAsFoundVariables = {
   petId: ..., 
-  geohash: ..., // optional
   latitude: ..., // optional
   longitude: ..., // optional
 };
@@ -2150,7 +2141,7 @@ const markPetAsFoundVars: MarkPetAsFoundVariables = {
 // Call the `markPetAsFoundRef()` function to get a reference to the mutation.
 const ref = markPetAsFoundRef(markPetAsFoundVars);
 // Variables can be defined inline as well.
-const ref = markPetAsFoundRef({ petId: ..., geohash: ..., latitude: ..., longitude: ..., });
+const ref = markPetAsFoundRef({ petId: ..., latitude: ..., longitude: ..., });
 
 // You can also pass in a `DataConnect` instance to the `MutationRef` function.
 const dataConnect = getDataConnect(connectorConfig);

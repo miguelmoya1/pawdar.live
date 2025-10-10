@@ -355,7 +355,6 @@ export interface MarkPetAsFoundData {
 
 export interface MarkPetAsFoundVariables {
   petId: UUIDString;
-  geohash?: string | null;
   latitude?: number | null;
   longitude?: number | null;
 }
@@ -366,7 +365,6 @@ export interface MarkPetAsMissingData {
 
 export interface MarkPetAsMissingVariables {
   petId: UUIDString;
-  geohash?: string | null;
   latitude?: number | null;
   longitude?: number | null;
 }
@@ -418,7 +416,6 @@ export interface UpdatePetLocationData {
 
 export interface UpdatePetLocationVariables {
   petId: UUIDString;
-  geohash?: string | null;
   latitude?: number | null;
   longitude?: number | null;
 }

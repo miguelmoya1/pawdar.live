@@ -1,12 +1,5 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  forwardRef,
-  input,
-  model,
-  signal,
-} from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { ChangeDetectionStrategy, Component, effect, input, model, signal } from '@angular/core';
+import { FormValueControl } from '@angular/forms/signals';
 import { GoogleMap, MapMarker } from '@angular/google-maps';
 
 @Component({
@@ -14,13 +7,6 @@ import { GoogleMap, MapMarker } from '@angular/google-maps';
   host: { class: 'block' },
   imports: [GoogleMap, MapMarker],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [
-    {
-      provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => MapForm),
-      multi: true,
-    },
-  ],
   template: `
     <google-map
       [height]="height()"
@@ -36,7 +22,12 @@ import { GoogleMap, MapMarker } from '@angular/google-maps';
     </google-map>
   `,
 })
-export class MapForm implements ControlValueAccessor {
+export class MapForm implements FormValueControl<google.maps.LatLng | null> {
+  // FormValueControl implementation
+  readonly value = model<google.maps.LatLng | null>(null);
+  readonly checked?: undefined;
+
+  // Component inputs
   public readonly width = input('100%');
   public readonly height = input('100%');
 
@@ -51,24 +42,28 @@ export class MapForm implements ControlValueAccessor {
     lng: -0.4818,
   });
 
-  readonly #disabled = signal(false);
-  readonly #currentValue = signal<google.maps.LatLng | null>(null);
-
-  #onChange: (file: google.maps.LatLng | null) => void = () => {};
-  #onTouched: () => void = () => {};
   readonly markerPosition = signal<google.maps.LatLng | null>(null);
   readonly zoom = signal(15);
 
+  constructor() {
+    // Sync value changes with markerPosition
+    effect(() => {
+      const val = this.value();
+
+      this.markerPosition.set(val);
+
+      if (val) {
+        this.center.set({
+          lat: val.lat(),
+          lng: val.lng(),
+        });
+      }
+    });
+  }
+
   protected addMarker(event: google.maps.MapMouseEvent) {
-    if (this.#disabled()) {
-      return;
-    }
-
-    this.#onTouched();
-
     this.markerPosition.set(event.latLng);
-    this.#currentValue.set(event.latLng);
-    this.#onChange(event.latLng);
+    this.value.set(event.latLng);
 
     if (event.latLng) {
       this.center.set({
@@ -76,21 +71,5 @@ export class MapForm implements ControlValueAccessor {
         lng: event.latLng.lng(),
       });
     }
-  }
-
-  writeValue(_obj: any) {
-    this.#currentValue.set(_obj);
-  }
-
-  registerOnChange(_fn: any) {
-    this.#onChange = _fn;
-  }
-
-  registerOnTouched(_fn: any) {
-    this.#onTouched = _fn;
-  }
-
-  setDisabledState?(_isDisabled: boolean) {
-    this.#disabled.set(_isDisabled);
   }
 }

@@ -34,9 +34,12 @@ export type UpdateStatusFormValue = {
         <label class="block text-sm font-medium text-on-surface">
           {{ 'UPDATE_STATUS.STATUS' | translate }}
         </label>
+        <!-- TODO: mat-button-toggle-group doesn't implement FormValueControl yet in Material v21-next.
+             Using manual binding as workaround. When fixed, use: [control]="form.status" -->
         <mat-button-toggle-group
           class="mt-1 grid grid-cols-3 dense-toggles"
-          [control]="form.status"
+          [value]="form.status().value()"
+          (change)="form.status().value.set($event.value)"
         >
           <mat-button-toggle value="missing" aria-label="{{ 'PET.STATUS.MISSING' | translate }}">
             <mat-icon class="!text-[14px] !w-4 !h-4"> report </mat-icon>

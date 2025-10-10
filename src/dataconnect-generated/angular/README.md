@@ -1514,7 +1514,6 @@ The `UpdatePetLocation` Mutation requires an argument of type `UpdatePetLocation
 ```javascript
 export interface UpdatePetLocationVariables {
   petId: UUIDString;
-  geohash?: string | null;
   latitude?: number | null;
   longitude?: number | null;
 }
@@ -1588,13 +1587,12 @@ export class MyComponent {
     // The `UpdatePetLocation` Mutation requires an argument of type `UpdatePetLocationVariables`:
     const updatePetLocationVars: UpdatePetLocationVariables = {
       petId: ..., 
-      geohash: ..., // optional
       latitude: ..., // optional
       longitude: ..., // optional
     };
     this.mutation.mutate(updatePetLocationVars);
     // Variables can be defined inline as well.
-    this.mutation.mutate({ petId: ..., geohash: ..., latitude: ..., longitude: ..., });
+    this.mutation.mutate({ petId: ..., latitude: ..., longitude: ..., });
 
     // You can call `CreateDataConnectMutationResult.mutateAsync()` to execute the Mutation and return a promise with the data returned from the Mutation.
     this.mutation.mutateAsync(updatePetLocationVars);
@@ -1617,7 +1615,6 @@ The `MarkPetAsMissing` Mutation requires an argument of type `MarkPetAsMissingVa
 ```javascript
 export interface MarkPetAsMissingVariables {
   petId: UUIDString;
-  geohash?: string | null;
   latitude?: number | null;
   longitude?: number | null;
 }
@@ -1691,13 +1688,12 @@ export class MyComponent {
     // The `MarkPetAsMissing` Mutation requires an argument of type `MarkPetAsMissingVariables`:
     const markPetAsMissingVars: MarkPetAsMissingVariables = {
       petId: ..., 
-      geohash: ..., // optional
       latitude: ..., // optional
       longitude: ..., // optional
     };
     this.mutation.mutate(markPetAsMissingVars);
     // Variables can be defined inline as well.
-    this.mutation.mutate({ petId: ..., geohash: ..., latitude: ..., longitude: ..., });
+    this.mutation.mutate({ petId: ..., latitude: ..., longitude: ..., });
 
     // You can call `CreateDataConnectMutationResult.mutateAsync()` to execute the Mutation and return a promise with the data returned from the Mutation.
     this.mutation.mutateAsync(markPetAsMissingVars);
@@ -1720,7 +1716,6 @@ The `MarkPetAsFound` Mutation requires an argument of type `MarkPetAsFoundVariab
 ```javascript
 export interface MarkPetAsFoundVariables {
   petId: UUIDString;
-  geohash?: string | null;
   latitude?: number | null;
   longitude?: number | null;
 }
@@ -1794,13 +1789,12 @@ export class MyComponent {
     // The `MarkPetAsFound` Mutation requires an argument of type `MarkPetAsFoundVariables`:
     const markPetAsFoundVars: MarkPetAsFoundVariables = {
       petId: ..., 
-      geohash: ..., // optional
       latitude: ..., // optional
       longitude: ..., // optional
     };
     this.mutation.mutate(markPetAsFoundVars);
     // Variables can be defined inline as well.
-    this.mutation.mutate({ petId: ..., geohash: ..., latitude: ..., longitude: ..., });
+    this.mutation.mutate({ petId: ..., latitude: ..., longitude: ..., });
 
     // You can call `CreateDataConnectMutationResult.mutateAsync()` to execute the Mutation and return a promise with the data returned from the Mutation.
     this.mutation.mutateAsync(markPetAsFoundVars);

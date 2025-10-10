@@ -85,26 +85,18 @@ mutation UpdatePet(
   )
 }
 
-mutation UpdatePetLocation($petId: UUID!, $geohash: String, $latitude: Float, $longitude: Float)
-@auth(level: USER) {
+mutation UpdatePetLocation($petId: UUID!, $latitude: Float, $longitude: Float) @auth(level: USER) {
   pet_update(
     key: { id: $petId }
-    data: {
-      geohash: $geohash
-      latitude: $latitude
-      longitude: $longitude
-      lastLocationUpdate_expr: "request.time"
-    }
+    data: { latitude: $latitude, longitude: $longitude, lastLocationUpdate_expr: "request.time" }
   )
 }
 
-mutation MarkPetAsMissing($petId: UUID!, $geohash: String, $latitude: Float, $longitude: Float)
-@auth(level: USER) {
+mutation MarkPetAsMissing($petId: UUID!, $latitude: Float, $longitude: Float) @auth(level: USER) {
   pet_update(
     key: { id: $petId }
     data: {
       status: MISSING
-      geohash: $geohash
       latitude: $latitude
       longitude: $longitude
       missingSince_expr: "request.time"
@@ -113,13 +105,11 @@ mutation MarkPetAsMissing($petId: UUID!, $geohash: String, $latitude: Float, $lo
   )
 }
 
-mutation MarkPetAsFound($petId: UUID!, $geohash: String, $latitude: Float, $longitude: Float)
-@auth(level: USER) {
+mutation MarkPetAsFound($petId: UUID!, $latitude: Float, $longitude: Float) @auth(level: USER) {
   pet_update(
     key: { id: $petId }
     data: {
       status: FOUND
-      geohash: $geohash
       latitude: $latitude
       longitude: $longitude
       lastLocationUpdate_expr: "request.time"
