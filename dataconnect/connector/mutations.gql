@@ -12,19 +12,179 @@
 #   user_upsert(data: { id_expr: "auth.uid", username: $username })
 # }
 
-# # Add a review for a movie
-# mutation AddReview($movieId: UUID!, $rating: Int!, $reviewText: String!)
-# @auth(level: USER) {
-#   review_upsert(
-#     data: {
-#       userId_expr: "auth.uid"
-#       movieId: $movieId
-#       rating: $rating
-#       reviewText: $reviewText
-#       # reviewDate defaults to today in the schema. No need to set it manually.
-#     }
-#   )
-# }
+# User Mutations
+mutation UpsertUser($email: String!, $username: String!) @auth(level: USER) {
+  user_upsert(data: { id_expr: "auth.uid", email: $email, username: $username })
+}
+
+mutation UpdateUserFcmTokens($fcmTokens: [String!]!) @auth(level: USER) {
+  user_update(key: { id_expr: "auth.uid" }, data: { fcmTokens: $fcmTokens })
+}
+
+# Pet Mutations
+mutation CreatePet(
+  $name: String!
+  $description: String!
+  $type: PetType!
+  $sex: PetSex!
+  $size: PetSize!
+  $imagesUrl: [String!]
+  $birthDate: Date
+  $breed: String
+  $color: String
+  $geohash: String
+  $latitude: Float
+  $longitude: Float
+) @auth(level: USER) {
+  pet_insert(
+    data: {
+      ownerId_expr: "auth.uid"
+      name: $name
+      description: $description
+      type: $type
+      sex: $sex
+      size: $size
+      imagesUrl: $imagesUrl
+      birthDate: $birthDate
+      breed: $breed
+      color: $color
+      status: SAFE
+      isUnderReview: false
+      geohash: $geohash
+      latitude: $latitude
+      longitude: $longitude
+    }
+  )
+}
+
+mutation UpdatePet(
+  $petId: UUID!
+  $name: String
+  $description: String
+  $type: PetType
+  $sex: PetSex
+  $size: PetSize
+  $imagesUrl: [String!]
+  $birthDate: Date
+  $breed: String
+  $color: String
+) @auth(level: USER) {
+  pet_update(
+    key: { id: $petId }
+    data: {
+      name: $name
+      description: $description
+      type: $type
+      sex: $sex
+      size: $size
+      imagesUrl: $imagesUrl
+      birthDate: $birthDate
+      breed: $breed
+      color: $color
+    }
+  )
+}
+
+mutation UpdatePetLocation($petId: UUID!, $geohash: String, $latitude: Float, $longitude: Float)
+@auth(level: USER) {
+  pet_update(
+    key: { id: $petId }
+    data: {
+      geohash: $geohash
+      latitude: $latitude
+      longitude: $longitude
+      lastLocationUpdate_expr: "request.time"
+    }
+  )
+}
+
+mutation MarkPetAsMissing($petId: UUID!, $geohash: String, $latitude: Float, $longitude: Float)
+@auth(level: USER) {
+  pet_update(
+    key: { id: $petId }
+    data: {
+      status: MISSING
+      geohash: $geohash
+      latitude: $latitude
+      longitude: $longitude
+      missingSince_expr: "request.time"
+      lastLocationUpdate_expr: "request.time"
+    }
+  )
+}
+
+mutation MarkPetAsFound($petId: UUID!, $geohash: String, $latitude: Float, $longitude: Float)
+@auth(level: USER) {
+  pet_update(
+    key: { id: $petId }
+    data: {
+      status: FOUND
+      geohash: $geohash
+      latitude: $latitude
+      longitude: $longitude
+      lastLocationUpdate_expr: "request.time"
+    }
+  )
+}
+
+mutation MarkPetAsSafe($petId: UUID!) @auth(level: USER) {
+  pet_update(key: { id: $petId }, data: { status: SAFE, missingSince: null })
+}
+
+mutation DeletePet($petId: UUID!) @auth(level: USER) {
+  pet_update(key: { id: $petId }, data: { deletedAt_expr: "request.time" })
+}
+
+# Sighting Mutations
+mutation CreateSighting(
+  $petId: UUID!
+  $message: String!
+  $reporterName: String!
+  $latitude: Float!
+  $longitude: Float!
+) @auth(level: USER) {
+  sighting_insert(
+    data: {
+      petId: $petId
+      reporterId_expr: "auth.uid"
+      message: $message
+      reporterName: $reporterName
+      latitude: $latitude
+      longitude: $longitude
+    }
+  )
+}
+
+# Report Mutations
+mutation CreateReport($petId: UUID!, $reason: String!, $message: String) @auth(level: USER) {
+  report_insert(
+    data: { petId: $petId, reporterId_expr: "auth.uid", reason: $reason, message: $message }
+  )
+}
+
+# Notification Mutations
+mutation MarkNotificationAsRead($notificationId: UUID!) @auth(level: USER) {
+  notification_update(key: { id: $notificationId }, data: { isRead: true })
+}
+
+mutation MarkAllNotificationsAsRead($recipientId: String!) @auth(level: USER) {
+  notification_updateMany(
+    where: { recipientId: { eq: $recipientId }, isRead: { eq: false } }
+    data: { isRead: true }
+  )
+}
+
+# Admin Mutations
+mutation ResolveReportAsRemoved($reportId: UUID!, $note: String) @auth(level: USER) {
+  report_update(
+    key: { id: $reportId }
+    data: { resolutionStatus: "removed", resolutionNote: $note, resolvedAt_expr: "request.time" }
+  )
+}
+
+mutation DismissReport($reportId: UUID!) @auth(level: USER) {
+  report_update(key: { id: $reportId }, data: { deletedAt_expr: "request.time" })
+}
 
 # # Logged in user can delete their review for a movie
 # mutation DeleteReview($movieId: UUID!) @auth(level: USER) {

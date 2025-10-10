@@ -1,69 +1,64 @@
 import { GeoPoint, Timestamp } from '@angular/fire/firestore';
-import type { PetDocument } from '../dto/pet-document.dto';
 import { Pet, PetEntity } from '../entities/pet.entity';
-
-type FirestorePet = PetDocument & {
-  readonly imagesUrl?: unknown;
-  readonly isUnderReview?: unknown;
-  readonly geohash?: unknown;
-  readonly location?: unknown;
-  readonly deletedAt?: unknown;
-};
-
-const isFirestorePet = (obj: unknown): obj is FirestorePet => {
-  if (typeof obj !== 'object' || obj === null) {
-    return false;
-  }
-
-  const dto = obj as Record<string, unknown>;
-
-  const name = dto['name'];
-  const ownerId = dto['ownerId'];
-  const createdAt = dto['createdAt'];
-
-  return (
-    typeof name === 'string' &&
-    typeof ownerId === 'string' &&
-    createdAt instanceof Timestamp &&
-    typeof dto['description'] === 'string'
-  );
-};
 
 const ensureImages = (value: unknown) =>
   Array.isArray(value) ? (value.filter((item) => typeof item === 'string') as string[]) : [];
 
 const ensureGeoPoint = (value: unknown) => (value instanceof GeoPoint ? value : null);
 
-const ensureTimestamp = (value: unknown) => (value instanceof Timestamp ? value : null);
+const parseDate = (value: unknown): Timestamp | null => {
+  if (value instanceof Timestamp) return value;
+  if (value instanceof Date) return Timestamp.fromDate(value);
+  if (typeof value === 'string') {
+    try {
+      return Timestamp.fromDate(new Date(value));
+    } catch {
+      return null;
+    }
+  }
+  if (
+    value &&
+    typeof value === 'object' &&
+    'toDate' in value &&
+    typeof value.toDate === 'function'
+  ) {
+    return value as Timestamp;
+  }
+  return null;
+};
 
 /**
- * The uid is the collection id in Firestore.
+ * Maps pet data from Data Connect or Firestore to PetEntity.
+ * Handles both data sources transparently.
  */
-export const mapPetToEntity = (data: unknown, uid: string) => {
-  if (!isFirestorePet(data)) {
+export const mapPetToEntity = (data: any, uid: string) => {
+  if (!data || typeof data !== 'object') {
     console.error('Invalid data structure for Pet:', data);
     throw new TypeError('Invalid data structure received. Cannot map to Pet entity.');
   }
 
+  // Detectar si viene de Data Connect (tiene owner.id) o Firestore (tiene ownerId directo)
+  const ownerId = data.ownerId ?? data.owner?.id ?? '';
+
   return PetEntity.from({
     uid: uid,
-    ownerId: data.ownerId,
+    ownerId,
     name: data.name,
     description: data.description,
     type: data.type,
-    birthDate: ensureTimestamp(data.birthDate),
-    breed: data.breed,
+    birthDate: parseDate(data.birthDate),
+    breed: data.breed ?? null,
     sex: data.sex,
-    color: data.color,
+    color: data.color ?? null,
     size: data.size,
     imagesUrl: ensureImages(data.imagesUrl),
     status: data.status,
     isUnderReview: typeof data.isUnderReview === 'boolean' ? data.isUnderReview : false,
     location: ensureGeoPoint(data.location),
     geohash: typeof data.geohash === 'string' ? data.geohash : null,
-    createdAt: data.createdAt,
-    lastLocationUpdate: ensureTimestamp(data.lastLocationUpdate),
-    missingSince: ensureTimestamp(data.missingSince),
-    deletedAt: ensureTimestamp(data.deletedAt),
+    createdAt: parseDate(data.createdAt) ?? Timestamp.now(),
+    lastLocationUpdate: parseDate(data.lastLocationUpdate),
+    missingSince: parseDate(data.missingSince),
+    deletedAt: parseDate(data.deletedAt),
   } satisfies Pet);
 };

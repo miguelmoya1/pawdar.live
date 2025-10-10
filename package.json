@@ -46,13 +46,13 @@
     "@ngx-translate/core": "^17.0.0",
     "@ngx-translate/http-loader": "^17.0.0",
     "@tailwindcss/postcss": "^4.1.11",
+    "@tanstack-query-firebase/angular": "^1.0.0",
+    "@tanstack/angular-query-experimental": "5.66.4",
     "express": "^5.1.0",
     "geofire-common": "^6.0.0",
     "rxjs": "~7.8.2",
     "tailwindcss": "^4.1.11",
-    "tslib": "^2.8.1",
-    "@tanstack-query-firebase/angular": "^1.0.0",
-    "@tanstack/angular-query-experimental": "5.66.4"
+    "tslib": "^2.8.1"
   },
   "devDependencies": {
     "@angular/build": "^21.0.0-next.7",

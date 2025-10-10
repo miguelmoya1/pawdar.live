@@ -1,19 +1,12 @@
 import { computed, inject, Injectable, resource } from '@angular/core';
-import {
-  collection,
-  Firestore,
-  getDocs,
-  query,
-  where,
-} from '@angular/fire/firestore';
+import { executeQuery } from '@angular/fire/data-connect';
+import { getMyPetsRef } from '@dataconnect/generated';
 import { AUTH_SERVICE } from '../../../auth';
 import { mapPetToEntity } from '../../mappers/pet.mapper';
 import { OwnerPetService } from './owner-pet.service.contract';
 
 @Injectable()
 export class OwnerPetServiceImpl implements OwnerPetService {
-  readonly #firestore = inject(Firestore);
-  readonly #petCollection = collection(this.#firestore, 'pets');
   readonly #authService = inject(AUTH_SERVICE);
 
   readonly #userId = computed(() => {
@@ -36,17 +29,9 @@ export class OwnerPetServiceImpl implements OwnerPetService {
         return undefined;
       }
 
-      const queryRef = query(
-        this.#petCollection,
-        where('ownerId', '==', ownerId),
-        where('deletedAt', '==', null),
-      );
+      const { data } = await executeQuery(getMyPetsRef({ ownerId }));
 
-      const docsRef = await getDocs(queryRef);
-
-      return docsRef.docs.map((doc) => {
-        return mapPetToEntity(doc.data(), doc.id);
-      });
+      return data.pets.map((doc) => mapPetToEntity(doc, doc.id));
     },
   });
 

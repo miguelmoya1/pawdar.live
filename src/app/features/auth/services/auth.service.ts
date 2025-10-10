@@ -1,15 +1,15 @@
 import { computed, inject, Injectable, resource, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { Auth, GoogleAuthProvider, signInWithPopup, signOut, user } from '@angular/fire/auth';
-import { doc, Firestore, getDoc, serverTimestamp, setDoc } from '@angular/fire/firestore';
+import { executeMutation, executeQuery } from '@angular/fire/data-connect';
+import { getCurrentUserRef, upsertUserRef } from '@dataconnect/generated';
 import type { User } from 'firebase/auth';
 import { ANALYTICS_SERVICE } from '../../../services';
-import { mapUserToEntity, type CreateUserDto } from '../../users';
+import { mapUserToEntity } from '../../users';
 import { AuthService } from './auth.service.contract';
 
 @Injectable()
 export class AuthServiceImpl implements AuthService {
-  readonly #firestore = inject(Firestore);
   readonly #auth = inject(Auth);
   readonly #isReady = signal(false);
   readonly #googleProvider = new GoogleAuthProvider();
@@ -32,15 +32,13 @@ export class AuthServiceImpl implements AuthService {
         return undefined;
       }
 
-      const docRef = doc(this.#firestore, 'users', userAuth.uid);
+      const { data } = await executeQuery(getCurrentUserRef());
 
-      const userSnapshot = await getDoc(docRef);
-
-      if (!userSnapshot.exists()) {
+      if (!data.user) {
         return undefined;
       }
 
-      return mapUserToEntity(userSnapshot.data(), userSnapshot.id, {
+      return mapUserToEntity(data.user, data.user.id, {
         photoURL: this.#auth.currentUser?.photoURL ?? null,
       });
     },
@@ -118,25 +116,19 @@ export class AuthServiceImpl implements AuthService {
   }
 
   async #ensureUserDocument(userAuth: User) {
-    const uid = userAuth.uid;
-    const docRef = doc(this.#firestore, 'users', uid);
-    const existingSnapshot = await getDoc(docRef);
+    const { data } = await executeQuery(getCurrentUserRef());
 
-    if (existingSnapshot.exists()) {
-      return existingSnapshot.data();
+    if (data.user) {
+      return data.user;
     }
 
-    const payload: CreateUserDto = {
-      name: this.#resolveDisplayName(userAuth),
-      email: userAuth.email ?? '',
-      role: 'user',
-      createdAt: serverTimestamp(),
-    };
+    const username = this.#resolveDisplayName(userAuth);
+    const email = userAuth.email ?? '';
 
-    await setDoc(docRef, payload);
+    await executeMutation(upsertUserRef({ email, username }));
 
-    const createdSnapshot = await getDoc(docRef);
-    return createdSnapshot.data();
+    const { data: created } = await executeQuery(getCurrentUserRef());
+    return created.user;
   }
 
   #resolveDisplayName(userAuth: User) {

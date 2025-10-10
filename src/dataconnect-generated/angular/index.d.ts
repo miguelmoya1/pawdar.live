@@ -1,10 +1,89 @@
-import { GetAllPetsNearbyData, GetAllPetsNearbyVariables } from '../';
-import { ConnectorConfig, DataConnect, QueryRef, QueryPromise} from '@angular/fire/data-connect';
-import { CreateQueryResult} from '@tanstack/angular-query-experimental';
-import { CreateDataConnectQueryResult, CreateDataConnectQueryOptions } from '@tanstack-query-firebase/angular/data-connect';
+import { UpsertUserData, UpsertUserVariables, UpdateUserFcmTokensData, UpdateUserFcmTokensVariables, CreatePetData, CreatePetVariables, UpdatePetData, UpdatePetVariables, UpdatePetLocationData, UpdatePetLocationVariables, MarkPetAsMissingData, MarkPetAsMissingVariables, MarkPetAsFoundData, MarkPetAsFoundVariables, MarkPetAsSafeData, MarkPetAsSafeVariables, DeletePetData, DeletePetVariables, CreateSightingData, CreateSightingVariables, CreateReportData, CreateReportVariables, MarkNotificationAsReadData, MarkNotificationAsReadVariables, MarkAllNotificationsAsReadData, MarkAllNotificationsAsReadVariables, ResolveReportAsRemovedData, ResolveReportAsRemovedVariables, DismissReportData, DismissReportVariables, GetCurrentUserData, GetMyPetsData, GetMyPetsVariables, GetPetByIdData, GetPetByIdVariables, GetPetByIdForOwnerData, GetPetByIdForOwnerVariables, GetAllPetsNearbyData, GetAllPetsNearbyVariables, GetMissingPetsNearbyData, GetMissingPetsNearbyVariables, GetSightingsByPetData, GetSightingsByPetVariables, GetMyNotificationsData, GetMyNotificationsVariables, GetUnreadNotificationsCountData, GetUnreadNotificationsCountVariables, GetPendingReportsData } from '../';
+import { ConnectorConfig, DataConnect, QueryRef, QueryPromise, MutationRef, MutationPromise} from '@angular/fire/data-connect';
+import { CreateQueryResult, CreateMutationResult} from '@tanstack/angular-query-experimental';
+import { CreateDataConnectQueryResult, CreateDataConnectQueryOptions, CreateDataConnectMutationResult, DataConnectMutationOptionsUndefinedMutationFn } from '@tanstack-query-firebase/angular/data-connect';
 import { FirebaseError } from 'firebase/app';
 import { Injector } from '@angular/core';
+
+type UpsertUserOptions = DataConnectMutationOptionsUndefinedMutationFn<UpsertUserData, FirebaseError, UpsertUserVariables>;
+export function injectUpsertUser(options?: UpsertUserOptions, injector?: Injector): CreateDataConnectMutationResult<UpsertUserData, UpsertUserVariables, UpsertUserVariables>;
+
+type UpdateUserFcmTokensOptions = DataConnectMutationOptionsUndefinedMutationFn<UpdateUserFcmTokensData, FirebaseError, UpdateUserFcmTokensVariables>;
+export function injectUpdateUserFcmTokens(options?: UpdateUserFcmTokensOptions, injector?: Injector): CreateDataConnectMutationResult<UpdateUserFcmTokensData, UpdateUserFcmTokensVariables, UpdateUserFcmTokensVariables>;
+
+type CreatePetOptions = DataConnectMutationOptionsUndefinedMutationFn<CreatePetData, FirebaseError, CreatePetVariables>;
+export function injectCreatePet(options?: CreatePetOptions, injector?: Injector): CreateDataConnectMutationResult<CreatePetData, CreatePetVariables, CreatePetVariables>;
+
+type UpdatePetOptions = DataConnectMutationOptionsUndefinedMutationFn<UpdatePetData, FirebaseError, UpdatePetVariables>;
+export function injectUpdatePet(options?: UpdatePetOptions, injector?: Injector): CreateDataConnectMutationResult<UpdatePetData, UpdatePetVariables, UpdatePetVariables>;
+
+type UpdatePetLocationOptions = DataConnectMutationOptionsUndefinedMutationFn<UpdatePetLocationData, FirebaseError, UpdatePetLocationVariables>;
+export function injectUpdatePetLocation(options?: UpdatePetLocationOptions, injector?: Injector): CreateDataConnectMutationResult<UpdatePetLocationData, UpdatePetLocationVariables, UpdatePetLocationVariables>;
+
+type MarkPetAsMissingOptions = DataConnectMutationOptionsUndefinedMutationFn<MarkPetAsMissingData, FirebaseError, MarkPetAsMissingVariables>;
+export function injectMarkPetAsMissing(options?: MarkPetAsMissingOptions, injector?: Injector): CreateDataConnectMutationResult<MarkPetAsMissingData, MarkPetAsMissingVariables, MarkPetAsMissingVariables>;
+
+type MarkPetAsFoundOptions = DataConnectMutationOptionsUndefinedMutationFn<MarkPetAsFoundData, FirebaseError, MarkPetAsFoundVariables>;
+export function injectMarkPetAsFound(options?: MarkPetAsFoundOptions, injector?: Injector): CreateDataConnectMutationResult<MarkPetAsFoundData, MarkPetAsFoundVariables, MarkPetAsFoundVariables>;
+
+type MarkPetAsSafeOptions = DataConnectMutationOptionsUndefinedMutationFn<MarkPetAsSafeData, FirebaseError, MarkPetAsSafeVariables>;
+export function injectMarkPetAsSafe(options?: MarkPetAsSafeOptions, injector?: Injector): CreateDataConnectMutationResult<MarkPetAsSafeData, MarkPetAsSafeVariables, MarkPetAsSafeVariables>;
+
+type DeletePetOptions = DataConnectMutationOptionsUndefinedMutationFn<DeletePetData, FirebaseError, DeletePetVariables>;
+export function injectDeletePet(options?: DeletePetOptions, injector?: Injector): CreateDataConnectMutationResult<DeletePetData, DeletePetVariables, DeletePetVariables>;
+
+type CreateSightingOptions = DataConnectMutationOptionsUndefinedMutationFn<CreateSightingData, FirebaseError, CreateSightingVariables>;
+export function injectCreateSighting(options?: CreateSightingOptions, injector?: Injector): CreateDataConnectMutationResult<CreateSightingData, CreateSightingVariables, CreateSightingVariables>;
+
+type CreateReportOptions = DataConnectMutationOptionsUndefinedMutationFn<CreateReportData, FirebaseError, CreateReportVariables>;
+export function injectCreateReport(options?: CreateReportOptions, injector?: Injector): CreateDataConnectMutationResult<CreateReportData, CreateReportVariables, CreateReportVariables>;
+
+type MarkNotificationAsReadOptions = DataConnectMutationOptionsUndefinedMutationFn<MarkNotificationAsReadData, FirebaseError, MarkNotificationAsReadVariables>;
+export function injectMarkNotificationAsRead(options?: MarkNotificationAsReadOptions, injector?: Injector): CreateDataConnectMutationResult<MarkNotificationAsReadData, MarkNotificationAsReadVariables, MarkNotificationAsReadVariables>;
+
+type MarkAllNotificationsAsReadOptions = DataConnectMutationOptionsUndefinedMutationFn<MarkAllNotificationsAsReadData, FirebaseError, MarkAllNotificationsAsReadVariables>;
+export function injectMarkAllNotificationsAsRead(options?: MarkAllNotificationsAsReadOptions, injector?: Injector): CreateDataConnectMutationResult<MarkAllNotificationsAsReadData, MarkAllNotificationsAsReadVariables, MarkAllNotificationsAsReadVariables>;
+
+type ResolveReportAsRemovedOptions = DataConnectMutationOptionsUndefinedMutationFn<ResolveReportAsRemovedData, FirebaseError, ResolveReportAsRemovedVariables>;
+export function injectResolveReportAsRemoved(options?: ResolveReportAsRemovedOptions, injector?: Injector): CreateDataConnectMutationResult<ResolveReportAsRemovedData, ResolveReportAsRemovedVariables, ResolveReportAsRemovedVariables>;
+
+type DismissReportOptions = DataConnectMutationOptionsUndefinedMutationFn<DismissReportData, FirebaseError, DismissReportVariables>;
+export function injectDismissReport(options?: DismissReportOptions, injector?: Injector): CreateDataConnectMutationResult<DismissReportData, DismissReportVariables, DismissReportVariables>;
+
+export type GetCurrentUserOptions = () => Omit<CreateDataConnectQueryOptions<GetCurrentUserData, undefined>, 'queryFn'>;
+export function injectGetCurrentUser(options?: GetCurrentUserOptions, injector?: Injector): CreateDataConnectQueryResult<GetCurrentUserData, undefined>;
+
+type GetMyPetsArgs = GetMyPetsVariables | (() => GetMyPetsVariables);
+export type GetMyPetsOptions = () => Omit<CreateDataConnectQueryOptions<GetMyPetsData, GetMyPetsVariables>, 'queryFn'>;
+export function injectGetMyPets(args: GetMyPetsArgs, options?: GetMyPetsOptions, injector?: Injector): CreateDataConnectQueryResult<GetMyPetsData, GetMyPetsVariables>;
+
+type GetPetByIdArgs = GetPetByIdVariables | (() => GetPetByIdVariables);
+export type GetPetByIdOptions = () => Omit<CreateDataConnectQueryOptions<GetPetByIdData, GetPetByIdVariables>, 'queryFn'>;
+export function injectGetPetById(args: GetPetByIdArgs, options?: GetPetByIdOptions, injector?: Injector): CreateDataConnectQueryResult<GetPetByIdData, GetPetByIdVariables>;
+
+type GetPetByIdForOwnerArgs = GetPetByIdForOwnerVariables | (() => GetPetByIdForOwnerVariables);
+export type GetPetByIdForOwnerOptions = () => Omit<CreateDataConnectQueryOptions<GetPetByIdForOwnerData, GetPetByIdForOwnerVariables>, 'queryFn'>;
+export function injectGetPetByIdForOwner(args: GetPetByIdForOwnerArgs, options?: GetPetByIdForOwnerOptions, injector?: Injector): CreateDataConnectQueryResult<GetPetByIdForOwnerData, GetPetByIdForOwnerVariables>;
 
 type GetAllPetsNearbyArgs = GetAllPetsNearbyVariables | (() => GetAllPetsNearbyVariables);
 export type GetAllPetsNearbyOptions = () => Omit<CreateDataConnectQueryOptions<GetAllPetsNearbyData, GetAllPetsNearbyVariables>, 'queryFn'>;
 export function injectGetAllPetsNearby(args: GetAllPetsNearbyArgs, options?: GetAllPetsNearbyOptions, injector?: Injector): CreateDataConnectQueryResult<GetAllPetsNearbyData, GetAllPetsNearbyVariables>;
+
+type GetMissingPetsNearbyArgs = GetMissingPetsNearbyVariables | (() => GetMissingPetsNearbyVariables);
+export type GetMissingPetsNearbyOptions = () => Omit<CreateDataConnectQueryOptions<GetMissingPetsNearbyData, GetMissingPetsNearbyVariables>, 'queryFn'>;
+export function injectGetMissingPetsNearby(args: GetMissingPetsNearbyArgs, options?: GetMissingPetsNearbyOptions, injector?: Injector): CreateDataConnectQueryResult<GetMissingPetsNearbyData, GetMissingPetsNearbyVariables>;
+
+type GetSightingsByPetArgs = GetSightingsByPetVariables | (() => GetSightingsByPetVariables);
+export type GetSightingsByPetOptions = () => Omit<CreateDataConnectQueryOptions<GetSightingsByPetData, GetSightingsByPetVariables>, 'queryFn'>;
+export function injectGetSightingsByPet(args: GetSightingsByPetArgs, options?: GetSightingsByPetOptions, injector?: Injector): CreateDataConnectQueryResult<GetSightingsByPetData, GetSightingsByPetVariables>;
+
+type GetMyNotificationsArgs = GetMyNotificationsVariables | (() => GetMyNotificationsVariables);
+export type GetMyNotificationsOptions = () => Omit<CreateDataConnectQueryOptions<GetMyNotificationsData, GetMyNotificationsVariables>, 'queryFn'>;
+export function injectGetMyNotifications(args: GetMyNotificationsArgs, options?: GetMyNotificationsOptions, injector?: Injector): CreateDataConnectQueryResult<GetMyNotificationsData, GetMyNotificationsVariables>;
+
+type GetUnreadNotificationsCountArgs = GetUnreadNotificationsCountVariables | (() => GetUnreadNotificationsCountVariables);
+export type GetUnreadNotificationsCountOptions = () => Omit<CreateDataConnectQueryOptions<GetUnreadNotificationsCountData, GetUnreadNotificationsCountVariables>, 'queryFn'>;
+export function injectGetUnreadNotificationsCount(args: GetUnreadNotificationsCountArgs, options?: GetUnreadNotificationsCountOptions, injector?: Injector): CreateDataConnectQueryResult<GetUnreadNotificationsCountData, GetUnreadNotificationsCountVariables>;
+
+export type GetPendingReportsOptions = () => Omit<CreateDataConnectQueryOptions<GetPendingReportsData, undefined>, 'queryFn'>;
+export function injectGetPendingReports(options?: GetPendingReportsOptions, injector?: Injector): CreateDataConnectQueryResult<GetPendingReportsData, undefined>;

@@ -1,52 +1,59 @@
 import { GeoPoint, Timestamp } from '@angular/fire/firestore';
 import { SightingEntity } from '../entities/sighting.entity';
 
-type FirestoreSighting = {
-  readonly reporterId: string;
-  readonly reporterName: string;
-  readonly message: string;
-  readonly location: GeoPoint;
-  readonly createdAt: Timestamp;
+const parseDate = (value: unknown): Timestamp => {
+  if (value instanceof Timestamp) return value;
+  if (value instanceof Date) return Timestamp.fromDate(value);
+  if (typeof value === 'string') {
+    try {
+      return Timestamp.fromDate(new Date(value));
+    } catch {
+      return Timestamp.now();
+    }
+  }
+  if (
+    value &&
+    typeof value === 'object' &&
+    'toDate' in value &&
+    typeof value.toDate === 'function'
+  ) {
+    return value as Timestamp;
+  }
+  return Timestamp.now();
 };
 
-const isFirestoreSighting = (obj: unknown): obj is FirestoreSighting => {
-  if (typeof obj !== 'object' || obj === null) return false;
-  const dto = obj as Record<string, unknown>;
-  return (
-    typeof dto['reporterId'] === 'string' &&
-    typeof dto['reporterName'] === 'string' &&
-    typeof dto['message'] === 'string' &&
-    dto['location'] instanceof GeoPoint
-  );
+const parseLocation = (data: any): GeoPoint => {
+  // Si ya es un GeoPoint, devolverlo
+  if (data.location instanceof GeoPoint) {
+    return data.location;
+  }
+  // Si viene de Data Connect, tiene latitude/longitude separados
+  if (typeof data.latitude === 'number' && typeof data.longitude === 'number') {
+    return new GeoPoint(data.latitude, data.longitude);
+  }
+  // Fallback
+  return new GeoPoint(0, 0);
 };
 
-export const mapSightingToEntity = (data: unknown, uid: string) => {
-  if (!isFirestoreSighting(data)) {
+/**
+ * Maps sighting data from Data Connect or Firestore to SightingEntity.
+ */
+export const mapSightingToEntity = (data: any, uid: string) => {
+  if (!data || typeof data !== 'object') {
     console.error('Invalid data structure for Sighting:', data);
     throw new TypeError('Invalid data for Sighting');
   }
 
+  // Detectar reporterId: puede venir directo o de reporter.id
+  const reporterId = data.reporterId ?? data.reporter?.id ?? '';
+  const reporterName = data.reporterName ?? data.reporter?.username ?? 'Anonymous';
+
   return SightingEntity.from({
     uid,
-    reporterId: data.reporterId,
-    reporterName: data.reporterName,
+    reporterId,
+    reporterName,
     message: data.message,
-    location: data.location,
-    createdAt: data.createdAt,
+    location: parseLocation(data),
+    createdAt: parseDate(data.createdAt),
   } as any);
-};
-
-export const mapCreateToFirestore = (input: {
-  reporterId: string;
-  reporterName: string;
-  message: string;
-  location: { lat: number; lng: number };
-}): FirestoreSighting => {
-  return {
-    reporterId: input.reporterId,
-    reporterName: input.reporterName,
-    message: input.message,
-    location: new GeoPoint(input.location.lat, input.location.lng),
-    createdAt: Timestamp.now(),
-  } as FirestoreSighting;
 };

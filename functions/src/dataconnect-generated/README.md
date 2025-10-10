@@ -1,5 +1,5 @@
 # Generated TypeScript README
-This README will guide you through the process of using the generated JavaScript SDK package for the connector `example`. It will also provide examples on how to use your generated SDK to call your Data Connect queries and mutations.
+This README will guide you through the process of using the generated JavaScript SDK package for the connector `connector`. It will also provide examples on how to use your generated SDK to call your Data Connect queries and mutations.
 
 ***NOTE:** This README is generated alongside the generated SDK. If you make changes to this file, they will be overwritten when the SDK is regenerated.*
 
@@ -8,11 +8,35 @@ This README will guide you through the process of using the generated JavaScript
 - [**Accessing the connector**](#accessing-the-connector)
   - [*Connecting to the local Emulator*](#connecting-to-the-local-emulator)
 - [**Queries**](#queries)
+  - [*GetCurrentUser*](#getcurrentuser)
+  - [*GetMyPets*](#getmypets)
+  - [*GetPetById*](#getpetbyid)
+  - [*GetPetByIdForOwner*](#getpetbyidforowner)
   - [*GetAllPetsNearby*](#getallpetsnearby)
+  - [*GetMissingPetsNearby*](#getmissingpetsnearby)
+  - [*GetSightingsByPet*](#getsightingsbypet)
+  - [*GetMyNotifications*](#getmynotifications)
+  - [*GetUnreadNotificationsCount*](#getunreadnotificationscount)
+  - [*GetPendingReports*](#getpendingreports)
 - [**Mutations**](#mutations)
+  - [*UpsertUser*](#upsertuser)
+  - [*UpdateUserFcmTokens*](#updateuserfcmtokens)
+  - [*CreatePet*](#createpet)
+  - [*UpdatePet*](#updatepet)
+  - [*UpdatePetLocation*](#updatepetlocation)
+  - [*MarkPetAsMissing*](#markpetasmissing)
+  - [*MarkPetAsFound*](#markpetasfound)
+  - [*MarkPetAsSafe*](#markpetassafe)
+  - [*DeletePet*](#deletepet)
+  - [*CreateSighting*](#createsighting)
+  - [*CreateReport*](#createreport)
+  - [*MarkNotificationAsRead*](#marknotificationasread)
+  - [*MarkAllNotificationsAsRead*](#markallnotificationsasread)
+  - [*ResolveReportAsRemoved*](#resolvereportasremoved)
+  - [*DismissReport*](#dismissreport)
 
 # Accessing the connector
-A connector is a collection of Queries and Mutations. One SDK is generated for each connector - this SDK is generated for the connector `example`. You can find more information about connectors in the [Data Connect documentation](https://firebase.google.com/docs/data-connect#how-does).
+A connector is a collection of Queries and Mutations. One SDK is generated for each connector - this SDK is generated for the connector `connector`. You can find more information about connectors in the [Data Connect documentation](https://firebase.google.com/docs/data-connect#how-does).
 
 You can use this generated SDK by importing from the package `@dataconnect/generated` as shown below. Both CommonJS and ESM imports are supported.
 
@@ -54,7 +78,501 @@ The following is true for both the action shortcut function and the `QueryRef` f
 - If the Query accepts arguments, both the action shortcut function and the `QueryRef` function accept a single argument: an object that contains all the required variables (and the optional variables) for the Query
 - Both functions can be called with or without passing in a `DataConnect` instance as an argument. If no `DataConnect` argument is passed in, then the generated SDK will call `getDataConnect(connectorConfig)` behind the scenes for you.
 
-Below are examples of how to use the `example` connector's generated functions to execute each query. You can also follow the examples from the [Data Connect documentation](https://firebase.google.com/docs/data-connect/web-sdk#using-queries).
+Below are examples of how to use the `connector` connector's generated functions to execute each query. You can also follow the examples from the [Data Connect documentation](https://firebase.google.com/docs/data-connect/web-sdk#using-queries).
+
+## GetCurrentUser
+You can execute the `GetCurrentUser` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+getCurrentUser(): QueryPromise<GetCurrentUserData, undefined>;
+
+interface GetCurrentUserRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (): QueryRef<GetCurrentUserData, undefined>;
+}
+export const getCurrentUserRef: GetCurrentUserRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `QueryRef` function.
+```typescript
+getCurrentUser(dc: DataConnect): QueryPromise<GetCurrentUserData, undefined>;
+
+interface GetCurrentUserRef {
+  ...
+  (dc: DataConnect): QueryRef<GetCurrentUserData, undefined>;
+}
+export const getCurrentUserRef: GetCurrentUserRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the getCurrentUserRef:
+```typescript
+const name = getCurrentUserRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `GetCurrentUser` query has no variables.
+### Return Type
+Recall that executing the `GetCurrentUser` query returns a `QueryPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `GetCurrentUserData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface GetCurrentUserData {
+  user?: {
+    id: string;
+    email: string;
+    username: string;
+    role: UserRole;
+    createdAt: TimestampString;
+  } & User_Key;
+}
+```
+### Using `GetCurrentUser`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, getCurrentUser } from '@dataconnect/generated';
+
+
+// Call the `getCurrentUser()` function to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await getCurrentUser();
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await getCurrentUser(dataConnect);
+
+console.log(data.user);
+
+// Or, you can use the `Promise` API.
+getCurrentUser().then((response) => {
+  const data = response.data;
+  console.log(data.user);
+});
+```
+
+### Using `GetCurrentUser`'s `QueryRef` function
+
+```typescript
+import { getDataConnect, executeQuery } from 'firebase/data-connect';
+import { connectorConfig, getCurrentUserRef } from '@dataconnect/generated';
+
+
+// Call the `getCurrentUserRef()` function to get a reference to the query.
+const ref = getCurrentUserRef();
+
+// You can also pass in a `DataConnect` instance to the `QueryRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = getCurrentUserRef(dataConnect);
+
+// Call `executeQuery()` on the reference to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeQuery(ref);
+
+console.log(data.user);
+
+// Or, you can use the `Promise` API.
+executeQuery(ref).then((response) => {
+  const data = response.data;
+  console.log(data.user);
+});
+```
+
+## GetMyPets
+You can execute the `GetMyPets` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+getMyPets(vars: GetMyPetsVariables): QueryPromise<GetMyPetsData, GetMyPetsVariables>;
+
+interface GetMyPetsRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: GetMyPetsVariables): QueryRef<GetMyPetsData, GetMyPetsVariables>;
+}
+export const getMyPetsRef: GetMyPetsRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `QueryRef` function.
+```typescript
+getMyPets(dc: DataConnect, vars: GetMyPetsVariables): QueryPromise<GetMyPetsData, GetMyPetsVariables>;
+
+interface GetMyPetsRef {
+  ...
+  (dc: DataConnect, vars: GetMyPetsVariables): QueryRef<GetMyPetsData, GetMyPetsVariables>;
+}
+export const getMyPetsRef: GetMyPetsRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the getMyPetsRef:
+```typescript
+const name = getMyPetsRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `GetMyPets` query requires an argument of type `GetMyPetsVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface GetMyPetsVariables {
+  ownerId: string;
+}
+```
+### Return Type
+Recall that executing the `GetMyPets` query returns a `QueryPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `GetMyPetsData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface GetMyPetsData {
+  pets: ({
+    id: UUIDString;
+    name: string;
+    imagesUrl: string[];
+    description: string;
+    type: PetType;
+    sex: PetSex;
+    color?: string | null;
+    size: PetSize;
+    breed?: string | null;
+    birthDate?: DateString | null;
+    status: PetStatus;
+    isUnderReview: boolean;
+    geohash?: string | null;
+    latitude?: number | null;
+    longitude?: number | null;
+    createdAt: TimestampString;
+    lastLocationUpdate?: TimestampString | null;
+    missingSince?: TimestampString | null;
+  } & Pet_Key)[];
+}
+```
+### Using `GetMyPets`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, getMyPets, GetMyPetsVariables } from '@dataconnect/generated';
+
+// The `GetMyPets` query requires an argument of type `GetMyPetsVariables`:
+const getMyPetsVars: GetMyPetsVariables = {
+  ownerId: ..., 
+};
+
+// Call the `getMyPets()` function to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await getMyPets(getMyPetsVars);
+// Variables can be defined inline as well.
+const { data } = await getMyPets({ ownerId: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await getMyPets(dataConnect, getMyPetsVars);
+
+console.log(data.pets);
+
+// Or, you can use the `Promise` API.
+getMyPets(getMyPetsVars).then((response) => {
+  const data = response.data;
+  console.log(data.pets);
+});
+```
+
+### Using `GetMyPets`'s `QueryRef` function
+
+```typescript
+import { getDataConnect, executeQuery } from 'firebase/data-connect';
+import { connectorConfig, getMyPetsRef, GetMyPetsVariables } from '@dataconnect/generated';
+
+// The `GetMyPets` query requires an argument of type `GetMyPetsVariables`:
+const getMyPetsVars: GetMyPetsVariables = {
+  ownerId: ..., 
+};
+
+// Call the `getMyPetsRef()` function to get a reference to the query.
+const ref = getMyPetsRef(getMyPetsVars);
+// Variables can be defined inline as well.
+const ref = getMyPetsRef({ ownerId: ..., });
+
+// You can also pass in a `DataConnect` instance to the `QueryRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = getMyPetsRef(dataConnect, getMyPetsVars);
+
+// Call `executeQuery()` on the reference to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeQuery(ref);
+
+console.log(data.pets);
+
+// Or, you can use the `Promise` API.
+executeQuery(ref).then((response) => {
+  const data = response.data;
+  console.log(data.pets);
+});
+```
+
+## GetPetById
+You can execute the `GetPetById` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+getPetById(vars: GetPetByIdVariables): QueryPromise<GetPetByIdData, GetPetByIdVariables>;
+
+interface GetPetByIdRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: GetPetByIdVariables): QueryRef<GetPetByIdData, GetPetByIdVariables>;
+}
+export const getPetByIdRef: GetPetByIdRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `QueryRef` function.
+```typescript
+getPetById(dc: DataConnect, vars: GetPetByIdVariables): QueryPromise<GetPetByIdData, GetPetByIdVariables>;
+
+interface GetPetByIdRef {
+  ...
+  (dc: DataConnect, vars: GetPetByIdVariables): QueryRef<GetPetByIdData, GetPetByIdVariables>;
+}
+export const getPetByIdRef: GetPetByIdRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the getPetByIdRef:
+```typescript
+const name = getPetByIdRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `GetPetById` query requires an argument of type `GetPetByIdVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface GetPetByIdVariables {
+  petId: UUIDString;
+}
+```
+### Return Type
+Recall that executing the `GetPetById` query returns a `QueryPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `GetPetByIdData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface GetPetByIdData {
+  pet?: {
+    id: UUIDString;
+    name: string;
+    description: string;
+    type: PetType;
+    sex: PetSex;
+    color?: string | null;
+    size: PetSize;
+    breed?: string | null;
+    birthDate?: DateString | null;
+    imagesUrl: string[];
+    status: PetStatus;
+    isUnderReview: boolean;
+    geohash?: string | null;
+    latitude?: number | null;
+    longitude?: number | null;
+    createdAt: TimestampString;
+    lastLocationUpdate?: TimestampString | null;
+    missingSince?: TimestampString | null;
+    deletedAt?: TimestampString | null;
+    owner: {
+      id: string;
+      username: string;
+    } & User_Key;
+  } & Pet_Key;
+}
+```
+### Using `GetPetById`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, getPetById, GetPetByIdVariables } from '@dataconnect/generated';
+
+// The `GetPetById` query requires an argument of type `GetPetByIdVariables`:
+const getPetByIdVars: GetPetByIdVariables = {
+  petId: ..., 
+};
+
+// Call the `getPetById()` function to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await getPetById(getPetByIdVars);
+// Variables can be defined inline as well.
+const { data } = await getPetById({ petId: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await getPetById(dataConnect, getPetByIdVars);
+
+console.log(data.pet);
+
+// Or, you can use the `Promise` API.
+getPetById(getPetByIdVars).then((response) => {
+  const data = response.data;
+  console.log(data.pet);
+});
+```
+
+### Using `GetPetById`'s `QueryRef` function
+
+```typescript
+import { getDataConnect, executeQuery } from 'firebase/data-connect';
+import { connectorConfig, getPetByIdRef, GetPetByIdVariables } from '@dataconnect/generated';
+
+// The `GetPetById` query requires an argument of type `GetPetByIdVariables`:
+const getPetByIdVars: GetPetByIdVariables = {
+  petId: ..., 
+};
+
+// Call the `getPetByIdRef()` function to get a reference to the query.
+const ref = getPetByIdRef(getPetByIdVars);
+// Variables can be defined inline as well.
+const ref = getPetByIdRef({ petId: ..., });
+
+// You can also pass in a `DataConnect` instance to the `QueryRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = getPetByIdRef(dataConnect, getPetByIdVars);
+
+// Call `executeQuery()` on the reference to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeQuery(ref);
+
+console.log(data.pet);
+
+// Or, you can use the `Promise` API.
+executeQuery(ref).then((response) => {
+  const data = response.data;
+  console.log(data.pet);
+});
+```
+
+## GetPetByIdForOwner
+You can execute the `GetPetByIdForOwner` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+getPetByIdForOwner(vars: GetPetByIdForOwnerVariables): QueryPromise<GetPetByIdForOwnerData, GetPetByIdForOwnerVariables>;
+
+interface GetPetByIdForOwnerRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: GetPetByIdForOwnerVariables): QueryRef<GetPetByIdForOwnerData, GetPetByIdForOwnerVariables>;
+}
+export const getPetByIdForOwnerRef: GetPetByIdForOwnerRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `QueryRef` function.
+```typescript
+getPetByIdForOwner(dc: DataConnect, vars: GetPetByIdForOwnerVariables): QueryPromise<GetPetByIdForOwnerData, GetPetByIdForOwnerVariables>;
+
+interface GetPetByIdForOwnerRef {
+  ...
+  (dc: DataConnect, vars: GetPetByIdForOwnerVariables): QueryRef<GetPetByIdForOwnerData, GetPetByIdForOwnerVariables>;
+}
+export const getPetByIdForOwnerRef: GetPetByIdForOwnerRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the getPetByIdForOwnerRef:
+```typescript
+const name = getPetByIdForOwnerRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `GetPetByIdForOwner` query requires an argument of type `GetPetByIdForOwnerVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface GetPetByIdForOwnerVariables {
+  petId: UUIDString;
+  ownerId: string;
+}
+```
+### Return Type
+Recall that executing the `GetPetByIdForOwner` query returns a `QueryPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `GetPetByIdForOwnerData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface GetPetByIdForOwnerData {
+  pet?: {
+    id: UUIDString;
+    name: string;
+    description: string;
+    type: PetType;
+    sex: PetSex;
+    color?: string | null;
+    size: PetSize;
+    breed?: string | null;
+    birthDate?: DateString | null;
+    imagesUrl: string[];
+    status: PetStatus;
+    isUnderReview: boolean;
+    geohash?: string | null;
+    latitude?: number | null;
+    longitude?: number | null;
+    createdAt: TimestampString;
+    lastLocationUpdate?: TimestampString | null;
+    missingSince?: TimestampString | null;
+    deletedAt?: TimestampString | null;
+    owner: {
+      id: string;
+      username: string;
+    } & User_Key;
+  } & Pet_Key;
+}
+```
+### Using `GetPetByIdForOwner`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, getPetByIdForOwner, GetPetByIdForOwnerVariables } from '@dataconnect/generated';
+
+// The `GetPetByIdForOwner` query requires an argument of type `GetPetByIdForOwnerVariables`:
+const getPetByIdForOwnerVars: GetPetByIdForOwnerVariables = {
+  petId: ..., 
+  ownerId: ..., 
+};
+
+// Call the `getPetByIdForOwner()` function to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await getPetByIdForOwner(getPetByIdForOwnerVars);
+// Variables can be defined inline as well.
+const { data } = await getPetByIdForOwner({ petId: ..., ownerId: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await getPetByIdForOwner(dataConnect, getPetByIdForOwnerVars);
+
+console.log(data.pet);
+
+// Or, you can use the `Promise` API.
+getPetByIdForOwner(getPetByIdForOwnerVars).then((response) => {
+  const data = response.data;
+  console.log(data.pet);
+});
+```
+
+### Using `GetPetByIdForOwner`'s `QueryRef` function
+
+```typescript
+import { getDataConnect, executeQuery } from 'firebase/data-connect';
+import { connectorConfig, getPetByIdForOwnerRef, GetPetByIdForOwnerVariables } from '@dataconnect/generated';
+
+// The `GetPetByIdForOwner` query requires an argument of type `GetPetByIdForOwnerVariables`:
+const getPetByIdForOwnerVars: GetPetByIdForOwnerVariables = {
+  petId: ..., 
+  ownerId: ..., 
+};
+
+// Call the `getPetByIdForOwnerRef()` function to get a reference to the query.
+const ref = getPetByIdForOwnerRef(getPetByIdForOwnerVars);
+// Variables can be defined inline as well.
+const ref = getPetByIdForOwnerRef({ petId: ..., ownerId: ..., });
+
+// You can also pass in a `DataConnect` instance to the `QueryRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = getPetByIdForOwnerRef(dataConnect, getPetByIdForOwnerVars);
+
+// Call `executeQuery()` on the reference to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeQuery(ref);
+
+console.log(data.pet);
+
+// Or, you can use the `Promise` API.
+executeQuery(ref).then((response) => {
+  const data = response.data;
+  console.log(data.pet);
+});
+```
 
 ## GetAllPetsNearby
 You can execute the `GetAllPetsNearby` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
@@ -102,11 +620,26 @@ export interface GetAllPetsNearbyData {
   pets: ({
     id: UUIDString;
     name: string;
+    imagesUrl: string[];
+    description: string;
     type: PetType;
+    sex: PetSex;
+    color?: string | null;
     size: PetSize;
+    breed?: string | null;
+    birthDate?: DateString | null;
+    status: PetStatus;
+    isUnderReview: boolean;
     geohash?: string | null;
     latitude?: number | null;
     longitude?: number | null;
+    createdAt: TimestampString;
+    lastLocationUpdate?: TimestampString | null;
+    missingSince?: TimestampString | null;
+    owner: {
+      id: string;
+      username: string;
+    } & User_Key;
   } & Pet_Key)[];
 }
 ```
@@ -173,9 +706,2358 @@ executeQuery(ref).then((response) => {
 });
 ```
 
+## GetMissingPetsNearby
+You can execute the `GetMissingPetsNearby` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+getMissingPetsNearby(vars: GetMissingPetsNearbyVariables): QueryPromise<GetMissingPetsNearbyData, GetMissingPetsNearbyVariables>;
+
+interface GetMissingPetsNearbyRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: GetMissingPetsNearbyVariables): QueryRef<GetMissingPetsNearbyData, GetMissingPetsNearbyVariables>;
+}
+export const getMissingPetsNearbyRef: GetMissingPetsNearbyRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `QueryRef` function.
+```typescript
+getMissingPetsNearby(dc: DataConnect, vars: GetMissingPetsNearbyVariables): QueryPromise<GetMissingPetsNearbyData, GetMissingPetsNearbyVariables>;
+
+interface GetMissingPetsNearbyRef {
+  ...
+  (dc: DataConnect, vars: GetMissingPetsNearbyVariables): QueryRef<GetMissingPetsNearbyData, GetMissingPetsNearbyVariables>;
+}
+export const getMissingPetsNearbyRef: GetMissingPetsNearbyRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the getMissingPetsNearbyRef:
+```typescript
+const name = getMissingPetsNearbyRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `GetMissingPetsNearby` query requires an argument of type `GetMissingPetsNearbyVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface GetMissingPetsNearbyVariables {
+  geohash: string;
+}
+```
+### Return Type
+Recall that executing the `GetMissingPetsNearby` query returns a `QueryPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `GetMissingPetsNearbyData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface GetMissingPetsNearbyData {
+  pets: ({
+    id: UUIDString;
+    name: string;
+    imagesUrl: string[];
+    description: string;
+    type: PetType;
+    sex: PetSex;
+    color?: string | null;
+    size: PetSize;
+    breed?: string | null;
+    birthDate?: DateString | null;
+    status: PetStatus;
+    geohash?: string | null;
+    latitude?: number | null;
+    longitude?: number | null;
+    missingSince?: TimestampString | null;
+    owner: {
+      id: string;
+      username: string;
+    } & User_Key;
+  } & Pet_Key)[];
+}
+```
+### Using `GetMissingPetsNearby`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, getMissingPetsNearby, GetMissingPetsNearbyVariables } from '@dataconnect/generated';
+
+// The `GetMissingPetsNearby` query requires an argument of type `GetMissingPetsNearbyVariables`:
+const getMissingPetsNearbyVars: GetMissingPetsNearbyVariables = {
+  geohash: ..., 
+};
+
+// Call the `getMissingPetsNearby()` function to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await getMissingPetsNearby(getMissingPetsNearbyVars);
+// Variables can be defined inline as well.
+const { data } = await getMissingPetsNearby({ geohash: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await getMissingPetsNearby(dataConnect, getMissingPetsNearbyVars);
+
+console.log(data.pets);
+
+// Or, you can use the `Promise` API.
+getMissingPetsNearby(getMissingPetsNearbyVars).then((response) => {
+  const data = response.data;
+  console.log(data.pets);
+});
+```
+
+### Using `GetMissingPetsNearby`'s `QueryRef` function
+
+```typescript
+import { getDataConnect, executeQuery } from 'firebase/data-connect';
+import { connectorConfig, getMissingPetsNearbyRef, GetMissingPetsNearbyVariables } from '@dataconnect/generated';
+
+// The `GetMissingPetsNearby` query requires an argument of type `GetMissingPetsNearbyVariables`:
+const getMissingPetsNearbyVars: GetMissingPetsNearbyVariables = {
+  geohash: ..., 
+};
+
+// Call the `getMissingPetsNearbyRef()` function to get a reference to the query.
+const ref = getMissingPetsNearbyRef(getMissingPetsNearbyVars);
+// Variables can be defined inline as well.
+const ref = getMissingPetsNearbyRef({ geohash: ..., });
+
+// You can also pass in a `DataConnect` instance to the `QueryRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = getMissingPetsNearbyRef(dataConnect, getMissingPetsNearbyVars);
+
+// Call `executeQuery()` on the reference to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeQuery(ref);
+
+console.log(data.pets);
+
+// Or, you can use the `Promise` API.
+executeQuery(ref).then((response) => {
+  const data = response.data;
+  console.log(data.pets);
+});
+```
+
+## GetSightingsByPet
+You can execute the `GetSightingsByPet` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+getSightingsByPet(vars: GetSightingsByPetVariables): QueryPromise<GetSightingsByPetData, GetSightingsByPetVariables>;
+
+interface GetSightingsByPetRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: GetSightingsByPetVariables): QueryRef<GetSightingsByPetData, GetSightingsByPetVariables>;
+}
+export const getSightingsByPetRef: GetSightingsByPetRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `QueryRef` function.
+```typescript
+getSightingsByPet(dc: DataConnect, vars: GetSightingsByPetVariables): QueryPromise<GetSightingsByPetData, GetSightingsByPetVariables>;
+
+interface GetSightingsByPetRef {
+  ...
+  (dc: DataConnect, vars: GetSightingsByPetVariables): QueryRef<GetSightingsByPetData, GetSightingsByPetVariables>;
+}
+export const getSightingsByPetRef: GetSightingsByPetRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the getSightingsByPetRef:
+```typescript
+const name = getSightingsByPetRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `GetSightingsByPet` query requires an argument of type `GetSightingsByPetVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface GetSightingsByPetVariables {
+  petId: UUIDString;
+  missingSince?: TimestampString | null;
+}
+```
+### Return Type
+Recall that executing the `GetSightingsByPet` query returns a `QueryPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `GetSightingsByPetData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface GetSightingsByPetData {
+  sightings: ({
+    id: UUIDString;
+    message: string;
+    reporterName: string;
+    latitude: number;
+    longitude: number;
+    createdAt: TimestampString;
+    pet: {
+      id: UUIDString;
+      name: string;
+      imagesUrl: string[];
+    } & Pet_Key;
+  } & Sighting_Key)[];
+}
+```
+### Using `GetSightingsByPet`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, getSightingsByPet, GetSightingsByPetVariables } from '@dataconnect/generated';
+
+// The `GetSightingsByPet` query requires an argument of type `GetSightingsByPetVariables`:
+const getSightingsByPetVars: GetSightingsByPetVariables = {
+  petId: ..., 
+  missingSince: ..., // optional
+};
+
+// Call the `getSightingsByPet()` function to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await getSightingsByPet(getSightingsByPetVars);
+// Variables can be defined inline as well.
+const { data } = await getSightingsByPet({ petId: ..., missingSince: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await getSightingsByPet(dataConnect, getSightingsByPetVars);
+
+console.log(data.sightings);
+
+// Or, you can use the `Promise` API.
+getSightingsByPet(getSightingsByPetVars).then((response) => {
+  const data = response.data;
+  console.log(data.sightings);
+});
+```
+
+### Using `GetSightingsByPet`'s `QueryRef` function
+
+```typescript
+import { getDataConnect, executeQuery } from 'firebase/data-connect';
+import { connectorConfig, getSightingsByPetRef, GetSightingsByPetVariables } from '@dataconnect/generated';
+
+// The `GetSightingsByPet` query requires an argument of type `GetSightingsByPetVariables`:
+const getSightingsByPetVars: GetSightingsByPetVariables = {
+  petId: ..., 
+  missingSince: ..., // optional
+};
+
+// Call the `getSightingsByPetRef()` function to get a reference to the query.
+const ref = getSightingsByPetRef(getSightingsByPetVars);
+// Variables can be defined inline as well.
+const ref = getSightingsByPetRef({ petId: ..., missingSince: ..., });
+
+// You can also pass in a `DataConnect` instance to the `QueryRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = getSightingsByPetRef(dataConnect, getSightingsByPetVars);
+
+// Call `executeQuery()` on the reference to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeQuery(ref);
+
+console.log(data.sightings);
+
+// Or, you can use the `Promise` API.
+executeQuery(ref).then((response) => {
+  const data = response.data;
+  console.log(data.sightings);
+});
+```
+
+## GetMyNotifications
+You can execute the `GetMyNotifications` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+getMyNotifications(vars: GetMyNotificationsVariables): QueryPromise<GetMyNotificationsData, GetMyNotificationsVariables>;
+
+interface GetMyNotificationsRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: GetMyNotificationsVariables): QueryRef<GetMyNotificationsData, GetMyNotificationsVariables>;
+}
+export const getMyNotificationsRef: GetMyNotificationsRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `QueryRef` function.
+```typescript
+getMyNotifications(dc: DataConnect, vars: GetMyNotificationsVariables): QueryPromise<GetMyNotificationsData, GetMyNotificationsVariables>;
+
+interface GetMyNotificationsRef {
+  ...
+  (dc: DataConnect, vars: GetMyNotificationsVariables): QueryRef<GetMyNotificationsData, GetMyNotificationsVariables>;
+}
+export const getMyNotificationsRef: GetMyNotificationsRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the getMyNotificationsRef:
+```typescript
+const name = getMyNotificationsRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `GetMyNotifications` query requires an argument of type `GetMyNotificationsVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface GetMyNotificationsVariables {
+  recipientId: string;
+}
+```
+### Return Type
+Recall that executing the `GetMyNotifications` query returns a `QueryPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `GetMyNotificationsData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface GetMyNotificationsData {
+  notifications: ({
+    id: UUIDString;
+    type: string;
+    message: string;
+    isRead: boolean;
+    pet?: {
+      id: UUIDString;
+      name: string;
+      imagesUrl: string[];
+    } & Pet_Key;
+      createdAt: TimestampString;
+  } & Notification_Key)[];
+}
+```
+### Using `GetMyNotifications`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, getMyNotifications, GetMyNotificationsVariables } from '@dataconnect/generated';
+
+// The `GetMyNotifications` query requires an argument of type `GetMyNotificationsVariables`:
+const getMyNotificationsVars: GetMyNotificationsVariables = {
+  recipientId: ..., 
+};
+
+// Call the `getMyNotifications()` function to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await getMyNotifications(getMyNotificationsVars);
+// Variables can be defined inline as well.
+const { data } = await getMyNotifications({ recipientId: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await getMyNotifications(dataConnect, getMyNotificationsVars);
+
+console.log(data.notifications);
+
+// Or, you can use the `Promise` API.
+getMyNotifications(getMyNotificationsVars).then((response) => {
+  const data = response.data;
+  console.log(data.notifications);
+});
+```
+
+### Using `GetMyNotifications`'s `QueryRef` function
+
+```typescript
+import { getDataConnect, executeQuery } from 'firebase/data-connect';
+import { connectorConfig, getMyNotificationsRef, GetMyNotificationsVariables } from '@dataconnect/generated';
+
+// The `GetMyNotifications` query requires an argument of type `GetMyNotificationsVariables`:
+const getMyNotificationsVars: GetMyNotificationsVariables = {
+  recipientId: ..., 
+};
+
+// Call the `getMyNotificationsRef()` function to get a reference to the query.
+const ref = getMyNotificationsRef(getMyNotificationsVars);
+// Variables can be defined inline as well.
+const ref = getMyNotificationsRef({ recipientId: ..., });
+
+// You can also pass in a `DataConnect` instance to the `QueryRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = getMyNotificationsRef(dataConnect, getMyNotificationsVars);
+
+// Call `executeQuery()` on the reference to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeQuery(ref);
+
+console.log(data.notifications);
+
+// Or, you can use the `Promise` API.
+executeQuery(ref).then((response) => {
+  const data = response.data;
+  console.log(data.notifications);
+});
+```
+
+## GetUnreadNotificationsCount
+You can execute the `GetUnreadNotificationsCount` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+getUnreadNotificationsCount(vars: GetUnreadNotificationsCountVariables): QueryPromise<GetUnreadNotificationsCountData, GetUnreadNotificationsCountVariables>;
+
+interface GetUnreadNotificationsCountRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: GetUnreadNotificationsCountVariables): QueryRef<GetUnreadNotificationsCountData, GetUnreadNotificationsCountVariables>;
+}
+export const getUnreadNotificationsCountRef: GetUnreadNotificationsCountRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `QueryRef` function.
+```typescript
+getUnreadNotificationsCount(dc: DataConnect, vars: GetUnreadNotificationsCountVariables): QueryPromise<GetUnreadNotificationsCountData, GetUnreadNotificationsCountVariables>;
+
+interface GetUnreadNotificationsCountRef {
+  ...
+  (dc: DataConnect, vars: GetUnreadNotificationsCountVariables): QueryRef<GetUnreadNotificationsCountData, GetUnreadNotificationsCountVariables>;
+}
+export const getUnreadNotificationsCountRef: GetUnreadNotificationsCountRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the getUnreadNotificationsCountRef:
+```typescript
+const name = getUnreadNotificationsCountRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `GetUnreadNotificationsCount` query requires an argument of type `GetUnreadNotificationsCountVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface GetUnreadNotificationsCountVariables {
+  recipientId: string;
+}
+```
+### Return Type
+Recall that executing the `GetUnreadNotificationsCount` query returns a `QueryPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `GetUnreadNotificationsCountData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface GetUnreadNotificationsCountData {
+  notifications: ({
+    id: UUIDString;
+  } & Notification_Key)[];
+}
+```
+### Using `GetUnreadNotificationsCount`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, getUnreadNotificationsCount, GetUnreadNotificationsCountVariables } from '@dataconnect/generated';
+
+// The `GetUnreadNotificationsCount` query requires an argument of type `GetUnreadNotificationsCountVariables`:
+const getUnreadNotificationsCountVars: GetUnreadNotificationsCountVariables = {
+  recipientId: ..., 
+};
+
+// Call the `getUnreadNotificationsCount()` function to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await getUnreadNotificationsCount(getUnreadNotificationsCountVars);
+// Variables can be defined inline as well.
+const { data } = await getUnreadNotificationsCount({ recipientId: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await getUnreadNotificationsCount(dataConnect, getUnreadNotificationsCountVars);
+
+console.log(data.notifications);
+
+// Or, you can use the `Promise` API.
+getUnreadNotificationsCount(getUnreadNotificationsCountVars).then((response) => {
+  const data = response.data;
+  console.log(data.notifications);
+});
+```
+
+### Using `GetUnreadNotificationsCount`'s `QueryRef` function
+
+```typescript
+import { getDataConnect, executeQuery } from 'firebase/data-connect';
+import { connectorConfig, getUnreadNotificationsCountRef, GetUnreadNotificationsCountVariables } from '@dataconnect/generated';
+
+// The `GetUnreadNotificationsCount` query requires an argument of type `GetUnreadNotificationsCountVariables`:
+const getUnreadNotificationsCountVars: GetUnreadNotificationsCountVariables = {
+  recipientId: ..., 
+};
+
+// Call the `getUnreadNotificationsCountRef()` function to get a reference to the query.
+const ref = getUnreadNotificationsCountRef(getUnreadNotificationsCountVars);
+// Variables can be defined inline as well.
+const ref = getUnreadNotificationsCountRef({ recipientId: ..., });
+
+// You can also pass in a `DataConnect` instance to the `QueryRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = getUnreadNotificationsCountRef(dataConnect, getUnreadNotificationsCountVars);
+
+// Call `executeQuery()` on the reference to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeQuery(ref);
+
+console.log(data.notifications);
+
+// Or, you can use the `Promise` API.
+executeQuery(ref).then((response) => {
+  const data = response.data;
+  console.log(data.notifications);
+});
+```
+
+## GetPendingReports
+You can execute the `GetPendingReports` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+getPendingReports(): QueryPromise<GetPendingReportsData, undefined>;
+
+interface GetPendingReportsRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (): QueryRef<GetPendingReportsData, undefined>;
+}
+export const getPendingReportsRef: GetPendingReportsRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `QueryRef` function.
+```typescript
+getPendingReports(dc: DataConnect): QueryPromise<GetPendingReportsData, undefined>;
+
+interface GetPendingReportsRef {
+  ...
+  (dc: DataConnect): QueryRef<GetPendingReportsData, undefined>;
+}
+export const getPendingReportsRef: GetPendingReportsRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the getPendingReportsRef:
+```typescript
+const name = getPendingReportsRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `GetPendingReports` query has no variables.
+### Return Type
+Recall that executing the `GetPendingReports` query returns a `QueryPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `GetPendingReportsData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface GetPendingReportsData {
+  reports: ({
+    id: UUIDString;
+    reason: string;
+    message?: string | null;
+    pet: {
+      id: UUIDString;
+      name: string;
+      owner: {
+        id: string;
+      } & User_Key;
+    } & Pet_Key;
+      reporter: {
+        id: string;
+        username: string;
+      } & User_Key;
+        resolutionStatus?: string | null;
+        resolutionNote?: string | null;
+        resolvedAt?: TimestampString | null;
+        createdAt: TimestampString;
+  } & Report_Key)[];
+}
+```
+### Using `GetPendingReports`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, getPendingReports } from '@dataconnect/generated';
+
+
+// Call the `getPendingReports()` function to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await getPendingReports();
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await getPendingReports(dataConnect);
+
+console.log(data.reports);
+
+// Or, you can use the `Promise` API.
+getPendingReports().then((response) => {
+  const data = response.data;
+  console.log(data.reports);
+});
+```
+
+### Using `GetPendingReports`'s `QueryRef` function
+
+```typescript
+import { getDataConnect, executeQuery } from 'firebase/data-connect';
+import { connectorConfig, getPendingReportsRef } from '@dataconnect/generated';
+
+
+// Call the `getPendingReportsRef()` function to get a reference to the query.
+const ref = getPendingReportsRef();
+
+// You can also pass in a `DataConnect` instance to the `QueryRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = getPendingReportsRef(dataConnect);
+
+// Call `executeQuery()` on the reference to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeQuery(ref);
+
+console.log(data.reports);
+
+// Or, you can use the `Promise` API.
+executeQuery(ref).then((response) => {
+  const data = response.data;
+  console.log(data.reports);
+});
+```
+
 # Mutations
 
-No mutations were generated for the `example` connector.
+There are two ways to execute a Data Connect Mutation using the generated Web SDK:
+- Using a Mutation Reference function, which returns a `MutationRef`
+  - The `MutationRef` can be used as an argument to `executeMutation()`, which will execute the Mutation and return a `MutationPromise`
+- Using an action shortcut function, which returns a `MutationPromise`
+  - Calling the action shortcut function will execute the Mutation and return a `MutationPromise`
 
-If you want to learn more about how to use mutations in Data Connect, you can follow the examples from the [Data Connect documentation](https://firebase.google.com/docs/data-connect/web-sdk#using-mutations).
+The following is true for both the action shortcut function and the `MutationRef` function:
+- The `MutationPromise` returned will resolve to the result of the Mutation once it has finished executing
+- If the Mutation accepts arguments, both the action shortcut function and the `MutationRef` function accept a single argument: an object that contains all the required variables (and the optional variables) for the Mutation
+- Both functions can be called with or without passing in a `DataConnect` instance as an argument. If no `DataConnect` argument is passed in, then the generated SDK will call `getDataConnect(connectorConfig)` behind the scenes for you.
+
+Below are examples of how to use the `connector` connector's generated functions to execute each mutation. You can also follow the examples from the [Data Connect documentation](https://firebase.google.com/docs/data-connect/web-sdk#using-mutations).
+
+## UpsertUser
+You can execute the `UpsertUser` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+upsertUser(vars: UpsertUserVariables): MutationPromise<UpsertUserData, UpsertUserVariables>;
+
+interface UpsertUserRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: UpsertUserVariables): MutationRef<UpsertUserData, UpsertUserVariables>;
+}
+export const upsertUserRef: UpsertUserRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+upsertUser(dc: DataConnect, vars: UpsertUserVariables): MutationPromise<UpsertUserData, UpsertUserVariables>;
+
+interface UpsertUserRef {
+  ...
+  (dc: DataConnect, vars: UpsertUserVariables): MutationRef<UpsertUserData, UpsertUserVariables>;
+}
+export const upsertUserRef: UpsertUserRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the upsertUserRef:
+```typescript
+const name = upsertUserRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `UpsertUser` mutation requires an argument of type `UpsertUserVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface UpsertUserVariables {
+  email: string;
+  username: string;
+}
+```
+### Return Type
+Recall that executing the `UpsertUser` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `UpsertUserData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface UpsertUserData {
+  user_upsert: User_Key;
+}
+```
+### Using `UpsertUser`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, upsertUser, UpsertUserVariables } from '@dataconnect/generated';
+
+// The `UpsertUser` mutation requires an argument of type `UpsertUserVariables`:
+const upsertUserVars: UpsertUserVariables = {
+  email: ..., 
+  username: ..., 
+};
+
+// Call the `upsertUser()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await upsertUser(upsertUserVars);
+// Variables can be defined inline as well.
+const { data } = await upsertUser({ email: ..., username: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await upsertUser(dataConnect, upsertUserVars);
+
+console.log(data.user_upsert);
+
+// Or, you can use the `Promise` API.
+upsertUser(upsertUserVars).then((response) => {
+  const data = response.data;
+  console.log(data.user_upsert);
+});
+```
+
+### Using `UpsertUser`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, upsertUserRef, UpsertUserVariables } from '@dataconnect/generated';
+
+// The `UpsertUser` mutation requires an argument of type `UpsertUserVariables`:
+const upsertUserVars: UpsertUserVariables = {
+  email: ..., 
+  username: ..., 
+};
+
+// Call the `upsertUserRef()` function to get a reference to the mutation.
+const ref = upsertUserRef(upsertUserVars);
+// Variables can be defined inline as well.
+const ref = upsertUserRef({ email: ..., username: ..., });
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = upsertUserRef(dataConnect, upsertUserVars);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.user_upsert);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.user_upsert);
+});
+```
+
+## UpdateUserFcmTokens
+You can execute the `UpdateUserFcmTokens` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+updateUserFcmTokens(vars: UpdateUserFcmTokensVariables): MutationPromise<UpdateUserFcmTokensData, UpdateUserFcmTokensVariables>;
+
+interface UpdateUserFcmTokensRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: UpdateUserFcmTokensVariables): MutationRef<UpdateUserFcmTokensData, UpdateUserFcmTokensVariables>;
+}
+export const updateUserFcmTokensRef: UpdateUserFcmTokensRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+updateUserFcmTokens(dc: DataConnect, vars: UpdateUserFcmTokensVariables): MutationPromise<UpdateUserFcmTokensData, UpdateUserFcmTokensVariables>;
+
+interface UpdateUserFcmTokensRef {
+  ...
+  (dc: DataConnect, vars: UpdateUserFcmTokensVariables): MutationRef<UpdateUserFcmTokensData, UpdateUserFcmTokensVariables>;
+}
+export const updateUserFcmTokensRef: UpdateUserFcmTokensRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the updateUserFcmTokensRef:
+```typescript
+const name = updateUserFcmTokensRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `UpdateUserFcmTokens` mutation requires an argument of type `UpdateUserFcmTokensVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface UpdateUserFcmTokensVariables {
+  fcmTokens: string[];
+}
+```
+### Return Type
+Recall that executing the `UpdateUserFcmTokens` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `UpdateUserFcmTokensData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface UpdateUserFcmTokensData {
+  user_update?: User_Key | null;
+}
+```
+### Using `UpdateUserFcmTokens`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, updateUserFcmTokens, UpdateUserFcmTokensVariables } from '@dataconnect/generated';
+
+// The `UpdateUserFcmTokens` mutation requires an argument of type `UpdateUserFcmTokensVariables`:
+const updateUserFcmTokensVars: UpdateUserFcmTokensVariables = {
+  fcmTokens: ..., 
+};
+
+// Call the `updateUserFcmTokens()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await updateUserFcmTokens(updateUserFcmTokensVars);
+// Variables can be defined inline as well.
+const { data } = await updateUserFcmTokens({ fcmTokens: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await updateUserFcmTokens(dataConnect, updateUserFcmTokensVars);
+
+console.log(data.user_update);
+
+// Or, you can use the `Promise` API.
+updateUserFcmTokens(updateUserFcmTokensVars).then((response) => {
+  const data = response.data;
+  console.log(data.user_update);
+});
+```
+
+### Using `UpdateUserFcmTokens`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, updateUserFcmTokensRef, UpdateUserFcmTokensVariables } from '@dataconnect/generated';
+
+// The `UpdateUserFcmTokens` mutation requires an argument of type `UpdateUserFcmTokensVariables`:
+const updateUserFcmTokensVars: UpdateUserFcmTokensVariables = {
+  fcmTokens: ..., 
+};
+
+// Call the `updateUserFcmTokensRef()` function to get a reference to the mutation.
+const ref = updateUserFcmTokensRef(updateUserFcmTokensVars);
+// Variables can be defined inline as well.
+const ref = updateUserFcmTokensRef({ fcmTokens: ..., });
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = updateUserFcmTokensRef(dataConnect, updateUserFcmTokensVars);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.user_update);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.user_update);
+});
+```
+
+## CreatePet
+You can execute the `CreatePet` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+createPet(vars: CreatePetVariables): MutationPromise<CreatePetData, CreatePetVariables>;
+
+interface CreatePetRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: CreatePetVariables): MutationRef<CreatePetData, CreatePetVariables>;
+}
+export const createPetRef: CreatePetRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+createPet(dc: DataConnect, vars: CreatePetVariables): MutationPromise<CreatePetData, CreatePetVariables>;
+
+interface CreatePetRef {
+  ...
+  (dc: DataConnect, vars: CreatePetVariables): MutationRef<CreatePetData, CreatePetVariables>;
+}
+export const createPetRef: CreatePetRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the createPetRef:
+```typescript
+const name = createPetRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `CreatePet` mutation requires an argument of type `CreatePetVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface CreatePetVariables {
+  name: string;
+  description: string;
+  type: PetType;
+  sex: PetSex;
+  size: PetSize;
+  imagesUrl?: string[] | null;
+  birthDate?: DateString | null;
+  breed?: string | null;
+  color?: string | null;
+  geohash?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
+}
+```
+### Return Type
+Recall that executing the `CreatePet` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `CreatePetData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface CreatePetData {
+  pet_insert: Pet_Key;
+}
+```
+### Using `CreatePet`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, createPet, CreatePetVariables } from '@dataconnect/generated';
+
+// The `CreatePet` mutation requires an argument of type `CreatePetVariables`:
+const createPetVars: CreatePetVariables = {
+  name: ..., 
+  description: ..., 
+  type: ..., 
+  sex: ..., 
+  size: ..., 
+  imagesUrl: ..., // optional
+  birthDate: ..., // optional
+  breed: ..., // optional
+  color: ..., // optional
+  geohash: ..., // optional
+  latitude: ..., // optional
+  longitude: ..., // optional
+};
+
+// Call the `createPet()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await createPet(createPetVars);
+// Variables can be defined inline as well.
+const { data } = await createPet({ name: ..., description: ..., type: ..., sex: ..., size: ..., imagesUrl: ..., birthDate: ..., breed: ..., color: ..., geohash: ..., latitude: ..., longitude: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await createPet(dataConnect, createPetVars);
+
+console.log(data.pet_insert);
+
+// Or, you can use the `Promise` API.
+createPet(createPetVars).then((response) => {
+  const data = response.data;
+  console.log(data.pet_insert);
+});
+```
+
+### Using `CreatePet`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, createPetRef, CreatePetVariables } from '@dataconnect/generated';
+
+// The `CreatePet` mutation requires an argument of type `CreatePetVariables`:
+const createPetVars: CreatePetVariables = {
+  name: ..., 
+  description: ..., 
+  type: ..., 
+  sex: ..., 
+  size: ..., 
+  imagesUrl: ..., // optional
+  birthDate: ..., // optional
+  breed: ..., // optional
+  color: ..., // optional
+  geohash: ..., // optional
+  latitude: ..., // optional
+  longitude: ..., // optional
+};
+
+// Call the `createPetRef()` function to get a reference to the mutation.
+const ref = createPetRef(createPetVars);
+// Variables can be defined inline as well.
+const ref = createPetRef({ name: ..., description: ..., type: ..., sex: ..., size: ..., imagesUrl: ..., birthDate: ..., breed: ..., color: ..., geohash: ..., latitude: ..., longitude: ..., });
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = createPetRef(dataConnect, createPetVars);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.pet_insert);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.pet_insert);
+});
+```
+
+## UpdatePet
+You can execute the `UpdatePet` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+updatePet(vars: UpdatePetVariables): MutationPromise<UpdatePetData, UpdatePetVariables>;
+
+interface UpdatePetRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: UpdatePetVariables): MutationRef<UpdatePetData, UpdatePetVariables>;
+}
+export const updatePetRef: UpdatePetRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+updatePet(dc: DataConnect, vars: UpdatePetVariables): MutationPromise<UpdatePetData, UpdatePetVariables>;
+
+interface UpdatePetRef {
+  ...
+  (dc: DataConnect, vars: UpdatePetVariables): MutationRef<UpdatePetData, UpdatePetVariables>;
+}
+export const updatePetRef: UpdatePetRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the updatePetRef:
+```typescript
+const name = updatePetRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `UpdatePet` mutation requires an argument of type `UpdatePetVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface UpdatePetVariables {
+  petId: UUIDString;
+  name?: string | null;
+  description?: string | null;
+  type?: PetType | null;
+  sex?: PetSex | null;
+  size?: PetSize | null;
+  imagesUrl?: string[] | null;
+  birthDate?: DateString | null;
+  breed?: string | null;
+  color?: string | null;
+}
+```
+### Return Type
+Recall that executing the `UpdatePet` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `UpdatePetData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface UpdatePetData {
+  pet_update?: Pet_Key | null;
+}
+```
+### Using `UpdatePet`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, updatePet, UpdatePetVariables } from '@dataconnect/generated';
+
+// The `UpdatePet` mutation requires an argument of type `UpdatePetVariables`:
+const updatePetVars: UpdatePetVariables = {
+  petId: ..., 
+  name: ..., // optional
+  description: ..., // optional
+  type: ..., // optional
+  sex: ..., // optional
+  size: ..., // optional
+  imagesUrl: ..., // optional
+  birthDate: ..., // optional
+  breed: ..., // optional
+  color: ..., // optional
+};
+
+// Call the `updatePet()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await updatePet(updatePetVars);
+// Variables can be defined inline as well.
+const { data } = await updatePet({ petId: ..., name: ..., description: ..., type: ..., sex: ..., size: ..., imagesUrl: ..., birthDate: ..., breed: ..., color: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await updatePet(dataConnect, updatePetVars);
+
+console.log(data.pet_update);
+
+// Or, you can use the `Promise` API.
+updatePet(updatePetVars).then((response) => {
+  const data = response.data;
+  console.log(data.pet_update);
+});
+```
+
+### Using `UpdatePet`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, updatePetRef, UpdatePetVariables } from '@dataconnect/generated';
+
+// The `UpdatePet` mutation requires an argument of type `UpdatePetVariables`:
+const updatePetVars: UpdatePetVariables = {
+  petId: ..., 
+  name: ..., // optional
+  description: ..., // optional
+  type: ..., // optional
+  sex: ..., // optional
+  size: ..., // optional
+  imagesUrl: ..., // optional
+  birthDate: ..., // optional
+  breed: ..., // optional
+  color: ..., // optional
+};
+
+// Call the `updatePetRef()` function to get a reference to the mutation.
+const ref = updatePetRef(updatePetVars);
+// Variables can be defined inline as well.
+const ref = updatePetRef({ petId: ..., name: ..., description: ..., type: ..., sex: ..., size: ..., imagesUrl: ..., birthDate: ..., breed: ..., color: ..., });
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = updatePetRef(dataConnect, updatePetVars);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.pet_update);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.pet_update);
+});
+```
+
+## UpdatePetLocation
+You can execute the `UpdatePetLocation` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+updatePetLocation(vars: UpdatePetLocationVariables): MutationPromise<UpdatePetLocationData, UpdatePetLocationVariables>;
+
+interface UpdatePetLocationRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: UpdatePetLocationVariables): MutationRef<UpdatePetLocationData, UpdatePetLocationVariables>;
+}
+export const updatePetLocationRef: UpdatePetLocationRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+updatePetLocation(dc: DataConnect, vars: UpdatePetLocationVariables): MutationPromise<UpdatePetLocationData, UpdatePetLocationVariables>;
+
+interface UpdatePetLocationRef {
+  ...
+  (dc: DataConnect, vars: UpdatePetLocationVariables): MutationRef<UpdatePetLocationData, UpdatePetLocationVariables>;
+}
+export const updatePetLocationRef: UpdatePetLocationRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the updatePetLocationRef:
+```typescript
+const name = updatePetLocationRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `UpdatePetLocation` mutation requires an argument of type `UpdatePetLocationVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface UpdatePetLocationVariables {
+  petId: UUIDString;
+  geohash?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
+}
+```
+### Return Type
+Recall that executing the `UpdatePetLocation` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `UpdatePetLocationData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface UpdatePetLocationData {
+  pet_update?: Pet_Key | null;
+}
+```
+### Using `UpdatePetLocation`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, updatePetLocation, UpdatePetLocationVariables } from '@dataconnect/generated';
+
+// The `UpdatePetLocation` mutation requires an argument of type `UpdatePetLocationVariables`:
+const updatePetLocationVars: UpdatePetLocationVariables = {
+  petId: ..., 
+  geohash: ..., // optional
+  latitude: ..., // optional
+  longitude: ..., // optional
+};
+
+// Call the `updatePetLocation()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await updatePetLocation(updatePetLocationVars);
+// Variables can be defined inline as well.
+const { data } = await updatePetLocation({ petId: ..., geohash: ..., latitude: ..., longitude: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await updatePetLocation(dataConnect, updatePetLocationVars);
+
+console.log(data.pet_update);
+
+// Or, you can use the `Promise` API.
+updatePetLocation(updatePetLocationVars).then((response) => {
+  const data = response.data;
+  console.log(data.pet_update);
+});
+```
+
+### Using `UpdatePetLocation`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, updatePetLocationRef, UpdatePetLocationVariables } from '@dataconnect/generated';
+
+// The `UpdatePetLocation` mutation requires an argument of type `UpdatePetLocationVariables`:
+const updatePetLocationVars: UpdatePetLocationVariables = {
+  petId: ..., 
+  geohash: ..., // optional
+  latitude: ..., // optional
+  longitude: ..., // optional
+};
+
+// Call the `updatePetLocationRef()` function to get a reference to the mutation.
+const ref = updatePetLocationRef(updatePetLocationVars);
+// Variables can be defined inline as well.
+const ref = updatePetLocationRef({ petId: ..., geohash: ..., latitude: ..., longitude: ..., });
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = updatePetLocationRef(dataConnect, updatePetLocationVars);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.pet_update);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.pet_update);
+});
+```
+
+## MarkPetAsMissing
+You can execute the `MarkPetAsMissing` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+markPetAsMissing(vars: MarkPetAsMissingVariables): MutationPromise<MarkPetAsMissingData, MarkPetAsMissingVariables>;
+
+interface MarkPetAsMissingRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: MarkPetAsMissingVariables): MutationRef<MarkPetAsMissingData, MarkPetAsMissingVariables>;
+}
+export const markPetAsMissingRef: MarkPetAsMissingRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+markPetAsMissing(dc: DataConnect, vars: MarkPetAsMissingVariables): MutationPromise<MarkPetAsMissingData, MarkPetAsMissingVariables>;
+
+interface MarkPetAsMissingRef {
+  ...
+  (dc: DataConnect, vars: MarkPetAsMissingVariables): MutationRef<MarkPetAsMissingData, MarkPetAsMissingVariables>;
+}
+export const markPetAsMissingRef: MarkPetAsMissingRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the markPetAsMissingRef:
+```typescript
+const name = markPetAsMissingRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `MarkPetAsMissing` mutation requires an argument of type `MarkPetAsMissingVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface MarkPetAsMissingVariables {
+  petId: UUIDString;
+  geohash?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
+}
+```
+### Return Type
+Recall that executing the `MarkPetAsMissing` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `MarkPetAsMissingData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface MarkPetAsMissingData {
+  pet_update?: Pet_Key | null;
+}
+```
+### Using `MarkPetAsMissing`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, markPetAsMissing, MarkPetAsMissingVariables } from '@dataconnect/generated';
+
+// The `MarkPetAsMissing` mutation requires an argument of type `MarkPetAsMissingVariables`:
+const markPetAsMissingVars: MarkPetAsMissingVariables = {
+  petId: ..., 
+  geohash: ..., // optional
+  latitude: ..., // optional
+  longitude: ..., // optional
+};
+
+// Call the `markPetAsMissing()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await markPetAsMissing(markPetAsMissingVars);
+// Variables can be defined inline as well.
+const { data } = await markPetAsMissing({ petId: ..., geohash: ..., latitude: ..., longitude: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await markPetAsMissing(dataConnect, markPetAsMissingVars);
+
+console.log(data.pet_update);
+
+// Or, you can use the `Promise` API.
+markPetAsMissing(markPetAsMissingVars).then((response) => {
+  const data = response.data;
+  console.log(data.pet_update);
+});
+```
+
+### Using `MarkPetAsMissing`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, markPetAsMissingRef, MarkPetAsMissingVariables } from '@dataconnect/generated';
+
+// The `MarkPetAsMissing` mutation requires an argument of type `MarkPetAsMissingVariables`:
+const markPetAsMissingVars: MarkPetAsMissingVariables = {
+  petId: ..., 
+  geohash: ..., // optional
+  latitude: ..., // optional
+  longitude: ..., // optional
+};
+
+// Call the `markPetAsMissingRef()` function to get a reference to the mutation.
+const ref = markPetAsMissingRef(markPetAsMissingVars);
+// Variables can be defined inline as well.
+const ref = markPetAsMissingRef({ petId: ..., geohash: ..., latitude: ..., longitude: ..., });
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = markPetAsMissingRef(dataConnect, markPetAsMissingVars);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.pet_update);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.pet_update);
+});
+```
+
+## MarkPetAsFound
+You can execute the `MarkPetAsFound` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+markPetAsFound(vars: MarkPetAsFoundVariables): MutationPromise<MarkPetAsFoundData, MarkPetAsFoundVariables>;
+
+interface MarkPetAsFoundRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: MarkPetAsFoundVariables): MutationRef<MarkPetAsFoundData, MarkPetAsFoundVariables>;
+}
+export const markPetAsFoundRef: MarkPetAsFoundRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+markPetAsFound(dc: DataConnect, vars: MarkPetAsFoundVariables): MutationPromise<MarkPetAsFoundData, MarkPetAsFoundVariables>;
+
+interface MarkPetAsFoundRef {
+  ...
+  (dc: DataConnect, vars: MarkPetAsFoundVariables): MutationRef<MarkPetAsFoundData, MarkPetAsFoundVariables>;
+}
+export const markPetAsFoundRef: MarkPetAsFoundRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the markPetAsFoundRef:
+```typescript
+const name = markPetAsFoundRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `MarkPetAsFound` mutation requires an argument of type `MarkPetAsFoundVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface MarkPetAsFoundVariables {
+  petId: UUIDString;
+  geohash?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
+}
+```
+### Return Type
+Recall that executing the `MarkPetAsFound` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `MarkPetAsFoundData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface MarkPetAsFoundData {
+  pet_update?: Pet_Key | null;
+}
+```
+### Using `MarkPetAsFound`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, markPetAsFound, MarkPetAsFoundVariables } from '@dataconnect/generated';
+
+// The `MarkPetAsFound` mutation requires an argument of type `MarkPetAsFoundVariables`:
+const markPetAsFoundVars: MarkPetAsFoundVariables = {
+  petId: ..., 
+  geohash: ..., // optional
+  latitude: ..., // optional
+  longitude: ..., // optional
+};
+
+// Call the `markPetAsFound()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await markPetAsFound(markPetAsFoundVars);
+// Variables can be defined inline as well.
+const { data } = await markPetAsFound({ petId: ..., geohash: ..., latitude: ..., longitude: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await markPetAsFound(dataConnect, markPetAsFoundVars);
+
+console.log(data.pet_update);
+
+// Or, you can use the `Promise` API.
+markPetAsFound(markPetAsFoundVars).then((response) => {
+  const data = response.data;
+  console.log(data.pet_update);
+});
+```
+
+### Using `MarkPetAsFound`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, markPetAsFoundRef, MarkPetAsFoundVariables } from '@dataconnect/generated';
+
+// The `MarkPetAsFound` mutation requires an argument of type `MarkPetAsFoundVariables`:
+const markPetAsFoundVars: MarkPetAsFoundVariables = {
+  petId: ..., 
+  geohash: ..., // optional
+  latitude: ..., // optional
+  longitude: ..., // optional
+};
+
+// Call the `markPetAsFoundRef()` function to get a reference to the mutation.
+const ref = markPetAsFoundRef(markPetAsFoundVars);
+// Variables can be defined inline as well.
+const ref = markPetAsFoundRef({ petId: ..., geohash: ..., latitude: ..., longitude: ..., });
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = markPetAsFoundRef(dataConnect, markPetAsFoundVars);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.pet_update);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.pet_update);
+});
+```
+
+## MarkPetAsSafe
+You can execute the `MarkPetAsSafe` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+markPetAsSafe(vars: MarkPetAsSafeVariables): MutationPromise<MarkPetAsSafeData, MarkPetAsSafeVariables>;
+
+interface MarkPetAsSafeRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: MarkPetAsSafeVariables): MutationRef<MarkPetAsSafeData, MarkPetAsSafeVariables>;
+}
+export const markPetAsSafeRef: MarkPetAsSafeRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+markPetAsSafe(dc: DataConnect, vars: MarkPetAsSafeVariables): MutationPromise<MarkPetAsSafeData, MarkPetAsSafeVariables>;
+
+interface MarkPetAsSafeRef {
+  ...
+  (dc: DataConnect, vars: MarkPetAsSafeVariables): MutationRef<MarkPetAsSafeData, MarkPetAsSafeVariables>;
+}
+export const markPetAsSafeRef: MarkPetAsSafeRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the markPetAsSafeRef:
+```typescript
+const name = markPetAsSafeRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `MarkPetAsSafe` mutation requires an argument of type `MarkPetAsSafeVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface MarkPetAsSafeVariables {
+  petId: UUIDString;
+}
+```
+### Return Type
+Recall that executing the `MarkPetAsSafe` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `MarkPetAsSafeData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface MarkPetAsSafeData {
+  pet_update?: Pet_Key | null;
+}
+```
+### Using `MarkPetAsSafe`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, markPetAsSafe, MarkPetAsSafeVariables } from '@dataconnect/generated';
+
+// The `MarkPetAsSafe` mutation requires an argument of type `MarkPetAsSafeVariables`:
+const markPetAsSafeVars: MarkPetAsSafeVariables = {
+  petId: ..., 
+};
+
+// Call the `markPetAsSafe()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await markPetAsSafe(markPetAsSafeVars);
+// Variables can be defined inline as well.
+const { data } = await markPetAsSafe({ petId: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await markPetAsSafe(dataConnect, markPetAsSafeVars);
+
+console.log(data.pet_update);
+
+// Or, you can use the `Promise` API.
+markPetAsSafe(markPetAsSafeVars).then((response) => {
+  const data = response.data;
+  console.log(data.pet_update);
+});
+```
+
+### Using `MarkPetAsSafe`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, markPetAsSafeRef, MarkPetAsSafeVariables } from '@dataconnect/generated';
+
+// The `MarkPetAsSafe` mutation requires an argument of type `MarkPetAsSafeVariables`:
+const markPetAsSafeVars: MarkPetAsSafeVariables = {
+  petId: ..., 
+};
+
+// Call the `markPetAsSafeRef()` function to get a reference to the mutation.
+const ref = markPetAsSafeRef(markPetAsSafeVars);
+// Variables can be defined inline as well.
+const ref = markPetAsSafeRef({ petId: ..., });
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = markPetAsSafeRef(dataConnect, markPetAsSafeVars);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.pet_update);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.pet_update);
+});
+```
+
+## DeletePet
+You can execute the `DeletePet` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+deletePet(vars: DeletePetVariables): MutationPromise<DeletePetData, DeletePetVariables>;
+
+interface DeletePetRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: DeletePetVariables): MutationRef<DeletePetData, DeletePetVariables>;
+}
+export const deletePetRef: DeletePetRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+deletePet(dc: DataConnect, vars: DeletePetVariables): MutationPromise<DeletePetData, DeletePetVariables>;
+
+interface DeletePetRef {
+  ...
+  (dc: DataConnect, vars: DeletePetVariables): MutationRef<DeletePetData, DeletePetVariables>;
+}
+export const deletePetRef: DeletePetRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the deletePetRef:
+```typescript
+const name = deletePetRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `DeletePet` mutation requires an argument of type `DeletePetVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface DeletePetVariables {
+  petId: UUIDString;
+}
+```
+### Return Type
+Recall that executing the `DeletePet` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `DeletePetData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface DeletePetData {
+  pet_update?: Pet_Key | null;
+}
+```
+### Using `DeletePet`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, deletePet, DeletePetVariables } from '@dataconnect/generated';
+
+// The `DeletePet` mutation requires an argument of type `DeletePetVariables`:
+const deletePetVars: DeletePetVariables = {
+  petId: ..., 
+};
+
+// Call the `deletePet()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await deletePet(deletePetVars);
+// Variables can be defined inline as well.
+const { data } = await deletePet({ petId: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await deletePet(dataConnect, deletePetVars);
+
+console.log(data.pet_update);
+
+// Or, you can use the `Promise` API.
+deletePet(deletePetVars).then((response) => {
+  const data = response.data;
+  console.log(data.pet_update);
+});
+```
+
+### Using `DeletePet`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, deletePetRef, DeletePetVariables } from '@dataconnect/generated';
+
+// The `DeletePet` mutation requires an argument of type `DeletePetVariables`:
+const deletePetVars: DeletePetVariables = {
+  petId: ..., 
+};
+
+// Call the `deletePetRef()` function to get a reference to the mutation.
+const ref = deletePetRef(deletePetVars);
+// Variables can be defined inline as well.
+const ref = deletePetRef({ petId: ..., });
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = deletePetRef(dataConnect, deletePetVars);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.pet_update);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.pet_update);
+});
+```
+
+## CreateSighting
+You can execute the `CreateSighting` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+createSighting(vars: CreateSightingVariables): MutationPromise<CreateSightingData, CreateSightingVariables>;
+
+interface CreateSightingRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: CreateSightingVariables): MutationRef<CreateSightingData, CreateSightingVariables>;
+}
+export const createSightingRef: CreateSightingRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+createSighting(dc: DataConnect, vars: CreateSightingVariables): MutationPromise<CreateSightingData, CreateSightingVariables>;
+
+interface CreateSightingRef {
+  ...
+  (dc: DataConnect, vars: CreateSightingVariables): MutationRef<CreateSightingData, CreateSightingVariables>;
+}
+export const createSightingRef: CreateSightingRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the createSightingRef:
+```typescript
+const name = createSightingRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `CreateSighting` mutation requires an argument of type `CreateSightingVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface CreateSightingVariables {
+  petId: UUIDString;
+  message: string;
+  reporterName: string;
+  latitude: number;
+  longitude: number;
+}
+```
+### Return Type
+Recall that executing the `CreateSighting` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `CreateSightingData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface CreateSightingData {
+  sighting_insert: Sighting_Key;
+}
+```
+### Using `CreateSighting`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, createSighting, CreateSightingVariables } from '@dataconnect/generated';
+
+// The `CreateSighting` mutation requires an argument of type `CreateSightingVariables`:
+const createSightingVars: CreateSightingVariables = {
+  petId: ..., 
+  message: ..., 
+  reporterName: ..., 
+  latitude: ..., 
+  longitude: ..., 
+};
+
+// Call the `createSighting()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await createSighting(createSightingVars);
+// Variables can be defined inline as well.
+const { data } = await createSighting({ petId: ..., message: ..., reporterName: ..., latitude: ..., longitude: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await createSighting(dataConnect, createSightingVars);
+
+console.log(data.sighting_insert);
+
+// Or, you can use the `Promise` API.
+createSighting(createSightingVars).then((response) => {
+  const data = response.data;
+  console.log(data.sighting_insert);
+});
+```
+
+### Using `CreateSighting`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, createSightingRef, CreateSightingVariables } from '@dataconnect/generated';
+
+// The `CreateSighting` mutation requires an argument of type `CreateSightingVariables`:
+const createSightingVars: CreateSightingVariables = {
+  petId: ..., 
+  message: ..., 
+  reporterName: ..., 
+  latitude: ..., 
+  longitude: ..., 
+};
+
+// Call the `createSightingRef()` function to get a reference to the mutation.
+const ref = createSightingRef(createSightingVars);
+// Variables can be defined inline as well.
+const ref = createSightingRef({ petId: ..., message: ..., reporterName: ..., latitude: ..., longitude: ..., });
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = createSightingRef(dataConnect, createSightingVars);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.sighting_insert);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.sighting_insert);
+});
+```
+
+## CreateReport
+You can execute the `CreateReport` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+createReport(vars: CreateReportVariables): MutationPromise<CreateReportData, CreateReportVariables>;
+
+interface CreateReportRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: CreateReportVariables): MutationRef<CreateReportData, CreateReportVariables>;
+}
+export const createReportRef: CreateReportRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+createReport(dc: DataConnect, vars: CreateReportVariables): MutationPromise<CreateReportData, CreateReportVariables>;
+
+interface CreateReportRef {
+  ...
+  (dc: DataConnect, vars: CreateReportVariables): MutationRef<CreateReportData, CreateReportVariables>;
+}
+export const createReportRef: CreateReportRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the createReportRef:
+```typescript
+const name = createReportRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `CreateReport` mutation requires an argument of type `CreateReportVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface CreateReportVariables {
+  petId: UUIDString;
+  reason: string;
+  message?: string | null;
+}
+```
+### Return Type
+Recall that executing the `CreateReport` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `CreateReportData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface CreateReportData {
+  report_insert: Report_Key;
+}
+```
+### Using `CreateReport`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, createReport, CreateReportVariables } from '@dataconnect/generated';
+
+// The `CreateReport` mutation requires an argument of type `CreateReportVariables`:
+const createReportVars: CreateReportVariables = {
+  petId: ..., 
+  reason: ..., 
+  message: ..., // optional
+};
+
+// Call the `createReport()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await createReport(createReportVars);
+// Variables can be defined inline as well.
+const { data } = await createReport({ petId: ..., reason: ..., message: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await createReport(dataConnect, createReportVars);
+
+console.log(data.report_insert);
+
+// Or, you can use the `Promise` API.
+createReport(createReportVars).then((response) => {
+  const data = response.data;
+  console.log(data.report_insert);
+});
+```
+
+### Using `CreateReport`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, createReportRef, CreateReportVariables } from '@dataconnect/generated';
+
+// The `CreateReport` mutation requires an argument of type `CreateReportVariables`:
+const createReportVars: CreateReportVariables = {
+  petId: ..., 
+  reason: ..., 
+  message: ..., // optional
+};
+
+// Call the `createReportRef()` function to get a reference to the mutation.
+const ref = createReportRef(createReportVars);
+// Variables can be defined inline as well.
+const ref = createReportRef({ petId: ..., reason: ..., message: ..., });
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = createReportRef(dataConnect, createReportVars);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.report_insert);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.report_insert);
+});
+```
+
+## MarkNotificationAsRead
+You can execute the `MarkNotificationAsRead` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+markNotificationAsRead(vars: MarkNotificationAsReadVariables): MutationPromise<MarkNotificationAsReadData, MarkNotificationAsReadVariables>;
+
+interface MarkNotificationAsReadRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: MarkNotificationAsReadVariables): MutationRef<MarkNotificationAsReadData, MarkNotificationAsReadVariables>;
+}
+export const markNotificationAsReadRef: MarkNotificationAsReadRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+markNotificationAsRead(dc: DataConnect, vars: MarkNotificationAsReadVariables): MutationPromise<MarkNotificationAsReadData, MarkNotificationAsReadVariables>;
+
+interface MarkNotificationAsReadRef {
+  ...
+  (dc: DataConnect, vars: MarkNotificationAsReadVariables): MutationRef<MarkNotificationAsReadData, MarkNotificationAsReadVariables>;
+}
+export const markNotificationAsReadRef: MarkNotificationAsReadRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the markNotificationAsReadRef:
+```typescript
+const name = markNotificationAsReadRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `MarkNotificationAsRead` mutation requires an argument of type `MarkNotificationAsReadVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface MarkNotificationAsReadVariables {
+  notificationId: UUIDString;
+}
+```
+### Return Type
+Recall that executing the `MarkNotificationAsRead` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `MarkNotificationAsReadData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface MarkNotificationAsReadData {
+  notification_update?: Notification_Key | null;
+}
+```
+### Using `MarkNotificationAsRead`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, markNotificationAsRead, MarkNotificationAsReadVariables } from '@dataconnect/generated';
+
+// The `MarkNotificationAsRead` mutation requires an argument of type `MarkNotificationAsReadVariables`:
+const markNotificationAsReadVars: MarkNotificationAsReadVariables = {
+  notificationId: ..., 
+};
+
+// Call the `markNotificationAsRead()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await markNotificationAsRead(markNotificationAsReadVars);
+// Variables can be defined inline as well.
+const { data } = await markNotificationAsRead({ notificationId: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await markNotificationAsRead(dataConnect, markNotificationAsReadVars);
+
+console.log(data.notification_update);
+
+// Or, you can use the `Promise` API.
+markNotificationAsRead(markNotificationAsReadVars).then((response) => {
+  const data = response.data;
+  console.log(data.notification_update);
+});
+```
+
+### Using `MarkNotificationAsRead`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, markNotificationAsReadRef, MarkNotificationAsReadVariables } from '@dataconnect/generated';
+
+// The `MarkNotificationAsRead` mutation requires an argument of type `MarkNotificationAsReadVariables`:
+const markNotificationAsReadVars: MarkNotificationAsReadVariables = {
+  notificationId: ..., 
+};
+
+// Call the `markNotificationAsReadRef()` function to get a reference to the mutation.
+const ref = markNotificationAsReadRef(markNotificationAsReadVars);
+// Variables can be defined inline as well.
+const ref = markNotificationAsReadRef({ notificationId: ..., });
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = markNotificationAsReadRef(dataConnect, markNotificationAsReadVars);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.notification_update);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.notification_update);
+});
+```
+
+## MarkAllNotificationsAsRead
+You can execute the `MarkAllNotificationsAsRead` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+markAllNotificationsAsRead(vars: MarkAllNotificationsAsReadVariables): MutationPromise<MarkAllNotificationsAsReadData, MarkAllNotificationsAsReadVariables>;
+
+interface MarkAllNotificationsAsReadRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: MarkAllNotificationsAsReadVariables): MutationRef<MarkAllNotificationsAsReadData, MarkAllNotificationsAsReadVariables>;
+}
+export const markAllNotificationsAsReadRef: MarkAllNotificationsAsReadRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+markAllNotificationsAsRead(dc: DataConnect, vars: MarkAllNotificationsAsReadVariables): MutationPromise<MarkAllNotificationsAsReadData, MarkAllNotificationsAsReadVariables>;
+
+interface MarkAllNotificationsAsReadRef {
+  ...
+  (dc: DataConnect, vars: MarkAllNotificationsAsReadVariables): MutationRef<MarkAllNotificationsAsReadData, MarkAllNotificationsAsReadVariables>;
+}
+export const markAllNotificationsAsReadRef: MarkAllNotificationsAsReadRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the markAllNotificationsAsReadRef:
+```typescript
+const name = markAllNotificationsAsReadRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `MarkAllNotificationsAsRead` mutation requires an argument of type `MarkAllNotificationsAsReadVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface MarkAllNotificationsAsReadVariables {
+  recipientId: string;
+}
+```
+### Return Type
+Recall that executing the `MarkAllNotificationsAsRead` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `MarkAllNotificationsAsReadData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface MarkAllNotificationsAsReadData {
+  notification_updateMany: number;
+}
+```
+### Using `MarkAllNotificationsAsRead`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, markAllNotificationsAsRead, MarkAllNotificationsAsReadVariables } from '@dataconnect/generated';
+
+// The `MarkAllNotificationsAsRead` mutation requires an argument of type `MarkAllNotificationsAsReadVariables`:
+const markAllNotificationsAsReadVars: MarkAllNotificationsAsReadVariables = {
+  recipientId: ..., 
+};
+
+// Call the `markAllNotificationsAsRead()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await markAllNotificationsAsRead(markAllNotificationsAsReadVars);
+// Variables can be defined inline as well.
+const { data } = await markAllNotificationsAsRead({ recipientId: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await markAllNotificationsAsRead(dataConnect, markAllNotificationsAsReadVars);
+
+console.log(data.notification_updateMany);
+
+// Or, you can use the `Promise` API.
+markAllNotificationsAsRead(markAllNotificationsAsReadVars).then((response) => {
+  const data = response.data;
+  console.log(data.notification_updateMany);
+});
+```
+
+### Using `MarkAllNotificationsAsRead`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, markAllNotificationsAsReadRef, MarkAllNotificationsAsReadVariables } from '@dataconnect/generated';
+
+// The `MarkAllNotificationsAsRead` mutation requires an argument of type `MarkAllNotificationsAsReadVariables`:
+const markAllNotificationsAsReadVars: MarkAllNotificationsAsReadVariables = {
+  recipientId: ..., 
+};
+
+// Call the `markAllNotificationsAsReadRef()` function to get a reference to the mutation.
+const ref = markAllNotificationsAsReadRef(markAllNotificationsAsReadVars);
+// Variables can be defined inline as well.
+const ref = markAllNotificationsAsReadRef({ recipientId: ..., });
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = markAllNotificationsAsReadRef(dataConnect, markAllNotificationsAsReadVars);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.notification_updateMany);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.notification_updateMany);
+});
+```
+
+## ResolveReportAsRemoved
+You can execute the `ResolveReportAsRemoved` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+resolveReportAsRemoved(vars: ResolveReportAsRemovedVariables): MutationPromise<ResolveReportAsRemovedData, ResolveReportAsRemovedVariables>;
+
+interface ResolveReportAsRemovedRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: ResolveReportAsRemovedVariables): MutationRef<ResolveReportAsRemovedData, ResolveReportAsRemovedVariables>;
+}
+export const resolveReportAsRemovedRef: ResolveReportAsRemovedRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+resolveReportAsRemoved(dc: DataConnect, vars: ResolveReportAsRemovedVariables): MutationPromise<ResolveReportAsRemovedData, ResolveReportAsRemovedVariables>;
+
+interface ResolveReportAsRemovedRef {
+  ...
+  (dc: DataConnect, vars: ResolveReportAsRemovedVariables): MutationRef<ResolveReportAsRemovedData, ResolveReportAsRemovedVariables>;
+}
+export const resolveReportAsRemovedRef: ResolveReportAsRemovedRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the resolveReportAsRemovedRef:
+```typescript
+const name = resolveReportAsRemovedRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `ResolveReportAsRemoved` mutation requires an argument of type `ResolveReportAsRemovedVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface ResolveReportAsRemovedVariables {
+  reportId: UUIDString;
+  note?: string | null;
+}
+```
+### Return Type
+Recall that executing the `ResolveReportAsRemoved` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `ResolveReportAsRemovedData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface ResolveReportAsRemovedData {
+  report_update?: Report_Key | null;
+}
+```
+### Using `ResolveReportAsRemoved`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, resolveReportAsRemoved, ResolveReportAsRemovedVariables } from '@dataconnect/generated';
+
+// The `ResolveReportAsRemoved` mutation requires an argument of type `ResolveReportAsRemovedVariables`:
+const resolveReportAsRemovedVars: ResolveReportAsRemovedVariables = {
+  reportId: ..., 
+  note: ..., // optional
+};
+
+// Call the `resolveReportAsRemoved()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await resolveReportAsRemoved(resolveReportAsRemovedVars);
+// Variables can be defined inline as well.
+const { data } = await resolveReportAsRemoved({ reportId: ..., note: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await resolveReportAsRemoved(dataConnect, resolveReportAsRemovedVars);
+
+console.log(data.report_update);
+
+// Or, you can use the `Promise` API.
+resolveReportAsRemoved(resolveReportAsRemovedVars).then((response) => {
+  const data = response.data;
+  console.log(data.report_update);
+});
+```
+
+### Using `ResolveReportAsRemoved`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, resolveReportAsRemovedRef, ResolveReportAsRemovedVariables } from '@dataconnect/generated';
+
+// The `ResolveReportAsRemoved` mutation requires an argument of type `ResolveReportAsRemovedVariables`:
+const resolveReportAsRemovedVars: ResolveReportAsRemovedVariables = {
+  reportId: ..., 
+  note: ..., // optional
+};
+
+// Call the `resolveReportAsRemovedRef()` function to get a reference to the mutation.
+const ref = resolveReportAsRemovedRef(resolveReportAsRemovedVars);
+// Variables can be defined inline as well.
+const ref = resolveReportAsRemovedRef({ reportId: ..., note: ..., });
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = resolveReportAsRemovedRef(dataConnect, resolveReportAsRemovedVars);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.report_update);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.report_update);
+});
+```
+
+## DismissReport
+You can execute the `DismissReport` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+dismissReport(vars: DismissReportVariables): MutationPromise<DismissReportData, DismissReportVariables>;
+
+interface DismissReportRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: DismissReportVariables): MutationRef<DismissReportData, DismissReportVariables>;
+}
+export const dismissReportRef: DismissReportRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+dismissReport(dc: DataConnect, vars: DismissReportVariables): MutationPromise<DismissReportData, DismissReportVariables>;
+
+interface DismissReportRef {
+  ...
+  (dc: DataConnect, vars: DismissReportVariables): MutationRef<DismissReportData, DismissReportVariables>;
+}
+export const dismissReportRef: DismissReportRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the dismissReportRef:
+```typescript
+const name = dismissReportRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `DismissReport` mutation requires an argument of type `DismissReportVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface DismissReportVariables {
+  reportId: UUIDString;
+}
+```
+### Return Type
+Recall that executing the `DismissReport` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `DismissReportData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface DismissReportData {
+  report_update?: Report_Key | null;
+}
+```
+### Using `DismissReport`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, dismissReport, DismissReportVariables } from '@dataconnect/generated';
+
+// The `DismissReport` mutation requires an argument of type `DismissReportVariables`:
+const dismissReportVars: DismissReportVariables = {
+  reportId: ..., 
+};
+
+// Call the `dismissReport()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await dismissReport(dismissReportVars);
+// Variables can be defined inline as well.
+const { data } = await dismissReport({ reportId: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await dismissReport(dataConnect, dismissReportVars);
+
+console.log(data.report_update);
+
+// Or, you can use the `Promise` API.
+dismissReport(dismissReportVars).then((response) => {
+  const data = response.data;
+  console.log(data.report_update);
+});
+```
+
+### Using `DismissReport`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, dismissReportRef, DismissReportVariables } from '@dataconnect/generated';
+
+// The `DismissReport` mutation requires an argument of type `DismissReportVariables`:
+const dismissReportVars: DismissReportVariables = {
+  reportId: ..., 
+};
+
+// Call the `dismissReportRef()` function to get a reference to the mutation.
+const ref = dismissReportRef(dismissReportVars);
+// Variables can be defined inline as well.
+const ref = dismissReportRef({ reportId: ..., });
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = dismissReportRef(dataConnect, dismissReportVars);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.report_update);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.report_update);
+});
+```
 

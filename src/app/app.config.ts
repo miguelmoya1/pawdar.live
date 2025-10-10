@@ -20,7 +20,7 @@ import {
   getDataConnect,
   provideDataConnect,
 } from '@angular/fire/data-connect';
-import { getDatabase, provideDatabase } from '@angular/fire/database';
+import { connectDatabaseEmulator, getDatabase, provideDatabase } from '@angular/fire/database';
 import { connectFirestoreEmulator, getFirestore, provideFirestore } from '@angular/fire/firestore';
 import { connectFunctionsEmulator, getFunctions, provideFunctions } from '@angular/fire/functions';
 import { getMessaging, provideMessaging } from '@angular/fire/messaging';
@@ -30,12 +30,11 @@ import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { connectorConfig } from '@dataconnect/generated';
 import { provideTranslateService } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
-import { provideTanStackQuery, QueryClient } from '@tanstack/angular-query-experimental';
 import { routes } from './app.routes';
 import { DEFAULT_LANG, LANG_STORAGE_KEY } from './constants/i18n';
 import { ADSENSE_SERVICE, THEME_SERVICE, type AdsenseService } from './services';
 
-const queryClient = new QueryClient();
+// const queryClient = new QueryClient();
 
 const HOST = 'localhost';
 
@@ -68,12 +67,30 @@ export const appConfig: ApplicationConfig = {
         authDomain: 'pawdar-6379f.firebaseapp.com',
         messagingSenderId: '532914901023',
         measurementId: 'G-TPN9E0PMR5',
-        // projectNumber: '532914901023',
-        // version: '2',
-      }),
+        projectNumber: '532914901023',
+        version: '2',
+      } as any),
     ),
     ScreenTrackingService,
     UserTrackingService,
+    provideDataConnect(() => {
+      const dc = getDataConnect(connectorConfig);
+
+      // Always connect to emulator during development
+      // Check both browser (window) and server (process) environments
+      const isLocalDev =
+        (typeof window !== 'undefined' && window.location.hostname === 'localhost') ||
+        (typeof process !== 'undefined' && process.env?.['NODE_ENV'] !== 'production');
+
+      console.log('isLocalDev', isLocalDev, isDevMode());
+
+      if (isLocalDev || isDevMode()) {
+        console.log('[DataConnect] Connecting to emulator at localhost:9399');
+        connectDataConnectEmulator(dc, 'localhost', 9399);
+      }
+
+      return dc;
+    }),
     provideAnalytics(() => getAnalytics()),
     provideAuth(() => {
       const auth = getAuth();
@@ -104,6 +121,7 @@ export const appConfig: ApplicationConfig = {
       }
       return functions;
     }),
+
     provideAppInitializer(() => {
       try {
         const svc = inject<AdsenseService>(ADSENSE_SERVICE);
@@ -111,9 +129,7 @@ export const appConfig: ApplicationConfig = {
       } catch {
         // ignore in non-browser/test contexts
       }
-    }),
 
-    provideAppInitializer(() => {
       try {
         const theme = inject(THEME_SERVICE);
         theme.init();
@@ -122,16 +138,15 @@ export const appConfig: ApplicationConfig = {
       }
     }),
     provideMessaging(() => getMessaging()),
-    provideDatabase(() => getDatabase()),
-    provideTanStackQuery(queryClient),
-    provideDataConnect(() => {
-      const dc = getDataConnect(connectorConfig);
+    provideDatabase(() => {
+      const db = getDatabase();
 
+      console.log('isDevMode()', isDevMode());
       if (isDevMode()) {
-        connectDataConnectEmulator(dc, 'localhost', 9399);
+        connectDatabaseEmulator(db, HOST, 9000);
       }
-
-      return dc;
+      return db;
     }),
+    // provideTanStackQuery(queryClient),
   ],
 };

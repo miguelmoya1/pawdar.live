@@ -1,56 +1,60 @@
 import { Timestamp } from '@angular/fire/firestore';
-import type { UserDocument } from '../dto/user-document.dto';
 import { User, UserEntity } from '../entities/user.entity';
 
-type FirestoreUser = UserDocument & {
-  readonly username?: string;
-  readonly photoURL?: string | null;
+const parseDate = (value: unknown): Timestamp => {
+  if (value instanceof Timestamp) return value;
+  if (value instanceof Date) return Timestamp.fromDate(value);
+  if (typeof value === 'string') {
+    try {
+      return Timestamp.fromDate(new Date(value));
+    } catch {
+      return Timestamp.now();
+    }
+  }
+  if (
+    value &&
+    typeof value === 'object' &&
+    'toDate' in value &&
+    typeof value.toDate === 'function'
+  ) {
+    return value as Timestamp;
+  }
+  return Timestamp.now();
 };
 
-const isFirestoreUser = (obj: unknown): obj is FirestoreUser => {
-  if (typeof obj !== 'object' || obj === null) {
-    return false;
+const resolveUsername = (data: any) => {
+  if (typeof data.username === 'string' && data.username.trim().length > 0) {
+    return data.username;
   }
-
-  const dto = obj as Record<string, unknown>;
-
-  const hasName = typeof dto['name'] === 'string' || typeof dto['username'] === 'string';
-  const hasEmail = typeof dto['email'] === 'string';
-  const role = dto['role'];
-  const createdAt = dto['createdAt'];
-
-  return (
-    hasName && hasEmail && (role === 'user' || role === 'admin') && createdAt instanceof Timestamp
-  );
-};
-
-const resolveUsername = (user: FirestoreUser) => {
-  if (typeof user.username === 'string' && user.username.trim().length > 0) {
-    return user.username;
+  if (typeof data.name === 'string' && data.name.trim().length > 0) {
+    return data.name;
   }
-
-  return user.name;
+  return 'User';
 };
 
 type UserMappingOverrides = {
   readonly photoURL?: string | null;
 };
 
-export const mapUserToEntity = (data: unknown, uid: string, overrides?: UserMappingOverrides) => {
-  if (!isFirestoreUser(data)) {
+/**
+ * Maps user data from Data Connect or Firestore to UserEntity.
+ */
+export const mapUserToEntity = (data: any, uid: string, overrides?: UserMappingOverrides) => {
+  if (!data || typeof data !== 'object') {
     console.error('Invalid data structure for User:', data);
     throw new TypeError('Invalid data structure received. Cannot map to User entity.');
   }
 
   const photoURL = overrides?.photoURL ?? data.photoURL ?? undefined;
+  const role = data.role ?? 'user';
 
   return UserEntity.from({
     uid: uid,
     email: data.email,
     username: resolveUsername(data),
     photoURL,
-    role: data.role,
-    createdAt: data.createdAt,
-    lastLogin: data.lastLogin ?? data.createdAt,
+    role,
+    createdAt: parseDate(data.createdAt),
+    lastLogin: parseDate(data.lastLogin ?? data.createdAt),
   } satisfies User);
 };

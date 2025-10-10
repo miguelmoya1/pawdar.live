@@ -1,9 +1,21 @@
-import { queryRef, executeQuery, validateArgs } from 'firebase/data-connect';
+import { queryRef, executeQuery, mutationRef, executeMutation, validateArgs } from 'firebase/data-connect';
+
+export const PetSex = {
+  MALE: "MALE",
+  FEMALE: "FEMALE",
+}
 
 export const PetSize = {
   SMALL: "SMALL",
   MEDIUM: "MEDIUM",
   LARGE: "LARGE",
+}
+
+export const PetStatus = {
+  MISSING: "MISSING",
+  FOUND: "FOUND",
+  SAFE: "SAFE",
+  ARCHIVED_BY_MODERATOR: "ARCHIVED_BY_MODERATOR",
 }
 
 export const PetType = {
@@ -14,11 +26,225 @@ export const PetType = {
   OTHER: "OTHER",
 }
 
+export const UserRole = {
+  ADMIN: "ADMIN",
+  USER: "USER",
+}
+
 export const connectorConfig = {
-  connector: 'example',
+  connector: 'connector',
   service: 'pawdarlive',
   location: 'europe-west1'
 };
+
+export const upsertUserRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'UpsertUser', inputVars);
+}
+upsertUserRef.operationName = 'UpsertUser';
+
+export function upsertUser(dcOrVars, vars) {
+  return executeMutation(upsertUserRef(dcOrVars, vars));
+}
+
+export const updateUserFcmTokensRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'UpdateUserFcmTokens', inputVars);
+}
+updateUserFcmTokensRef.operationName = 'UpdateUserFcmTokens';
+
+export function updateUserFcmTokens(dcOrVars, vars) {
+  return executeMutation(updateUserFcmTokensRef(dcOrVars, vars));
+}
+
+export const createPetRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'CreatePet', inputVars);
+}
+createPetRef.operationName = 'CreatePet';
+
+export function createPet(dcOrVars, vars) {
+  return executeMutation(createPetRef(dcOrVars, vars));
+}
+
+export const updatePetRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'UpdatePet', inputVars);
+}
+updatePetRef.operationName = 'UpdatePet';
+
+export function updatePet(dcOrVars, vars) {
+  return executeMutation(updatePetRef(dcOrVars, vars));
+}
+
+export const updatePetLocationRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'UpdatePetLocation', inputVars);
+}
+updatePetLocationRef.operationName = 'UpdatePetLocation';
+
+export function updatePetLocation(dcOrVars, vars) {
+  return executeMutation(updatePetLocationRef(dcOrVars, vars));
+}
+
+export const markPetAsMissingRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'MarkPetAsMissing', inputVars);
+}
+markPetAsMissingRef.operationName = 'MarkPetAsMissing';
+
+export function markPetAsMissing(dcOrVars, vars) {
+  return executeMutation(markPetAsMissingRef(dcOrVars, vars));
+}
+
+export const markPetAsFoundRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'MarkPetAsFound', inputVars);
+}
+markPetAsFoundRef.operationName = 'MarkPetAsFound';
+
+export function markPetAsFound(dcOrVars, vars) {
+  return executeMutation(markPetAsFoundRef(dcOrVars, vars));
+}
+
+export const markPetAsSafeRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'MarkPetAsSafe', inputVars);
+}
+markPetAsSafeRef.operationName = 'MarkPetAsSafe';
+
+export function markPetAsSafe(dcOrVars, vars) {
+  return executeMutation(markPetAsSafeRef(dcOrVars, vars));
+}
+
+export const deletePetRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'DeletePet', inputVars);
+}
+deletePetRef.operationName = 'DeletePet';
+
+export function deletePet(dcOrVars, vars) {
+  return executeMutation(deletePetRef(dcOrVars, vars));
+}
+
+export const createSightingRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'CreateSighting', inputVars);
+}
+createSightingRef.operationName = 'CreateSighting';
+
+export function createSighting(dcOrVars, vars) {
+  return executeMutation(createSightingRef(dcOrVars, vars));
+}
+
+export const createReportRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'CreateReport', inputVars);
+}
+createReportRef.operationName = 'CreateReport';
+
+export function createReport(dcOrVars, vars) {
+  return executeMutation(createReportRef(dcOrVars, vars));
+}
+
+export const markNotificationAsReadRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'MarkNotificationAsRead', inputVars);
+}
+markNotificationAsReadRef.operationName = 'MarkNotificationAsRead';
+
+export function markNotificationAsRead(dcOrVars, vars) {
+  return executeMutation(markNotificationAsReadRef(dcOrVars, vars));
+}
+
+export const markAllNotificationsAsReadRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'MarkAllNotificationsAsRead', inputVars);
+}
+markAllNotificationsAsReadRef.operationName = 'MarkAllNotificationsAsRead';
+
+export function markAllNotificationsAsRead(dcOrVars, vars) {
+  return executeMutation(markAllNotificationsAsReadRef(dcOrVars, vars));
+}
+
+export const resolveReportAsRemovedRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'ResolveReportAsRemoved', inputVars);
+}
+resolveReportAsRemovedRef.operationName = 'ResolveReportAsRemoved';
+
+export function resolveReportAsRemoved(dcOrVars, vars) {
+  return executeMutation(resolveReportAsRemovedRef(dcOrVars, vars));
+}
+
+export const dismissReportRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'DismissReport', inputVars);
+}
+dismissReportRef.operationName = 'DismissReport';
+
+export function dismissReport(dcOrVars, vars) {
+  return executeMutation(dismissReportRef(dcOrVars, vars));
+}
+
+export const getCurrentUserRef = (dc) => {
+  const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'GetCurrentUser');
+}
+getCurrentUserRef.operationName = 'GetCurrentUser';
+
+export function getCurrentUser(dc) {
+  return executeQuery(getCurrentUserRef(dc));
+}
+
+export const getMyPetsRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'GetMyPets', inputVars);
+}
+getMyPetsRef.operationName = 'GetMyPets';
+
+export function getMyPets(dcOrVars, vars) {
+  return executeQuery(getMyPetsRef(dcOrVars, vars));
+}
+
+export const getPetByIdRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'GetPetById', inputVars);
+}
+getPetByIdRef.operationName = 'GetPetById';
+
+export function getPetById(dcOrVars, vars) {
+  return executeQuery(getPetByIdRef(dcOrVars, vars));
+}
+
+export const getPetByIdForOwnerRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'GetPetByIdForOwner', inputVars);
+}
+getPetByIdForOwnerRef.operationName = 'GetPetByIdForOwner';
+
+export function getPetByIdForOwner(dcOrVars, vars) {
+  return executeQuery(getPetByIdForOwnerRef(dcOrVars, vars));
+}
 
 export const getAllPetsNearbyRef = (dcOrVars, vars) => {
   const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
@@ -29,5 +255,60 @@ getAllPetsNearbyRef.operationName = 'GetAllPetsNearby';
 
 export function getAllPetsNearby(dcOrVars, vars) {
   return executeQuery(getAllPetsNearbyRef(dcOrVars, vars));
+}
+
+export const getMissingPetsNearbyRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'GetMissingPetsNearby', inputVars);
+}
+getMissingPetsNearbyRef.operationName = 'GetMissingPetsNearby';
+
+export function getMissingPetsNearby(dcOrVars, vars) {
+  return executeQuery(getMissingPetsNearbyRef(dcOrVars, vars));
+}
+
+export const getSightingsByPetRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'GetSightingsByPet', inputVars);
+}
+getSightingsByPetRef.operationName = 'GetSightingsByPet';
+
+export function getSightingsByPet(dcOrVars, vars) {
+  return executeQuery(getSightingsByPetRef(dcOrVars, vars));
+}
+
+export const getMyNotificationsRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'GetMyNotifications', inputVars);
+}
+getMyNotificationsRef.operationName = 'GetMyNotifications';
+
+export function getMyNotifications(dcOrVars, vars) {
+  return executeQuery(getMyNotificationsRef(dcOrVars, vars));
+}
+
+export const getUnreadNotificationsCountRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'GetUnreadNotificationsCount', inputVars);
+}
+getUnreadNotificationsCountRef.operationName = 'GetUnreadNotificationsCount';
+
+export function getUnreadNotificationsCount(dcOrVars, vars) {
+  return executeQuery(getUnreadNotificationsCountRef(dcOrVars, vars));
+}
+
+export const getPendingReportsRef = (dc) => {
+  const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'GetPendingReports');
+}
+getPendingReportsRef.operationName = 'GetPendingReports';
+
+export function getPendingReports(dc) {
+  return executeQuery(getPendingReportsRef(dc));
 }
 

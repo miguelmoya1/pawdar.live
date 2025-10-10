@@ -1,77 +1,70 @@
-import { computed, inject, Injectable } from '@angular/core';
-import { rxResource } from '@angular/core/rxjs-interop';
+import { computed, inject, Injectable, resource } from '@angular/core';
+import { executeMutation, executeQuery } from '@angular/fire/data-connect';
 import {
-  collection,
-  collectionData,
-  doc,
-  Firestore,
-  orderBy,
-  query,
-  writeBatch,
-} from '@angular/fire/firestore';
-import { map, of } from 'rxjs';
+  getMyNotificationsRef,
+  markAllNotificationsAsReadRef,
+  markNotificationAsReadRef,
+} from '@dataconnect/generated';
 import { AUTH_SERVICE } from '../../auth';
 import { NotificationEntity } from '../entities/notification.entity';
+import { mapNotificationToEntity } from '../mappers/notification.mapper';
 import { NotificationsService } from './notifications.service.contract';
 
 @Injectable()
 export class NotificationsServiceImpl implements NotificationsService {
-  readonly #firestore = inject(Firestore, { optional: true });
   readonly #auth = inject(AUTH_SERVICE);
   readonly #uid = computed(() => this.#auth.userResource.value()?.uid ?? null);
 
-  readonly #resource = rxResource({
+  readonly #resource = resource<NotificationEntity[], { uid: string | null }>({
     params: () => ({
       uid: this.#uid(),
     }),
-    stream: ({ params: { uid } }) => {
-      if (!uid || !this.#firestore) return of([]);
-      const col = collection(this.#firestore, `users/${uid}/notifications`);
-      const q = query(col, orderBy('createdAt', 'desc'));
-      return collectionData(q, { idField: 'uid' }).pipe(
-        map((docs) => (docs as NotificationEntity[]).map((d) => NotificationEntity.from(d))),
-      );
+    loader: async ({ params: { uid } }) => {
+      if (!uid) return [];
+      const { data } = await executeQuery(getMyNotificationsRef({ recipientId: uid }));
+      return data.notifications.map((doc) => mapNotificationToEntity(doc, doc.id));
     },
     defaultValue: [],
   });
 
   public readonly notificationsResource = this.#resource.asReadonly();
-  public readonly notifications = computed(() => this.#resource.value());
+  public readonly notifications = computed(() => this.#resource.value() ?? []);
   public readonly latest5 = computed(() => this.notifications().slice(0, 5));
   public readonly unreadCount = computed(
     () => this.notifications().filter((n) => !n.isRead).length,
   );
 
   async markAsRead(ids: string[]): Promise<void> {
-    if (!this.#firestore) return;
     const uid = this.#uid();
     if (!uid) return;
-    const batch = writeBatch(this.#firestore);
-    for (const id of ids) {
-      const ref = doc(this.#firestore, `users/${uid}/notifications/${id}`);
-      batch.update(ref, { isRead: true });
-    }
     try {
-      await batch.commit();
+      for (const id of ids) {
+        await executeMutation(markNotificationAsReadRef({ notificationId: id }));
+      }
     } catch (err) {
-      // Non-fatal: log and force a reload to sync with server state
       console.error('[NotificationsService] Failed to mark notifications as read', {
         ids,
         error: err,
       });
     } finally {
-      // Always reload to reflect server-authoritative state
       this.#resource.reload();
     }
   }
 
   async markAllAsRead(): Promise<void> {
-    const ids = this.notifications()
-      .filter((n) => !n.isRead)
-      .map((n) => n.uid);
-    if (ids.length === 0) return;
-    await this.markAsRead(ids);
+    const uid = this.#uid();
+    if (!uid) return;
+    try {
+      await executeMutation(markAllNotificationsAsReadRef({ recipientId: uid }));
+    } catch (err) {
+      console.error('[NotificationsService] Failed to mark all notifications as read', {
+        error: err,
+      });
+    } finally {
+      this.#resource.reload();
+    }
   }
+
   reload() {
     this.#resource.reload();
   }

@@ -121,10 +121,6 @@ export class PetsPage {
 
       cleanup(() => this.#toolbar.reset());
     });
-
-    effect(() => {
-      console.log(this.petsResource.error());
-    });
   }
 
   // handlers for children

@@ -1,7 +1,118 @@
-const { getAllPetsNearbyRef } = require('../');
+const { upsertUserRef, updateUserFcmTokensRef, createPetRef, updatePetRef, updatePetLocationRef, markPetAsMissingRef, markPetAsFoundRef, markPetAsSafeRef, deletePetRef, createSightingRef, createReportRef, markNotificationAsReadRef, markAllNotificationsAsReadRef, resolveReportAsRemovedRef, dismissReportRef, getCurrentUserRef, getMyPetsRef, getPetByIdRef, getPetByIdForOwnerRef, getAllPetsNearbyRef, getMissingPetsNearbyRef, getSightingsByPetRef, getMyNotificationsRef, getUnreadNotificationsCountRef, getPendingReportsRef } = require('../');
 const { DataConnect, CallerSdkTypeEnum } = require('@angular/fire/data-connect');
-const { injectDataConnectQuery } = require('@tanstack-query-firebase/angular/data-connect');
+const { injectDataConnectQuery, injectDataConnectMutation } = require('@tanstack-query-firebase/angular/data-connect');
 const { inject, EnvironmentInjector } = require('@angular/core');
+
+exports.injectUpsertUser = function injectUpsertUser(args, injector) {
+  return injectDataConnectMutation(upsertUserRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectUpdateUserFcmTokens = function injectUpdateUserFcmTokens(args, injector) {
+  return injectDataConnectMutation(updateUserFcmTokensRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectCreatePet = function injectCreatePet(args, injector) {
+  return injectDataConnectMutation(createPetRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectUpdatePet = function injectUpdatePet(args, injector) {
+  return injectDataConnectMutation(updatePetRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectUpdatePetLocation = function injectUpdatePetLocation(args, injector) {
+  return injectDataConnectMutation(updatePetLocationRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectMarkPetAsMissing = function injectMarkPetAsMissing(args, injector) {
+  return injectDataConnectMutation(markPetAsMissingRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectMarkPetAsFound = function injectMarkPetAsFound(args, injector) {
+  return injectDataConnectMutation(markPetAsFoundRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectMarkPetAsSafe = function injectMarkPetAsSafe(args, injector) {
+  return injectDataConnectMutation(markPetAsSafeRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectDeletePet = function injectDeletePet(args, injector) {
+  return injectDataConnectMutation(deletePetRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectCreateSighting = function injectCreateSighting(args, injector) {
+  return injectDataConnectMutation(createSightingRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectCreateReport = function injectCreateReport(args, injector) {
+  return injectDataConnectMutation(createReportRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectMarkNotificationAsRead = function injectMarkNotificationAsRead(args, injector) {
+  return injectDataConnectMutation(markNotificationAsReadRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectMarkAllNotificationsAsRead = function injectMarkAllNotificationsAsRead(args, injector) {
+  return injectDataConnectMutation(markAllNotificationsAsReadRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectResolveReportAsRemoved = function injectResolveReportAsRemoved(args, injector) {
+  return injectDataConnectMutation(resolveReportAsRemovedRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectDismissReport = function injectDismissReport(args, injector) {
+  return injectDataConnectMutation(dismissReportRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectGetCurrentUser = function injectGetCurrentUser(options, injector) {
+  const finalInjector = injector || inject(EnvironmentInjector);
+  const dc = finalInjector.get(DataConnect);
+  return injectDataConnectQuery(() => {
+    const addOpn = options && options();
+    return {
+      queryFn: () =>  getCurrentUserRef(dc),
+      ...addOpn
+    };
+  }, finalInjector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectGetMyPets = function injectGetMyPets(args, options, injector) {
+  const finalInjector = injector || inject(EnvironmentInjector);
+  const dc = finalInjector.get(DataConnect);
+  const varsFactoryFn = (typeof args === 'function') ? args : () => args;
+  return injectDataConnectQuery(() => {
+    const addOpn = options && options();
+    return {
+      queryFn: () =>  getMyPetsRef(dc, varsFactoryFn()),
+      ...addOpn
+    };
+  }, finalInjector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectGetPetById = function injectGetPetById(args, options, injector) {
+  const finalInjector = injector || inject(EnvironmentInjector);
+  const dc = finalInjector.get(DataConnect);
+  const varsFactoryFn = (typeof args === 'function') ? args : () => args;
+  return injectDataConnectQuery(() => {
+    const addOpn = options && options();
+    return {
+      queryFn: () =>  getPetByIdRef(dc, varsFactoryFn()),
+      ...addOpn
+    };
+  }, finalInjector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectGetPetByIdForOwner = function injectGetPetByIdForOwner(args, options, injector) {
+  const finalInjector = injector || inject(EnvironmentInjector);
+  const dc = finalInjector.get(DataConnect);
+  const varsFactoryFn = (typeof args === 'function') ? args : () => args;
+  return injectDataConnectQuery(() => {
+    const addOpn = options && options();
+    return {
+      queryFn: () =>  getPetByIdForOwnerRef(dc, varsFactoryFn()),
+      ...addOpn
+    };
+  }, finalInjector, CallerSdkTypeEnum.GeneratedAngular);
+}
 
 exports.injectGetAllPetsNearby = function injectGetAllPetsNearby(args, options, injector) {
   const finalInjector = injector || inject(EnvironmentInjector);
@@ -11,6 +122,70 @@ exports.injectGetAllPetsNearby = function injectGetAllPetsNearby(args, options, 
     const addOpn = options && options();
     return {
       queryFn: () =>  getAllPetsNearbyRef(dc, varsFactoryFn()),
+      ...addOpn
+    };
+  }, finalInjector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectGetMissingPetsNearby = function injectGetMissingPetsNearby(args, options, injector) {
+  const finalInjector = injector || inject(EnvironmentInjector);
+  const dc = finalInjector.get(DataConnect);
+  const varsFactoryFn = (typeof args === 'function') ? args : () => args;
+  return injectDataConnectQuery(() => {
+    const addOpn = options && options();
+    return {
+      queryFn: () =>  getMissingPetsNearbyRef(dc, varsFactoryFn()),
+      ...addOpn
+    };
+  }, finalInjector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectGetSightingsByPet = function injectGetSightingsByPet(args, options, injector) {
+  const finalInjector = injector || inject(EnvironmentInjector);
+  const dc = finalInjector.get(DataConnect);
+  const varsFactoryFn = (typeof args === 'function') ? args : () => args;
+  return injectDataConnectQuery(() => {
+    const addOpn = options && options();
+    return {
+      queryFn: () =>  getSightingsByPetRef(dc, varsFactoryFn()),
+      ...addOpn
+    };
+  }, finalInjector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectGetMyNotifications = function injectGetMyNotifications(args, options, injector) {
+  const finalInjector = injector || inject(EnvironmentInjector);
+  const dc = finalInjector.get(DataConnect);
+  const varsFactoryFn = (typeof args === 'function') ? args : () => args;
+  return injectDataConnectQuery(() => {
+    const addOpn = options && options();
+    return {
+      queryFn: () =>  getMyNotificationsRef(dc, varsFactoryFn()),
+      ...addOpn
+    };
+  }, finalInjector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectGetUnreadNotificationsCount = function injectGetUnreadNotificationsCount(args, options, injector) {
+  const finalInjector = injector || inject(EnvironmentInjector);
+  const dc = finalInjector.get(DataConnect);
+  const varsFactoryFn = (typeof args === 'function') ? args : () => args;
+  return injectDataConnectQuery(() => {
+    const addOpn = options && options();
+    return {
+      queryFn: () =>  getUnreadNotificationsCountRef(dc, varsFactoryFn()),
+      ...addOpn
+    };
+  }, finalInjector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectGetPendingReports = function injectGetPendingReports(options, injector) {
+  const finalInjector = injector || inject(EnvironmentInjector);
+  const dc = finalInjector.get(DataConnect);
+  return injectDataConnectQuery(() => {
+    const addOpn = options && options();
+    return {
+      queryFn: () =>  getPendingReportsRef(dc),
       ...addOpn
     };
   }, finalInjector, CallerSdkTypeEnum.GeneratedAngular);

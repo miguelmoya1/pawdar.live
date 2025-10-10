@@ -1,11 +1,246 @@
-query GetAllPetsNearby($geohash: String!) @auth(level: USER) {
-  pets(where: { _and: [{ geohash: { startsWith: $geohash } }] }) {
+# User Queries
+query GetCurrentUser @auth(level: USER) {
+  user(key: { id_expr: "auth.uid" }) {
+    id
+    email
+    username
+    role
+    createdAt
+  }
+}
+
+# Pet Queries
+query GetMyPets($ownerId: String!) @auth(level: USER) {
+  pets(where: { ownerId: { eq: $ownerId }, deletedAt: { eq: null } }) {
     id
     name
+    imagesUrl
+    description
     type
+    sex
+    color
     size
+    breed
+    birthDate
+    status
+    isUnderReview
     geohash
     latitude
     longitude
+    createdAt
+    lastLocationUpdate
+    missingSince
+  }
+}
+
+query GetPetById($petId: UUID!) @auth(level: PUBLIC) {
+  pet(key: { id: $petId }) {
+    id
+    name
+    description
+    type
+    sex
+    color
+    size
+    breed
+    birthDate
+    imagesUrl
+    status
+    isUnderReview
+    geohash
+    latitude
+    longitude
+    createdAt
+    lastLocationUpdate
+    missingSince
+    deletedAt
+    owner {
+      id
+      username
+    }
+  }
+}
+
+query GetPetByIdForOwner($petId: UUID!, $ownerId: String!) @auth(level: USER) {
+  pet(key: { id: $petId }) {
+    id
+    name
+    description
+    type
+    sex
+    color
+    size
+    breed
+    birthDate
+    imagesUrl
+    status
+    isUnderReview
+    geohash
+    latitude
+    longitude
+    createdAt
+    lastLocationUpdate
+    missingSince
+    deletedAt
+    owner {
+      id
+      username
+    }
+  }
+}
+
+query GetAllPetsNearby($geohash: String!) @auth(level: PUBLIC) {
+  pets(
+    where: {
+      _and: [
+        { geohash: { startsWith: $geohash } }
+        { deletedAt: { eq: null } }
+        { status: { in: [MISSING, FOUND] } }
+      ]
+    }
+    limit: 50
+  ) {
+    id
+    name
+    imagesUrl
+    description
+    type
+    sex
+    color
+    size
+    breed
+    birthDate
+    status
+    isUnderReview
+    geohash
+    latitude
+    longitude
+    createdAt
+    lastLocationUpdate
+    missingSince
+    owner {
+      id
+      username
+    }
+  }
+}
+
+query GetMissingPetsNearby($geohash: String!) @auth(level: PUBLIC) {
+  pets(
+    where: {
+      _and: [
+        { geohash: { startsWith: $geohash } }
+        { deletedAt: { eq: null } }
+        { status: { eq: MISSING } }
+      ]
+    }
+    limit: 50
+  ) {
+    id
+    name
+    imagesUrl
+    description
+    type
+    sex
+    color
+    size
+    breed
+    birthDate
+    status
+    geohash
+    latitude
+    longitude
+    missingSince
+    owner {
+      id
+      username
+    }
+  }
+}
+
+# Sighting Queries
+query GetSightingsByPet($petId: UUID!, $missingSince: Timestamp) @auth(level: PUBLIC) {
+  sightings(
+    where: {
+      _and: [
+        { petId: { eq: $petId } }
+        { createdAt: { ge: $missingSince } }
+        { deletedAt: { eq: null } }
+      ]
+    }
+    orderBy: { createdAt: DESC }
+  ) {
+    id
+    message
+    reporterName
+    latitude
+    longitude
+    createdAt
+    pet {
+      id
+      name
+      imagesUrl
+    }
+  }
+}
+
+# Notification Queries
+query GetMyNotifications($recipientId: String!) @auth(level: USER) {
+  notifications(
+    where: { recipientId: { eq: $recipientId }, deletedAt: { eq: null } }
+    orderBy: { createdAt: DESC }
+  ) {
+    id
+    type
+    message
+    isRead
+    pet {
+      id
+      name
+      imagesUrl
+    }
+    createdAt
+  }
+}
+
+query GetUnreadNotificationsCount($recipientId: String!) @auth(level: USER) {
+  notifications(
+    where: {
+      _and: [
+        { recipientId: { eq: $recipientId } }
+        { isRead: { eq: false } }
+        { deletedAt: { eq: null } }
+      ]
+    }
+  ) {
+    id
+  }
+}
+
+# Admin Queries
+query GetPendingReports @auth(level: USER) {
+  reports(
+    where: { _and: [{ deletedAt: { eq: null } }, { resolvedAt: { eq: null } }] }
+    orderBy: { createdAt: ASC }
+    limit: 5
+  ) {
+    id
+    reason
+    message
+    pet {
+      id
+      name
+      owner {
+        id
+      }
+    }
+    reporter {
+      id
+      username
+    }
+    resolutionStatus
+    resolutionNote
+    resolvedAt
+    createdAt
   }
 }

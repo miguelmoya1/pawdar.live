@@ -65,8 +65,9 @@ type Pet @table {
   latitude: Float
   lastLocationUpdate: Timestamp
   geohash: String
+  missingSince: Timestamp
 
-  owner: User! @unique
+  owner: User!
   ownerId: String! # <- implicit foreign key
   createdAt: Timestamp! @default(expr: "request.time")
   deletedAt: Timestamp
@@ -75,14 +76,15 @@ type Pet @table {
 type Sighting @table {
   id: UUID! @default(expr: "uuidV4()")
 
-  description: String!
+  message: String!
+  reporterName: String!
 
   longitude: Float!
   latitude: Float!
 
-  pet: Pet! @unique
+  pet: Pet!
   petId: UUID! # <- implicit foreign key
-  reporter: User! @unique
+  reporter: User!
   reporterId: String! # <- implicit foreign key
   createdAt: Timestamp! @default(expr: "request.time")
   deletedAt: Timestamp
@@ -94,10 +96,15 @@ type Report @table {
   reason: String!
   message: String
 
-  pet: Pet! @unique
+  pet: Pet!
   petId: UUID! # <- implicit foreign key
-  reporter: User! @unique
+  reporter: User!
   reporterId: String! # <- implicit foreign key
+  # Admin resolution fields
+  resolutionStatus: String # 'removed', 'dismissed', etc
+  resolutionNote: String
+  resolvedAt: Timestamp
+
   createdAt: Timestamp! @default(expr: "request.time")
   deletedAt: Timestamp
 }
@@ -108,9 +115,9 @@ type Notification @table {
   type: String!
   message: String!
 
-  pet: Pet @unique
+  pet: Pet
   petId: UUID # <- implicit foreign key
-  recipient: User! @unique
+  recipient: User!
   recipientId: String! # <- implicit foreign key
   isRead: Boolean! @default(value: false)
   createdAt: Timestamp! @default(expr: "request.time")

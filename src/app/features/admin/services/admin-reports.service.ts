@@ -1,64 +1,51 @@
-import { inject, Injectable, resource } from '@angular/core';
+import { Injectable, resource } from '@angular/core';
+import { executeMutation, executeQuery } from '@angular/fire/data-connect';
 import {
-  collection,
-  deleteDoc,
-  doc,
-  Firestore,
-  getDoc,
-  getDocs,
-  limit,
-  orderBy,
-  query,
-  Timestamp,
-  updateDoc,
-} from '@angular/fire/firestore';
-import { mapReportDocToEntity } from '../../reports';
+  dismissReportRef,
+  getPendingReportsRef,
+  resolveReportAsRemovedRef,
+} from '@dataconnect/generated';
 import { type AdminReportItem } from './admin-reports.service.contract';
 
 @Injectable()
 export class AdminReportsServiceImpl implements Pick<InstanceType<any>, never> {
-  readonly #firestore = inject(Firestore);
-
   readonly #resource = resource({
     loader: async () => {
-      // Single source of truth: top-level /reports
-      const reportsCol = collection(this.#firestore, 'reports');
-      let snaps;
-      try {
-        snaps = await getDocs(
-          query(reportsCol, orderBy('createdAt', 'asc'), limit(5)),
-        );
-      } catch {
-        snaps = await getDocs(query(reportsCol, limit(5)));
-      }
+      const { data } = await executeQuery(getPendingReportsRef());
 
-      const items: AdminReportItem[] = [];
-      for (const docSnap of snaps.docs) {
-        try {
-          const report = mapReportDocToEntity(docSnap as any);
-          const petRef = doc(this.#firestore, 'pets', report.petId);
-          const petSnap = await getDoc(petRef);
-          const pet = petSnap.data() as
-            | { name: string; ownerId: string }
-            | undefined;
+      const items: AdminReportItem[] = data.reports.map((report) => {
+        const parseDate = (val: unknown): Date => {
+          if (val instanceof Date) return val;
+          if (typeof val === 'string') return new Date(val);
+          if (
+            val &&
+            typeof val === 'object' &&
+            'toDate' in val &&
+            typeof val.toDate === 'function'
+          ) {
+            return val.toDate();
+          }
+          return new Date(0);
+        };
 
-          items.push({
-            id: report.uid,
-            petId: report.petId,
-            petName: pet?.name ?? 'Unknown',
-            petOwnerId: pet?.ownerId ?? 'unknown',
-            reporterName: report.reporterName,
-            reason: report.reason,
-            message: report.message,
-            createdAt: report.createdAt?.toDate?.() ?? new Date(0),
-            resolution: report.resolution,
-          });
-        } catch (e) {
-          console.error('Failed to process report document:', docSnap.id, e);
-        }
-      }
+        return {
+          id: report.id,
+          petId: report.pet?.id ?? '',
+          petName: report.pet?.name ?? 'Unknown',
+          petOwnerId: report.pet?.owner?.id ?? 'unknown',
+          reporterName: report.reporter?.username ?? 'Anonymous',
+          reason: report.reason,
+          message: report.message ?? undefined,
+          createdAt: parseDate(report.createdAt),
+          resolution: report.resolutionStatus
+            ? {
+                status: report.resolutionStatus as 'none' | 'dismissed' | 'removed',
+                note: report.resolutionNote ?? undefined,
+              }
+            : undefined,
+        };
+      });
 
-      // Ensure oldest-to-newest ordering in case indexes fallback removed ordering
       items.sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
       return items;
     },
@@ -71,21 +58,12 @@ export class AdminReportsServiceImpl implements Pick<InstanceType<any>, never> {
   }
 
   async resolveAsRemoved(item: AdminReportItem, note?: string) {
-    const payload = {
-      resolution: { status: 'removed', note: note ?? null },
-      resolvedAt: Timestamp.now(),
-      // Ensure petId is present for backend trigger (in case of legacy docs)
-      petId: item.petId,
-    };
-
-    const globalRef = doc(this.#firestore, 'reports', item.id);
-    await updateDoc(globalRef, payload);
+    await executeMutation(resolveReportAsRemovedRef({ reportId: item.id, note: note ?? null }));
     this.reload();
   }
 
   async dismiss(item: AdminReportItem) {
-    const ref = doc(this.#firestore, 'reports', item.id);
-    await deleteDoc(ref);
+    await executeMutation(dismissReportRef({ reportId: item.id }));
     this.reload();
   }
 }
