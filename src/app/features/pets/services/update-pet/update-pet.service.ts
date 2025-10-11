@@ -22,7 +22,7 @@ export class UpdatePetServiceImpl implements UpdatePetService {
     // Si hay archivo, primero subir la imagen
     if (file) {
       const uploadResponse = await this.uploadFileService.uploadPetImage(
-        petData.ownerId ?? '',
+        petData.ownerId ?? 'unknown',
         petId,
         file,
       );

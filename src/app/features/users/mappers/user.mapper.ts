@@ -33,7 +33,7 @@ const resolveUsername = (data: any) => {
 };
 
 type UserMappingOverrides = {
-  readonly photoURL?: string | null;
+  readonly photoURL: string | null;
 };
 
 /**

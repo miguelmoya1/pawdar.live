@@ -8,7 +8,7 @@ export type UserDocument = {
   readonly email: string;
   readonly role: UserRole;
   readonly createdAt: Timestamp;
-  readonly lastLogin?: Timestamp | null;
+  readonly lastLogin: Timestamp | null;
 };
 
 export type CreateUserDto = WithFieldValue<UserDocument>;

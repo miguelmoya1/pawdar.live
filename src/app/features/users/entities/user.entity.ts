@@ -5,7 +5,7 @@ export abstract class User {
   declare public readonly email: string;
   declare public readonly username: string;
   declare public readonly role: 'user' | 'admin';
-  declare public readonly photoURL?: string;
+  declare public readonly photoURL: string | null;
 
   declare public readonly createdAt: Timestamp;
   declare public readonly lastLogin: Timestamp;

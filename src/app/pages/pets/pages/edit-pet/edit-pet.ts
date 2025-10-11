@@ -100,7 +100,7 @@ export class EditPet {
         const pet = this.petResource.value();
 
         const dto: UpdatePetDto = {
-          ownerId: pet?.ownerId ?? undefined,
+          ownerId: pet?.owner.id ?? null,
           name: payload.name,
           birthDate: payload.birthDate,
           breed: payload.breed,
@@ -111,6 +111,7 @@ export class EditPet {
           imagesUrl: pet?.imagesUrl ?? [],
           description: payload.description,
           status: pet?.status ?? 'SAFE',
+          isUnderReview: pet?.isUnderReview ?? null,
           location: pet?.location ?? null,
         };
 

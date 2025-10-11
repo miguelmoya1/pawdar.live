@@ -76,7 +76,6 @@ type Sighting @table {
   id: UUID! @default(expr: "uuidV4()")
 
   message: String!
-  reporterName: String!
 
   longitude: Float!
   latitude: Float!

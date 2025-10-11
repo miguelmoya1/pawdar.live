@@ -23,7 +23,7 @@ export function mapNotificationToEntity(doc: NotificationDoc, id: string): Notif
     type: doc.type,
     message: doc.message,
     createdAt: parseDate(doc.createdAt),
-    petId: doc.pet?.id ?? undefined,
+    petId: doc.pet?.id ?? null,
     isRead: doc.isRead,
   });
 }

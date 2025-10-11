@@ -171,7 +171,7 @@ export class PetDetail {
 
     return this.sightingsResource.value().map((s) => ({
       uid: s.uid,
-      reporterName: s.reporterName ?? 'Anonymous',
+      reporterName: s.reporter.username,
       message: s.message,
       createdAt: s.createdAt.toDate(),
       location: s.location ? { lat: s.location.latitude, lng: s.location.longitude } : null,
@@ -185,10 +185,10 @@ export class PetDetail {
     const pet = this.petResource.value();
     const user = this.#auth.userResource.hasValue() ? this.#auth.userResource.value() : undefined;
     const userId = user?.uid;
-    const isOwner = !!user && pet.ownerId === user.uid;
+    const isOwner = !!user && pet.owner.id === user.uid;
 
-    const found = pet.status !== PetStatus.SAFE && pet.ownerId !== userId; // show "I found" button
-    const report = pet.ownerId !== userId; // allow reporting if not owner
+    const found = pet.status !== PetStatus.SAFE && pet.owner.id !== userId; // show "I found" button
+    const report = pet.owner.id !== userId; // allow reporting if not owner
     const manage = !!user && (isOwner || user.isAdmin()); // management actions
     return { found, report, manage } as const;
   });

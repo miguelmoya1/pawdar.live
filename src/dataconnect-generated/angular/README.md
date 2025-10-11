@@ -26,6 +26,11 @@ You can also follow the instructions from the [Data Connect documentation](https
   - [*GetMyNotifications*](#getmynotifications)
   - [*GetUnreadNotificationsCount*](#getunreadnotificationscount)
   - [*GetPendingReports*](#getpendingreports)
+  - [*GetAllActivePets*](#getallactivepets)
+  - [*GetRecentSightings*](#getrecentsightings)
+  - [*GetPetsWithHighReportCount*](#getpetswithhighreportcount)
+  - [*GetSightingForNotification*](#getsightingfornotification)
+  - [*GetPetReportCount*](#getpetreportcount)
 - [**Mutations**](#mutations)
   - [*UpsertUser*](#upsertuser)
   - [*UpdateUserFcmTokens*](#updateuserfcmtokens)
@@ -40,6 +45,8 @@ You can also follow the instructions from the [Data Connect documentation](https
   - [*CreateReport*](#createreport)
   - [*MarkNotificationAsRead*](#marknotificationasread)
   - [*MarkAllNotificationsAsRead*](#markallnotificationsasread)
+  - [*CreateNotification*](#createnotification)
+  - [*UpdatePetReviewStatus*](#updatepetreviewstatus)
   - [*ResolveReportAsRemoved*](#resolvereportasremoved)
   - [*DismissReport*](#dismissreport)
 
@@ -736,15 +743,18 @@ export interface GetSightingsByPetData {
   sightings: ({
     id: UUIDString;
     message: string;
-    reporterName: string;
     latitude: number;
     longitude: number;
     createdAt: TimestampString;
-    pet: {
-      id: UUIDString;
-      name: string;
-      imagesUrl: string[];
-    } & Pet_Key;
+    reporter: {
+      id: string;
+      username: string;
+    } & User_Key;
+      pet: {
+        id: UUIDString;
+        name: string;
+        imagesUrl: string[];
+      } & Pet_Key;
   } & Sighting_Key)[];
 }
 ```
@@ -1051,6 +1061,442 @@ export class MyComponent {
     };
   };
   query = injectGetPendingReports(this.options);
+}
+```
+
+## GetAllActivePets
+You can execute the `GetAllActivePets` Query using the following Query injector, which is defined in [dataconnect-generated/angular/index.d.ts](./index.d.ts):
+
+```javascript
+injectGetAllActivePets(options?: GetAllActivePetsOptions, injector?: Injector): CreateDataConnectQueryResult<GetAllActivePetsData, undefined>;
+```
+
+### Variables
+The `GetAllActivePets` Query has no variables.
+### Return Type
+Recall that calling the `GetAllActivePets` Query injector returns a `CreateDataConnectQueryResult` object. This object holds the state of your Query, including whether the Query is loading, has completed, or has succeeded/failed, and any data returned by the Query, among other things.
+
+To check the status of a Query, use the `CreateDataConnectQueryResult.status()` function. You can also check for pending / success / error status using the `CreateDataConnectQueryResult.isPending()`, `CreateDataConnectQueryResult.isSuccess()`, and `CreateDataConnectQueryResult.isError()` functions.
+
+To access the data returned by a Query, use the `CreateDataConnectQueryResult.data()` function. The data for the `GetAllActivePets` Query is of type `GetAllActivePetsData`, which is defined in [dataconnect-generated/index.d.ts](../index.d.ts). It has the following fields:
+```javascript
+export interface GetAllActivePetsData {
+  pets: ({
+    id: UUIDString;
+    imagesUrl: string[];
+  } & Pet_Key)[];
+}
+```
+
+To learn more about the `CreateDataConnectQueryResult` object, see the [TanStack Query Firebase documentation](https://docs.page/invertase/tanstack-query-firebase/angular/data-connect/functions/injectDataConnectQuery) and the [TanStack Angular Query documentation](https://tanstack.com/query/v5/docs/framework/angular/reference/functions/injectquery).
+
+### Using `GetAllActivePets`'s Query injector
+
+```javascript
+... // other imports
+import { connectorConfig } from '@dataconnect/generated';
+import { injectGetAllActivePets, GetAllActivePetsOptions } from '@dataconnect/generated/angular'
+import { DataConnect } from '@angular/fire/data-connect';
+import { initializeApp } from '@angular/fire/app';
+
+@Component({
+  ... // other component fields
+  template: `
+    <!-- You can render your component dynamically based on the status of the Query. -->
+    @if (query.isPending()) {
+      Loading...
+    }
+    @if (query.error()) {
+      An error has occurred: {{ query.error() }}
+    }
+    <!-- If the Query is successful, you can access the data returned using
+      the CreateDataConnectQueryResult.data() function. -->
+    @if (query.data(); as data) {
+      <!-- use your data to display something -->
+            <div>Query successful!</div>
+    }
+  `,
+})
+export class MyComponent {
+  // Since the execution of the query is eager, you don't have to call `execute` to "execute" the Query.
+  // Call the Query injector function to get a `CreateDataConnectQueryResult` object which holds the state of your Query.
+  query = injectGetAllActivePets();
+
+  // You can also pass in an options function (not object) of type `GetAllActivePetsOptions` to the Query injector function.
+  options: GetAllActivePetsOptions = () => {
+    return {
+      staleTime: 5 * 1000
+    };
+  };
+  query = injectGetAllActivePets(this.options);
+}
+```
+
+## GetRecentSightings
+You can execute the `GetRecentSightings` Query using the following Query injector, which is defined in [dataconnect-generated/angular/index.d.ts](./index.d.ts):
+
+```javascript
+injectGetRecentSightings(args: GetRecentSightingsArgs, options?: GetRecentSightingsOptions, injector?: Injector): CreateDataConnectQueryResult<GetRecentSightingsData, GetRecentSightingsVariables>;
+```
+
+### Variables
+The `GetRecentSightings` Query requires an argument of type `GetRecentSightingsVariables`, which is defined in [dataconnect-generated/index.d.ts](../index.d.ts). It has the following fields:
+
+```javascript
+export interface GetRecentSightingsVariables {
+  since: TimestampString;
+}
+```
+### Return Type
+Recall that calling the `GetRecentSightings` Query injector returns a `CreateDataConnectQueryResult` object. This object holds the state of your Query, including whether the Query is loading, has completed, or has succeeded/failed, and any data returned by the Query, among other things.
+
+To check the status of a Query, use the `CreateDataConnectQueryResult.status()` function. You can also check for pending / success / error status using the `CreateDataConnectQueryResult.isPending()`, `CreateDataConnectQueryResult.isSuccess()`, and `CreateDataConnectQueryResult.isError()` functions.
+
+To access the data returned by a Query, use the `CreateDataConnectQueryResult.data()` function. The data for the `GetRecentSightings` Query is of type `GetRecentSightingsData`, which is defined in [dataconnect-generated/index.d.ts](../index.d.ts). It has the following fields:
+```javascript
+export interface GetRecentSightingsData {
+  sightings: ({
+    id: UUIDString;
+    message: string;
+    createdAt: TimestampString;
+    pet: {
+      id: UUIDString;
+      name: string;
+      owner: {
+        id: string;
+        username: string;
+        fcmTokens: string[];
+      } & User_Key;
+    } & Pet_Key;
+      reporter: {
+        id: string;
+        username: string;
+      } & User_Key;
+  } & Sighting_Key)[];
+}
+```
+
+To learn more about the `CreateDataConnectQueryResult` object, see the [TanStack Query Firebase documentation](https://docs.page/invertase/tanstack-query-firebase/angular/data-connect/functions/injectDataConnectQuery) and the [TanStack Angular Query documentation](https://tanstack.com/query/v5/docs/framework/angular/reference/functions/injectquery).
+
+### Using `GetRecentSightings`'s Query injector
+
+```javascript
+... // other imports
+import { connectorConfig, GetRecentSightingsVariables } from '@dataconnect/generated';
+import { injectGetRecentSightings, GetRecentSightingsOptions } from '@dataconnect/generated/angular'
+import { DataConnect } from '@angular/fire/data-connect';
+import { initializeApp } from '@angular/fire/app';
+
+@Component({
+  ... // other component fields
+  template: `
+    <!-- You can render your component dynamically based on the status of the Query. -->
+    @if (query.isPending()) {
+      Loading...
+    }
+    @if (query.error()) {
+      An error has occurred: {{ query.error() }}
+    }
+    <!-- If the Query is successful, you can access the data returned using
+      the CreateDataConnectQueryResult.data() function. -->
+    @if (query.data(); as data) {
+      <!-- use your data to display something -->
+            <div>Query successful!</div>
+    }
+  `,
+})
+export class MyComponent {
+  // The `GetRecentSightings` Query requires an argument of type `GetRecentSightingsVariables`:
+  getRecentSightingsVars: GetRecentSightingsVariables = {
+    since: ..., 
+  };
+
+  // Since the execution of the query is eager, you don't have to call `execute` to "execute" the Query.
+  // Call the Query injector function to get a `CreateDataConnectQueryResult` object which holds the state of your Query.
+  query = injectGetRecentSightings(this.getRecentSightingsVars);
+  // Variables can be defined inline as well.
+  query = injectGetRecentSightings({ since: ..., });
+
+  // You can also pass in an options function (not object) of type `GetRecentSightingsOptions` to the Query injector function.
+  options: GetRecentSightingsOptions = () => {
+    return {
+      staleTime: 5 * 1000
+    };
+  };
+  query = injectGetRecentSightings(this.getRecentSightingsVars, this.options);
+}
+```
+
+## GetPetsWithHighReportCount
+You can execute the `GetPetsWithHighReportCount` Query using the following Query injector, which is defined in [dataconnect-generated/angular/index.d.ts](./index.d.ts):
+
+```javascript
+injectGetPetsWithHighReportCount(args: GetPetsWithHighReportCountArgs, options?: GetPetsWithHighReportCountOptions, injector?: Injector): CreateDataConnectQueryResult<GetPetsWithHighReportCountData, GetPetsWithHighReportCountVariables>;
+```
+
+### Variables
+The `GetPetsWithHighReportCount` Query requires an argument of type `GetPetsWithHighReportCountVariables`, which is defined in [dataconnect-generated/index.d.ts](../index.d.ts). It has the following fields:
+
+```javascript
+export interface GetPetsWithHighReportCountVariables {
+  threshold: number;
+}
+```
+### Return Type
+Recall that calling the `GetPetsWithHighReportCount` Query injector returns a `CreateDataConnectQueryResult` object. This object holds the state of your Query, including whether the Query is loading, has completed, or has succeeded/failed, and any data returned by the Query, among other things.
+
+To check the status of a Query, use the `CreateDataConnectQueryResult.status()` function. You can also check for pending / success / error status using the `CreateDataConnectQueryResult.isPending()`, `CreateDataConnectQueryResult.isSuccess()`, and `CreateDataConnectQueryResult.isError()` functions.
+
+To access the data returned by a Query, use the `CreateDataConnectQueryResult.data()` function. The data for the `GetPetsWithHighReportCount` Query is of type `GetPetsWithHighReportCountData`, which is defined in [dataconnect-generated/index.d.ts](../index.d.ts). It has the following fields:
+```javascript
+export interface GetPetsWithHighReportCountData {
+  pets: ({
+    id: UUIDString;
+    name: string;
+    reportCount: number;
+    isUnderReview: boolean;
+    owner: {
+      id: string;
+      username: string;
+      fcmTokens: string[];
+    } & User_Key;
+  } & Pet_Key)[];
+}
+```
+
+To learn more about the `CreateDataConnectQueryResult` object, see the [TanStack Query Firebase documentation](https://docs.page/invertase/tanstack-query-firebase/angular/data-connect/functions/injectDataConnectQuery) and the [TanStack Angular Query documentation](https://tanstack.com/query/v5/docs/framework/angular/reference/functions/injectquery).
+
+### Using `GetPetsWithHighReportCount`'s Query injector
+
+```javascript
+... // other imports
+import { connectorConfig, GetPetsWithHighReportCountVariables } from '@dataconnect/generated';
+import { injectGetPetsWithHighReportCount, GetPetsWithHighReportCountOptions } from '@dataconnect/generated/angular'
+import { DataConnect } from '@angular/fire/data-connect';
+import { initializeApp } from '@angular/fire/app';
+
+@Component({
+  ... // other component fields
+  template: `
+    <!-- You can render your component dynamically based on the status of the Query. -->
+    @if (query.isPending()) {
+      Loading...
+    }
+    @if (query.error()) {
+      An error has occurred: {{ query.error() }}
+    }
+    <!-- If the Query is successful, you can access the data returned using
+      the CreateDataConnectQueryResult.data() function. -->
+    @if (query.data(); as data) {
+      <!-- use your data to display something -->
+            <div>Query successful!</div>
+    }
+  `,
+})
+export class MyComponent {
+  // The `GetPetsWithHighReportCount` Query requires an argument of type `GetPetsWithHighReportCountVariables`:
+  getPetsWithHighReportCountVars: GetPetsWithHighReportCountVariables = {
+    threshold: ..., 
+  };
+
+  // Since the execution of the query is eager, you don't have to call `execute` to "execute" the Query.
+  // Call the Query injector function to get a `CreateDataConnectQueryResult` object which holds the state of your Query.
+  query = injectGetPetsWithHighReportCount(this.getPetsWithHighReportCountVars);
+  // Variables can be defined inline as well.
+  query = injectGetPetsWithHighReportCount({ threshold: ..., });
+
+  // You can also pass in an options function (not object) of type `GetPetsWithHighReportCountOptions` to the Query injector function.
+  options: GetPetsWithHighReportCountOptions = () => {
+    return {
+      staleTime: 5 * 1000
+    };
+  };
+  query = injectGetPetsWithHighReportCount(this.getPetsWithHighReportCountVars, this.options);
+}
+```
+
+## GetSightingForNotification
+You can execute the `GetSightingForNotification` Query using the following Query injector, which is defined in [dataconnect-generated/angular/index.d.ts](./index.d.ts):
+
+```javascript
+injectGetSightingForNotification(args: GetSightingForNotificationArgs, options?: GetSightingForNotificationOptions, injector?: Injector): CreateDataConnectQueryResult<GetSightingForNotificationData, GetSightingForNotificationVariables>;
+```
+
+### Variables
+The `GetSightingForNotification` Query requires an argument of type `GetSightingForNotificationVariables`, which is defined in [dataconnect-generated/index.d.ts](../index.d.ts). It has the following fields:
+
+```javascript
+export interface GetSightingForNotificationVariables {
+  sightingId: UUIDString;
+}
+```
+### Return Type
+Recall that calling the `GetSightingForNotification` Query injector returns a `CreateDataConnectQueryResult` object. This object holds the state of your Query, including whether the Query is loading, has completed, or has succeeded/failed, and any data returned by the Query, among other things.
+
+To check the status of a Query, use the `CreateDataConnectQueryResult.status()` function. You can also check for pending / success / error status using the `CreateDataConnectQueryResult.isPending()`, `CreateDataConnectQueryResult.isSuccess()`, and `CreateDataConnectQueryResult.isError()` functions.
+
+To access the data returned by a Query, use the `CreateDataConnectQueryResult.data()` function. The data for the `GetSightingForNotification` Query is of type `GetSightingForNotificationData`, which is defined in [dataconnect-generated/index.d.ts](../index.d.ts). It has the following fields:
+```javascript
+export interface GetSightingForNotificationData {
+  sighting?: {
+    id: UUIDString;
+    message: string;
+    latitude: number;
+    longitude: number;
+    createdAt: TimestampString;
+    pet: {
+      id: UUIDString;
+      name: string;
+      owner: {
+        id: string;
+        username: string;
+        fcmTokens: string[];
+      } & User_Key;
+    } & Pet_Key;
+      reporter: {
+        id: string;
+        username: string;
+      } & User_Key;
+  } & Sighting_Key;
+}
+```
+
+To learn more about the `CreateDataConnectQueryResult` object, see the [TanStack Query Firebase documentation](https://docs.page/invertase/tanstack-query-firebase/angular/data-connect/functions/injectDataConnectQuery) and the [TanStack Angular Query documentation](https://tanstack.com/query/v5/docs/framework/angular/reference/functions/injectquery).
+
+### Using `GetSightingForNotification`'s Query injector
+
+```javascript
+... // other imports
+import { connectorConfig, GetSightingForNotificationVariables } from '@dataconnect/generated';
+import { injectGetSightingForNotification, GetSightingForNotificationOptions } from '@dataconnect/generated/angular'
+import { DataConnect } from '@angular/fire/data-connect';
+import { initializeApp } from '@angular/fire/app';
+
+@Component({
+  ... // other component fields
+  template: `
+    <!-- You can render your component dynamically based on the status of the Query. -->
+    @if (query.isPending()) {
+      Loading...
+    }
+    @if (query.error()) {
+      An error has occurred: {{ query.error() }}
+    }
+    <!-- If the Query is successful, you can access the data returned using
+      the CreateDataConnectQueryResult.data() function. -->
+    @if (query.data(); as data) {
+      <!-- use your data to display something -->
+            <div>Query successful!</div>
+    }
+  `,
+})
+export class MyComponent {
+  // The `GetSightingForNotification` Query requires an argument of type `GetSightingForNotificationVariables`:
+  getSightingForNotificationVars: GetSightingForNotificationVariables = {
+    sightingId: ..., 
+  };
+
+  // Since the execution of the query is eager, you don't have to call `execute` to "execute" the Query.
+  // Call the Query injector function to get a `CreateDataConnectQueryResult` object which holds the state of your Query.
+  query = injectGetSightingForNotification(this.getSightingForNotificationVars);
+  // Variables can be defined inline as well.
+  query = injectGetSightingForNotification({ sightingId: ..., });
+
+  // You can also pass in an options function (not object) of type `GetSightingForNotificationOptions` to the Query injector function.
+  options: GetSightingForNotificationOptions = () => {
+    return {
+      staleTime: 5 * 1000
+    };
+  };
+  query = injectGetSightingForNotification(this.getSightingForNotificationVars, this.options);
+}
+```
+
+## GetPetReportCount
+You can execute the `GetPetReportCount` Query using the following Query injector, which is defined in [dataconnect-generated/angular/index.d.ts](./index.d.ts):
+
+```javascript
+injectGetPetReportCount(args: GetPetReportCountArgs, options?: GetPetReportCountOptions, injector?: Injector): CreateDataConnectQueryResult<GetPetReportCountData, GetPetReportCountVariables>;
+```
+
+### Variables
+The `GetPetReportCount` Query requires an argument of type `GetPetReportCountVariables`, which is defined in [dataconnect-generated/index.d.ts](../index.d.ts). It has the following fields:
+
+```javascript
+export interface GetPetReportCountVariables {
+  petId: UUIDString;
+}
+```
+### Return Type
+Recall that calling the `GetPetReportCount` Query injector returns a `CreateDataConnectQueryResult` object. This object holds the state of your Query, including whether the Query is loading, has completed, or has succeeded/failed, and any data returned by the Query, among other things.
+
+To check the status of a Query, use the `CreateDataConnectQueryResult.status()` function. You can also check for pending / success / error status using the `CreateDataConnectQueryResult.isPending()`, `CreateDataConnectQueryResult.isSuccess()`, and `CreateDataConnectQueryResult.isError()` functions.
+
+To access the data returned by a Query, use the `CreateDataConnectQueryResult.data()` function. The data for the `GetPetReportCount` Query is of type `GetPetReportCountData`, which is defined in [dataconnect-generated/index.d.ts](../index.d.ts). It has the following fields:
+```javascript
+export interface GetPetReportCountData {
+  pet?: {
+    id: UUIDString;
+    name: string;
+    reportCount: number;
+    isUnderReview: boolean;
+    owner: {
+      id: string;
+      username: string;
+      fcmTokens: string[];
+    } & User_Key;
+  } & Pet_Key;
+}
+```
+
+To learn more about the `CreateDataConnectQueryResult` object, see the [TanStack Query Firebase documentation](https://docs.page/invertase/tanstack-query-firebase/angular/data-connect/functions/injectDataConnectQuery) and the [TanStack Angular Query documentation](https://tanstack.com/query/v5/docs/framework/angular/reference/functions/injectquery).
+
+### Using `GetPetReportCount`'s Query injector
+
+```javascript
+... // other imports
+import { connectorConfig, GetPetReportCountVariables } from '@dataconnect/generated';
+import { injectGetPetReportCount, GetPetReportCountOptions } from '@dataconnect/generated/angular'
+import { DataConnect } from '@angular/fire/data-connect';
+import { initializeApp } from '@angular/fire/app';
+
+@Component({
+  ... // other component fields
+  template: `
+    <!-- You can render your component dynamically based on the status of the Query. -->
+    @if (query.isPending()) {
+      Loading...
+    }
+    @if (query.error()) {
+      An error has occurred: {{ query.error() }}
+    }
+    <!-- If the Query is successful, you can access the data returned using
+      the CreateDataConnectQueryResult.data() function. -->
+    @if (query.data(); as data) {
+      <!-- use your data to display something -->
+            <div>Query successful!</div>
+    }
+  `,
+})
+export class MyComponent {
+  // The `GetPetReportCount` Query requires an argument of type `GetPetReportCountVariables`:
+  getPetReportCountVars: GetPetReportCountVariables = {
+    petId: ..., 
+  };
+
+  // Since the execution of the query is eager, you don't have to call `execute` to "execute" the Query.
+  // Call the Query injector function to get a `CreateDataConnectQueryResult` object which holds the state of your Query.
+  query = injectGetPetReportCount(this.getPetReportCountVars);
+  // Variables can be defined inline as well.
+  query = injectGetPetReportCount({ petId: ..., });
+
+  // You can also pass in an options function (not object) of type `GetPetReportCountOptions` to the Query injector function.
+  options: GetPetReportCountOptions = () => {
+    return {
+      staleTime: 5 * 1000
+    };
+  };
+  query = injectGetPetReportCount(this.getPetReportCountVars, this.options);
 }
 ```
 
@@ -2017,7 +2463,6 @@ The `CreateSighting` Mutation requires an argument of type `CreateSightingVariab
 export interface CreateSightingVariables {
   petId: UUIDString;
   message: string;
-  reporterName: string;
   latitude: number;
   longitude: number;
 }
@@ -2092,13 +2537,12 @@ export class MyComponent {
     const createSightingVars: CreateSightingVariables = {
       petId: ..., 
       message: ..., 
-      reporterName: ..., 
       latitude: ..., 
       longitude: ..., 
     };
     this.mutation.mutate(createSightingVars);
     // Variables can be defined inline as well.
-    this.mutation.mutate({ petId: ..., message: ..., reporterName: ..., latitude: ..., longitude: ..., });
+    this.mutation.mutate({ petId: ..., message: ..., latitude: ..., longitude: ..., });
 
     // You can call `CreateDataConnectMutationResult.mutateAsync()` to execute the Mutation and return a promise with the data returned from the Mutation.
     this.mutation.mutateAsync(createSightingVars);
@@ -2400,6 +2844,208 @@ export class MyComponent {
 
     // You can also pass in a `MarkAllNotificationsAsReadOptions` object (not function) to `CreateDataConnectMutationResult.mutate()`.
     this.mutation.mutate(markAllNotificationsAsReadVars, this.options());
+  }
+}
+```
+
+## CreateNotification
+You can execute the `CreateNotification` Mutation using the `CreateDataConnectMutationResult` object returned by the following Mutation injector (which is defined in [dataconnect-generated/angular/index.d.ts](./index.d.ts)):
+```javascript
+injectCreateNotification(options?: CreateNotificationOptions, injector?: Injector): CreateDataConnectMutationResult<CreateNotificationData, CreateNotificationVariables, CreateNotificationVariables>;
+```
+
+### Variables
+The `CreateNotification` Mutation requires an argument of type `CreateNotificationVariables`, which is defined in [dataconnect-generated/index.d.ts](../index.d.ts). It has the following fields:
+
+```javascript
+export interface CreateNotificationVariables {
+  recipientId: string;
+  type: string;
+  message: string;
+  petId?: UUIDString | null;
+}
+```
+### Return Type
+Recall that calling the `CreateNotification` Mutation injector returns a `CreateDataConnectMutationResult` object. This object holds the state of your Mutation, including whether the Mutation is loading, has completed, or has succeeded/failed, among other things.
+
+To check the status of a Mutation, use the `CreateDataConnectMutationResult.status()` function. You can also check for pending / success / error status using the `CreateDataConnectMutationResult.isPending()`, `CreateDataConnectMutationResult.isSuccess()`, and `CreateDataConnectMutationResult.isError()` functions.
+
+To execute the Mutation, call `CreateDataConnectMutationResult.mutate()`. This function executes the Mutation, but does not return the data from the Mutation. 
+
+To access the data returned by a Mutation, use the `CreateDataConnectMutationResult.data()` function. The data for the `CreateNotification` Mutation is of type `CreateNotificationData`, which is defined in [dataconnect-generated/index.d.ts](../index.d.ts). It has the following fields:
+```javascript
+export interface CreateNotificationData {
+  notification_insert: Notification_Key;
+}
+```
+
+You can also call `CreateDataConnectMutationResult.mutateAsync()`, which executes the Mutation and returns a promise with the data returned from the Mutation. To learn more, see the [TanStack Angular Query documentation](https://tanstack.com/query/latest/docs/framework/angular/guides/mutations#promises).
+
+To learn more about the `CreateDataConnectMutationResult` object, see the [TanStack Query Firebase documentation](https://docs.page/invertase/tanstack-query-firebase/angular/data-connect/functions/injectDataConnectMutation) and the [TanStack Angular Query documentation](https://tanstack.com/query/v5/docs/framework/angular/reference/functions/injectmutation).
+
+### Using `CreateNotification`'s Mutation injector
+
+```javascript
+... // other imports
+import { connectorConfig, CreateNotificationVariables } from '@dataconnect/generated';
+import { injectCreateNotification, CreateNotificationOptions } from '@dataconnect/generated/angular'
+import { DataConnect } from '@angular/fire/data-connect';
+import { initializeApp } from '@angular/fire/app';
+
+@Component({
+  ... // other component fields
+  template: `
+    <!-- You can render your component dynamically based on the status of the Mutation. -->
+    @if (mutation.isPending()) {
+      Loading...
+    }
+    @if (mutation.error()) {
+      An error has occurred: {{ mutation.error() }}
+    }
+    <!-- If the Mutation is successful, you can access the data returned using
+      the CreateDataConnectMutationResult.data() function. -->
+    @if (mutation.data(); as data) {
+      <!-- Use your data to display something -->
+      <div>Mutation successful!</div>
+    }
+    <!-- Let's create a button that executes our mutation when clicked. -->
+    <button
+      (disabled)="mutation.isPending()"
+      (click)="executeMutation()"
+    >
+      {{ mutation.isPending() ? 'Pending...' : 'Mutate!' }}
+    </button>
+  `,
+})
+export class MyComponent {
+  // Call the Mutation injector function to get a `CreateDataConnectMutationResult` object which holds the state of your Mutation.
+  mutation = injectCreateNotification();
+
+  // You can also pass in a `CreateNotificationOptions` function (not object) to the Mutation injector function.
+  options: CreateNotificationOptions = () => {
+    return {
+      onSuccess: () => { console.log('Mutation succeeded!'); }
+    };
+  };
+  mutation = injectCreateNotification(this.options);
+
+  // After calling the Mutation injector function, you must call `CreateDataConnectMutationResult.mutate()` to execute the Mutation.
+  executeMutation() {
+    // The `CreateNotification` Mutation requires an argument of type `CreateNotificationVariables`:
+    const createNotificationVars: CreateNotificationVariables = {
+      recipientId: ..., 
+      type: ..., 
+      message: ..., 
+      petId: ..., // optional
+    };
+    this.mutation.mutate(createNotificationVars);
+    // Variables can be defined inline as well.
+    this.mutation.mutate({ recipientId: ..., type: ..., message: ..., petId: ..., });
+
+    // You can call `CreateDataConnectMutationResult.mutateAsync()` to execute the Mutation and return a promise with the data returned from the Mutation.
+    this.mutation.mutateAsync(createNotificationVars);
+
+    // You can also pass in a `CreateNotificationOptions` object (not function) to `CreateDataConnectMutationResult.mutate()`.
+    this.mutation.mutate(createNotificationVars, this.options());
+  }
+}
+```
+
+## UpdatePetReviewStatus
+You can execute the `UpdatePetReviewStatus` Mutation using the `CreateDataConnectMutationResult` object returned by the following Mutation injector (which is defined in [dataconnect-generated/angular/index.d.ts](./index.d.ts)):
+```javascript
+injectUpdatePetReviewStatus(options?: UpdatePetReviewStatusOptions, injector?: Injector): CreateDataConnectMutationResult<UpdatePetReviewStatusData, UpdatePetReviewStatusVariables, UpdatePetReviewStatusVariables>;
+```
+
+### Variables
+The `UpdatePetReviewStatus` Mutation requires an argument of type `UpdatePetReviewStatusVariables`, which is defined in [dataconnect-generated/index.d.ts](../index.d.ts). It has the following fields:
+
+```javascript
+export interface UpdatePetReviewStatusVariables {
+  petId: UUIDString;
+  isUnderReview: boolean;
+}
+```
+### Return Type
+Recall that calling the `UpdatePetReviewStatus` Mutation injector returns a `CreateDataConnectMutationResult` object. This object holds the state of your Mutation, including whether the Mutation is loading, has completed, or has succeeded/failed, among other things.
+
+To check the status of a Mutation, use the `CreateDataConnectMutationResult.status()` function. You can also check for pending / success / error status using the `CreateDataConnectMutationResult.isPending()`, `CreateDataConnectMutationResult.isSuccess()`, and `CreateDataConnectMutationResult.isError()` functions.
+
+To execute the Mutation, call `CreateDataConnectMutationResult.mutate()`. This function executes the Mutation, but does not return the data from the Mutation. 
+
+To access the data returned by a Mutation, use the `CreateDataConnectMutationResult.data()` function. The data for the `UpdatePetReviewStatus` Mutation is of type `UpdatePetReviewStatusData`, which is defined in [dataconnect-generated/index.d.ts](../index.d.ts). It has the following fields:
+```javascript
+export interface UpdatePetReviewStatusData {
+  pet_update?: Pet_Key | null;
+}
+```
+
+You can also call `CreateDataConnectMutationResult.mutateAsync()`, which executes the Mutation and returns a promise with the data returned from the Mutation. To learn more, see the [TanStack Angular Query documentation](https://tanstack.com/query/latest/docs/framework/angular/guides/mutations#promises).
+
+To learn more about the `CreateDataConnectMutationResult` object, see the [TanStack Query Firebase documentation](https://docs.page/invertase/tanstack-query-firebase/angular/data-connect/functions/injectDataConnectMutation) and the [TanStack Angular Query documentation](https://tanstack.com/query/v5/docs/framework/angular/reference/functions/injectmutation).
+
+### Using `UpdatePetReviewStatus`'s Mutation injector
+
+```javascript
+... // other imports
+import { connectorConfig, UpdatePetReviewStatusVariables } from '@dataconnect/generated';
+import { injectUpdatePetReviewStatus, UpdatePetReviewStatusOptions } from '@dataconnect/generated/angular'
+import { DataConnect } from '@angular/fire/data-connect';
+import { initializeApp } from '@angular/fire/app';
+
+@Component({
+  ... // other component fields
+  template: `
+    <!-- You can render your component dynamically based on the status of the Mutation. -->
+    @if (mutation.isPending()) {
+      Loading...
+    }
+    @if (mutation.error()) {
+      An error has occurred: {{ mutation.error() }}
+    }
+    <!-- If the Mutation is successful, you can access the data returned using
+      the CreateDataConnectMutationResult.data() function. -->
+    @if (mutation.data(); as data) {
+      <!-- Use your data to display something -->
+      <div>Mutation successful!</div>
+    }
+    <!-- Let's create a button that executes our mutation when clicked. -->
+    <button
+      (disabled)="mutation.isPending()"
+      (click)="executeMutation()"
+    >
+      {{ mutation.isPending() ? 'Pending...' : 'Mutate!' }}
+    </button>
+  `,
+})
+export class MyComponent {
+  // Call the Mutation injector function to get a `CreateDataConnectMutationResult` object which holds the state of your Mutation.
+  mutation = injectUpdatePetReviewStatus();
+
+  // You can also pass in a `UpdatePetReviewStatusOptions` function (not object) to the Mutation injector function.
+  options: UpdatePetReviewStatusOptions = () => {
+    return {
+      onSuccess: () => { console.log('Mutation succeeded!'); }
+    };
+  };
+  mutation = injectUpdatePetReviewStatus(this.options);
+
+  // After calling the Mutation injector function, you must call `CreateDataConnectMutationResult.mutate()` to execute the Mutation.
+  executeMutation() {
+    // The `UpdatePetReviewStatus` Mutation requires an argument of type `UpdatePetReviewStatusVariables`:
+    const updatePetReviewStatusVars: UpdatePetReviewStatusVariables = {
+      petId: ..., 
+      isUnderReview: ..., 
+    };
+    this.mutation.mutate(updatePetReviewStatusVars);
+    // Variables can be defined inline as well.
+    this.mutation.mutate({ petId: ..., isUnderReview: ..., });
+
+    // You can call `CreateDataConnectMutationResult.mutateAsync()` to execute the Mutation and return a promise with the data returned from the Mutation.
+    this.mutation.mutateAsync(updatePetReviewStatusVars);
+
+    // You can also pass in a `UpdatePetReviewStatusOptions` object (not function) to `CreateDataConnectMutationResult.mutate()`.
+    this.mutation.mutate(updatePetReviewStatusVars, this.options());
   }
 }
 ```

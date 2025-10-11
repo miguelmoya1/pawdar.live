@@ -187,7 +187,7 @@ export class Toolbar {
     history.back();
   }
 
-  public async openNotification(id: string, petId?: string) {
+  public async openNotification(id: string, petId: string | null) {
     await this.#notifications.markAsRead([id]);
     if (petId) this.#router.navigate(['/pets', petId]);
   }

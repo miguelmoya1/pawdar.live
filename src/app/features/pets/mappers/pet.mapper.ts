@@ -35,16 +35,16 @@ export const mapPetToEntity = (data: any, uid: string) => {
     throw new TypeError('Invalid data structure received. Cannot map to Pet entity.');
   }
 
-  // Detectar si viene de Data Connect (tiene owner.id) o Firestore (tiene ownerId directo)
-  const ownerId = data.ownerId ?? data.owner?.id ?? '';
-
   // Detectar si viene de Firestore (tiene location GeoPoint) o Data Connect (tiene lat/lng)
   const latitude = data.latitude ?? data.location?.latitude ?? null;
   const longitude = data.longitude ?? data.location?.longitude ?? null;
 
   return PetEntity.from({
     uid: uid,
-    ownerId,
+    owner: {
+      id: data.ownerId ?? data.owner?.id ?? '',
+      username: data.owner?.username ?? 'Unknown',
+    },
     name: data.name,
     description: data.description,
     aiDescription: data.aiDescription ?? null,

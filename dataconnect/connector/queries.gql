@@ -172,10 +172,13 @@ query GetSightingsByPet($petId: UUID!, $missingSince: Timestamp) @auth(level: PU
   ) {
     id
     message
-    reporterName
     latitude
     longitude
     createdAt
+    reporter {
+      id
+      username
+    }
     pet {
       id
       name
@@ -242,5 +245,98 @@ query GetPendingReports @auth(level: USER) {
     resolutionNote
     resolvedAt
     createdAt
+  }
+}
+
+# Cloud Functions Queries (NO_ACCESS = only callable from backend)
+query GetAllActivePets @auth(level: NO_ACCESS) {
+  pets(where: { deletedAt: { eq: null } }) {
+    id
+    imagesUrl
+  }
+}
+
+query GetRecentSightings($since: Timestamp!) @auth(level: NO_ACCESS) {
+  sightings(
+    where: { _and: [{ createdAt: { ge: $since } }, { deletedAt: { eq: null } }] }
+    orderBy: { createdAt: DESC }
+  ) {
+    id
+    message
+    createdAt
+    pet {
+      id
+      name
+      owner {
+        id
+        username
+        fcmTokens
+      }
+    }
+    reporter {
+      id
+      username
+    }
+  }
+}
+
+query GetPetsWithHighReportCount($threshold: Int!) @auth(level: NO_ACCESS) {
+  pets(
+    where: {
+      _and: [
+        { reportCount: { ge: $threshold } }
+        { isUnderReview: { eq: false } }
+        { deletedAt: { eq: null } }
+      ]
+    }
+  ) {
+    id
+    name
+    reportCount
+    isUnderReview
+    owner {
+      id
+      username
+      fcmTokens
+    }
+  }
+}
+
+# Get sighting details with pet and owner for notifications
+query GetSightingForNotification($sightingId: UUID!) @auth(level: NO_ACCESS) {
+  sighting(key: { id: $sightingId }) {
+    id
+    message
+    latitude
+    longitude
+    createdAt
+    pet {
+      id
+      name
+      owner {
+        id
+        username
+        fcmTokens
+      }
+    }
+    reporter {
+      id
+      username
+    }
+  }
+}
+
+# Get pet with report count for quarantine check
+query GetPetReportCount($petId: UUID!) @auth(level: NO_ACCESS) {
+  pet(key: { id: $petId }) {
+    id
+    name
+    reportCount
+    isUnderReview
+    owner {
+      id
+      username
+      fcmTokens
+    }
   }
 }

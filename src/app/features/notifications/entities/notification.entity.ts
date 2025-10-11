@@ -5,8 +5,8 @@ export abstract class Notification {
   declare public readonly type: string;
   declare public readonly message: string;
   declare public readonly createdAt: Timestamp;
-  declare public readonly petId?: string;
-  declare public readonly isRead?: boolean;
+  declare public readonly petId: string | null;
+  declare public readonly isRead: boolean | null;
 
   protected constructor(n: Notification) {
     this.uid = n.uid;

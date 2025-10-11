@@ -137,7 +137,7 @@ export class PetsPage {
     const currentUserId = this.currentUserId();
     if (currentUserId) {
       const pet = this.#allPets.petsResource.value()?.find((p) => p.uid === petId);
-      if (pet && pet.ownerId === currentUserId) {
+      if (pet && pet.owner.id === currentUserId) {
         this.#notify.error('NOTIFY.SIGHTING_OWN_PET');
         return;
       }

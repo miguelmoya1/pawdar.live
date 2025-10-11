@@ -14,12 +14,12 @@ export type PetDocument = {
   readonly birthDate: Timestamp;
   readonly status: PetStatus;
   readonly createdAt: Timestamp;
-  readonly imagesUrl?: string[];
-  readonly isUnderReview?: boolean;
-  readonly location?: GeoPoint | null;
-  readonly geohash?: string | null;
-  readonly lastLocationUpdate?: Timestamp | null;
-  readonly missingSince?: Timestamp | null;
+  readonly imagesUrl: string[] | null;
+  readonly isUnderReview: boolean | null;
+  readonly location: GeoPoint | null;
+  readonly geohash: string | null;
+  readonly lastLocationUpdate: Timestamp | null;
+  readonly missingSince: Timestamp | null;
   readonly deletedAt: Timestamp | null;
 };
 

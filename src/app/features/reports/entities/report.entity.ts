@@ -2,27 +2,30 @@ import { Timestamp } from '@angular/fire/firestore';
 
 export type ReportResolution = 'none' | 'dismissed' | 'removed';
 
+export type ReportReporter = {
+  id: string;
+  username: string;
+};
+
 export abstract class Report {
   declare public readonly uid: string;
   declare public readonly petId: string;
 
-  declare public readonly reporterId: string;
-  declare public readonly reporterName: string;
+  declare public readonly reporter: ReportReporter;
   declare public readonly reason: string;
-  declare public readonly message?: string;
+  declare public readonly message: string | null;
   declare public readonly createdAt: Timestamp;
 
-  declare public readonly resolution?: {
+  declare public readonly resolution: {
     status: ReportResolution;
-    note?: string;
-  };
+    note: string | null;
+  } | null;
 
   protected constructor(report: Report) {
     this.uid = report.uid;
     this.petId = report.petId;
 
-    this.reporterId = report.reporterId;
-    this.reporterName = report.reporterName;
+    this.reporter = report.reporter;
     this.reason = report.reason;
     this.message = report.message;
     this.createdAt = report.createdAt;

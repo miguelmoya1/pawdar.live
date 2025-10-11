@@ -44,14 +44,12 @@ export const mapSightingToEntity = (data: any, uid: string) => {
     throw new TypeError('Invalid data for Sighting');
   }
 
-  // Detectar reporterId: puede venir directo o de reporter.id
-  const reporterId = data.reporterId ?? data.reporter?.id ?? '';
-  const reporterName = data.reporterName ?? data.reporter?.username ?? 'Anonymous';
-
   return SightingEntity.from({
     uid,
-    reporterId,
-    reporterName,
+    reporter: {
+      id: data.reporterId ?? data.reporter?.id ?? '',
+      username: data.reporter?.username ?? 'Anonymous',
+    },
     message: data.message,
     location: parseLocation(data),
     createdAt: parseDate(data.createdAt),

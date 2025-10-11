@@ -3,7 +3,6 @@ import { ReportEntity } from '../entities/report.entity';
 
 export type FirestoreReport = {
   reporterId: string;
-  reporterName: string;
   reason: string;
   message?: string;
   createdAt: Timestamp;
@@ -13,13 +12,11 @@ export type FirestoreReport = {
 
 export const mapCreateReportToFirestore = (input: {
   reporterId: string;
-  reporterName: string;
   reason: string;
   message?: string;
 }) => {
   const base = {
     reporterId: input.reporterId,
-    reporterName: input.reporterName,
     reason: input.reason,
     createdAt: Timestamp.now(),
   } as Partial<FirestoreReport>;
@@ -31,9 +28,7 @@ export const mapCreateReportToFirestore = (input: {
   return base as FirestoreReport;
 };
 
-export const mapReportDocToEntity = (
-  doc: QueryDocumentSnapshot<FirestoreReport>,
-) => {
+export const mapReportDocToEntity = (doc: QueryDocumentSnapshot<FirestoreReport>) => {
   const data = doc.data();
   const createdAt = data.createdAt as Timestamp;
   const petId = data.petId as string;
@@ -41,11 +36,18 @@ export const mapReportDocToEntity = (
   return ReportEntity.from({
     uid: doc.id,
     petId,
-    reporterId: data.reporterId,
-    reporterName: data.reporterName ?? 'Anonymous',
+    reporter: {
+      id: data.reporterId,
+      username: 'Anonymous', // Firestore legacy data doesn't have username
+    },
     reason: data.reason ?? 'unknown',
-    message: data.message,
+    message: data.message ?? null,
     createdAt,
-    resolution: data.resolution,
+    resolution: data.resolution
+      ? {
+          status: data.resolution.status,
+          note: data.resolution.note ?? null,
+        }
+      : null,
   });
 };

@@ -41,6 +41,17 @@ export enum UserRole {
 
 
 
+export interface CreateNotificationData {
+  notification_insert: Notification_Key;
+}
+
+export interface CreateNotificationVariables {
+  recipientId: string;
+  type: string;
+  message: string;
+  petId?: UUIDString | null;
+}
+
 export interface CreatePetData {
   pet_insert: Pet_Key;
 }
@@ -76,7 +87,6 @@ export interface CreateSightingData {
 export interface CreateSightingVariables {
   petId: UUIDString;
   message: string;
-  reporterName: string;
   latitude: number;
   longitude: number;
 }
@@ -95,6 +105,13 @@ export interface DismissReportData {
 
 export interface DismissReportVariables {
   reportId: UUIDString;
+}
+
+export interface GetAllActivePetsData {
+  pets: ({
+    id: UUIDString;
+    imagesUrl: string[];
+  } & Pet_Key)[];
 }
 
 export interface GetAllPetsNearbyData {
@@ -302,19 +319,110 @@ export interface GetPetByIdVariables {
   petId: UUIDString;
 }
 
-export interface GetSightingsByPetData {
+export interface GetPetReportCountData {
+  pet?: {
+    id: UUIDString;
+    name: string;
+    reportCount: number;
+    isUnderReview: boolean;
+    owner: {
+      id: string;
+      username: string;
+      fcmTokens: string[];
+    } & User_Key;
+  } & Pet_Key;
+}
+
+export interface GetPetReportCountVariables {
+  petId: UUIDString;
+}
+
+export interface GetPetsWithHighReportCountData {
+  pets: ({
+    id: UUIDString;
+    name: string;
+    reportCount: number;
+    isUnderReview: boolean;
+    owner: {
+      id: string;
+      username: string;
+      fcmTokens: string[];
+    } & User_Key;
+  } & Pet_Key)[];
+}
+
+export interface GetPetsWithHighReportCountVariables {
+  threshold: number;
+}
+
+export interface GetRecentSightingsData {
   sightings: ({
     id: UUIDString;
     message: string;
-    reporterName: string;
+    createdAt: TimestampString;
+    pet: {
+      id: UUIDString;
+      name: string;
+      owner: {
+        id: string;
+        username: string;
+        fcmTokens: string[];
+      } & User_Key;
+    } & Pet_Key;
+      reporter: {
+        id: string;
+        username: string;
+      } & User_Key;
+  } & Sighting_Key)[];
+}
+
+export interface GetRecentSightingsVariables {
+  since: TimestampString;
+}
+
+export interface GetSightingForNotificationData {
+  sighting?: {
+    id: UUIDString;
+    message: string;
     latitude: number;
     longitude: number;
     createdAt: TimestampString;
     pet: {
       id: UUIDString;
       name: string;
-      imagesUrl: string[];
+      owner: {
+        id: string;
+        username: string;
+        fcmTokens: string[];
+      } & User_Key;
     } & Pet_Key;
+      reporter: {
+        id: string;
+        username: string;
+      } & User_Key;
+  } & Sighting_Key;
+}
+
+export interface GetSightingForNotificationVariables {
+  sightingId: UUIDString;
+}
+
+export interface GetSightingsByPetData {
+  sightings: ({
+    id: UUIDString;
+    message: string;
+    latitude: number;
+    longitude: number;
+    createdAt: TimestampString;
+    reporter: {
+      id: string;
+      username: string;
+    } & User_Key;
+      pet: {
+        id: UUIDString;
+        name: string;
+        imagesUrl: string[];
+      } & Pet_Key;
   } & Sighting_Key)[];
 }
 
@@ -418,6 +526,15 @@ export interface UpdatePetLocationVariables {
   petId: UUIDString;
   latitude?: number | null;
   longitude?: number | null;
+}
+
+export interface UpdatePetReviewStatusData {
+  pet_update?: Pet_Key | null;
+}
+
+export interface UpdatePetReviewStatusVariables {
+  petId: UUIDString;
+  isUnderReview: boolean;
 }
 
 export interface UpdatePetVariables {
@@ -611,6 +728,30 @@ export const markAllNotificationsAsReadRef: MarkAllNotificationsAsReadRef;
 export function markAllNotificationsAsRead(vars: MarkAllNotificationsAsReadVariables): MutationPromise<MarkAllNotificationsAsReadData, MarkAllNotificationsAsReadVariables>;
 export function markAllNotificationsAsRead(dc: DataConnect, vars: MarkAllNotificationsAsReadVariables): MutationPromise<MarkAllNotificationsAsReadData, MarkAllNotificationsAsReadVariables>;
 
+interface CreateNotificationRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: CreateNotificationVariables): MutationRef<CreateNotificationData, CreateNotificationVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: CreateNotificationVariables): MutationRef<CreateNotificationData, CreateNotificationVariables>;
+  operationName: string;
+}
+export const createNotificationRef: CreateNotificationRef;
+
+export function createNotification(vars: CreateNotificationVariables): MutationPromise<CreateNotificationData, CreateNotificationVariables>;
+export function createNotification(dc: DataConnect, vars: CreateNotificationVariables): MutationPromise<CreateNotificationData, CreateNotificationVariables>;
+
+interface UpdatePetReviewStatusRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: UpdatePetReviewStatusVariables): MutationRef<UpdatePetReviewStatusData, UpdatePetReviewStatusVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: UpdatePetReviewStatusVariables): MutationRef<UpdatePetReviewStatusData, UpdatePetReviewStatusVariables>;
+  operationName: string;
+}
+export const updatePetReviewStatusRef: UpdatePetReviewStatusRef;
+
+export function updatePetReviewStatus(vars: UpdatePetReviewStatusVariables): MutationPromise<UpdatePetReviewStatusData, UpdatePetReviewStatusVariables>;
+export function updatePetReviewStatus(dc: DataConnect, vars: UpdatePetReviewStatusVariables): MutationPromise<UpdatePetReviewStatusData, UpdatePetReviewStatusVariables>;
+
 interface ResolveReportAsRemovedRef {
   /* Allow users to create refs without passing in DataConnect */
   (vars: ResolveReportAsRemovedVariables): MutationRef<ResolveReportAsRemovedData, ResolveReportAsRemovedVariables>;
@@ -754,4 +895,64 @@ export const getPendingReportsRef: GetPendingReportsRef;
 
 export function getPendingReports(): QueryPromise<GetPendingReportsData, undefined>;
 export function getPendingReports(dc: DataConnect): QueryPromise<GetPendingReportsData, undefined>;
+
+interface GetAllActivePetsRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (): QueryRef<GetAllActivePetsData, undefined>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect): QueryRef<GetAllActivePetsData, undefined>;
+  operationName: string;
+}
+export const getAllActivePetsRef: GetAllActivePetsRef;
+
+export function getAllActivePets(): QueryPromise<GetAllActivePetsData, undefined>;
+export function getAllActivePets(dc: DataConnect): QueryPromise<GetAllActivePetsData, undefined>;
+
+interface GetRecentSightingsRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: GetRecentSightingsVariables): QueryRef<GetRecentSightingsData, GetRecentSightingsVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: GetRecentSightingsVariables): QueryRef<GetRecentSightingsData, GetRecentSightingsVariables>;
+  operationName: string;
+}
+export const getRecentSightingsRef: GetRecentSightingsRef;
+
+export function getRecentSightings(vars: GetRecentSightingsVariables): QueryPromise<GetRecentSightingsData, GetRecentSightingsVariables>;
+export function getRecentSightings(dc: DataConnect, vars: GetRecentSightingsVariables): QueryPromise<GetRecentSightingsData, GetRecentSightingsVariables>;
+
+interface GetPetsWithHighReportCountRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: GetPetsWithHighReportCountVariables): QueryRef<GetPetsWithHighReportCountData, GetPetsWithHighReportCountVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: GetPetsWithHighReportCountVariables): QueryRef<GetPetsWithHighReportCountData, GetPetsWithHighReportCountVariables>;
+  operationName: string;
+}
+export const getPetsWithHighReportCountRef: GetPetsWithHighReportCountRef;
+
+export function getPetsWithHighReportCount(vars: GetPetsWithHighReportCountVariables): QueryPromise<GetPetsWithHighReportCountData, GetPetsWithHighReportCountVariables>;
+export function getPetsWithHighReportCount(dc: DataConnect, vars: GetPetsWithHighReportCountVariables): QueryPromise<GetPetsWithHighReportCountData, GetPetsWithHighReportCountVariables>;
+
+interface GetSightingForNotificationRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: GetSightingForNotificationVariables): QueryRef<GetSightingForNotificationData, GetSightingForNotificationVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: GetSightingForNotificationVariables): QueryRef<GetSightingForNotificationData, GetSightingForNotificationVariables>;
+  operationName: string;
+}
+export const getSightingForNotificationRef: GetSightingForNotificationRef;
+
+export function getSightingForNotification(vars: GetSightingForNotificationVariables): QueryPromise<GetSightingForNotificationData, GetSightingForNotificationVariables>;
+export function getSightingForNotification(dc: DataConnect, vars: GetSightingForNotificationVariables): QueryPromise<GetSightingForNotificationData, GetSightingForNotificationVariables>;
+
+interface GetPetReportCountRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: GetPetReportCountVariables): QueryRef<GetPetReportCountData, GetPetReportCountVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: GetPetReportCountVariables): QueryRef<GetPetReportCountData, GetPetReportCountVariables>;
+  operationName: string;
+}
+export const getPetReportCountRef: GetPetReportCountRef;
+
+export function getPetReportCount(vars: GetPetReportCountVariables): QueryPromise<GetPetReportCountData, GetPetReportCountVariables>;
+export function getPetReportCount(dc: DataConnect, vars: GetPetReportCountVariables): QueryPromise<GetPetReportCountData, GetPetReportCountVariables>;
 

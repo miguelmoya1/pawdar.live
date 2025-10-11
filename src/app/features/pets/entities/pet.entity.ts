@@ -1,9 +1,14 @@
 import { GeoPoint, Timestamp } from '@angular/fire/firestore';
 import { PetSex, PetSize, PetStatus, PetType } from '../../../constants/pet_type';
 
+export type PetOwner = {
+  id: string;
+  username: string;
+};
+
 export abstract class Pet {
   declare public readonly uid: string;
-  declare public readonly ownerId: string;
+  declare public readonly owner: PetOwner;
 
   declare public readonly name: string;
   declare public readonly imagesUrl: string[];
@@ -14,7 +19,7 @@ export abstract class Pet {
   declare public readonly reportCount: number;
 
   declare public readonly type: PetType;
-  declare public readonly birthDate?: Timestamp | null;
+  declare public readonly birthDate: Timestamp | null;
   declare public readonly breed: string | null;
   declare public readonly sex: PetSex;
   declare public readonly color: string | null;
@@ -30,7 +35,7 @@ export abstract class Pet {
 
   protected constructor(pet: Pet) {
     this.uid = pet.uid;
-    this.ownerId = pet.ownerId;
+    this.owner = pet.owner;
 
     this.name = pet.name;
     this.type = pet.type;

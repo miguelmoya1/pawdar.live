@@ -30,8 +30,8 @@ type Filter = 'all' | 'MISSING' | 'FOUND';
       @for (pet of filteredPets(); track pet.uid) {
         <app-pet-card
           [pet]="pet"
-          [showFound]="pet.ownerId !== currentUserId()"
-          [showReport]="pet.ownerId !== currentUserId()"
+          [showFound]="pet.owner.id !== currentUserId()"
+          [showReport]="pet.owner.id !== currentUserId()"
           (click)="petClick.emit(pet.uid)"
           (onFound)="sighting.emit($event)"
           (onReport)="report.emit($event)"

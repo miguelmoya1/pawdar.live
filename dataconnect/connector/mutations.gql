@@ -124,19 +124,13 @@ mutation DeletePet($petId: UUID!) @auth(level: USER) {
 }
 
 # Sighting Mutations
-mutation CreateSighting(
-  $petId: UUID!
-  $message: String!
-  $reporterName: String!
-  $latitude: Float!
-  $longitude: Float!
-) @auth(level: USER) {
+mutation CreateSighting($petId: UUID!, $message: String!, $latitude: Float!, $longitude: Float!)
+@auth(level: USER) {
   sighting_insert(
     data: {
       petId: $petId
       reporterId_expr: "auth.uid"
       message: $message
-      reporterName: $reporterName
       latitude: $latitude
       longitude: $longitude
     }
@@ -160,6 +154,23 @@ mutation MarkAllNotificationsAsRead($recipientId: String!) @auth(level: USER) {
     where: { recipientId: { eq: $recipientId }, isRead: { eq: false } }
     data: { isRead: true }
   )
+}
+
+# Backend-only mutation for creating notifications (called from Cloud Functions)
+mutation CreateNotification(
+  $recipientId: String!
+  $type: String!
+  $message: String!
+  $petId: UUID
+) @auth(level: NO_ACCESS) {
+  notification_insert(
+    data: { recipientId: $recipientId, type: $type, message: $message, petId: $petId, isRead: false }
+  )
+}
+
+# Backend-only mutation for updating pet review status
+mutation UpdatePetReviewStatus($petId: UUID!, $isUnderReview: Boolean!) @auth(level: NO_ACCESS) {
+  pet_update(key: { id: $petId }, data: { isUnderReview: $isUnderReview })
 }
 
 # Admin Mutations
