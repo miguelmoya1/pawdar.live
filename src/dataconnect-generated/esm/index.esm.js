@@ -202,6 +202,61 @@ export function updatePetReviewStatus(dcOrVars, vars) {
   return executeMutation(updatePetReviewStatusRef(dcOrVars, vars));
 }
 
+export const updatePetReportCountRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'UpdatePetReportCount', inputVars);
+}
+updatePetReportCountRef.operationName = 'UpdatePetReportCount';
+
+export function updatePetReportCount(dcOrVars, vars) {
+  return executeMutation(updatePetReportCountRef(dcOrVars, vars));
+}
+
+export const archivePetByModeratorRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'ArchivePetByModerator', inputVars);
+}
+archivePetByModeratorRef.operationName = 'ArchivePetByModerator';
+
+export function archivePetByModerator(dcOrVars, vars) {
+  return executeMutation(archivePetByModeratorRef(dcOrVars, vars));
+}
+
+export const markUnderReviewNotificationSentRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'MarkUnderReviewNotificationSent', inputVars);
+}
+markUnderReviewNotificationSentRef.operationName = 'MarkUnderReviewNotificationSent';
+
+export function markUnderReviewNotificationSent(dcOrVars, vars) {
+  return executeMutation(markUnderReviewNotificationSentRef(dcOrVars, vars));
+}
+
+export const markArchivedNotificationSentRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'MarkArchivedNotificationSent', inputVars);
+}
+markArchivedNotificationSentRef.operationName = 'MarkArchivedNotificationSent';
+
+export function markArchivedNotificationSent(dcOrVars, vars) {
+  return executeMutation(markArchivedNotificationSentRef(dcOrVars, vars));
+}
+
+export const markRestoredNotificationSentRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'MarkRestoredNotificationSent', inputVars);
+}
+markRestoredNotificationSentRef.operationName = 'MarkRestoredNotificationSent';
+
+export function markRestoredNotificationSent(dcOrVars, vars) {
+  return executeMutation(markRestoredNotificationSentRef(dcOrVars, vars));
+}
+
 export const resolveReportAsRemovedRef = (dcOrVars, vars) => {
   const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
   dcInstance._useGeneratedSdk();
@@ -222,6 +277,17 @@ dismissReportRef.operationName = 'DismissReport';
 
 export function dismissReport(dcOrVars, vars) {
   return executeMutation(dismissReportRef(dcOrVars, vars));
+}
+
+export const restorePetRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'RestorePet', inputVars);
+}
+restorePetRef.operationName = 'RestorePet';
+
+export function restorePet(dcOrVars, vars) {
+  return executeMutation(restorePetRef(dcOrVars, vars));
 }
 
 export const getCurrentUserRef = (dc) => {
@@ -332,6 +398,28 @@ getPendingReportsRef.operationName = 'GetPendingReports';
 
 export function getPendingReports(dc) {
   return executeQuery(getPendingReportsRef(dc));
+}
+
+export const getPetsUnderReviewRef = (dc) => {
+  const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'GetPetsUnderReview');
+}
+getPetsUnderReviewRef.operationName = 'GetPetsUnderReview';
+
+export function getPetsUnderReview(dc) {
+  return executeQuery(getPetsUnderReviewRef(dc));
+}
+
+export const getArchivedPetsRef = (dc) => {
+  const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'GetArchivedPets');
+}
+getArchivedPetsRef.operationName = 'GetArchivedPets';
+
+export function getArchivedPets(dc) {
+  return executeQuery(getArchivedPetsRef(dc));
 }
 
 export const getAllActivePetsRef = (dc) => {

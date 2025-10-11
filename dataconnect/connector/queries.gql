@@ -96,6 +96,8 @@ query GetAllPetsNearby($minLat: Float!, $maxLat: Float!, $minLng: Float!, $maxLn
         { longitude: { ge: $minLng, le: $maxLng } }
         { deletedAt: { eq: null } }
         { status: { in: [MISSING, FOUND] } }
+        { status: { ne: ARCHIVED_BY_MODERATOR } }
+        { isUnderReview: { eq: false } }
       ]
     }
     limit: 50
@@ -133,6 +135,8 @@ query GetMissingPetsNearby($minLat: Float!, $maxLat: Float!, $minLng: Float!, $m
         { longitude: { ge: $minLng, le: $maxLng } }
         { deletedAt: { eq: null } }
         { status: { eq: MISSING } }
+        { status: { ne: ARCHIVED_BY_MODERATOR } }
+        { isUnderReview: { eq: false } }
       ]
     }
     limit: 50
@@ -248,6 +252,56 @@ query GetPendingReports @auth(level: USER) {
   }
 }
 
+query GetPetsUnderReview @auth(level: USER) {
+  pets(
+    where: {
+      _and: [
+        { isUnderReview: { eq: true } }
+        { deletedAt: { eq: null } }
+        { status: { ne: ARCHIVED_BY_MODERATOR } }
+      ]
+    }
+    orderBy: { createdAt: DESC }
+    limit: 20
+  ) {
+    id
+    name
+    imagesUrl
+    description
+    type
+    status
+    reportCount
+    isUnderReview
+    createdAt
+    owner {
+      id
+      username
+    }
+  }
+}
+
+query GetArchivedPets @auth(level: USER) {
+  pets(
+    where: { _and: [{ status: { eq: ARCHIVED_BY_MODERATOR } }, { deletedAt: { eq: null } }] }
+    orderBy: { createdAt: DESC }
+    limit: 20
+  ) {
+    id
+    name
+    imagesUrl
+    description
+    type
+    status
+    reportCount
+    isUnderReview
+    createdAt
+    owner {
+      id
+      username
+    }
+  }
+}
+
 # Cloud Functions Queries (NO_ACCESS = only callable from backend)
 query GetAllActivePets @auth(level: NO_ACCESS) {
   pets(where: { deletedAt: { eq: null } }) {
@@ -333,6 +387,10 @@ query GetPetReportCount($petId: UUID!) @auth(level: NO_ACCESS) {
     name
     reportCount
     isUnderReview
+    status
+    lastUnderReviewNotificationAt
+    lastArchivedNotificationAt
+    lastRestoredNotificationAt
     owner {
       id
       username

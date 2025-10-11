@@ -1,4 +1,4 @@
-const { upsertUserRef, updateUserFcmTokensRef, createPetRef, updatePetRef, updatePetLocationRef, markPetAsMissingRef, markPetAsFoundRef, markPetAsSafeRef, deletePetRef, createSightingRef, createReportRef, markNotificationAsReadRef, markAllNotificationsAsReadRef, createNotificationRef, updatePetReviewStatusRef, resolveReportAsRemovedRef, dismissReportRef, getCurrentUserRef, getMyPetsRef, getPetByIdRef, getPetByIdForOwnerRef, getAllPetsNearbyRef, getMissingPetsNearbyRef, getSightingsByPetRef, getMyNotificationsRef, getUnreadNotificationsCountRef, getPendingReportsRef, getAllActivePetsRef, getRecentSightingsRef, getPetsWithHighReportCountRef, getSightingForNotificationRef, getPetReportCountRef } = require('../');
+const { upsertUserRef, updateUserFcmTokensRef, createPetRef, updatePetRef, updatePetLocationRef, markPetAsMissingRef, markPetAsFoundRef, markPetAsSafeRef, deletePetRef, createSightingRef, createReportRef, markNotificationAsReadRef, markAllNotificationsAsReadRef, createNotificationRef, updatePetReviewStatusRef, updatePetReportCountRef, archivePetByModeratorRef, markUnderReviewNotificationSentRef, markArchivedNotificationSentRef, markRestoredNotificationSentRef, resolveReportAsRemovedRef, dismissReportRef, restorePetRef, getCurrentUserRef, getMyPetsRef, getPetByIdRef, getPetByIdForOwnerRef, getAllPetsNearbyRef, getMissingPetsNearbyRef, getSightingsByPetRef, getMyNotificationsRef, getUnreadNotificationsCountRef, getPendingReportsRef, getPetsUnderReviewRef, getArchivedPetsRef, getAllActivePetsRef, getRecentSightingsRef, getPetsWithHighReportCountRef, getSightingForNotificationRef, getPetReportCountRef } = require('../');
 const { DataConnect, CallerSdkTypeEnum } = require('@angular/fire/data-connect');
 const { injectDataConnectQuery, injectDataConnectMutation } = require('@tanstack-query-firebase/angular/data-connect');
 const { inject, EnvironmentInjector } = require('@angular/core');
@@ -63,12 +63,36 @@ exports.injectUpdatePetReviewStatus = function injectUpdatePetReviewStatus(args,
   return injectDataConnectMutation(updatePetReviewStatusRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
 }
 
+exports.injectUpdatePetReportCount = function injectUpdatePetReportCount(args, injector) {
+  return injectDataConnectMutation(updatePetReportCountRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectArchivePetByModerator = function injectArchivePetByModerator(args, injector) {
+  return injectDataConnectMutation(archivePetByModeratorRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectMarkUnderReviewNotificationSent = function injectMarkUnderReviewNotificationSent(args, injector) {
+  return injectDataConnectMutation(markUnderReviewNotificationSentRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectMarkArchivedNotificationSent = function injectMarkArchivedNotificationSent(args, injector) {
+  return injectDataConnectMutation(markArchivedNotificationSentRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectMarkRestoredNotificationSent = function injectMarkRestoredNotificationSent(args, injector) {
+  return injectDataConnectMutation(markRestoredNotificationSentRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
 exports.injectResolveReportAsRemoved = function injectResolveReportAsRemoved(args, injector) {
   return injectDataConnectMutation(resolveReportAsRemovedRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
 }
 
 exports.injectDismissReport = function injectDismissReport(args, injector) {
   return injectDataConnectMutation(dismissReportRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectRestorePet = function injectRestorePet(args, injector) {
+  return injectDataConnectMutation(restorePetRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
 }
 
 exports.injectGetCurrentUser = function injectGetCurrentUser(options, injector) {
@@ -194,6 +218,30 @@ exports.injectGetPendingReports = function injectGetPendingReports(options, inje
     const addOpn = options && options();
     return {
       queryFn: () =>  getPendingReportsRef(dc),
+      ...addOpn
+    };
+  }, finalInjector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectGetPetsUnderReview = function injectGetPetsUnderReview(options, injector) {
+  const finalInjector = injector || inject(EnvironmentInjector);
+  const dc = finalInjector.get(DataConnect);
+  return injectDataConnectQuery(() => {
+    const addOpn = options && options();
+    return {
+      queryFn: () =>  getPetsUnderReviewRef(dc),
+      ...addOpn
+    };
+  }, finalInjector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectGetArchivedPets = function injectGetArchivedPets(options, injector) {
+  const finalInjector = injector || inject(EnvironmentInjector);
+  const dc = finalInjector.get(DataConnect);
+  return injectDataConnectQuery(() => {
+    const addOpn = options && options();
+    return {
+      queryFn: () =>  getArchivedPetsRef(dc),
       ...addOpn
     };
   }, finalInjector, CallerSdkTypeEnum.GeneratedAngular);

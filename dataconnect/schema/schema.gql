@@ -53,6 +53,11 @@ type Pet @table {
   isUnderReview: Boolean! @default(value: false)
   reportCount: Int! @default(value: 0)
 
+  # Notification deduplication timestamps
+  lastUnderReviewNotificationAt: Timestamp
+  lastArchivedNotificationAt: Timestamp
+  lastRestoredNotificationAt: Timestamp
+
   birthDate: Date
   breed: String
   color: String

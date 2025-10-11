@@ -3,10 +3,13 @@ import { sendMulticast } from '../data/push.repository';
 import {
   createNotification,
   getPetReportCount,
+  markUnderReviewNotificationSent,
+  updatePetReportCount,
   updatePetReviewStatus,
 } from '../dataconnect-generated';
 
 const REPORT_THRESHOLD = 3;
+const NOTIFICATION_COOLDOWN_MS = 60 * 60 * 1000; // 1 hour cooldown
 
 /**
  * Checks if a pet should be quarantined based on report count
@@ -14,16 +17,45 @@ const REPORT_THRESHOLD = 3;
  */
 export const checkPetQuarantine = async (petId: string, reportId: string) => {
   try {
-    const { data } = await getPetReportCount({ petId });
-    const pet = data.pet;
+    // First, get the current pet info
+    const { data: currentData } = await getPetReportCount({ petId });
+    const currentPet = currentData.pet;
 
-    if (!pet) {
+    if (!currentPet) {
       logger.warn('Pet not found for quarantine check', { petId });
       return;
     }
 
+    // Increment the report count
+    const newReportCount = currentPet.reportCount + 1;
+    await updatePetReportCount({ petId, reportCount: newReportCount });
+
+    logger.info('Incremented report count for pet', {
+      petId,
+      reportId,
+      oldCount: currentPet.reportCount,
+      newCount: newReportCount,
+    });
+
     // Check if pet should be quarantined
-    if (pet.reportCount >= REPORT_THRESHOLD && !pet.isUnderReview) {
+    if (newReportCount >= REPORT_THRESHOLD && !currentPet.isUnderReview) {
+      const pet = currentPet;
+
+      // Check if we already sent a notification recently (deduplication)
+      const lastNotificationTime = pet.lastUnderReviewNotificationAt
+        ? new Date(pet.lastUnderReviewNotificationAt).getTime()
+        : 0;
+      const timeSinceLastNotification = Date.now() - lastNotificationTime;
+
+      if (timeSinceLastNotification < NOTIFICATION_COOLDOWN_MS) {
+        logger.info('Skipping notification due to cooldown', {
+          petId,
+          timeSinceLastNotification,
+          cooldownMs: NOTIFICATION_COOLDOWN_MS,
+        });
+        return;
+      }
+
       logger.info('Pet exceeded report threshold, marking for review', {
         petId,
         reportCount: pet.reportCount,
@@ -68,6 +100,9 @@ export const checkPetQuarantine = async (petId: string, reportId: string) => {
         message: `${pet.name} ha sido marcada para revisión debido a múltiples reportes. Un moderador revisará el caso pronto.`,
         petId: pet.id,
       });
+
+      // Mark notification as sent to prevent spam
+      await markUnderReviewNotificationSent({ petId });
 
       logger.info('Pet marked for review and owner notified', { petId, reportId });
     }

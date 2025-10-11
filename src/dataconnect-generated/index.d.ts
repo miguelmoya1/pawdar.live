@@ -41,6 +41,14 @@ export enum UserRole {
 
 
 
+export interface ArchivePetByModeratorData {
+  pet_update?: Pet_Key | null;
+}
+
+export interface ArchivePetByModeratorVariables {
+  petId: UUIDString;
+}
+
 export interface CreateNotificationData {
   notification_insert: Notification_Key;
 }
@@ -145,6 +153,24 @@ export interface GetAllPetsNearbyVariables {
   maxLat: number;
   minLng: number;
   maxLng: number;
+}
+
+export interface GetArchivedPetsData {
+  pets: ({
+    id: UUIDString;
+    name: string;
+    imagesUrl: string[];
+    description: string;
+    type: PetType;
+    status: PetStatus;
+    reportCount: number;
+    isUnderReview: boolean;
+    createdAt: TimestampString;
+    owner: {
+      id: string;
+      username: string;
+    } & User_Key;
+  } & Pet_Key)[];
 }
 
 export interface GetCurrentUserData {
@@ -325,6 +351,10 @@ export interface GetPetReportCountData {
     name: string;
     reportCount: number;
     isUnderReview: boolean;
+    status: PetStatus;
+    lastUnderReviewNotificationAt?: TimestampString | null;
+    lastArchivedNotificationAt?: TimestampString | null;
+    lastRestoredNotificationAt?: TimestampString | null;
     owner: {
       id: string;
       username: string;
@@ -335,6 +365,24 @@ export interface GetPetReportCountData {
 
 export interface GetPetReportCountVariables {
   petId: UUIDString;
+}
+
+export interface GetPetsUnderReviewData {
+  pets: ({
+    id: UUIDString;
+    name: string;
+    imagesUrl: string[];
+    description: string;
+    type: PetType;
+    status: PetStatus;
+    reportCount: number;
+    isUnderReview: boolean;
+    createdAt: TimestampString;
+    owner: {
+      id: string;
+      username: string;
+    } & User_Key;
+  } & Pet_Key)[];
 }
 
 export interface GetPetsWithHighReportCountData {
@@ -449,6 +497,14 @@ export interface MarkAllNotificationsAsReadVariables {
   recipientId: string;
 }
 
+export interface MarkArchivedNotificationSentData {
+  pet_update?: Pet_Key | null;
+}
+
+export interface MarkArchivedNotificationSentVariables {
+  petId: UUIDString;
+}
+
 export interface MarkNotificationAsReadData {
   notification_update?: Notification_Key | null;
 }
@@ -485,6 +541,22 @@ export interface MarkPetAsSafeVariables {
   petId: UUIDString;
 }
 
+export interface MarkRestoredNotificationSentData {
+  pet_update?: Pet_Key | null;
+}
+
+export interface MarkRestoredNotificationSentVariables {
+  petId: UUIDString;
+}
+
+export interface MarkUnderReviewNotificationSentData {
+  pet_update?: Pet_Key | null;
+}
+
+export interface MarkUnderReviewNotificationSentVariables {
+  petId: UUIDString;
+}
+
 export interface Notification_Key {
   id: UUIDString;
   __typename?: 'Notification_Key';
@@ -509,6 +581,14 @@ export interface ResolveReportAsRemovedVariables {
   note?: string | null;
 }
 
+export interface RestorePetData {
+  pet_update?: Pet_Key | null;
+}
+
+export interface RestorePetVariables {
+  petId: UUIDString;
+}
+
 export interface Sighting_Key {
   id: UUIDString;
   __typename?: 'Sighting_Key';
@@ -526,6 +606,15 @@ export interface UpdatePetLocationVariables {
   petId: UUIDString;
   latitude?: number | null;
   longitude?: number | null;
+}
+
+export interface UpdatePetReportCountData {
+  pet_update?: Pet_Key | null;
+}
+
+export interface UpdatePetReportCountVariables {
+  petId: UUIDString;
+  reportCount: number;
 }
 
 export interface UpdatePetReviewStatusData {
@@ -752,6 +841,66 @@ export const updatePetReviewStatusRef: UpdatePetReviewStatusRef;
 export function updatePetReviewStatus(vars: UpdatePetReviewStatusVariables): MutationPromise<UpdatePetReviewStatusData, UpdatePetReviewStatusVariables>;
 export function updatePetReviewStatus(dc: DataConnect, vars: UpdatePetReviewStatusVariables): MutationPromise<UpdatePetReviewStatusData, UpdatePetReviewStatusVariables>;
 
+interface UpdatePetReportCountRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: UpdatePetReportCountVariables): MutationRef<UpdatePetReportCountData, UpdatePetReportCountVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: UpdatePetReportCountVariables): MutationRef<UpdatePetReportCountData, UpdatePetReportCountVariables>;
+  operationName: string;
+}
+export const updatePetReportCountRef: UpdatePetReportCountRef;
+
+export function updatePetReportCount(vars: UpdatePetReportCountVariables): MutationPromise<UpdatePetReportCountData, UpdatePetReportCountVariables>;
+export function updatePetReportCount(dc: DataConnect, vars: UpdatePetReportCountVariables): MutationPromise<UpdatePetReportCountData, UpdatePetReportCountVariables>;
+
+interface ArchivePetByModeratorRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: ArchivePetByModeratorVariables): MutationRef<ArchivePetByModeratorData, ArchivePetByModeratorVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: ArchivePetByModeratorVariables): MutationRef<ArchivePetByModeratorData, ArchivePetByModeratorVariables>;
+  operationName: string;
+}
+export const archivePetByModeratorRef: ArchivePetByModeratorRef;
+
+export function archivePetByModerator(vars: ArchivePetByModeratorVariables): MutationPromise<ArchivePetByModeratorData, ArchivePetByModeratorVariables>;
+export function archivePetByModerator(dc: DataConnect, vars: ArchivePetByModeratorVariables): MutationPromise<ArchivePetByModeratorData, ArchivePetByModeratorVariables>;
+
+interface MarkUnderReviewNotificationSentRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: MarkUnderReviewNotificationSentVariables): MutationRef<MarkUnderReviewNotificationSentData, MarkUnderReviewNotificationSentVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: MarkUnderReviewNotificationSentVariables): MutationRef<MarkUnderReviewNotificationSentData, MarkUnderReviewNotificationSentVariables>;
+  operationName: string;
+}
+export const markUnderReviewNotificationSentRef: MarkUnderReviewNotificationSentRef;
+
+export function markUnderReviewNotificationSent(vars: MarkUnderReviewNotificationSentVariables): MutationPromise<MarkUnderReviewNotificationSentData, MarkUnderReviewNotificationSentVariables>;
+export function markUnderReviewNotificationSent(dc: DataConnect, vars: MarkUnderReviewNotificationSentVariables): MutationPromise<MarkUnderReviewNotificationSentData, MarkUnderReviewNotificationSentVariables>;
+
+interface MarkArchivedNotificationSentRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: MarkArchivedNotificationSentVariables): MutationRef<MarkArchivedNotificationSentData, MarkArchivedNotificationSentVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: MarkArchivedNotificationSentVariables): MutationRef<MarkArchivedNotificationSentData, MarkArchivedNotificationSentVariables>;
+  operationName: string;
+}
+export const markArchivedNotificationSentRef: MarkArchivedNotificationSentRef;
+
+export function markArchivedNotificationSent(vars: MarkArchivedNotificationSentVariables): MutationPromise<MarkArchivedNotificationSentData, MarkArchivedNotificationSentVariables>;
+export function markArchivedNotificationSent(dc: DataConnect, vars: MarkArchivedNotificationSentVariables): MutationPromise<MarkArchivedNotificationSentData, MarkArchivedNotificationSentVariables>;
+
+interface MarkRestoredNotificationSentRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: MarkRestoredNotificationSentVariables): MutationRef<MarkRestoredNotificationSentData, MarkRestoredNotificationSentVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: MarkRestoredNotificationSentVariables): MutationRef<MarkRestoredNotificationSentData, MarkRestoredNotificationSentVariables>;
+  operationName: string;
+}
+export const markRestoredNotificationSentRef: MarkRestoredNotificationSentRef;
+
+export function markRestoredNotificationSent(vars: MarkRestoredNotificationSentVariables): MutationPromise<MarkRestoredNotificationSentData, MarkRestoredNotificationSentVariables>;
+export function markRestoredNotificationSent(dc: DataConnect, vars: MarkRestoredNotificationSentVariables): MutationPromise<MarkRestoredNotificationSentData, MarkRestoredNotificationSentVariables>;
+
 interface ResolveReportAsRemovedRef {
   /* Allow users to create refs without passing in DataConnect */
   (vars: ResolveReportAsRemovedVariables): MutationRef<ResolveReportAsRemovedData, ResolveReportAsRemovedVariables>;
@@ -775,6 +924,18 @@ export const dismissReportRef: DismissReportRef;
 
 export function dismissReport(vars: DismissReportVariables): MutationPromise<DismissReportData, DismissReportVariables>;
 export function dismissReport(dc: DataConnect, vars: DismissReportVariables): MutationPromise<DismissReportData, DismissReportVariables>;
+
+interface RestorePetRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: RestorePetVariables): MutationRef<RestorePetData, RestorePetVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: RestorePetVariables): MutationRef<RestorePetData, RestorePetVariables>;
+  operationName: string;
+}
+export const restorePetRef: RestorePetRef;
+
+export function restorePet(vars: RestorePetVariables): MutationPromise<RestorePetData, RestorePetVariables>;
+export function restorePet(dc: DataConnect, vars: RestorePetVariables): MutationPromise<RestorePetData, RestorePetVariables>;
 
 interface GetCurrentUserRef {
   /* Allow users to create refs without passing in DataConnect */
@@ -895,6 +1056,30 @@ export const getPendingReportsRef: GetPendingReportsRef;
 
 export function getPendingReports(): QueryPromise<GetPendingReportsData, undefined>;
 export function getPendingReports(dc: DataConnect): QueryPromise<GetPendingReportsData, undefined>;
+
+interface GetPetsUnderReviewRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (): QueryRef<GetPetsUnderReviewData, undefined>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect): QueryRef<GetPetsUnderReviewData, undefined>;
+  operationName: string;
+}
+export const getPetsUnderReviewRef: GetPetsUnderReviewRef;
+
+export function getPetsUnderReview(): QueryPromise<GetPetsUnderReviewData, undefined>;
+export function getPetsUnderReview(dc: DataConnect): QueryPromise<GetPetsUnderReviewData, undefined>;
+
+interface GetArchivedPetsRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (): QueryRef<GetArchivedPetsData, undefined>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect): QueryRef<GetArchivedPetsData, undefined>;
+  operationName: string;
+}
+export const getArchivedPetsRef: GetArchivedPetsRef;
+
+export function getArchivedPets(): QueryPromise<GetArchivedPetsData, undefined>;
+export function getArchivedPets(dc: DataConnect): QueryPromise<GetArchivedPetsData, undefined>;
 
 interface GetAllActivePetsRef {
   /* Allow users to create refs without passing in DataConnect */

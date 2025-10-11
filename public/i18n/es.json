@@ -20,6 +20,19 @@
       "OPTIONAL_NOTE": "Nota opcional para el propietario",
       "CONFIRM_DISMISS_TITLE": "¿Descartar denuncia?",
       "CONFIRM_DISMISS_DESC": "Se eliminará la denuncia y la mascota seguirá igual."
+    },
+    "MODERATION": {
+      "UNDER_REVIEW_TITLE": "Mascotas en revisión",
+      "ARCHIVED_TITLE": "Mascotas archivadas",
+      "LOADING": "Cargando…",
+      "NO_UNDER_REVIEW": "No hay mascotas en revisión",
+      "NO_ARCHIVED": "No hay mascotas archivadas",
+      "REPORTS": "reportes",
+      "OWNER": "Dueño",
+      "CREATED": "Creado",
+      "RESTORE": "Restaurar",
+      "ARCHIVED": "Archivada",
+      "RESTORE_CONFIRM_MESSAGE": "¿Estás seguro de que quieres restaurar '{{petName}}'? Esto limpiará el estado de revisión y el contador de reportes."
     }
   },
   "COMMON": {

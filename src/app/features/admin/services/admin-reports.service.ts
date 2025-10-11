@@ -1,14 +1,13 @@
-import { Injectable, resource } from '@angular/core';
-import { executeMutation, executeQuery } from '@angular/fire/data-connect';
-import {
-  dismissReportRef,
-  getPendingReportsRef,
-  resolveReportAsRemovedRef,
-} from '@dataconnect/generated';
+import { inject, Injectable, resource } from '@angular/core';
+import { executeQuery } from '@angular/fire/data-connect';
+import { Functions, httpsCallable } from '@angular/fire/functions';
+import { getPendingReportsRef } from '@dataconnect/generated';
 import { type AdminReportItem } from './admin-reports.service.contract';
 
 @Injectable()
 export class AdminReportsServiceImpl implements Pick<InstanceType<any>, never> {
+  readonly #functions = inject(Functions);
+
   readonly #resource = resource({
     loader: async () => {
       const { data } = await executeQuery(getPendingReportsRef());
@@ -58,12 +57,41 @@ export class AdminReportsServiceImpl implements Pick<InstanceType<any>, never> {
   }
 
   async resolveAsRemoved(item: AdminReportItem, note?: string) {
-    await executeMutation(resolveReportAsRemovedRef({ reportId: item.id, note: note ?? null }));
-    this.reload();
+    // Call Cloud Function to resolve report and archive pet
+    const onReportResolveRemove = httpsCallable<
+      { reportId: string; petId: string; note?: string },
+      { success: boolean }
+    >(this.#functions, 'onReportResolveRemove');
+
+    try {
+      await onReportResolveRemove({
+        reportId: item.id,
+        petId: item.petId,
+        note: note ?? undefined,
+      });
+      this.reload();
+    } catch (error) {
+      console.error('Failed to resolve report:', error);
+      throw error;
+    }
   }
 
   async dismiss(item: AdminReportItem) {
-    await executeMutation(dismissReportRef({ reportId: item.id }));
-    this.reload();
+    // Call Cloud Function to dismiss report and decrement count
+    const onReportDismiss = httpsCallable<
+      { reportId: string; petId: string },
+      { success: boolean }
+    >(this.#functions, 'onReportDismiss');
+
+    try {
+      await onReportDismiss({
+        reportId: item.id,
+        petId: item.petId,
+      });
+      this.reload();
+    } catch (error) {
+      console.error('Failed to dismiss report:', error);
+      throw error;
+    }
   }
 }

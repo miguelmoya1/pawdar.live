@@ -170,9 +170,30 @@ mutation CreateNotification($recipientId: String!, $type: String!, $message: Str
   )
 }
 
-# Backend-only mutation for updating pet review status
+# Backend-only mutation for updating pet review status and report count
 mutation UpdatePetReviewStatus($petId: UUID!, $isUnderReview: Boolean!) @auth(level: NO_ACCESS) {
   pet_update(key: { id: $petId }, data: { isUnderReview: $isUnderReview })
+}
+
+mutation UpdatePetReportCount($petId: UUID!, $reportCount: Int!) @auth(level: NO_ACCESS) {
+  pet_update(key: { id: $petId }, data: { reportCount: $reportCount })
+}
+
+mutation ArchivePetByModerator($petId: UUID!) @auth(level: NO_ACCESS) {
+  pet_update(key: { id: $petId }, data: { status: ARCHIVED_BY_MODERATOR })
+}
+
+# Backend-only mutations for notification deduplication
+mutation MarkUnderReviewNotificationSent($petId: UUID!) @auth(level: NO_ACCESS) {
+  pet_update(key: { id: $petId }, data: { lastUnderReviewNotificationAt_expr: "request.time" })
+}
+
+mutation MarkArchivedNotificationSent($petId: UUID!) @auth(level: NO_ACCESS) {
+  pet_update(key: { id: $petId }, data: { lastArchivedNotificationAt_expr: "request.time" })
+}
+
+mutation MarkRestoredNotificationSent($petId: UUID!) @auth(level: NO_ACCESS) {
+  pet_update(key: { id: $petId }, data: { lastRestoredNotificationAt_expr: "request.time" })
 }
 
 # Admin Mutations
@@ -185,6 +206,10 @@ mutation ResolveReportAsRemoved($reportId: UUID!, $note: String) @auth(level: US
 
 mutation DismissReport($reportId: UUID!) @auth(level: USER) {
   report_update(key: { id: $reportId }, data: { deletedAt_expr: "request.time" })
+}
+
+mutation RestorePet($petId: UUID!) @auth(level: USER) {
+  pet_update(key: { id: $petId }, data: { isUnderReview: false, reportCount: 0, status: SAFE })
 }
 
 # # Logged in user can delete their review for a movie
