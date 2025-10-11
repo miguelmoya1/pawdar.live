@@ -40,7 +40,31 @@ export class PetServiceImpl implements PetService {
 
   public readonly petResource = this.#petResource.asReadonly();
 
-  public async reload() {
-    this.#petResource.reload();
+  public async reload(): Promise<void> {
+    // Force reload by temporarily clearing and resetting the ID
+    const currentId = this.currentPetId();
+    this.currentPetId.set(null);
+    
+    // Wait for next tick
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    
+    // Restore ID to trigger reload
+    this.currentPetId.set(currentId);
+    
+    // Wait for the resource to load
+    await new Promise<void>((resolve) => {
+      const checkInterval = setInterval(() => {
+        if (this.#petResource.hasValue() || this.#petResource.error()) {
+          clearInterval(checkInterval);
+          resolve();
+        }
+      }, 50);
+      
+      // Timeout after 5 seconds
+      setTimeout(() => {
+        clearInterval(checkInterval);
+        resolve();
+      }, 5000);
+    });
   }
 }

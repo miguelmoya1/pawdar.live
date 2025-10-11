@@ -5,7 +5,7 @@ import { Info } from '../../../../components/impl/info/info';
 import { PetEntity } from '../../../../features/pets';
 import { PetCard } from '../pet-card/pet-card';
 
-type Filter = 'all' | 'missing' | 'found';
+type Filter = 'all' | 'MISSING' | 'FOUND';
 
 @Component({
   selector: 'app-pets-list',
@@ -17,10 +17,10 @@ type Filter = 'all' | 'missing' | 'found';
         <mat-button-toggle value="all">
           {{ 'PETS.FILTER.ALL' | translate }}
         </mat-button-toggle>
-        <mat-button-toggle value="missing">
+        <mat-button-toggle value="MISSING">
           {{ 'PETS.FILTER.MISSING' | translate }}
         </mat-button-toggle>
-        <mat-button-toggle value="found">
+        <mat-button-toggle value="FOUND">
           {{ 'PETS.FILTER.FOUND' | translate }}
         </mat-button-toggle>
       </mat-button-toggle-group>

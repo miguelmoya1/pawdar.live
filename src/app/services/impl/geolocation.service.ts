@@ -1,6 +1,5 @@
-import { computed, Injectable, resource } from '@angular/core';
+import { Injectable, resource } from '@angular/core';
 import { Geolocation } from '@capacitor/geolocation';
-import { geohashForLocation } from 'geofire-common';
 import { GeolocationService } from './geolocation.service.contract';
 
 @Injectable({ providedIn: 'root' })
@@ -21,13 +20,6 @@ export class GeolocationServiceImpl implements GeolocationService {
   });
 
   public readonly position = this.#position.asReadonly();
-
-  public readonly geohash = computed(() => {
-    const pos = this.#position.hasValue() && this.#position.value();
-    if (!pos) return undefined;
-    const { latitude, longitude } = pos.coords;
-    return geohashForLocation([latitude, longitude]);
-  });
 
   reload() {
     this.#position.reload();

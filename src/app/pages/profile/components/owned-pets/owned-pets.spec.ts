@@ -24,7 +24,7 @@ describe('OwnedPets', () => {
         uid: '1',
         ownerId: 'o',
         name: 'N',
-        status: 'missing',
+        status: 'MISSING',
         mainImage: '',
         type: '',
         breed: '',

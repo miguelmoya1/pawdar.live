@@ -234,7 +234,6 @@ export interface GetMyPetsData {
     birthDate?: DateString | null;
     status: PetStatus;
     isUnderReview: boolean;
-    geohash?: string | null;
     latitude?: number | null;
     longitude?: number | null;
     createdAt: TimestampString;
@@ -362,7 +361,6 @@ export interface GetPetByIdData {
     imagesUrl: string[];
     status: PetStatus;
     isUnderReview: boolean;
-    geohash?: string | null;
     latitude?: number | null;
     longitude?: number | null;
     createdAt: TimestampString;
@@ -496,7 +494,6 @@ export interface GetPetByIdForOwnerData {
     imagesUrl: string[];
     status: PetStatus;
     isUnderReview: boolean;
-    geohash?: string | null;
     latitude?: number | null;
     longitude?: number | null;
     createdAt: TimestampString;
@@ -609,7 +606,10 @@ The `GetAllPetsNearby` query requires an argument of type `GetAllPetsNearbyVaria
 
 ```typescript
 export interface GetAllPetsNearbyVariables {
-  geohash: string;
+  minLat: number;
+  maxLat: number;
+  minLng: number;
+  maxLng: number;
 }
 ```
 ### Return Type
@@ -631,7 +631,6 @@ export interface GetAllPetsNearbyData {
     birthDate?: DateString | null;
     status: PetStatus;
     isUnderReview: boolean;
-    geohash?: string | null;
     latitude?: number | null;
     longitude?: number | null;
     createdAt: TimestampString;
@@ -652,14 +651,17 @@ import { connectorConfig, getAllPetsNearby, GetAllPetsNearbyVariables } from '@d
 
 // The `GetAllPetsNearby` query requires an argument of type `GetAllPetsNearbyVariables`:
 const getAllPetsNearbyVars: GetAllPetsNearbyVariables = {
-  geohash: ..., 
+  minLat: ..., 
+  maxLat: ..., 
+  minLng: ..., 
+  maxLng: ..., 
 };
 
 // Call the `getAllPetsNearby()` function to execute the query.
 // You can use the `await` keyword to wait for the promise to resolve.
 const { data } = await getAllPetsNearby(getAllPetsNearbyVars);
 // Variables can be defined inline as well.
-const { data } = await getAllPetsNearby({ geohash: ..., });
+const { data } = await getAllPetsNearby({ minLat: ..., maxLat: ..., minLng: ..., maxLng: ..., });
 
 // You can also pass in a `DataConnect` instance to the action shortcut function.
 const dataConnect = getDataConnect(connectorConfig);
@@ -682,13 +684,16 @@ import { connectorConfig, getAllPetsNearbyRef, GetAllPetsNearbyVariables } from 
 
 // The `GetAllPetsNearby` query requires an argument of type `GetAllPetsNearbyVariables`:
 const getAllPetsNearbyVars: GetAllPetsNearbyVariables = {
-  geohash: ..., 
+  minLat: ..., 
+  maxLat: ..., 
+  minLng: ..., 
+  maxLng: ..., 
 };
 
 // Call the `getAllPetsNearbyRef()` function to get a reference to the query.
 const ref = getAllPetsNearbyRef(getAllPetsNearbyVars);
 // Variables can be defined inline as well.
-const ref = getAllPetsNearbyRef({ geohash: ..., });
+const ref = getAllPetsNearbyRef({ minLat: ..., maxLat: ..., minLng: ..., maxLng: ..., });
 
 // You can also pass in a `DataConnect` instance to the `QueryRef` function.
 const dataConnect = getDataConnect(connectorConfig);
@@ -741,7 +746,10 @@ The `GetMissingPetsNearby` query requires an argument of type `GetMissingPetsNea
 
 ```typescript
 export interface GetMissingPetsNearbyVariables {
-  geohash: string;
+  minLat: number;
+  maxLat: number;
+  minLng: number;
+  maxLng: number;
 }
 ```
 ### Return Type
@@ -762,7 +770,6 @@ export interface GetMissingPetsNearbyData {
     breed?: string | null;
     birthDate?: DateString | null;
     status: PetStatus;
-    geohash?: string | null;
     latitude?: number | null;
     longitude?: number | null;
     missingSince?: TimestampString | null;
@@ -781,14 +788,17 @@ import { connectorConfig, getMissingPetsNearby, GetMissingPetsNearbyVariables } 
 
 // The `GetMissingPetsNearby` query requires an argument of type `GetMissingPetsNearbyVariables`:
 const getMissingPetsNearbyVars: GetMissingPetsNearbyVariables = {
-  geohash: ..., 
+  minLat: ..., 
+  maxLat: ..., 
+  minLng: ..., 
+  maxLng: ..., 
 };
 
 // Call the `getMissingPetsNearby()` function to execute the query.
 // You can use the `await` keyword to wait for the promise to resolve.
 const { data } = await getMissingPetsNearby(getMissingPetsNearbyVars);
 // Variables can be defined inline as well.
-const { data } = await getMissingPetsNearby({ geohash: ..., });
+const { data } = await getMissingPetsNearby({ minLat: ..., maxLat: ..., minLng: ..., maxLng: ..., });
 
 // You can also pass in a `DataConnect` instance to the action shortcut function.
 const dataConnect = getDataConnect(connectorConfig);
@@ -811,13 +821,16 @@ import { connectorConfig, getMissingPetsNearbyRef, GetMissingPetsNearbyVariables
 
 // The `GetMissingPetsNearby` query requires an argument of type `GetMissingPetsNearbyVariables`:
 const getMissingPetsNearbyVars: GetMissingPetsNearbyVariables = {
-  geohash: ..., 
+  minLat: ..., 
+  maxLat: ..., 
+  minLng: ..., 
+  maxLng: ..., 
 };
 
 // Call the `getMissingPetsNearbyRef()` function to get a reference to the query.
 const ref = getMissingPetsNearbyRef(getMissingPetsNearbyVars);
 // Variables can be defined inline as well.
-const ref = getMissingPetsNearbyRef({ geohash: ..., });
+const ref = getMissingPetsNearbyRef({ minLat: ..., maxLat: ..., minLng: ..., maxLng: ..., });
 
 // You can also pass in a `DataConnect` instance to the `QueryRef` function.
 const dataConnect = getDataConnect(connectorConfig);
@@ -1580,7 +1593,6 @@ export interface CreatePetVariables {
   birthDate?: DateString | null;
   breed?: string | null;
   color?: string | null;
-  geohash?: string | null;
   latitude?: number | null;
   longitude?: number | null;
 }
@@ -1611,7 +1623,6 @@ const createPetVars: CreatePetVariables = {
   birthDate: ..., // optional
   breed: ..., // optional
   color: ..., // optional
-  geohash: ..., // optional
   latitude: ..., // optional
   longitude: ..., // optional
 };
@@ -1620,7 +1631,7 @@ const createPetVars: CreatePetVariables = {
 // You can use the `await` keyword to wait for the promise to resolve.
 const { data } = await createPet(createPetVars);
 // Variables can be defined inline as well.
-const { data } = await createPet({ name: ..., description: ..., type: ..., sex: ..., size: ..., imagesUrl: ..., birthDate: ..., breed: ..., color: ..., geohash: ..., latitude: ..., longitude: ..., });
+const { data } = await createPet({ name: ..., description: ..., type: ..., sex: ..., size: ..., imagesUrl: ..., birthDate: ..., breed: ..., color: ..., latitude: ..., longitude: ..., });
 
 // You can also pass in a `DataConnect` instance to the action shortcut function.
 const dataConnect = getDataConnect(connectorConfig);
@@ -1652,7 +1663,6 @@ const createPetVars: CreatePetVariables = {
   birthDate: ..., // optional
   breed: ..., // optional
   color: ..., // optional
-  geohash: ..., // optional
   latitude: ..., // optional
   longitude: ..., // optional
 };
@@ -1660,7 +1670,7 @@ const createPetVars: CreatePetVariables = {
 // Call the `createPetRef()` function to get a reference to the mutation.
 const ref = createPetRef(createPetVars);
 // Variables can be defined inline as well.
-const ref = createPetRef({ name: ..., description: ..., type: ..., sex: ..., size: ..., imagesUrl: ..., birthDate: ..., breed: ..., color: ..., geohash: ..., latitude: ..., longitude: ..., });
+const ref = createPetRef({ name: ..., description: ..., type: ..., sex: ..., size: ..., imagesUrl: ..., birthDate: ..., breed: ..., color: ..., latitude: ..., longitude: ..., });
 
 // You can also pass in a `DataConnect` instance to the `MutationRef` function.
 const dataConnect = getDataConnect(connectorConfig);

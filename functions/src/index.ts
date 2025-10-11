@@ -1,32 +1,80 @@
+import { setGlobalOptions } from 'firebase-functions/v2';
+import {
+  onDocumentCreated,
+  onDocumentDeleted,
+  onDocumentUpdated,
+} from 'firebase-functions/v2/firestore';
+import { onSchedule } from 'firebase-functions/v2/scheduler';
+import { onDailyOrphanImageCleanup } from './triggers/on-daily-orphan-image-cleanup';
+import { onPetImagesUpdated } from './triggers/on-pet-images-updated';
+import { onPetLocationUpdated } from './triggers/on-pet-location-updated';
+import { onReportCreated } from './triggers/on-report-created';
+import { onReportUpdated } from './triggers/on-report-updated';
+import { onSightingCreated } from './triggers/on-sighting-created';
+
+setGlobalOptions({ region: 'europe-west1', maxInstances: 10 });
+
 /**
- * Import function triggers from their respective submodules:
- *
- * import {onCall} from "firebase-functions/v2/https";
- * import {onDocumentWritten} from "firebase-functions/v2/firestore";
- *
- * See a full list of supported triggers at https://firebase.google.com/docs/functions
+ * TODO: Migrate all Firestore triggers to Data Connect
+ * These functions currently listen to Firestore document changes.
+ * In the future, they should be migrated to react to Data Connect mutations instead.
  */
 
-import {setGlobalOptions} from "firebase-functions";
-import {onRequest} from "firebase-functions/https";
-import * as logger from "firebase-functions/logger";
+export const onPetUpdated = onDocumentUpdated('pets/{petId}', async (event) => {
+  const before = event.data?.before.data();
+  const after = event.data?.after.data();
+  const ref = event.data?.after.ref;
 
-// Start writing functions
-// https://firebase.google.com/docs/functions/typescript
+  if (!ref) {
+    return;
+  }
 
-// For cost control, you can set the maximum number of containers that can be
-// running at the same time. This helps mitigate the impact of unexpected
-// traffic spikes by instead downgrading performance. This limit is a
-// per-function limit. You can override the limit for each function using the
-// `maxInstances` option in the function's options, e.g.
-// `onRequest({ maxInstances: 5 }, (req, res) => { ... })`.
-// NOTE: setGlobalOptions does not apply to functions using the v1 API. V1
-// functions should each use functions.runWith({ maxInstances: 10 }) instead.
-// In the v1 API, each function can only serve one request per container, so
-// this will be the maximum concurrent request count.
-setGlobalOptions({ maxInstances: 10 });
+  await onPetLocationUpdated(ref, before, after);
+  await onPetImagesUpdated(before, after);
+});
 
-// export const helloWorld = onRequest((request, response) => {
-//   logger.info("Hello logs!", {structuredData: true});
-//   response.send("Hello from Firebase!");
-// });
+export const onPetDeleted = onDocumentDeleted('pets/{petId}', async (event) => {
+  const before = event.data?.data();
+
+  await onPetImagesUpdated(before);
+});
+
+export const onReportResolvedGlobal = onDocumentUpdated('reports/{reportId}', async (event) => {
+  const after = event.data?.after.data();
+  const before = event.data?.before.data();
+
+  await onReportUpdated(before, after);
+});
+
+// Quarantine pet automatically when a report is created
+export const onReportCreatedGlobal = onDocumentCreated('reports/{reportId}', async (event) => {
+  const raw = event.data?.data() as Record<string, unknown> | undefined;
+  const petId = typeof raw?.petId === 'string' ? raw.petId : undefined;
+  const reporterId = typeof raw?.reporterId === 'string' ? raw.reporterId : undefined;
+
+  await onReportCreated({ petId, reporterId });
+});
+
+// Notify pet owner when a sighting is created under a pet
+export const onSightingCreatedForPet = onDocumentCreated(
+  'pets/{petId}/sightings/{sightingId}',
+  async (event) => {
+    const raw = event.data?.data() as Record<string, unknown> | undefined;
+    const petId = event.params?.petId as string | undefined;
+    const reporterId = typeof raw?.reporterId === 'string' ? raw.reporterId : undefined;
+    const reporterName = typeof raw?.reporterName === 'string' ? raw.reporterName : undefined;
+    const message = typeof raw?.message === 'string' ? raw.message : undefined;
+    await onSightingCreated({
+      petId,
+      reporterId,
+      reporterName,
+      message,
+    });
+  },
+);
+
+// Daily cleanup at 03:00 UTC to remove orphaned images in Storage under /users/**/pets/**/images
+export const dailyOrphanImageCleanup = onSchedule(
+  '0 3 * * *',
+  async () => await onDailyOrphanImageCleanup(),
+);

@@ -1,8 +1,7 @@
-import { Component, computed, effect, inject, signal, viewChild } from '@angular/core';
+import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { GoogleMap, MapAdvancedMarker, MapInfoWindow } from '@angular/google-maps';
 import { Router, RouterLink } from '@angular/router';
-import { geohashForLocation } from 'geofire-common';
-import { ALL_PETS_SERVICE, PETS_GEOHASH_OVERRIDE } from '../../../../features/pets';
+import { ALL_PETS_SERVICE } from '../../../../features/pets';
 import { PetEntity } from '../../../../features/pets/entities/pet.entity';
 import { ANALYTICS_SERVICE, GEOLOCATION_SERVICE, TOOLBAR_SERVICE } from '../../../../services';
 import { PetCard } from '../../components/pet-card/pet-card';
@@ -18,12 +17,6 @@ import { SearchHereBarComponent } from './components/search-here-bar/search-here
     SearchHereBarComponent,
     PetCard,
     RouterLink,
-  ],
-  providers: [
-    {
-      provide: PETS_GEOHASH_OVERRIDE,
-      useFactory: () => signal<string | undefined>(undefined),
-    },
   ],
   host: {
     class: 'block h-full w-full flex flex-col relative',
@@ -84,7 +77,6 @@ export class PetsMap {
   readonly #toolbar = inject(TOOLBAR_SERVICE);
   readonly #analytics = inject(ANALYTICS_SERVICE);
   readonly #allPets = inject(ALL_PETS_SERVICE);
-  readonly #override = inject(PETS_GEOHASH_OVERRIDE);
   readonly #geolocation = inject(GEOLOCATION_SERVICE);
   readonly #router = inject(Router);
 
@@ -145,13 +137,6 @@ export class PetsMap {
   constructor() {
     this.#toolbar.showBackButton.set(false);
     this.#analytics.screenView('pets_map');
-
-    effect((cleanup) => {
-      cleanup(() => {
-        this.#override.set(undefined);
-        this.#allPets.reload();
-      });
-    });
   }
 
   protected async goToPetDetail(uid: string) {
@@ -169,18 +154,9 @@ export class PetsMap {
   }
 
   protected searchHere() {
-    const c = this.mapComp()?.getCenter();
-
-    if (!c) {
-      return;
-    }
-
-    const newHash = geohashForLocation([c.lat(), c.lng()]);
-    this.#override.set(newHash);
-
+    // Reload pets with current map center
     this.#allPets.reload();
-
-    this.#analytics.logEvent('pets_search_here_all', { geohash: newHash });
+    this.#analytics.logEvent('pets_search_here_all');
   }
 
   // Force a map repaint after being hidden (e.g., switching tabs)

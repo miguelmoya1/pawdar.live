@@ -73,7 +73,7 @@ describe('PetDetail', () => {
                 uid: '1',
                 ownerId: 'o',
                 name: 'N',
-                status: 'missing',
+                status: 'MISSING',
                 mainImage: 'https://placehold.co/1',
                 type: '',
                 breed: '',

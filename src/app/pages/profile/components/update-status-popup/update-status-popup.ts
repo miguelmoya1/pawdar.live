@@ -10,7 +10,7 @@ import { GEOLOCATION_SERVICE } from '../../../../services';
 
 // Single source of truth for form shape
 export type UpdateStatusFormValue = {
-  status: 'missing' | 'found' | 'safe';
+  status: 'MISSING' | 'FOUND' | 'SAFE';
   location: google.maps.LatLng | null;
 };
 
@@ -41,22 +41,22 @@ export type UpdateStatusFormValue = {
           [value]="form.status().value()"
           (change)="form.status().value.set($event.value)"
         >
-          <mat-button-toggle value="missing" aria-label="{{ 'PET.STATUS.MISSING' | translate }}">
+          <mat-button-toggle value="MISSING" aria-label="{{ 'PET.STATUS.MISSING' | translate }}">
             <mat-icon class="!text-[14px] !w-4 !h-4"> report </mat-icon>
             {{ 'PET.STATUS.MISSING' | translate }}
           </mat-button-toggle>
-          <mat-button-toggle value="found" aria-label="{{ 'PET.STATUS.FOUND' | translate }}">
+          <mat-button-toggle value="FOUND" aria-label="{{ 'PET.STATUS.FOUND' | translate }}">
             <mat-icon class="!text-[14px] !w-4 !h-4"> check_circle </mat-icon>
             {{ 'PET.STATUS.FOUND' | translate }}
           </mat-button-toggle>
-          <mat-button-toggle value="safe" aria-label="{{ 'PET.STATUS.SAFE' | translate }}">
+          <mat-button-toggle value="SAFE" aria-label="{{ 'PET.STATUS.SAFE' | translate }}">
             <mat-icon class="!text-[14px] !w-4 !h-4"> verified </mat-icon>
             {{ 'PET.STATUS.SAFE' | translate }}
           </mat-button-toggle>
         </mat-button-toggle-group>
       </div>
 
-      @if (form().value().status === 'missing' || form().value().status === 'found') {
+      @if (form().value().status === 'MISSING' || form().value().status === 'FOUND') {
         <label class="block text-sm font-medium text-on-surface mt-4">
           {{ 'UPDATE_STATUS.LOCATION' | translate }}
         </label>
@@ -93,12 +93,12 @@ export class UpdateStatusPopup {
     };
   });
 
-  protected readonly initial = signal<UpdateStatusFormValue>({ status: 'missing', location: null });
+  protected readonly initial = signal<UpdateStatusFormValue>({ status: 'MISSING', location: null });
 
   protected readonly form = form<UpdateStatusFormValue>(this.initial, (path) => {
     required(path.status, { message: 'COMMON.REQUIRED' });
     required(path.location, {
-      when: ({ valueOf }) => valueOf(path.status) !== 'safe',
+      when: ({ valueOf }) => valueOf(path.status) !== 'SAFE',
       message: 'COMMON.REQUIRED',
     });
   });

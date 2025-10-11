@@ -1,10 +1,8 @@
-import { GeoPoint, Timestamp } from '@angular/fire/firestore';
+import { Timestamp } from '@angular/fire/firestore';
 import { Pet, PetEntity } from '../entities/pet.entity';
 
 const ensureImages = (value: unknown) =>
   Array.isArray(value) ? (value.filter((item) => typeof item === 'string') as string[]) : [];
-
-const ensureGeoPoint = (value: unknown) => (value instanceof GeoPoint ? value : null);
 
 const parseDate = (value: unknown): Timestamp | null => {
   if (value instanceof Timestamp) return value;
@@ -40,11 +38,16 @@ export const mapPetToEntity = (data: any, uid: string) => {
   // Detectar si viene de Data Connect (tiene owner.id) o Firestore (tiene ownerId directo)
   const ownerId = data.ownerId ?? data.owner?.id ?? '';
 
+  // Detectar si viene de Firestore (tiene location GeoPoint) o Data Connect (tiene lat/lng)
+  const latitude = data.latitude ?? data.location?.latitude ?? null;
+  const longitude = data.longitude ?? data.location?.longitude ?? null;
+
   return PetEntity.from({
     uid: uid,
     ownerId,
     name: data.name,
     description: data.description,
+    aiDescription: data.aiDescription ?? null,
     type: data.type,
     birthDate: parseDate(data.birthDate),
     breed: data.breed ?? null,
@@ -54,8 +57,9 @@ export const mapPetToEntity = (data: any, uid: string) => {
     imagesUrl: ensureImages(data.imagesUrl),
     status: data.status,
     isUnderReview: typeof data.isUnderReview === 'boolean' ? data.isUnderReview : false,
-    location: ensureGeoPoint(data.location),
-    geohash: typeof data.geohash === 'string' ? data.geohash : null,
+    reportCount: typeof data.reportCount === 'number' ? data.reportCount : 0,
+    latitude,
+    longitude,
     createdAt: parseDate(data.createdAt) ?? Timestamp.now(),
     lastLocationUpdate: parseDate(data.lastLocationUpdate),
     missingSince: parseDate(data.missingSince),

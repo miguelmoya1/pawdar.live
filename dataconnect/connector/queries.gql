@@ -25,7 +25,6 @@ query GetMyPets($ownerId: String!) @auth(level: USER) {
     birthDate
     status
     isUnderReview
-    geohash
     latitude
     longitude
     createdAt
@@ -48,7 +47,6 @@ query GetPetById($petId: UUID!) @auth(level: PUBLIC) {
     imagesUrl
     status
     isUnderReview
-    geohash
     latitude
     longitude
     createdAt
@@ -76,7 +74,6 @@ query GetPetByIdForOwner($petId: UUID!, $ownerId: String!) @auth(level: USER) {
     imagesUrl
     status
     isUnderReview
-    geohash
     latitude
     longitude
     createdAt
@@ -90,11 +87,13 @@ query GetPetByIdForOwner($petId: UUID!, $ownerId: String!) @auth(level: USER) {
   }
 }
 
-query GetAllPetsNearby($geohash: String!) @auth(level: PUBLIC) {
+query GetAllPetsNearby($minLat: Float!, $maxLat: Float!, $minLng: Float!, $maxLng: Float!)
+@auth(level: PUBLIC) {
   pets(
     where: {
       _and: [
-        { geohash: { startsWith: $geohash } }
+        { latitude: { ge: $minLat, le: $maxLat } }
+        { longitude: { ge: $minLng, le: $maxLng } }
         { deletedAt: { eq: null } }
         { status: { in: [MISSING, FOUND] } }
       ]
@@ -113,7 +112,6 @@ query GetAllPetsNearby($geohash: String!) @auth(level: PUBLIC) {
     birthDate
     status
     isUnderReview
-    geohash
     latitude
     longitude
     createdAt
@@ -126,11 +124,13 @@ query GetAllPetsNearby($geohash: String!) @auth(level: PUBLIC) {
   }
 }
 
-query GetMissingPetsNearby($geohash: String!) @auth(level: PUBLIC) {
+query GetMissingPetsNearby($minLat: Float!, $maxLat: Float!, $minLng: Float!, $maxLng: Float!)
+@auth(level: PUBLIC) {
   pets(
     where: {
       _and: [
-        { geohash: { startsWith: $geohash } }
+        { latitude: { ge: $minLat, le: $maxLat } }
+        { longitude: { ge: $minLng, le: $maxLng } }
         { deletedAt: { eq: null } }
         { status: { eq: MISSING } }
       ]
@@ -148,7 +148,6 @@ query GetMissingPetsNearby($geohash: String!) @auth(level: PUBLIC) {
     breed
     birthDate
     status
-    geohash
     latitude
     longitude
     missingSince

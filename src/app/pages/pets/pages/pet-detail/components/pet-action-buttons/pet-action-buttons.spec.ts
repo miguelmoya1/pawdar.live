@@ -7,7 +7,7 @@ import { PetActionButtonsComponent } from './pet-action-buttons';
 const petMock = {
   uid: 'p1',
   name: 'Firulais',
-  status: 'missing',
+  status: 'MISSING',
 } as any; // Minimal subset required
 
 function createComponent(

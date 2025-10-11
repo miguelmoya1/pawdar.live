@@ -236,7 +236,6 @@ export interface GetMyPetsData {
     birthDate?: DateString | null;
     status: PetStatus;
     isUnderReview: boolean;
-    geohash?: string | null;
     latitude?: number | null;
     longitude?: number | null;
     createdAt: TimestampString;
@@ -333,7 +332,6 @@ export interface GetPetByIdData {
     imagesUrl: string[];
     status: PetStatus;
     isUnderReview: boolean;
-    geohash?: string | null;
     latitude?: number | null;
     longitude?: number | null;
     createdAt: TimestampString;
@@ -436,7 +434,6 @@ export interface GetPetByIdForOwnerData {
     imagesUrl: string[];
     status: PetStatus;
     isUnderReview: boolean;
-    geohash?: string | null;
     latitude?: number | null;
     longitude?: number | null;
     createdAt: TimestampString;
@@ -515,7 +512,10 @@ The `GetAllPetsNearby` Query requires an argument of type `GetAllPetsNearbyVaria
 
 ```javascript
 export interface GetAllPetsNearbyVariables {
-  geohash: string;
+  minLat: number;
+  maxLat: number;
+  minLng: number;
+  maxLng: number;
 }
 ```
 ### Return Type
@@ -539,7 +539,6 @@ export interface GetAllPetsNearbyData {
     birthDate?: DateString | null;
     status: PetStatus;
     isUnderReview: boolean;
-    geohash?: string | null;
     latitude?: number | null;
     longitude?: number | null;
     createdAt: TimestampString;
@@ -585,14 +584,17 @@ import { initializeApp } from '@angular/fire/app';
 export class MyComponent {
   // The `GetAllPetsNearby` Query requires an argument of type `GetAllPetsNearbyVariables`:
   getAllPetsNearbyVars: GetAllPetsNearbyVariables = {
-    geohash: ..., 
+    minLat: ..., 
+    maxLat: ..., 
+    minLng: ..., 
+    maxLng: ..., 
   };
 
   // Since the execution of the query is eager, you don't have to call `execute` to "execute" the Query.
   // Call the Query injector function to get a `CreateDataConnectQueryResult` object which holds the state of your Query.
   query = injectGetAllPetsNearby(this.getAllPetsNearbyVars);
   // Variables can be defined inline as well.
-  query = injectGetAllPetsNearby({ geohash: ..., });
+  query = injectGetAllPetsNearby({ minLat: ..., maxLat: ..., minLng: ..., maxLng: ..., });
 
   // You can also pass in an options function (not object) of type `GetAllPetsNearbyOptions` to the Query injector function.
   options: GetAllPetsNearbyOptions = () => {
@@ -616,7 +618,10 @@ The `GetMissingPetsNearby` Query requires an argument of type `GetMissingPetsNea
 
 ```javascript
 export interface GetMissingPetsNearbyVariables {
-  geohash: string;
+  minLat: number;
+  maxLat: number;
+  minLng: number;
+  maxLng: number;
 }
 ```
 ### Return Type
@@ -639,7 +644,6 @@ export interface GetMissingPetsNearbyData {
     breed?: string | null;
     birthDate?: DateString | null;
     status: PetStatus;
-    geohash?: string | null;
     latitude?: number | null;
     longitude?: number | null;
     missingSince?: TimestampString | null;
@@ -683,14 +687,17 @@ import { initializeApp } from '@angular/fire/app';
 export class MyComponent {
   // The `GetMissingPetsNearby` Query requires an argument of type `GetMissingPetsNearbyVariables`:
   getMissingPetsNearbyVars: GetMissingPetsNearbyVariables = {
-    geohash: ..., 
+    minLat: ..., 
+    maxLat: ..., 
+    minLng: ..., 
+    maxLng: ..., 
   };
 
   // Since the execution of the query is eager, you don't have to call `execute` to "execute" the Query.
   // Call the Query injector function to get a `CreateDataConnectQueryResult` object which holds the state of your Query.
   query = injectGetMissingPetsNearby(this.getMissingPetsNearbyVars);
   // Variables can be defined inline as well.
-  query = injectGetMissingPetsNearby({ geohash: ..., });
+  query = injectGetMissingPetsNearby({ minLat: ..., maxLat: ..., minLng: ..., maxLng: ..., });
 
   // You can also pass in an options function (not object) of type `GetMissingPetsNearbyOptions` to the Query injector function.
   options: GetMissingPetsNearbyOptions = () => {
@@ -1288,7 +1295,6 @@ export interface CreatePetVariables {
   birthDate?: DateString | null;
   breed?: string | null;
   color?: string | null;
-  geohash?: string | null;
   latitude?: number | null;
   longitude?: number | null;
 }
@@ -1370,13 +1376,12 @@ export class MyComponent {
       birthDate: ..., // optional
       breed: ..., // optional
       color: ..., // optional
-      geohash: ..., // optional
       latitude: ..., // optional
       longitude: ..., // optional
     };
     this.mutation.mutate(createPetVars);
     // Variables can be defined inline as well.
-    this.mutation.mutate({ name: ..., description: ..., type: ..., sex: ..., size: ..., imagesUrl: ..., birthDate: ..., breed: ..., color: ..., geohash: ..., latitude: ..., longitude: ..., });
+    this.mutation.mutate({ name: ..., description: ..., type: ..., sex: ..., size: ..., imagesUrl: ..., birthDate: ..., breed: ..., color: ..., latitude: ..., longitude: ..., });
 
     // You can call `CreateDataConnectMutationResult.mutateAsync()` to execute the Mutation and return a promise with the data returned from the Mutation.
     this.mutation.mutateAsync(createPetVars);

@@ -54,7 +54,7 @@ import { TranslatePipe } from '@ngx-translate/core';
             </div>
             <div class="font-medium text-on-surface">
               {{
-                sex() === 'male'
+                sex() === 'MALE'
                   ? ('PET_FORM.SEX_MALE' | translate)
                   : ('PET_FORM.SEX_FEMALE' | translate)
               }}
@@ -80,9 +80,9 @@ import { TranslatePipe } from '@ngx-translate/core';
             </div>
             <div class="font-medium text-on-surface">
               {{
-                size() === 'small'
+                size() === 'SMALL'
                   ? ('PET_FORM.SIZE_SMALL' | translate)
-                  : size() === 'medium'
+                  : size() === 'MEDIUM'
                     ? ('PET_FORM.SIZE_MEDIUM' | translate)
                     : ('PET_FORM.SIZE_LARGE' | translate)
               }}
@@ -95,9 +95,9 @@ import { TranslatePipe } from '@ngx-translate/core';
 })
 export class PetAttributesComponent {
   public readonly type = input.required<string>();
-  public readonly breed = input.required<string>();
+  public readonly breed = input.required<string | null>();
   public readonly ageLabel = input.required<string>();
-  public readonly sex = input.required<'male' | 'female'>();
-  public readonly color = input.required<string>();
-  public readonly size = input.required<'small' | 'medium' | 'large'>();
+  public readonly sex = input.required<'MALE' | 'FEMALE'>();
+  public readonly color = input.required<string | null>();
+  public readonly size = input.required<'SMALL' | 'MEDIUM' | 'LARGE'>();
 }

@@ -2,6 +2,7 @@
 import { afterNextRender, Component, computed, effect, inject, input, signal } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
+import { PetStatus } from '@dataconnect/generated';
 import { TranslateService } from '@ngx-translate/core';
 import { Loading } from '../../../../components';
 import { ConfirmDialog } from '../../../../components/impl/confirm-dialog/confirm-dialog';
@@ -186,7 +187,7 @@ export class PetDetail {
     const userId = user?.uid;
     const isOwner = !!user && pet.ownerId === user.uid;
 
-    const found = pet.status !== 'safe' && pet.ownerId !== userId; // show "I found" button
+    const found = pet.status !== PetStatus.SAFE && pet.ownerId !== userId; // show "I found" button
     const report = pet.ownerId !== userId; // allow reporting if not owner
     const manage = !!user && (isOwner || user.isAdmin()); // management actions
     return { found, report, manage } as const;
@@ -246,36 +247,43 @@ export class PetDetail {
     const dialogRef = this.#dialog.open(UpdateStatusPopup);
     dialogRef
       .afterClosed()
-      .subscribe(
-        async (result?: {
-          status: 'missing' | 'found' | 'safe';
-          location?: google.maps.LatLngLiteral;
-        }) => {
+      .subscribe(async (result?: { status: PetStatus; location?: google.maps.LatLngLiteral }) => {
+        if (!result?.status) {
           this.statusUpdating.set(false);
-          if (!result?.status) return;
-          try {
-            if (result.status === 'missing' && result.location) {
-              await this.#updatePetService.markAsMissing(pet.uid, { location: result.location });
-              this.#notify.success('NOTIFY.PET_MISSING');
-            } else if (result.status === 'found' && result.location) {
-              await this.#updatePetService.markAsFound(pet.uid, { location: result.location });
-              this.#notify.success('NOTIFY.PET_FOUND');
-            } else if (result.status === 'safe') {
-              await this.#updatePetService.markAsSafe(pet.uid);
-              this.#notify.success('NOTIFY.PET_SAFE');
-            }
-
-            this.#petService.reload();
-            this.#analytics.logEvent('pet_status_changed', {
-              pet_id: pet.uid,
-              new_status: result.status,
-            });
-          } catch (e) {
-            this.#notify.error('NOTIFY.ERROR');
-            this.#analytics.error('pets', 'update_status', e, { pet_id: pet.uid });
+          return;
+        }
+        try {
+          if (result.status === PetStatus.MISSING && result.location) {
+            await this.#updatePetService.markAsMissing(pet.uid, { location: result.location });
+          } else if (result.status === PetStatus.FOUND && result.location) {
+            await this.#updatePetService.markAsFound(pet.uid, { location: result.location });
+          } else if (result.status === PetStatus.SAFE) {
+            await this.#updatePetService.markAsSafe(pet.uid);
           }
-        },
-      );
+
+          // Wait for the resource to reload before showing notification
+          await this.#petService.reload();
+
+          // Show notification after reload completes
+          if (result.status === PetStatus.MISSING) {
+            this.#notify.success('NOTIFY.PET_MISSING');
+          } else if (result.status === PetStatus.FOUND) {
+            this.#notify.success('NOTIFY.PET_FOUND');
+          } else if (result.status === PetStatus.SAFE) {
+            this.#notify.success('NOTIFY.PET_SAFE');
+          }
+
+          this.#analytics.logEvent('pet_status_changed', {
+            pet_id: pet.uid,
+            new_status: result.status,
+          });
+        } catch (e) {
+          this.#notify.error('NOTIFY.ERROR');
+          this.#analytics.error('pets', 'update_status', e, { pet_id: pet.uid });
+        } finally {
+          this.statusUpdating.set(false);
+        }
+      });
   }
 
   protected editPet(pet: PetEntity) {

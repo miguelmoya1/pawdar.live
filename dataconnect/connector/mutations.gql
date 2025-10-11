@@ -32,7 +32,6 @@ mutation CreatePet(
   $birthDate: Date
   $breed: String
   $color: String
-  $geohash: String
   $latitude: Float
   $longitude: Float
 ) @auth(level: USER) {
@@ -50,7 +49,6 @@ mutation CreatePet(
       color: $color
       status: SAFE
       isUnderReview: false
-      geohash: $geohash
       latitude: $latitude
       longitude: $longitude
     }

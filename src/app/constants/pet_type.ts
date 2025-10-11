@@ -1,25 +1,25 @@
 export enum PetType {
-  DOG = 'dog',
-  CAT = 'cat',
-  BIRD = 'bird',
-  RODENT = 'rodent',
-  OTHER = 'other',
+  DOG = 'DOG',
+  CAT = 'CAT',
+  BIRD = 'BIRD',
+  RODENT = 'RODENT',
+  OTHER = 'OTHER',
 }
 
 export enum PetSex {
-  MALE = 'male',
-  FEMALE = 'female',
+  MALE = 'MALE',
+  FEMALE = 'FEMALE',
 }
 
 export enum PetSize {
-  SMALL = 'small',
-  MEDIUM = 'medium',
-  LARGE = 'large',
+  SMALL = 'SMALL',
+  MEDIUM = 'MEDIUM',
+  LARGE = 'LARGE',
 }
 
 export enum PetStatus {
-  MISSING = 'missing',
-  FOUND = 'found',
-  SAFE = 'safe',
-  ARCHIVED_BY_MODERATOR = 'archived_by_moderator',
+  MISSING = 'MISSING',
+  FOUND = 'FOUND',
+  SAFE = 'SAFE',
+  ARCHIVED_BY_MODERATOR = 'ARCHIVED_BY_MODERATOR',
 }

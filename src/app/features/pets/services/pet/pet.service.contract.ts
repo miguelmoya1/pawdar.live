@@ -6,7 +6,7 @@ export interface PetService {
   readonly currentPetId: WritableSignal<string | null>;
   readonly petResource: Resource<PetEntity | undefined>;
 
-  reload: () => void;
+  reload: () => Promise<void>;
 }
 
 export const PET_SERVICE = new InjectionToken<PetService>('PET_SERVICE', {

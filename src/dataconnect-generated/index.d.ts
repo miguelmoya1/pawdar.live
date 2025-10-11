@@ -55,7 +55,6 @@ export interface CreatePetVariables {
   birthDate?: DateString | null;
   breed?: string | null;
   color?: string | null;
-  geohash?: string | null;
   latitude?: number | null;
   longitude?: number | null;
 }
@@ -112,7 +111,6 @@ export interface GetAllPetsNearbyData {
     birthDate?: DateString | null;
     status: PetStatus;
     isUnderReview: boolean;
-    geohash?: string | null;
     latitude?: number | null;
     longitude?: number | null;
     createdAt: TimestampString;
@@ -126,7 +124,10 @@ export interface GetAllPetsNearbyData {
 }
 
 export interface GetAllPetsNearbyVariables {
-  geohash: string;
+  minLat: number;
+  maxLat: number;
+  minLng: number;
+  maxLng: number;
 }
 
 export interface GetCurrentUserData {
@@ -153,7 +154,6 @@ export interface GetMissingPetsNearbyData {
     breed?: string | null;
     birthDate?: DateString | null;
     status: PetStatus;
-    geohash?: string | null;
     latitude?: number | null;
     longitude?: number | null;
     missingSince?: TimestampString | null;
@@ -165,7 +165,10 @@ export interface GetMissingPetsNearbyData {
 }
 
 export interface GetMissingPetsNearbyVariables {
-  geohash: string;
+  minLat: number;
+  maxLat: number;
+  minLng: number;
+  maxLng: number;
 }
 
 export interface GetMyNotificationsData {
@@ -201,7 +204,6 @@ export interface GetMyPetsData {
     birthDate?: DateString | null;
     status: PetStatus;
     isUnderReview: boolean;
-    geohash?: string | null;
     latitude?: number | null;
     longitude?: number | null;
     createdAt: TimestampString;
@@ -251,7 +253,6 @@ export interface GetPetByIdData {
     imagesUrl: string[];
     status: PetStatus;
     isUnderReview: boolean;
-    geohash?: string | null;
     latitude?: number | null;
     longitude?: number | null;
     createdAt: TimestampString;
@@ -279,7 +280,6 @@ export interface GetPetByIdForOwnerData {
     imagesUrl: string[];
     status: PetStatus;
     isUnderReview: boolean;
-    geohash?: string | null;
     latitude?: number | null;
     longitude?: number | null;
     createdAt: TimestampString;

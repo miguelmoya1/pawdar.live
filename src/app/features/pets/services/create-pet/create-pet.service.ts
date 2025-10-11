@@ -47,7 +47,6 @@ export class CreatePetServiceImpl implements CreatePetService {
         birthDate,
         breed: create.breed ?? null,
         color: create.color ?? null,
-        geohash: null,
         latitude: null,
         longitude: null,
       }),

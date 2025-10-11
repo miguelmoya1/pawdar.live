@@ -8,19 +8,21 @@ export abstract class Pet {
   declare public readonly name: string;
   declare public readonly imagesUrl: string[];
   declare public readonly description: string;
+  declare public readonly aiDescription: string | null;
   declare public readonly status: PetStatus;
   declare public readonly isUnderReview: boolean;
+  declare public readonly reportCount: number;
 
   declare public readonly type: PetType;
   declare public readonly birthDate?: Timestamp | null;
-  declare public readonly breed: string;
+  declare public readonly breed: string | null;
   declare public readonly sex: PetSex;
-  declare public readonly color: string;
+  declare public readonly color: string | null;
   declare public readonly size: PetSize;
 
-  declare public readonly location: GeoPoint | null;
+  declare public readonly latitude: number | null;
+  declare public readonly longitude: number | null;
   declare public readonly lastLocationUpdate: Timestamp | null;
-  declare public readonly geohash: string | null;
   declare public readonly missingSince: Timestamp | null;
   declare public readonly deletedAt: Timestamp | null;
 
@@ -34,18 +36,20 @@ export abstract class Pet {
     this.type = pet.type;
     this.imagesUrl = pet.imagesUrl;
     this.description = pet.description;
+    this.aiDescription = pet.aiDescription ?? null;
     this.status = pet.status;
     this.isUnderReview = pet.isUnderReview ?? false;
+    this.reportCount = pet.reportCount ?? 0;
 
     this.birthDate = pet.birthDate ?? null;
-    this.breed = pet.breed;
+    this.breed = pet.breed ?? null;
     this.sex = pet.sex;
-    this.color = pet.color;
+    this.color = pet.color ?? null;
     this.size = pet.size;
 
-    this.location = pet.location ?? null;
+    this.latitude = pet.latitude ?? null;
+    this.longitude = pet.longitude ?? null;
     this.lastLocationUpdate = pet.lastLocationUpdate ?? null;
-    this.geohash = pet.geohash ?? null;
     this.missingSince = pet.missingSince ?? null;
     this.deletedAt = pet.deletedAt ?? null;
 
@@ -64,30 +68,37 @@ export class PetEntity extends Pet {
   }
 
   get latLng() {
-    if (!this.location) {
+    if (this.latitude == null || this.longitude == null) {
       return { lat: 0, lng: 0 };
     }
 
     return {
-      lat: this.location.latitude,
-      lng: this.location.longitude,
+      lat: this.latitude,
+      lng: this.longitude,
     };
   }
 
+  get location() {
+    if (this.latitude == null || this.longitude == null) {
+      return null;
+    }
+    return new GeoPoint(this.latitude, this.longitude);
+  }
+
   public isMissing() {
-    return this.status === 'missing';
+    return this.status === 'MISSING';
   }
 
   public isFound() {
-    return this.status === 'found';
+    return this.status === 'FOUND';
   }
 
   public isSafe() {
-    return this.status === 'safe';
+    return this.status === 'SAFE';
   }
 
   public isArchived() {
-    return this.status === 'archived_by_moderator';
+    return this.status === 'ARCHIVED_BY_MODERATOR';
   }
 
   public underReview() {
@@ -103,22 +114,22 @@ export class PetEntity extends Pet {
   }
 
   public static getAvailableSexOptions() {
-    return ['male', 'female'] as const;
+    return ['MALE', 'FEMALE'] as const;
   }
 
   public static getAvailableSizeOptions() {
-    return ['small', 'medium', 'large'] as const;
+    return ['SMALL', 'MEDIUM', 'LARGE'] as const;
   }
 
   public static statusBgClass(status: Pet['status']) {
     switch (status) {
-      case 'missing':
+      case 'MISSING':
         return 'bg-[var(--mat-sys-error)] text-[var(--mat-sys-on-error)]';
-      case 'found':
+      case 'FOUND':
         return 'bg-[var(--mat-sys-secondary)] text-[var(--mat-sys-on-secondary)]';
-      case 'safe':
+      case 'SAFE':
         return 'bg-[var(--mat-sys-secondary)] text-[var(--mat-sys-on-secondary)]';
-      case 'archived_by_moderator':
+      case 'ARCHIVED_BY_MODERATOR':
       default:
         return 'bg-[color-mix(in oklab,var(--mat-sys-outline)_35%,transparent)] text-[var(--mat-sys-on-surface-variant)]';
     }
@@ -126,13 +137,13 @@ export class PetEntity extends Pet {
 
   public static statusHex(status: Pet['status']) {
     switch (status) {
-      case 'missing':
+      case 'MISSING':
         return '#ba1a1a'; // align closer to M3 error (fallback for non-CSS contexts)
-      case 'found':
+      case 'FOUND':
         return '#4a635f'; // approximate secondary (fallback)
-      case 'safe':
+      case 'SAFE':
         return '#4a635f'; // approximate secondary (fallback)
-      case 'archived_by_moderator':
+      case 'ARCHIVED_BY_MODERATOR':
       default:
         return '#6b7280'; // neutral fallback
     }

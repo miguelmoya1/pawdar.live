@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
+import { PetStatus } from '../../../../constants/pet_type';
 import { Pet, PetEntity } from '../../../../features/pets/entities/pet.entity';
 
 @Component({
@@ -15,8 +16,8 @@ import { Pet, PetEntity } from '../../../../features/pets/entities/pet.entity';
         ' inline-flex items-center rounded-full px-2 py-1 text-xs font-medium shadow leading-none'
       "
     >
-      <mat-icon class="!text-xs !w-4 !h-4"> {{ computedIcon() }} </mat-icon>
-      {{ computedLabel() | translate }}
+      <mat-icon class="!text-xs !w-4 !h-4"> {{ icon() }} </mat-icon>
+      {{ label() | translate }}
     </span>
   `,
   host: {
@@ -25,42 +26,36 @@ import { Pet, PetEntity } from '../../../../features/pets/entities/pet.entity';
 })
 export class PetStatusChipComponent {
   public readonly status = input.required<Pet['status']>();
-  // Optional overrides
-  public readonly iconName = input<string | undefined>(undefined);
-  public readonly labelKey = input<string | undefined>(undefined);
 
   protected readonly PetEntity = PetEntity;
 
-  // Defaults if not provided
-  computedIcon() {
-    const override = this.iconName();
-    if (override) return override;
+  protected readonly icon = computed(() => {
     const s = this.status();
-    if (s === 'missing') {
+
+    if (s === PetStatus.MISSING) {
       return 'report';
     }
-    if (s === 'found') {
+    if (s === PetStatus.FOUND) {
       return 'pets';
     }
-    if (s === 'safe') {
+    if (s === PetStatus.SAFE) {
       return 'check_circle';
     }
     return 'info';
-  }
+  });
 
-  computedLabel() {
-    const override = this.labelKey();
-    if (override) return override;
+  protected readonly label = computed(() => {
     const s = this.status();
-    if (s === 'missing') {
+
+    if (s === PetStatus.MISSING) {
       return 'PET.STATUS.MISSING';
     }
-    if (s === 'found') {
+    if (s === PetStatus.FOUND) {
       return 'PET.STATUS.FOUND';
     }
-    if (s === 'safe') {
+    if (s === PetStatus.SAFE) {
       return 'PET.STATUS.SAFE';
     }
     return 'PET.STATUS.SAFE';
-  }
+  });
 }

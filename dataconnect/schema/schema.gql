@@ -64,7 +64,6 @@ type Pet @table {
   longitude: Float
   latitude: Float
   lastLocationUpdate: Timestamp
-  geohash: String
   missingSince: Timestamp
 
   owner: User!

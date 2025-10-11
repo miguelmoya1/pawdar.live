@@ -17,12 +17,12 @@ export class PetFormServiceImpl implements PetFormService {
     required(path, { message: 'PET_FORM.BIRTHDATE_REQUIRED' });
   });
 
-  readonly #breedSchema = schema<string>((path) => {
-    required(path, { message: 'PET_FORM.BREED_REQUIRED' });
+  readonly #breedSchema = schema<string | null>((_path) => {
+    // Breed is optional
   });
 
-  readonly #colorSchema = schema<string>((path) => {
-    required(path, { message: 'PET_FORM.COLOR_REQUIRED' });
+  readonly #colorSchema = schema<string | null>((_path) => {
+    // Color is optional
   });
 
   readonly #sexSchema = schema<string>((path) => {
@@ -57,9 +57,9 @@ export class PetFormServiceImpl implements PetFormService {
     return {
       name: '',
       birthDate: new Date().toISOString(),
-      breed: '',
+      breed: null,
       sex: PetSex.MALE,
-      color: '',
+      color: null,
       size: PetSize.SMALL,
       type: PetType.DOG,
       description: '',

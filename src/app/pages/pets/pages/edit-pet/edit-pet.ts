@@ -110,7 +110,7 @@ export class EditPet {
           type: payload.type,
           imagesUrl: pet?.imagesUrl ?? [],
           description: payload.description,
-          status: pet?.status ?? 'safe',
+          status: pet?.status ?? 'SAFE',
           location: pet?.location ?? null,
         };
 
