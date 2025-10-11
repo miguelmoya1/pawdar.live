@@ -1,10 +1,10 @@
 import { logger } from 'firebase-functions';
+import { sendMulticast } from '../data/push.repository';
 import {
+  createNotification,
   getPetReportCount,
   updatePetReviewStatus,
-  createNotification,
 } from '../dataconnect-generated';
-import { sendMulticast } from '../data/push.repository';
 
 const REPORT_THRESHOLD = 3;
 

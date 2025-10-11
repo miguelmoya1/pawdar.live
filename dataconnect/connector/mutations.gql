@@ -157,14 +157,16 @@ mutation MarkAllNotificationsAsRead($recipientId: String!) @auth(level: USER) {
 }
 
 # Backend-only mutation for creating notifications (called from Cloud Functions)
-mutation CreateNotification(
-  $recipientId: String!
-  $type: String!
-  $message: String!
-  $petId: UUID
-) @auth(level: NO_ACCESS) {
+mutation CreateNotification($recipientId: String!, $type: String!, $message: String!, $petId: UUID)
+@auth(level: NO_ACCESS) {
   notification_insert(
-    data: { recipientId: $recipientId, type: $type, message: $message, petId: $petId, isRead: false }
+    data: {
+      recipientId: $recipientId
+      type: $type
+      message: $message
+      petId: $petId
+      isRead: false
+    }
   )
 }
 

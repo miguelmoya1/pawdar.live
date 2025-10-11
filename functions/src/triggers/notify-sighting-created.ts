@@ -1,9 +1,6 @@
 import { logger } from 'firebase-functions';
-import {
-  getSightingForNotification,
-  createNotification,
-} from '../dataconnect-generated';
 import { sendMulticast } from '../data/push.repository';
+import { createNotification, getSightingForNotification } from '../dataconnect-generated';
 
 /**
  * Sends push notification when a new sighting is created

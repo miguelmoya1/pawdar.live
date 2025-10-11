@@ -30,4 +30,4 @@ export const dailyOrphanImageCleanup = onSchedule(
 );
 
 // Export notification functions
-export { onSightingCreated, onReportCreated } from './notifications';
+export { onReportCreated, onSightingCreated } from './notifications';

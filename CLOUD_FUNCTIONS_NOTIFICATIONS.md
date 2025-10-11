@@ -11,6 +11,7 @@ Frontend → Data Connect Mutation → Success → HTTP Callable Function → No
 ```
 
 ### Flow:
+
 1. User creates a sighting/report in the UI
 2. Frontend executes Data Connect mutation
 3. On success, frontend immediately calls the corresponding Cloud Function
@@ -27,13 +28,15 @@ Frontend → Data Connect Mutation → Success → HTTP Callable Function → No
 **Purpose**: Notifies pet owner when someone reports a sighting of their pet.
 
 **Parameters**:
+
 ```typescript
 {
-  sightingId: string  // UUID of the created sighting
+  sightingId: string; // UUID of the created sighting
 }
 ```
 
 **Frontend Usage**:
+
 ```typescript
 import { getFunctions, httpsCallable } from '@angular/fire/functions';
 
@@ -44,12 +47,14 @@ const onSightingCreated = httpsCallable(functions, 'onSightingCreated');
 const sighting = await createSighting.mutate({ petId, message, latitude, longitude });
 if (sighting) {
   // Fire and forget - don't block UI on notification
-  onSightingCreated({ sightingId: sighting.data.sighting_insert.id })
-    .catch(err => console.error('Notification failed:', err));
+  onSightingCreated({ sightingId: sighting.data.sighting_insert.id }).catch((err) =>
+    console.error('Notification failed:', err),
+  );
 }
 ```
 
 **Behavior**:
+
 - Queries `GetSightingForNotification` to get pet owner details
 - Sends FCM push notification to owner's devices (if FCM tokens exist)
 - Creates in-app notification in Data Connect `Notification` table
@@ -63,6 +68,7 @@ if (sighting) {
 **Purpose**: Checks if a pet should be auto-quarantined based on report count and notifies owner if threshold is exceeded.
 
 **Parameters**:
+
 ```typescript
 {
   petId: string,    // UUID of the reported pet
@@ -71,6 +77,7 @@ if (sighting) {
 ```
 
 **Frontend Usage**:
+
 ```typescript
 import { getFunctions, httpsCallable } from '@angular/fire/functions';
 
@@ -81,14 +88,15 @@ const onReportCreated = httpsCallable(functions, 'onReportCreated');
 const report = await createReport.mutate({ petId, reason, message });
 if (report) {
   // Fire and forget - don't block UI on quarantine check
-  onReportCreated({ 
-    petId, 
-    reportId: report.data.report_insert.id 
-  }).catch(err => console.error('Quarantine check failed:', err));
+  onReportCreated({
+    petId,
+    reportId: report.data.report_insert.id,
+  }).catch((err) => console.error('Quarantine check failed:', err));
 }
 ```
 
 **Behavior**:
+
 - Queries `GetPetReportCount` to check current report count
 - If `reportCount >= 3` and `!isUnderReview`:
   - Updates pet with `updatePetReviewStatus({ petId, isUnderReview: true })`
@@ -104,6 +112,7 @@ if (report) {
 ## Data Connect Queries Used
 
 ### GetSightingForNotification
+
 ```graphql
 query GetSightingForNotification($sightingId: UUID!) @auth(level: NO_ACCESS) {
   sighting(key: { id: $sightingId }) {
@@ -130,6 +139,7 @@ query GetSightingForNotification($sightingId: UUID!) @auth(level: NO_ACCESS) {
 ```
 
 ### GetPetReportCount
+
 ```graphql
 query GetPetReportCount($petId: UUID!) @auth(level: NO_ACCESS) {
   pet(key: { id: $petId }) {
@@ -149,13 +159,10 @@ query GetPetReportCount($petId: UUID!) @auth(level: NO_ACCESS) {
 ## Data Connect Mutations Used
 
 ### CreateNotification
+
 ```graphql
-mutation CreateNotification(
-  $recipientId: String!
-  $type: String!
-  $message: String!
-  $petId: UUID
-) @auth(level: NO_ACCESS) {
+mutation CreateNotification($recipientId: String!, $type: String!, $message: String!, $petId: UUID)
+@auth(level: NO_ACCESS) {
   notification_insert(
     data: {
       recipientId: $recipientId
@@ -169,15 +176,10 @@ mutation CreateNotification(
 ```
 
 ### UpdatePetReviewStatus
+
 ```graphql
-mutation UpdatePetReviewStatus(
-  $petId: UUID!
-  $isUnderReview: Boolean!
-) @auth(level: NO_ACCESS) {
-  pet_update(
-    key: { id: $petId }
-    data: { isUnderReview: $isUnderReview }
-  )
+mutation UpdatePetReviewStatus($petId: UUID!, $isUnderReview: Boolean!) @auth(level: NO_ACCESS) {
+  pet_update(key: { id: $petId }, data: { isUnderReview: $isUnderReview })
 }
 ```
 
@@ -188,12 +190,15 @@ Note: `@auth(level: NO_ACCESS)` ensures these can only be called from backend (C
 ## Error Handling
 
 ### Function Errors
+
 Both functions throw `HttpsError` with standard codes:
+
 - `unauthenticated`: User must be authenticated
 - `invalid-argument`: Missing required parameters
 - `internal`: Internal processing error
 
 ### Frontend Handling
+
 ```typescript
 try {
   await onSightingCreated({ sightingId });
@@ -214,11 +219,13 @@ try {
 ## FCM Configuration
 
 ### Token Management
+
 - Tokens stored in `User.fcmTokens` (array of strings)
 - Updated when user logs in or app launches
 - Frontend should update tokens via `UpdateUserFcmTokens` mutation
 
 ### Notification Payload
+
 ```typescript
 {
   notification: {
@@ -235,7 +242,9 @@ try {
 ```
 
 ### No Tokens Behavior
+
 If owner has no FCM tokens (empty array or null):
+
 - Still creates in-app notification in Data Connect
 - Logs info message: `Owner has no FCM tokens`
 - Does not throw error
@@ -245,12 +254,14 @@ If owner has no FCM tokens (empty array or null):
 ## Testing
 
 ### Local Testing with Emulators
+
 1. Start emulators: `npm run emulators`
 2. Emulator UI: http://localhost:4000
 3. Functions run on: http://localhost:5001
 4. Call functions from frontend pointing to emulator
 
 ### Manual Testing
+
 ```bash
 # Using Firebase CLI
 firebase functions:shell
@@ -278,17 +289,19 @@ firebase deploy --only functions:onReportCreated
 ## Monitoring
 
 ### Firebase Console
+
 - Functions → Dashboard → View metrics
 - Logs → Filter by function name
 - Monitor: invocations, errors, execution time
 
 ### Log Patterns
+
 ```typescript
 // Success
-logger.info('Sighting notification sent via FCM', { 
-  sightingId, 
-  ownerId, 
-  tokensCount 
+logger.info('Sighting notification sent via FCM', {
+  sightingId,
+  ownerId,
+  tokensCount,
 });
 
 // Warning
@@ -303,6 +316,7 @@ logger.error('Error sending sighting notification', { sightingId, error });
 ## Future Improvements
 
 ### Scheduled Polling (Not Implemented Yet)
+
 Instead of relying on frontend to call functions, we could implement scheduled polling:
 
 ```typescript
@@ -310,7 +324,7 @@ Instead of relying on frontend to call functions, we could implement scheduled p
 export const pollNewSightings = onSchedule('* * * * *', async () => {
   const since = admin.firestore.Timestamp.fromMillis(Date.now() - 60000); // Last minute
   const { data } = await getRecentSightings({ since });
-  
+
   for (const sighting of data.sightings) {
     await notifySightingCreated(sighting.id);
   }
@@ -321,6 +335,7 @@ export const pollNewSightings = onSchedule('* * * * *', async () => {
 **Cons**: Delayed notifications (up to 1 minute), higher costs
 
 ### Eventarc Integration (Not Available Yet)
+
 When Data Connect supports Eventarc, we can have true reactive triggers:
 
 ```typescript
@@ -344,10 +359,12 @@ export const onSightingCreatedEvent = onEvent('dataconnect.sighting.created', as
 ## Cost Considerations
 
 ### Per Invocation
+
 - onSightingCreated: ~1-2 Data Connect queries + 1 mutation + FCM call
 - onReportCreated: ~1 Data Connect query + 1-2 mutations (if quarantine) + FCM call
 
 ### Optimization
+
 - Functions are fast (~100-300ms execution time)
 - Use `setGlobalOptions({ region: 'europe-west1', maxInstances: 10 })`
 - Consider batching if volume increases (e.g., batch notifications)
@@ -357,6 +374,7 @@ export const onSightingCreatedEvent = onEvent('dataconnect.sighting.created', as
 ## Related Files
 
 ### Backend
+
 - `functions/src/notifications.ts` - HTTP callable function definitions
 - `functions/src/triggers/notify-sighting-created.ts` - Sighting notification logic
 - `functions/src/triggers/check-pet-quarantine.ts` - Quarantine check logic
@@ -365,6 +383,7 @@ export const onSightingCreatedEvent = onEvent('dataconnect.sighting.created', as
 - `dataconnect/connector/mutations.gql` - Backend-only mutations
 
 ### Frontend (To Be Implemented)
+
 - `src/app/features/sightings/services/sighting.service.ts` - Call onSightingCreated
 - `src/app/features/reports/services/report.service.ts` - Call onReportCreated
 - `src/app/features/notifications/services/notifications.service.ts` - Display notifications
@@ -374,6 +393,7 @@ export const onSightingCreatedEvent = onEvent('dataconnect.sighting.created', as
 ## Support
 
 For issues or questions:
+
 1. Check Cloud Functions logs in Firebase Console
 2. Enable debug logging: `logger.setLogLevel('debug')`
 3. Test with emulators locally
