@@ -35,7 +35,13 @@ import { ANALYTICS_SERVICE, NOTIFICATION_SERVICE } from '../../../../services';
 
       <mat-form-field appearance="outline">
         <mat-label>{{ 'CREATE_REPORT.REASON' | translate }}</mat-label>
-        <mat-select [control]="form.reason">
+        <!-- TODO: mat-select doesn't implement FormValueControl yet in Material v21-next.
+             Using manual binding as workaround. When fixed, use: [control]="form.reason" -->
+        <mat-select
+          name="reason"
+          [value]="form.reason().value()"
+          (valueChange)="form.reason().value.set($event)"
+        >
           <mat-option value="spam">{{ 'CREATE_REPORT.REASONS.SPAM' | translate }}</mat-option>
           <mat-option value="inappropriate">{{
             'CREATE_REPORT.REASONS.INAPPROPRIATE' | translate
