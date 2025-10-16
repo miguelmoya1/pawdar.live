@@ -1,9 +1,11 @@
 //
 import { afterNextRender, Component, computed, effect, inject, input, signal } from '@angular/core';
+import { MatIconButton } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
+import { MatIcon } from '@angular/material/icon';
 import { Router } from '@angular/router';
 import { PetStatus } from '@dataconnect/generated';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Loading } from '../../../../components';
 import { ConfirmDialog } from '../../../../components/impl/confirm-dialog/confirm-dialog';
 import { ImagePreviewDialog } from '../../../../components/impl/image-preview-dialog/image-preview-dialog';
@@ -41,6 +43,9 @@ import { SightingsListComponent } from './components/sightings-list/sightings-li
     Loading,
     PetNotFoundComponent,
     PetActionButtonsComponent,
+    MatIconButton,
+    MatIcon,
+    TranslatePipe,
   ],
   template: `
     @if (petResource.isLoading()) {
@@ -61,16 +66,25 @@ import { SightingsListComponent } from './components/sightings-list/sightings-li
             [status]="pet.status"
             [imageUrl]="pet.mainImage"
             (openImage)="openImage(pet)"
-          />
+          >
+            @if (actionsVisibility().report) {
+              <button
+                header-actions
+                mat-icon-button
+                (click)="reportPet(pet.uid)"
+                [attr.aria-label]="'PET_DETAIL.REPORT' | translate"
+              >
+                <mat-icon>flag</mat-icon>
+              </button>
+            }
+          </app-pet-header>
 
           <app-pet-action-buttons
             [pet]="pet"
             [showFound]="actionsVisibility().found"
-            [showReport]="actionsVisibility().report"
             [showManage]="actionsVisibility().manage"
             [statusUpdating]="statusUpdating()"
             (reportSighting)="reportSighting($event)"
-            (reportPet)="reportPet($event)"
             (changeStatus)="changeStatus($event)"
             (editPet)="editPet($event)"
             (deletePet)="deletePet($event)"

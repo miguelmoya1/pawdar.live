@@ -19,16 +19,6 @@ import { PetEntity } from '../../../../../../features/pets';
           <span>{{ 'PET_DETAIL.I_FOUND_PET' | translate: { name: pet().name } }}</span>
         </button>
       }
-      @if (showReport()) {
-        <button
-          mat-stroked-button
-          class="w-full sm:w-auto btn-danger-stroked flex items-center gap-2"
-          (click)="reportPet.emit(pet().uid)"
-        >
-          <mat-icon>error_outline</mat-icon>
-          <span>{{ 'PET_DETAIL.REPORT' | translate }}</span>
-        </button>
-      }
       @if (showManage()) {
         <button
           mat-stroked-button
@@ -65,12 +55,10 @@ import { PetEntity } from '../../../../../../features/pets';
 export class PetActionButtonsComponent {
   readonly pet = input.required<PetEntity>();
   readonly showFound = input.required<boolean>();
-  readonly showReport = input.required<boolean>();
   readonly showManage = input.required<boolean>();
   readonly statusUpdating = input.required<boolean>();
 
   readonly reportSighting = output<string>();
-  readonly reportPet = output<string>();
   readonly changeStatus = output<PetEntity>();
   readonly editPet = output<PetEntity>();
   readonly deletePet = output<PetEntity>();

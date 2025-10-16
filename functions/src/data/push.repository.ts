@@ -1,4 +1,6 @@
 import { getMessaging } from "firebase-admin/messaging";
+// Ensure Firebase Admin is initialized
+import "./db";
 
 export type PushPayload = {
   tokens: string[];
