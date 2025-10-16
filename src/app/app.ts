@@ -34,14 +34,11 @@ export class App {
 
   readonly #translate = inject(TranslateService);
   readonly #analytics = inject(ANALYTICS_SERVICE);
-  // Ensure these services are initialized on app start (no UI exposure here)
   readonly #messaging = inject(MESSAGING_SERVICE);
   readonly #notifications = inject(NOTIFICATIONS_SERVICE);
 
   constructor() {
     this.#initializeLanguage();
-    // Touch state to ensure tree-shakeable providers are constructed
-    // Do not request permission here; only initialize listeners/state.
     void this.#messaging.state();
     void this.#notifications.notifications();
   }
@@ -51,7 +48,6 @@ export class App {
     this.#translate.addLangs([...langs] as string[]);
     this.#translate.setFallbackLang(DEFAULT_LANG);
 
-    // Determine initial language: saved -> browser -> fallback
     let saved: string | null = null;
     try {
       saved = typeof localStorage !== 'undefined' ? localStorage.getItem(LANG_STORAGE_KEY) : null;
@@ -68,7 +64,6 @@ export class App {
 
     this.#translate.use(initial);
 
-    // Ignore the initial emission to avoid logging a fake "language changed" on app load
     this.#translate.onLangChange
       .pipe(skip(1), takeUntilDestroyed())
       .subscribe((e) => this.#analytics.languageChanged(e.lang));

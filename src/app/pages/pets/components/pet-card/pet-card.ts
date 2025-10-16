@@ -50,26 +50,25 @@ import { PetStatusChipComponent } from '../pet-status-chip/pet-status-chip';
         {{ description() }}
       </p>
 
-      <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
-        <div class="inline-flex items-center gap-1">
-          <mat-icon class="!text-[16px] align-middle">pets</mat-icon>
+      <div class="mt-3 flex items-center justify-evenly gap-4 text-xs text-muted w-full">
+        <div class="flex flex-col justify-center items-center gap-1">
+          <mat-icon class="align-middle">pets</mat-icon>
           <span>{{ petTemplate.type | translate }}</span>
         </div>
-        @if (petTemplate.breed; as breed) {
-          <div class="inline-flex items-center gap-1">
-            <mat-icon class="!text-[16px] align-middle">badge</mat-icon>
-            <span class="truncate max-w-[10rem]">{{ breed }}</span>
-          </div>
-        }
-        @if (petTemplate.color; as color) {
-          <div class="inline-flex items-center gap-1">
-            <mat-icon class="!text-[16px] align-middle">palette</mat-icon>
-            <span class="truncate max-w-[8rem]">{{ color }}</span>
-          </div>
-        }
-        <div class="inline-flex items-center gap-1">
-          <mat-icon class="!text-[16px] align-middle">straighten</mat-icon>
-          <span>{{ petTemplate.size }}</span>
+
+        <div class="flex flex-col justify-center items-center gap-1">
+          <mat-icon class="align-middle">badge</mat-icon>
+          <span class="truncate max-w-[10rem]">{{ petTemplate.breed | translate }}</span>
+        </div>
+
+        <div class="flex flex-col justify-center items-center gap-1">
+          <mat-icon class="align-middle">palette</mat-icon>
+          <span class="truncate max-w-[8rem]">{{ petTemplate.color | translate }}</span>
+        </div>
+
+        <div class="flex flex-col justify-center items-center gap-1">
+          <mat-icon class="align-middle">straighten</mat-icon>
+          <span>{{ petTemplate.size | translate }}</span>
         </div>
       </div>
 

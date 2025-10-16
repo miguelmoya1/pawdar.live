@@ -120,9 +120,11 @@ export class CreateSightingPopup {
 
     if (!isLogged) {
       const ok = await this.#auth.loginGoogle();
+
       if (!ok) {
         this.#dialogRef.close();
         this.#notify.info('COMMON.LOGIN_REQUIRED_ACTION');
+
         try {
           if (this.#data) {
             this.#analytics.sightingLoginAbandoned(this.#data.petId, this.#data.source);

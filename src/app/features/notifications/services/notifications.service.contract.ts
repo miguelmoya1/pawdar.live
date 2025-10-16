@@ -15,5 +15,8 @@ export interface NotificationsService {
 
 export const NOTIFICATIONS_SERVICE = new InjectionToken<NotificationsService>(
   'NOTIFICATIONS_SERVICE',
-  { providedIn: 'root', factory: () => new NotificationsServiceImpl() },
+  {
+    providedIn: 'root',
+    factory: () => new NotificationsServiceImpl(),
+  },
 );
