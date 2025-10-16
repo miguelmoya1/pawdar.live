@@ -1,3 +1,12 @@
+// Configure emulator environment BEFORE any imports
+if (process.env.DATA_CONNECT_EMULATOR_HOST) {
+  // Disable SSL verification for emulator (uses HTTP, not HTTPS)
+  process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
+  console.log(
+    `🔧 Emulator mode: SSL verification disabled for ${process.env.DATA_CONNECT_EMULATOR_HOST}`,
+  );
+}
+
 import { setGlobalOptions } from 'firebase-functions/v2';
 import { onSchedule } from 'firebase-functions/v2/scheduler';
 import { onDailyOrphanImageCleanup } from './triggers/on-daily-orphan-image-cleanup';

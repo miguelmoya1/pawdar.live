@@ -33,6 +33,8 @@ You can also follow the instructions from the [Data Connect documentation](https
   - [*GetPetsWithHighReportCount*](#getpetswithhighreportcount)
   - [*GetSightingForNotification*](#getsightingfornotification)
   - [*GetPetReportCount*](#getpetreportcount)
+  - [*GetPetForBackend*](#getpetforbackend)
+  - [*GetUserForBackend*](#getuserforbackend)
 - [**Mutations**](#mutations)
   - [*UpsertUser*](#upsertuser)
   - [*UpdateUserFcmTokens*](#updateuserfcmtokens)
@@ -54,6 +56,7 @@ You can also follow the instructions from the [Data Connect documentation](https
   - [*MarkUnderReviewNotificationSent*](#markunderreviewnotificationsent)
   - [*MarkArchivedNotificationSent*](#markarchivednotificationsent)
   - [*MarkRestoredNotificationSent*](#markrestorednotificationsent)
+  - [*SoftDeletePet*](#softdeletepet)
   - [*ResolveReportAsRemoved*](#resolvereportasremoved)
   - [*DismissReport*](#dismissreport)
   - [*RestorePet*](#restorepet)
@@ -1667,6 +1670,195 @@ export class MyComponent {
     };
   };
   query = injectGetPetReportCount(this.getPetReportCountVars, this.options);
+}
+```
+
+## GetPetForBackend
+You can execute the `GetPetForBackend` Query using the following Query injector, which is defined in [dataconnect-generated/angular/index.d.ts](./index.d.ts):
+
+```javascript
+injectGetPetForBackend(args: GetPetForBackendArgs, options?: GetPetForBackendOptions, injector?: Injector): CreateDataConnectQueryResult<GetPetForBackendData, GetPetForBackendVariables>;
+```
+
+### Variables
+The `GetPetForBackend` Query requires an argument of type `GetPetForBackendVariables`, which is defined in [dataconnect-generated/index.d.ts](../index.d.ts). It has the following fields:
+
+```javascript
+export interface GetPetForBackendVariables {
+  petId: UUIDString;
+}
+```
+### Return Type
+Recall that calling the `GetPetForBackend` Query injector returns a `CreateDataConnectQueryResult` object. This object holds the state of your Query, including whether the Query is loading, has completed, or has succeeded/failed, and any data returned by the Query, among other things.
+
+To check the status of a Query, use the `CreateDataConnectQueryResult.status()` function. You can also check for pending / success / error status using the `CreateDataConnectQueryResult.isPending()`, `CreateDataConnectQueryResult.isSuccess()`, and `CreateDataConnectQueryResult.isError()` functions.
+
+To access the data returned by a Query, use the `CreateDataConnectQueryResult.data()` function. The data for the `GetPetForBackend` Query is of type `GetPetForBackendData`, which is defined in [dataconnect-generated/index.d.ts](../index.d.ts). It has the following fields:
+```javascript
+export interface GetPetForBackendData {
+  pet?: {
+    id: UUIDString;
+    name: string;
+    description: string;
+    type: PetType;
+    sex: PetSex;
+    color?: string | null;
+    size: PetSize;
+    breed?: string | null;
+    birthDate?: DateString | null;
+    imagesUrl: string[];
+    status: PetStatus;
+    isUnderReview: boolean;
+    latitude?: number | null;
+    longitude?: number | null;
+    ownerId: string;
+    reportCount: number;
+    createdAt: TimestampString;
+    lastLocationUpdate?: TimestampString | null;
+    missingSince?: TimestampString | null;
+    deletedAt?: TimestampString | null;
+    owner: {
+      id: string;
+      username: string;
+      fcmTokens: string[];
+    } & User_Key;
+  } & Pet_Key;
+}
+```
+
+To learn more about the `CreateDataConnectQueryResult` object, see the [TanStack Query Firebase documentation](https://docs.page/invertase/tanstack-query-firebase/angular/data-connect/functions/injectDataConnectQuery) and the [TanStack Angular Query documentation](https://tanstack.com/query/v5/docs/framework/angular/reference/functions/injectquery).
+
+### Using `GetPetForBackend`'s Query injector
+
+```javascript
+... // other imports
+import { connectorConfig, GetPetForBackendVariables } from '@dataconnect/generated';
+import { injectGetPetForBackend, GetPetForBackendOptions } from '@dataconnect/generated/angular'
+import { DataConnect } from '@angular/fire/data-connect';
+import { initializeApp } from '@angular/fire/app';
+
+@Component({
+  ... // other component fields
+  template: `
+    <!-- You can render your component dynamically based on the status of the Query. -->
+    @if (query.isPending()) {
+      Loading...
+    }
+    @if (query.error()) {
+      An error has occurred: {{ query.error() }}
+    }
+    <!-- If the Query is successful, you can access the data returned using
+      the CreateDataConnectQueryResult.data() function. -->
+    @if (query.data(); as data) {
+      <!-- use your data to display something -->
+            <div>Query successful!</div>
+    }
+  `,
+})
+export class MyComponent {
+  // The `GetPetForBackend` Query requires an argument of type `GetPetForBackendVariables`:
+  getPetForBackendVars: GetPetForBackendVariables = {
+    petId: ..., 
+  };
+
+  // Since the execution of the query is eager, you don't have to call `execute` to "execute" the Query.
+  // Call the Query injector function to get a `CreateDataConnectQueryResult` object which holds the state of your Query.
+  query = injectGetPetForBackend(this.getPetForBackendVars);
+  // Variables can be defined inline as well.
+  query = injectGetPetForBackend({ petId: ..., });
+
+  // You can also pass in an options function (not object) of type `GetPetForBackendOptions` to the Query injector function.
+  options: GetPetForBackendOptions = () => {
+    return {
+      staleTime: 5 * 1000
+    };
+  };
+  query = injectGetPetForBackend(this.getPetForBackendVars, this.options);
+}
+```
+
+## GetUserForBackend
+You can execute the `GetUserForBackend` Query using the following Query injector, which is defined in [dataconnect-generated/angular/index.d.ts](./index.d.ts):
+
+```javascript
+injectGetUserForBackend(args: GetUserForBackendArgs, options?: GetUserForBackendOptions, injector?: Injector): CreateDataConnectQueryResult<GetUserForBackendData, GetUserForBackendVariables>;
+```
+
+### Variables
+The `GetUserForBackend` Query requires an argument of type `GetUserForBackendVariables`, which is defined in [dataconnect-generated/index.d.ts](../index.d.ts). It has the following fields:
+
+```javascript
+export interface GetUserForBackendVariables {
+  userId: string;
+}
+```
+### Return Type
+Recall that calling the `GetUserForBackend` Query injector returns a `CreateDataConnectQueryResult` object. This object holds the state of your Query, including whether the Query is loading, has completed, or has succeeded/failed, and any data returned by the Query, among other things.
+
+To check the status of a Query, use the `CreateDataConnectQueryResult.status()` function. You can also check for pending / success / error status using the `CreateDataConnectQueryResult.isPending()`, `CreateDataConnectQueryResult.isSuccess()`, and `CreateDataConnectQueryResult.isError()` functions.
+
+To access the data returned by a Query, use the `CreateDataConnectQueryResult.data()` function. The data for the `GetUserForBackend` Query is of type `GetUserForBackendData`, which is defined in [dataconnect-generated/index.d.ts](../index.d.ts). It has the following fields:
+```javascript
+export interface GetUserForBackendData {
+  user?: {
+    id: string;
+    email: string;
+    username: string;
+    role: UserRole;
+    fcmTokens: string[];
+    createdAt: TimestampString;
+  } & User_Key;
+}
+```
+
+To learn more about the `CreateDataConnectQueryResult` object, see the [TanStack Query Firebase documentation](https://docs.page/invertase/tanstack-query-firebase/angular/data-connect/functions/injectDataConnectQuery) and the [TanStack Angular Query documentation](https://tanstack.com/query/v5/docs/framework/angular/reference/functions/injectquery).
+
+### Using `GetUserForBackend`'s Query injector
+
+```javascript
+... // other imports
+import { connectorConfig, GetUserForBackendVariables } from '@dataconnect/generated';
+import { injectGetUserForBackend, GetUserForBackendOptions } from '@dataconnect/generated/angular'
+import { DataConnect } from '@angular/fire/data-connect';
+import { initializeApp } from '@angular/fire/app';
+
+@Component({
+  ... // other component fields
+  template: `
+    <!-- You can render your component dynamically based on the status of the Query. -->
+    @if (query.isPending()) {
+      Loading...
+    }
+    @if (query.error()) {
+      An error has occurred: {{ query.error() }}
+    }
+    <!-- If the Query is successful, you can access the data returned using
+      the CreateDataConnectQueryResult.data() function. -->
+    @if (query.data(); as data) {
+      <!-- use your data to display something -->
+            <div>Query successful!</div>
+    }
+  `,
+})
+export class MyComponent {
+  // The `GetUserForBackend` Query requires an argument of type `GetUserForBackendVariables`:
+  getUserForBackendVars: GetUserForBackendVariables = {
+    userId: ..., 
+  };
+
+  // Since the execution of the query is eager, you don't have to call `execute` to "execute" the Query.
+  // Call the Query injector function to get a `CreateDataConnectQueryResult` object which holds the state of your Query.
+  query = injectGetUserForBackend(this.getUserForBackendVars);
+  // Variables can be defined inline as well.
+  query = injectGetUserForBackend({ userId: ..., });
+
+  // You can also pass in an options function (not object) of type `GetUserForBackendOptions` to the Query injector function.
+  options: GetUserForBackendOptions = () => {
+    return {
+      staleTime: 5 * 1000
+    };
+  };
+  query = injectGetUserForBackend(this.getUserForBackendVars, this.options);
 }
 ```
 
@@ -3703,6 +3895,103 @@ export class MyComponent {
 
     // You can also pass in a `MarkRestoredNotificationSentOptions` object (not function) to `CreateDataConnectMutationResult.mutate()`.
     this.mutation.mutate(markRestoredNotificationSentVars, this.options());
+  }
+}
+```
+
+## SoftDeletePet
+You can execute the `SoftDeletePet` Mutation using the `CreateDataConnectMutationResult` object returned by the following Mutation injector (which is defined in [dataconnect-generated/angular/index.d.ts](./index.d.ts)):
+```javascript
+injectSoftDeletePet(options?: SoftDeletePetOptions, injector?: Injector): CreateDataConnectMutationResult<SoftDeletePetData, SoftDeletePetVariables, SoftDeletePetVariables>;
+```
+
+### Variables
+The `SoftDeletePet` Mutation requires an argument of type `SoftDeletePetVariables`, which is defined in [dataconnect-generated/index.d.ts](../index.d.ts). It has the following fields:
+
+```javascript
+export interface SoftDeletePetVariables {
+  petId: UUIDString;
+}
+```
+### Return Type
+Recall that calling the `SoftDeletePet` Mutation injector returns a `CreateDataConnectMutationResult` object. This object holds the state of your Mutation, including whether the Mutation is loading, has completed, or has succeeded/failed, among other things.
+
+To check the status of a Mutation, use the `CreateDataConnectMutationResult.status()` function. You can also check for pending / success / error status using the `CreateDataConnectMutationResult.isPending()`, `CreateDataConnectMutationResult.isSuccess()`, and `CreateDataConnectMutationResult.isError()` functions.
+
+To execute the Mutation, call `CreateDataConnectMutationResult.mutate()`. This function executes the Mutation, but does not return the data from the Mutation. 
+
+To access the data returned by a Mutation, use the `CreateDataConnectMutationResult.data()` function. The data for the `SoftDeletePet` Mutation is of type `SoftDeletePetData`, which is defined in [dataconnect-generated/index.d.ts](../index.d.ts). It has the following fields:
+```javascript
+export interface SoftDeletePetData {
+  pet_update?: Pet_Key | null;
+}
+```
+
+You can also call `CreateDataConnectMutationResult.mutateAsync()`, which executes the Mutation and returns a promise with the data returned from the Mutation. To learn more, see the [TanStack Angular Query documentation](https://tanstack.com/query/latest/docs/framework/angular/guides/mutations#promises).
+
+To learn more about the `CreateDataConnectMutationResult` object, see the [TanStack Query Firebase documentation](https://docs.page/invertase/tanstack-query-firebase/angular/data-connect/functions/injectDataConnectMutation) and the [TanStack Angular Query documentation](https://tanstack.com/query/v5/docs/framework/angular/reference/functions/injectmutation).
+
+### Using `SoftDeletePet`'s Mutation injector
+
+```javascript
+... // other imports
+import { connectorConfig, SoftDeletePetVariables } from '@dataconnect/generated';
+import { injectSoftDeletePet, SoftDeletePetOptions } from '@dataconnect/generated/angular'
+import { DataConnect } from '@angular/fire/data-connect';
+import { initializeApp } from '@angular/fire/app';
+
+@Component({
+  ... // other component fields
+  template: `
+    <!-- You can render your component dynamically based on the status of the Mutation. -->
+    @if (mutation.isPending()) {
+      Loading...
+    }
+    @if (mutation.error()) {
+      An error has occurred: {{ mutation.error() }}
+    }
+    <!-- If the Mutation is successful, you can access the data returned using
+      the CreateDataConnectMutationResult.data() function. -->
+    @if (mutation.data(); as data) {
+      <!-- Use your data to display something -->
+      <div>Mutation successful!</div>
+    }
+    <!-- Let's create a button that executes our mutation when clicked. -->
+    <button
+      (disabled)="mutation.isPending()"
+      (click)="executeMutation()"
+    >
+      {{ mutation.isPending() ? 'Pending...' : 'Mutate!' }}
+    </button>
+  `,
+})
+export class MyComponent {
+  // Call the Mutation injector function to get a `CreateDataConnectMutationResult` object which holds the state of your Mutation.
+  mutation = injectSoftDeletePet();
+
+  // You can also pass in a `SoftDeletePetOptions` function (not object) to the Mutation injector function.
+  options: SoftDeletePetOptions = () => {
+    return {
+      onSuccess: () => { console.log('Mutation succeeded!'); }
+    };
+  };
+  mutation = injectSoftDeletePet(this.options);
+
+  // After calling the Mutation injector function, you must call `CreateDataConnectMutationResult.mutate()` to execute the Mutation.
+  executeMutation() {
+    // The `SoftDeletePet` Mutation requires an argument of type `SoftDeletePetVariables`:
+    const softDeletePetVars: SoftDeletePetVariables = {
+      petId: ..., 
+    };
+    this.mutation.mutate(softDeletePetVars);
+    // Variables can be defined inline as well.
+    this.mutation.mutate({ petId: ..., });
+
+    // You can call `CreateDataConnectMutationResult.mutateAsync()` to execute the Mutation and return a promise with the data returned from the Mutation.
+    this.mutation.mutateAsync(softDeletePetVars);
+
+    // You can also pass in a `SoftDeletePetOptions` object (not function) to `CreateDataConnectMutationResult.mutate()`.
+    this.mutation.mutate(softDeletePetVars, this.options());
   }
 }
 ```

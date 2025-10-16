@@ -345,6 +345,40 @@ export interface GetPetByIdVariables {
   petId: UUIDString;
 }
 
+export interface GetPetForBackendData {
+  pet?: {
+    id: UUIDString;
+    name: string;
+    description: string;
+    type: PetType;
+    sex: PetSex;
+    color?: string | null;
+    size: PetSize;
+    breed?: string | null;
+    birthDate?: DateString | null;
+    imagesUrl: string[];
+    status: PetStatus;
+    isUnderReview: boolean;
+    latitude?: number | null;
+    longitude?: number | null;
+    ownerId: string;
+    reportCount: number;
+    createdAt: TimestampString;
+    lastLocationUpdate?: TimestampString | null;
+    missingSince?: TimestampString | null;
+    deletedAt?: TimestampString | null;
+    owner: {
+      id: string;
+      username: string;
+      fcmTokens: string[];
+    } & User_Key;
+  } & Pet_Key;
+}
+
+export interface GetPetForBackendVariables {
+  petId: UUIDString;
+}
+
 export interface GetPetReportCountData {
   pet?: {
     id: UUIDString;
@@ -489,6 +523,21 @@ export interface GetUnreadNotificationsCountVariables {
   recipientId: string;
 }
 
+export interface GetUserForBackendData {
+  user?: {
+    id: string;
+    email: string;
+    username: string;
+    role: UserRole;
+    fcmTokens: string[];
+    createdAt: TimestampString;
+  } & User_Key;
+}
+
+export interface GetUserForBackendVariables {
+  userId: string;
+}
+
 export interface MarkAllNotificationsAsReadData {
   notification_updateMany: number;
 }
@@ -592,6 +641,14 @@ export interface RestorePetVariables {
 export interface Sighting_Key {
   id: UUIDString;
   __typename?: 'Sighting_Key';
+}
+
+export interface SoftDeletePetData {
+  pet_update?: Pet_Key | null;
+}
+
+export interface SoftDeletePetVariables {
+  petId: UUIDString;
 }
 
 export interface UpdatePetData {
@@ -901,6 +958,18 @@ export const markRestoredNotificationSentRef: MarkRestoredNotificationSentRef;
 export function markRestoredNotificationSent(vars: MarkRestoredNotificationSentVariables): MutationPromise<MarkRestoredNotificationSentData, MarkRestoredNotificationSentVariables>;
 export function markRestoredNotificationSent(dc: DataConnect, vars: MarkRestoredNotificationSentVariables): MutationPromise<MarkRestoredNotificationSentData, MarkRestoredNotificationSentVariables>;
 
+interface SoftDeletePetRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: SoftDeletePetVariables): MutationRef<SoftDeletePetData, SoftDeletePetVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: SoftDeletePetVariables): MutationRef<SoftDeletePetData, SoftDeletePetVariables>;
+  operationName: string;
+}
+export const softDeletePetRef: SoftDeletePetRef;
+
+export function softDeletePet(vars: SoftDeletePetVariables): MutationPromise<SoftDeletePetData, SoftDeletePetVariables>;
+export function softDeletePet(dc: DataConnect, vars: SoftDeletePetVariables): MutationPromise<SoftDeletePetData, SoftDeletePetVariables>;
+
 interface ResolveReportAsRemovedRef {
   /* Allow users to create refs without passing in DataConnect */
   (vars: ResolveReportAsRemovedVariables): MutationRef<ResolveReportAsRemovedData, ResolveReportAsRemovedVariables>;
@@ -1140,4 +1209,28 @@ export const getPetReportCountRef: GetPetReportCountRef;
 
 export function getPetReportCount(vars: GetPetReportCountVariables): QueryPromise<GetPetReportCountData, GetPetReportCountVariables>;
 export function getPetReportCount(dc: DataConnect, vars: GetPetReportCountVariables): QueryPromise<GetPetReportCountData, GetPetReportCountVariables>;
+
+interface GetPetForBackendRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: GetPetForBackendVariables): QueryRef<GetPetForBackendData, GetPetForBackendVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: GetPetForBackendVariables): QueryRef<GetPetForBackendData, GetPetForBackendVariables>;
+  operationName: string;
+}
+export const getPetForBackendRef: GetPetForBackendRef;
+
+export function getPetForBackend(vars: GetPetForBackendVariables): QueryPromise<GetPetForBackendData, GetPetForBackendVariables>;
+export function getPetForBackend(dc: DataConnect, vars: GetPetForBackendVariables): QueryPromise<GetPetForBackendData, GetPetForBackendVariables>;
+
+interface GetUserForBackendRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: GetUserForBackendVariables): QueryRef<GetUserForBackendData, GetUserForBackendVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: GetUserForBackendVariables): QueryRef<GetUserForBackendData, GetUserForBackendVariables>;
+  operationName: string;
+}
+export const getUserForBackendRef: GetUserForBackendRef;
+
+export function getUserForBackend(vars: GetUserForBackendVariables): QueryPromise<GetUserForBackendData, GetUserForBackendVariables>;
+export function getUserForBackend(dc: DataConnect, vars: GetUserForBackendVariables): QueryPromise<GetUserForBackendData, GetUserForBackendVariables>;
 

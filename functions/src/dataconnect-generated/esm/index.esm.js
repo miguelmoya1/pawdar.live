@@ -257,6 +257,17 @@ export function markRestoredNotificationSent(dcOrVars, vars) {
   return executeMutation(markRestoredNotificationSentRef(dcOrVars, vars));
 }
 
+export const softDeletePetRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'SoftDeletePet', inputVars);
+}
+softDeletePetRef.operationName = 'SoftDeletePet';
+
+export function softDeletePet(dcOrVars, vars) {
+  return executeMutation(softDeletePetRef(dcOrVars, vars));
+}
+
 export const resolveReportAsRemovedRef = (dcOrVars, vars) => {
   const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
   dcInstance._useGeneratedSdk();
@@ -475,5 +486,27 @@ getPetReportCountRef.operationName = 'GetPetReportCount';
 
 export function getPetReportCount(dcOrVars, vars) {
   return executeQuery(getPetReportCountRef(dcOrVars, vars));
+}
+
+export const getPetForBackendRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'GetPetForBackend', inputVars);
+}
+getPetForBackendRef.operationName = 'GetPetForBackend';
+
+export function getPetForBackend(dcOrVars, vars) {
+  return executeQuery(getPetForBackendRef(dcOrVars, vars));
+}
+
+export const getUserForBackendRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'GetUserForBackend', inputVars);
+}
+getUserForBackendRef.operationName = 'GetUserForBackend';
+
+export function getUserForBackend(dcOrVars, vars) {
+  return executeQuery(getUserForBackendRef(dcOrVars, vars));
 }
 

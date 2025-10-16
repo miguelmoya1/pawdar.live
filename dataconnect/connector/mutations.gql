@@ -196,6 +196,11 @@ mutation MarkRestoredNotificationSent($petId: UUID!) @auth(level: NO_ACCESS) {
   pet_update(key: { id: $petId }, data: { lastRestoredNotificationAt_expr: "request.time" })
 }
 
+# Backend-only mutation for soft-deleting pets
+mutation SoftDeletePet($petId: UUID!) @auth(level: NO_ACCESS) {
+  pet_update(key: { id: $petId }, data: { deletedAt_expr: "request.time", isUnderReview: false })
+}
+
 # Admin Mutations
 mutation ResolveReportAsRemoved($reportId: UUID!, $note: String) @auth(level: USER) {
   report_update(

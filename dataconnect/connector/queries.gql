@@ -398,3 +398,46 @@ query GetPetReportCount($petId: UUID!) @auth(level: NO_ACCESS) {
     }
   }
 }
+
+# Get pet by ID for backend operations
+query GetPetForBackend($petId: UUID!) @auth(level: NO_ACCESS) {
+  pet(key: { id: $petId }) {
+    id
+    name
+    description
+    type
+    sex
+    color
+    size
+    breed
+    birthDate
+    imagesUrl
+    status
+    isUnderReview
+    latitude
+    longitude
+    ownerId
+    reportCount
+    createdAt
+    lastLocationUpdate
+    missingSince
+    deletedAt
+    owner {
+      id
+      username
+      fcmTokens
+    }
+  }
+}
+
+# Get user by ID for backend operations
+query GetUserForBackend($userId: String!) @auth(level: NO_ACCESS) {
+  user(key: { id: $userId }) {
+    id
+    email
+    username
+    role
+    fcmTokens
+    createdAt
+  }
+}

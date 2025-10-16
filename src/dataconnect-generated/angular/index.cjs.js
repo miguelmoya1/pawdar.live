@@ -1,4 +1,4 @@
-const { upsertUserRef, updateUserFcmTokensRef, createPetRef, updatePetRef, updatePetLocationRef, markPetAsMissingRef, markPetAsFoundRef, markPetAsSafeRef, deletePetRef, createSightingRef, createReportRef, markNotificationAsReadRef, markAllNotificationsAsReadRef, createNotificationRef, updatePetReviewStatusRef, updatePetReportCountRef, archivePetByModeratorRef, markUnderReviewNotificationSentRef, markArchivedNotificationSentRef, markRestoredNotificationSentRef, resolveReportAsRemovedRef, dismissReportRef, restorePetRef, getCurrentUserRef, getMyPetsRef, getPetByIdRef, getPetByIdForOwnerRef, getAllPetsNearbyRef, getMissingPetsNearbyRef, getSightingsByPetRef, getMyNotificationsRef, getUnreadNotificationsCountRef, getPendingReportsRef, getPetsUnderReviewRef, getArchivedPetsRef, getAllActivePetsRef, getRecentSightingsRef, getPetsWithHighReportCountRef, getSightingForNotificationRef, getPetReportCountRef } = require('../');
+const { upsertUserRef, updateUserFcmTokensRef, createPetRef, updatePetRef, updatePetLocationRef, markPetAsMissingRef, markPetAsFoundRef, markPetAsSafeRef, deletePetRef, createSightingRef, createReportRef, markNotificationAsReadRef, markAllNotificationsAsReadRef, createNotificationRef, updatePetReviewStatusRef, updatePetReportCountRef, archivePetByModeratorRef, markUnderReviewNotificationSentRef, markArchivedNotificationSentRef, markRestoredNotificationSentRef, softDeletePetRef, resolveReportAsRemovedRef, dismissReportRef, restorePetRef, getCurrentUserRef, getMyPetsRef, getPetByIdRef, getPetByIdForOwnerRef, getAllPetsNearbyRef, getMissingPetsNearbyRef, getSightingsByPetRef, getMyNotificationsRef, getUnreadNotificationsCountRef, getPendingReportsRef, getPetsUnderReviewRef, getArchivedPetsRef, getAllActivePetsRef, getRecentSightingsRef, getPetsWithHighReportCountRef, getSightingForNotificationRef, getPetReportCountRef, getPetForBackendRef, getUserForBackendRef } = require('../');
 const { DataConnect, CallerSdkTypeEnum } = require('@angular/fire/data-connect');
 const { injectDataConnectQuery, injectDataConnectMutation } = require('@tanstack-query-firebase/angular/data-connect');
 const { inject, EnvironmentInjector } = require('@angular/core');
@@ -81,6 +81,10 @@ exports.injectMarkArchivedNotificationSent = function injectMarkArchivedNotifica
 
 exports.injectMarkRestoredNotificationSent = function injectMarkRestoredNotificationSent(args, injector) {
   return injectDataConnectMutation(markRestoredNotificationSentRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectSoftDeletePet = function injectSoftDeletePet(args, injector) {
+  return injectDataConnectMutation(softDeletePetRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
 }
 
 exports.injectResolveReportAsRemoved = function injectResolveReportAsRemoved(args, injector) {
@@ -306,6 +310,32 @@ exports.injectGetPetReportCount = function injectGetPetReportCount(args, options
     const addOpn = options && options();
     return {
       queryFn: () =>  getPetReportCountRef(dc, varsFactoryFn()),
+      ...addOpn
+    };
+  }, finalInjector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectGetPetForBackend = function injectGetPetForBackend(args, options, injector) {
+  const finalInjector = injector || inject(EnvironmentInjector);
+  const dc = finalInjector.get(DataConnect);
+  const varsFactoryFn = (typeof args === 'function') ? args : () => args;
+  return injectDataConnectQuery(() => {
+    const addOpn = options && options();
+    return {
+      queryFn: () =>  getPetForBackendRef(dc, varsFactoryFn()),
+      ...addOpn
+    };
+  }, finalInjector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectGetUserForBackend = function injectGetUserForBackend(args, options, injector) {
+  const finalInjector = injector || inject(EnvironmentInjector);
+  const dc = finalInjector.get(DataConnect);
+  const varsFactoryFn = (typeof args === 'function') ? args : () => args;
+  return injectDataConnectQuery(() => {
+    const addOpn = options && options();
+    return {
+      queryFn: () =>  getUserForBackendRef(dc, varsFactoryFn()),
       ...addOpn
     };
   }, finalInjector, CallerSdkTypeEnum.GeneratedAngular);

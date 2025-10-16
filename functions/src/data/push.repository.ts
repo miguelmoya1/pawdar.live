@@ -1,6 +1,6 @@
-import { getMessaging } from "firebase-admin/messaging";
+import { getMessaging } from 'firebase-admin/messaging';
 // Ensure Firebase Admin is initialized
-import "./db";
+import './dataconnect';
 
 export type PushPayload = {
   tokens: string[];

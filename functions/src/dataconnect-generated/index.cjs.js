@@ -283,6 +283,18 @@ exports.markRestoredNotificationSent = function markRestoredNotificationSent(dcO
   return executeMutation(markRestoredNotificationSentRef(dcOrVars, vars));
 };
 
+const softDeletePetRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'SoftDeletePet', inputVars);
+}
+softDeletePetRef.operationName = 'SoftDeletePet';
+exports.softDeletePetRef = softDeletePetRef;
+
+exports.softDeletePet = function softDeletePet(dcOrVars, vars) {
+  return executeMutation(softDeletePetRef(dcOrVars, vars));
+};
+
 const resolveReportAsRemovedRef = (dcOrVars, vars) => {
   const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
   dcInstance._useGeneratedSdk();
@@ -521,4 +533,28 @@ exports.getPetReportCountRef = getPetReportCountRef;
 
 exports.getPetReportCount = function getPetReportCount(dcOrVars, vars) {
   return executeQuery(getPetReportCountRef(dcOrVars, vars));
+};
+
+const getPetForBackendRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'GetPetForBackend', inputVars);
+}
+getPetForBackendRef.operationName = 'GetPetForBackend';
+exports.getPetForBackendRef = getPetForBackendRef;
+
+exports.getPetForBackend = function getPetForBackend(dcOrVars, vars) {
+  return executeQuery(getPetForBackendRef(dcOrVars, vars));
+};
+
+const getUserForBackendRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'GetUserForBackend', inputVars);
+}
+getUserForBackendRef.operationName = 'GetUserForBackend';
+exports.getUserForBackendRef = getUserForBackendRef;
+
+exports.getUserForBackend = function getUserForBackend(dcOrVars, vars) {
+  return executeQuery(getUserForBackendRef(dcOrVars, vars));
 };

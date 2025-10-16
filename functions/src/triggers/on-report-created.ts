@@ -1,7 +1,5 @@
-import { FieldValue } from "firebase-admin/firestore";
-import { logger } from "firebase-functions";
-import { mapDataToPet } from "../core/mappers/pet.mapper";
-import { db } from "../data/db";
+import { logger } from 'firebase-functions';
+import { getPetForBackend, updatePetReportCount, updatePetReviewStatus } from '../data/dataconnect';
 
 const REPORTS_THRESHOLD = 3; // Number of unique reports to trigger auto-review
 
@@ -12,52 +10,56 @@ export const onReportCreated = async (
   const reporterId = after?.reporterId;
 
   if (!petId) {
-    logger.debug("Report created without petId; skipping quarantine");
+    logger.debug('Report created without petId; skipping quarantine');
     return;
   }
 
   if (!reporterId) {
-    logger.debug("Report created without reporterId; skipping quarantine");
+    logger.debug('Report created without reporterId; skipping quarantine');
     return;
   }
 
   try {
-    const petDoc = db.collection("pets").doc(petId);
-
-    const petRaw = await petDoc.get();
-    const pet = mapDataToPet(petRaw.data());
+    const petResponse = await getPetForBackend({ petId });
+    const pet = petResponse.data.pet;
 
     if (!pet) {
-      logger.warn("Report created for non-existent pet; ignoring", { petId });
+      logger.warn('Report created for non-existent pet; ignoring', { petId });
       return;
     }
 
-    if (pet?.deletedAt) {
-      logger.info("Pet already soft-deleted; skipping quarantine update", {
+    if (pet.deletedAt) {
+      logger.info('Pet already soft-deleted; skipping quarantine update', {
         petId,
       });
       return;
     }
 
-    const reportCollection = petDoc.collection("reporters");
-    // TODO: Check this when firestore.rules check if the createdAt is serverTimestamp (do not need this line)
-    await reportCollection
-      .doc(reporterId)
-      .set({ createdAt: FieldValue.serverTimestamp() }, { merge: true });
+    // Increment report count
+    const newReportCount = (pet.reportCount || 0) + 1;
+    const shouldQuarantine = newReportCount >= REPORTS_THRESHOLD;
 
-    const snap = await reportCollection.count().get();
+    // Update pet with new report count
+    await updatePetReportCount({
+      petId,
+      reportCount: newReportCount,
+    });
 
-    const shouldQuarantine = snap.data().count >= REPORTS_THRESHOLD;
+    // Update review status if threshold reached
+    if (shouldQuarantine && !pet.isUnderReview) {
+      await updatePetReviewStatus({
+        petId,
+        isUnderReview: true,
+      });
+    }
 
-    await petDoc.set(
-      {
-        reportCount: snap.data().count,
-        isUnderReview: shouldQuarantine,
-      },
-      { merge: true },
-    );
+    logger.info('Pet report count updated', {
+      petId,
+      reportCount: newReportCount,
+      isUnderReview: shouldQuarantine,
+    });
   } catch (e) {
-    logger.error("Failed to process report create", {
+    logger.error('Failed to process report create', {
       petId,
       error: String(e),
     });

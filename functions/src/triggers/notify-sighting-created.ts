@@ -1,6 +1,6 @@
 import { logger } from 'firebase-functions';
+import { createNotification, getSightingForNotification } from '../data/dataconnect';
 import { sendMulticast } from '../data/push.repository';
-import { createNotification, getSightingForNotification } from '../dataconnect-generated';
 
 /**
  * Sends push notification when a new sighting is created
@@ -9,9 +9,9 @@ import { createNotification, getSightingForNotification } from '../dataconnect-g
 export const notifySightingCreated = async (sightingId: string) => {
   try {
     // Query Data Connect for the sighting details
-    const { data } = await getSightingForNotification({ sightingId });
+    const data = await getSightingForNotification({ sightingId });
 
-    const sighting = data.sighting;
+    const sighting = data.data.sighting;
     if (!sighting) {
       logger.warn('Sighting not found', { sightingId });
       return;
@@ -22,7 +22,7 @@ export const notifySightingCreated = async (sightingId: string) => {
     const reporter = sighting.reporter;
 
     // Get FCM tokens
-    const tokens = (owner.fcmTokens || []).filter((t) => t && t.length > 0);
+    const tokens = (owner.fcmTokens || []).filter((t: string) => t && t.length > 0);
     if (tokens.length === 0) {
       logger.info('Owner has no FCM tokens', { ownerId: owner.id });
       // Still create in-app notification even if no FCM tokens

@@ -25,6 +25,8 @@ This README will guide you through the process of using the generated JavaScript
   - [*GetPetsWithHighReportCount*](#getpetswithhighreportcount)
   - [*GetSightingForNotification*](#getsightingfornotification)
   - [*GetPetReportCount*](#getpetreportcount)
+  - [*GetPetForBackend*](#getpetforbackend)
+  - [*GetUserForBackend*](#getuserforbackend)
 - [**Mutations**](#mutations)
   - [*UpsertUser*](#upsertuser)
   - [*UpdateUserFcmTokens*](#updateuserfcmtokens)
@@ -46,6 +48,7 @@ This README will guide you through the process of using the generated JavaScript
   - [*MarkUnderReviewNotificationSent*](#markunderreviewnotificationsent)
   - [*MarkArchivedNotificationSent*](#markarchivednotificationsent)
   - [*MarkRestoredNotificationSent*](#markrestorednotificationsent)
+  - [*SoftDeletePet*](#softdeletepet)
   - [*ResolveReportAsRemoved*](#resolvereportasremoved)
   - [*DismissReport*](#dismissreport)
   - [*RestorePet*](#restorepet)
@@ -2129,6 +2132,257 @@ console.log(data.pet);
 executeQuery(ref).then((response) => {
   const data = response.data;
   console.log(data.pet);
+});
+```
+
+## GetPetForBackend
+You can execute the `GetPetForBackend` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+getPetForBackend(vars: GetPetForBackendVariables): QueryPromise<GetPetForBackendData, GetPetForBackendVariables>;
+
+interface GetPetForBackendRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: GetPetForBackendVariables): QueryRef<GetPetForBackendData, GetPetForBackendVariables>;
+}
+export const getPetForBackendRef: GetPetForBackendRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `QueryRef` function.
+```typescript
+getPetForBackend(dc: DataConnect, vars: GetPetForBackendVariables): QueryPromise<GetPetForBackendData, GetPetForBackendVariables>;
+
+interface GetPetForBackendRef {
+  ...
+  (dc: DataConnect, vars: GetPetForBackendVariables): QueryRef<GetPetForBackendData, GetPetForBackendVariables>;
+}
+export const getPetForBackendRef: GetPetForBackendRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the getPetForBackendRef:
+```typescript
+const name = getPetForBackendRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `GetPetForBackend` query requires an argument of type `GetPetForBackendVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface GetPetForBackendVariables {
+  petId: UUIDString;
+}
+```
+### Return Type
+Recall that executing the `GetPetForBackend` query returns a `QueryPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `GetPetForBackendData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface GetPetForBackendData {
+  pet?: {
+    id: UUIDString;
+    name: string;
+    description: string;
+    type: PetType;
+    sex: PetSex;
+    color?: string | null;
+    size: PetSize;
+    breed?: string | null;
+    birthDate?: DateString | null;
+    imagesUrl: string[];
+    status: PetStatus;
+    isUnderReview: boolean;
+    latitude?: number | null;
+    longitude?: number | null;
+    ownerId: string;
+    reportCount: number;
+    createdAt: TimestampString;
+    lastLocationUpdate?: TimestampString | null;
+    missingSince?: TimestampString | null;
+    deletedAt?: TimestampString | null;
+    owner: {
+      id: string;
+      username: string;
+      fcmTokens: string[];
+    } & User_Key;
+  } & Pet_Key;
+}
+```
+### Using `GetPetForBackend`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, getPetForBackend, GetPetForBackendVariables } from '@dataconnect/generated';
+
+// The `GetPetForBackend` query requires an argument of type `GetPetForBackendVariables`:
+const getPetForBackendVars: GetPetForBackendVariables = {
+  petId: ..., 
+};
+
+// Call the `getPetForBackend()` function to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await getPetForBackend(getPetForBackendVars);
+// Variables can be defined inline as well.
+const { data } = await getPetForBackend({ petId: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await getPetForBackend(dataConnect, getPetForBackendVars);
+
+console.log(data.pet);
+
+// Or, you can use the `Promise` API.
+getPetForBackend(getPetForBackendVars).then((response) => {
+  const data = response.data;
+  console.log(data.pet);
+});
+```
+
+### Using `GetPetForBackend`'s `QueryRef` function
+
+```typescript
+import { getDataConnect, executeQuery } from 'firebase/data-connect';
+import { connectorConfig, getPetForBackendRef, GetPetForBackendVariables } from '@dataconnect/generated';
+
+// The `GetPetForBackend` query requires an argument of type `GetPetForBackendVariables`:
+const getPetForBackendVars: GetPetForBackendVariables = {
+  petId: ..., 
+};
+
+// Call the `getPetForBackendRef()` function to get a reference to the query.
+const ref = getPetForBackendRef(getPetForBackendVars);
+// Variables can be defined inline as well.
+const ref = getPetForBackendRef({ petId: ..., });
+
+// You can also pass in a `DataConnect` instance to the `QueryRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = getPetForBackendRef(dataConnect, getPetForBackendVars);
+
+// Call `executeQuery()` on the reference to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeQuery(ref);
+
+console.log(data.pet);
+
+// Or, you can use the `Promise` API.
+executeQuery(ref).then((response) => {
+  const data = response.data;
+  console.log(data.pet);
+});
+```
+
+## GetUserForBackend
+You can execute the `GetUserForBackend` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+getUserForBackend(vars: GetUserForBackendVariables): QueryPromise<GetUserForBackendData, GetUserForBackendVariables>;
+
+interface GetUserForBackendRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: GetUserForBackendVariables): QueryRef<GetUserForBackendData, GetUserForBackendVariables>;
+}
+export const getUserForBackendRef: GetUserForBackendRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `QueryRef` function.
+```typescript
+getUserForBackend(dc: DataConnect, vars: GetUserForBackendVariables): QueryPromise<GetUserForBackendData, GetUserForBackendVariables>;
+
+interface GetUserForBackendRef {
+  ...
+  (dc: DataConnect, vars: GetUserForBackendVariables): QueryRef<GetUserForBackendData, GetUserForBackendVariables>;
+}
+export const getUserForBackendRef: GetUserForBackendRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the getUserForBackendRef:
+```typescript
+const name = getUserForBackendRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `GetUserForBackend` query requires an argument of type `GetUserForBackendVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface GetUserForBackendVariables {
+  userId: string;
+}
+```
+### Return Type
+Recall that executing the `GetUserForBackend` query returns a `QueryPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `GetUserForBackendData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface GetUserForBackendData {
+  user?: {
+    id: string;
+    email: string;
+    username: string;
+    role: UserRole;
+    fcmTokens: string[];
+    createdAt: TimestampString;
+  } & User_Key;
+}
+```
+### Using `GetUserForBackend`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, getUserForBackend, GetUserForBackendVariables } from '@dataconnect/generated';
+
+// The `GetUserForBackend` query requires an argument of type `GetUserForBackendVariables`:
+const getUserForBackendVars: GetUserForBackendVariables = {
+  userId: ..., 
+};
+
+// Call the `getUserForBackend()` function to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await getUserForBackend(getUserForBackendVars);
+// Variables can be defined inline as well.
+const { data } = await getUserForBackend({ userId: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await getUserForBackend(dataConnect, getUserForBackendVars);
+
+console.log(data.user);
+
+// Or, you can use the `Promise` API.
+getUserForBackend(getUserForBackendVars).then((response) => {
+  const data = response.data;
+  console.log(data.user);
+});
+```
+
+### Using `GetUserForBackend`'s `QueryRef` function
+
+```typescript
+import { getDataConnect, executeQuery } from 'firebase/data-connect';
+import { connectorConfig, getUserForBackendRef, GetUserForBackendVariables } from '@dataconnect/generated';
+
+// The `GetUserForBackend` query requires an argument of type `GetUserForBackendVariables`:
+const getUserForBackendVars: GetUserForBackendVariables = {
+  userId: ..., 
+};
+
+// Call the `getUserForBackendRef()` function to get a reference to the query.
+const ref = getUserForBackendRef(getUserForBackendVars);
+// Variables can be defined inline as well.
+const ref = getUserForBackendRef({ userId: ..., });
+
+// You can also pass in a `DataConnect` instance to the `QueryRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = getUserForBackendRef(dataConnect, getUserForBackendVars);
+
+// Call `executeQuery()` on the reference to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeQuery(ref);
+
+console.log(data.user);
+
+// Or, you can use the `Promise` API.
+executeQuery(ref).then((response) => {
+  const data = response.data;
+  console.log(data.user);
 });
 ```
 
@@ -4421,6 +4675,115 @@ const ref = markRestoredNotificationSentRef({ petId: ..., });
 // You can also pass in a `DataConnect` instance to the `MutationRef` function.
 const dataConnect = getDataConnect(connectorConfig);
 const ref = markRestoredNotificationSentRef(dataConnect, markRestoredNotificationSentVars);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.pet_update);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.pet_update);
+});
+```
+
+## SoftDeletePet
+You can execute the `SoftDeletePet` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+softDeletePet(vars: SoftDeletePetVariables): MutationPromise<SoftDeletePetData, SoftDeletePetVariables>;
+
+interface SoftDeletePetRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: SoftDeletePetVariables): MutationRef<SoftDeletePetData, SoftDeletePetVariables>;
+}
+export const softDeletePetRef: SoftDeletePetRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+softDeletePet(dc: DataConnect, vars: SoftDeletePetVariables): MutationPromise<SoftDeletePetData, SoftDeletePetVariables>;
+
+interface SoftDeletePetRef {
+  ...
+  (dc: DataConnect, vars: SoftDeletePetVariables): MutationRef<SoftDeletePetData, SoftDeletePetVariables>;
+}
+export const softDeletePetRef: SoftDeletePetRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the softDeletePetRef:
+```typescript
+const name = softDeletePetRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `SoftDeletePet` mutation requires an argument of type `SoftDeletePetVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface SoftDeletePetVariables {
+  petId: UUIDString;
+}
+```
+### Return Type
+Recall that executing the `SoftDeletePet` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `SoftDeletePetData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface SoftDeletePetData {
+  pet_update?: Pet_Key | null;
+}
+```
+### Using `SoftDeletePet`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, softDeletePet, SoftDeletePetVariables } from '@dataconnect/generated';
+
+// The `SoftDeletePet` mutation requires an argument of type `SoftDeletePetVariables`:
+const softDeletePetVars: SoftDeletePetVariables = {
+  petId: ..., 
+};
+
+// Call the `softDeletePet()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await softDeletePet(softDeletePetVars);
+// Variables can be defined inline as well.
+const { data } = await softDeletePet({ petId: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await softDeletePet(dataConnect, softDeletePetVars);
+
+console.log(data.pet_update);
+
+// Or, you can use the `Promise` API.
+softDeletePet(softDeletePetVars).then((response) => {
+  const data = response.data;
+  console.log(data.pet_update);
+});
+```
+
+### Using `SoftDeletePet`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, softDeletePetRef, SoftDeletePetVariables } from '@dataconnect/generated';
+
+// The `SoftDeletePet` mutation requires an argument of type `SoftDeletePetVariables`:
+const softDeletePetVars: SoftDeletePetVariables = {
+  petId: ..., 
+};
+
+// Call the `softDeletePetRef()` function to get a reference to the mutation.
+const ref = softDeletePetRef(softDeletePetVars);
+// Variables can be defined inline as well.
+const ref = softDeletePetRef({ petId: ..., });
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = softDeletePetRef(dataConnect, softDeletePetVars);
 
 // Call `executeMutation()` on the reference to execute the mutation.
 // You can use the `await` keyword to wait for the promise to resolve.

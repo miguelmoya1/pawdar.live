@@ -1,4 +1,4 @@
-import { db } from "./db";
+import { createNotification as createNotificationDataConnect } from './dataconnect';
 
 type CreateNotificationParams = {
   type: string;
@@ -12,15 +12,23 @@ type NotificationEntity = CreateNotificationParams & {
   id: string;
 };
 
-const createNotification = async (
-  ownerId: string,
-  not: CreateNotificationParams,
-) => {
+const createNotification = async (ownerId: string, not: CreateNotificationParams) => {
   try {
-    const collection = db.collection(`users/${ownerId}/notifications`);
-    const created = await collection.add(not);
+    const result = await createNotificationDataConnect({
+      recipientId: ownerId,
+      type: not.type,
+      message: not.message,
+      petId: not.petId,
+    });
 
-    return { id: created.id, data: not as NotificationEntity };
+    // Return in the same format as before for compatibility
+    return {
+      id: result.data.notification_insert.id,
+      data: {
+        ...not,
+        id: result.data.notification_insert.id,
+      } as NotificationEntity,
+    };
   } catch (e) {
     return null;
   }

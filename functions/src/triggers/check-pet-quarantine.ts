@@ -1,12 +1,12 @@
 import { logger } from 'firebase-functions';
-import { sendMulticast } from '../data/push.repository';
 import {
   createNotification,
   getPetReportCount,
   markUnderReviewNotificationSent,
   updatePetReportCount,
   updatePetReviewStatus,
-} from '../dataconnect-generated';
+} from '../data/dataconnect';
+import { sendMulticast } from '../data/push.repository';
 
 const REPORT_THRESHOLD = 3;
 const NOTIFICATION_COOLDOWN_MS = 60 * 60 * 1000; // 1 hour cooldown
@@ -18,8 +18,8 @@ const NOTIFICATION_COOLDOWN_MS = 60 * 60 * 1000; // 1 hour cooldown
 export const checkPetQuarantine = async (petId: string, reportId: string) => {
   try {
     // First, get the current pet info
-    const { data: currentData } = await getPetReportCount({ petId });
-    const currentPet = currentData.pet;
+    const currentData = await getPetReportCount({ petId });
+    const currentPet = currentData.data.pet;
 
     if (!currentPet) {
       logger.warn('Pet not found for quarantine check', { petId });
@@ -70,7 +70,7 @@ export const checkPetQuarantine = async (petId: string, reportId: string) => {
 
       // Send notification to pet owner
       const owner = pet.owner;
-      const tokens = (owner.fcmTokens || []).filter((t) => t && t.length > 0);
+      const tokens = (owner.fcmTokens || []).filter((t: string) => t && t.length > 0);
 
       if (tokens.length > 0) {
         await sendMulticast({

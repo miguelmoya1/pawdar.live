@@ -1,5 +1,4 @@
 import { logger } from 'firebase-functions';
-import { sendMulticast } from '../data/push.repository';
 import {
   archivePetByModerator,
   createNotification,
@@ -10,7 +9,8 @@ import {
   resolveReportAsRemoved,
   restorePet,
   updatePetReportCount,
-} from '../dataconnect-generated';
+} from '../data/dataconnect';
+import { sendMulticast } from '../data/push.repository';
 
 const NOTIFICATION_COOLDOWN_MS = 60 * 60 * 1000; // 1 hour cooldown
 
@@ -54,7 +54,7 @@ export const resolveReportRemove = async (reportId: string, petId: string, note:
 
     // Notify pet owner
     const owner = pet.owner;
-    const tokens = (owner.fcmTokens || []).filter((t) => t && t.length > 0);
+    const tokens = (owner.fcmTokens || []).filter((t: string) => t && t.length > 0);
 
     if (tokens.length > 0) {
       await sendMulticast({
@@ -168,7 +168,7 @@ export const restorePetFully = async (petId: string) => {
 
     // Notify pet owner
     const owner = pet.owner;
-    const tokens = (owner.fcmTokens || []).filter((t) => t && t.length > 0);
+    const tokens = (owner.fcmTokens || []).filter((t: string) => t && t.length > 0);
 
     if (tokens.length > 0) {
       await sendMulticast({
