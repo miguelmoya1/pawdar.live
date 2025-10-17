@@ -81,21 +81,19 @@ export default defineConfig({
         headless: isCI || isUIMode,
       },
     },
-
-    // Uncomment to test on Firefox and Safari
-    // {
-    //   name: 'firefox',
-    //   use: {
-    //     ...devices['Desktop Firefox'],
-    //     headless: isCI || isUIMode,
-    //   },
-    // },
-    // {
-    //   name: 'webkit',
-    //   use: {
-    //     ...devices['Desktop Safari'],
-    //     headless: isCI || isUIMode,
-    //   },
-    // },
+    {
+      name: 'firefox',
+      use: {
+        ...devices['Desktop Firefox'],
+        headless: isCI || isUIMode,
+      },
+    },
+    {
+      name: 'webkit',
+      use: {
+        ...devices['Desktop Safari'],
+        headless: isCI || isUIMode,
+      },
+    },
   ],
 });
