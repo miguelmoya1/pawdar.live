@@ -23,7 +23,11 @@ import { PetEntity } from '../../../../../../features/pets';
       }
       @if (showManage()) {
         <button
-          [attr.data-testid]="pet().status === 'MISSING' ? TEST_IDS.petDetail.markAsFoundButton : TEST_IDS.petDetail.markAsMissingButton"
+          [attr.data-testid]="
+            pet().status === 'MISSING'
+              ? TEST_IDS.petDetail.markAsFoundButton
+              : TEST_IDS.petDetail.markAsMissingButton
+          "
           mat-stroked-button
           class="w-full sm:w-auto flex items-center gap-2"
           (click)="changeStatus.emit(pet())"

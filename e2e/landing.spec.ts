@@ -12,7 +12,9 @@ test.describe('Landing Page', () => {
     await page.waitForLoadState('networkidle');
 
     // Verify the main heading is visible
-    await expect(page.getByRole('heading', { name: /The community that helps you find your pet/i })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: /The community that helps you find your pet/i }),
+    ).toBeVisible();
 
     // Verify the "Start Searching Now" link is present
     await expect(page.getByRole('link', { name: /Start Searching Now/i })).toBeVisible();
@@ -35,7 +37,11 @@ test.describe('Landing Page', () => {
 
     // Verify main sections are present
     await expect(page.getByRole('heading', { name: /A tool for every moment/i })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /Find your pet in 3 simple steps/i })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /You can be the hero in their story/i })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: /Find your pet in 3 simple steps/i }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: /You can be the hero in their story/i }),
+    ).toBeVisible();
   });
 });

@@ -12,8 +12,8 @@ import { MatInput } from '@angular/material/input';
 import { MatSelect } from '@angular/material/select';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ImageForm, InputErrorHandler } from '../../../../components';
-import { TEST_IDS } from '../../../../constants/test-ids';
 import { PetType } from '../../../../constants/pet_type';
+import { TEST_IDS } from '../../../../constants/test-ids';
 import { PetEntity } from '../../entities/pet.entity';
 import { PetFormFields } from '../../services/pet-form/pet-form.service.contract';
 
@@ -38,13 +38,20 @@ import { PetFormFields } from '../../services/pet-form/pet-form.service.contract
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <form [attr.data-testid]="TEST_IDS.petForm.container" (submit)="submit($event)" class="space-y-4">
+    <form
+      [attr.data-testid]="TEST_IDS.petForm.container"
+      (submit)="submit($event)"
+      class="space-y-4"
+    >
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 px-4 py-3 items-start">
         <div class="col-span-1 md:col-span-1 flex flex-col items-center gap-2">
           <label for="image" class="px-1 text-muted font-medium">
             {{ 'PET_FORM.IMAGE' | translate }}
           </label>
-          <app-image-form [attr.data-testid]="TEST_IDS.petForm.imageUpload" [control]="form().image" />
+          <app-image-form
+            [attr.data-testid]="TEST_IDS.petForm.imageUpload"
+            [control]="form().image"
+          />
           <app-input-error-handler
             [attr.data-testid]="TEST_IDS.petForm.imageError"
             [errors]="form().image().errors()"
@@ -55,7 +62,12 @@ import { PetFormFields } from '../../services/pet-form/pet-form.service.contract
         <div class="col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
           <mat-form-field appearance="outline">
             <mat-label>{{ 'PET_FORM.NAME' | translate }}</mat-label>
-            <input [attr.data-testid]="TEST_IDS.petForm.nameInput" matInput name="name" [control]="form().name" />
+            <input
+              [attr.data-testid]="TEST_IDS.petForm.nameInput"
+              matInput
+              name="name"
+              [control]="form().name"
+            />
             <app-input-error-handler
               [attr.data-testid]="TEST_IDS.petForm.nameError"
               [errors]="form().name().errors()"
@@ -85,7 +97,12 @@ import { PetFormFields } from '../../services/pet-form/pet-form.service.contract
 
           <mat-form-field appearance="outline">
             <mat-label>{{ 'PET_FORM.BREED' | translate }}</mat-label>
-            <input [attr.data-testid]="TEST_IDS.petForm.breedInput" matInput name="breed" [control]="form().breed" />
+            <input
+              [attr.data-testid]="TEST_IDS.petForm.breedInput"
+              matInput
+              name="breed"
+              [control]="form().breed"
+            />
             <app-input-error-handler
               [errors]="form().breed().errors()"
               [showErrors]="form().breed().touched() && form().breed().dirty()"
@@ -94,7 +111,12 @@ import { PetFormFields } from '../../services/pet-form/pet-form.service.contract
 
           <mat-form-field appearance="outline">
             <mat-label>{{ 'PET_FORM.COLOR' | translate }}</mat-label>
-            <input [attr.data-testid]="TEST_IDS.petForm.colorInput" matInput name="color" [control]="form().color" />
+            <input
+              [attr.data-testid]="TEST_IDS.petForm.colorInput"
+              matInput
+              name="color"
+              [control]="form().color"
+            />
             <app-input-error-handler
               [errors]="form().color().errors()"
               [showErrors]="form().color().touched() && form().color().dirty()"

@@ -30,7 +30,11 @@ export type UpdateStatusFormValue = {
     `,
   ],
   template: `
-    <form [attr.data-testid]="TEST_IDS.markMissing.popup" class="flex flex-col gap-3 px-4 py-4" (submit)="confirm($event)">
+    <form
+      [attr.data-testid]="TEST_IDS.markMissing.popup"
+      class="flex flex-col gap-3 px-4 py-4"
+      (submit)="confirm($event)"
+    >
       <div>
         <label class="block text-sm font-medium text-on-surface">
           {{ 'UPDATE_STATUS.STATUS' | translate }}
@@ -64,27 +68,27 @@ export type UpdateStatusFormValue = {
         <p class="text-xs text-muted">
           {{ 'UPDATE_STATUS.LOCATION_HINT' | translate }}
         </p>
-        <app-map-form 
+        <app-map-form
           [attr.data-testid]="TEST_IDS.markMissing.mapForm"
-          class="h-96" 
-          [(center)]="center" 
-          [control]="form.location" 
+          class="h-96"
+          [(center)]="center"
+          [control]="form.location"
         />
       }
 
       <div class="flex justify-end gap-2">
-        <button 
+        <button
           [attr.data-testid]="TEST_IDS.markMissing.cancelButton"
-          matButton 
-          type="button" 
+          matButton
+          type="button"
           (click)="cancel($event)"
         >
           {{ 'UPDATE_STATUS.CANCEL' | translate }}
         </button>
-        <button 
+        <button
           [attr.data-testid]="TEST_IDS.markMissing.confirmButton"
-          matButton 
-          type="submit" 
+          matButton
+          type="submit"
           [disabled]="!form().valid()"
         >
           {{ 'UPDATE_STATUS.CONFIRM' | translate }}

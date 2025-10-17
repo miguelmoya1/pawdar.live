@@ -16,7 +16,7 @@ import { TEST_IDS } from '../../../constants/test-ids';
 @Component({
   selector: 'app-image-form',
   imports: [NgOptimizedImage, TranslatePipe, MatError],
-  host: { 
+  host: {
     class: 'block',
     '[attr.data-testid]': 'TEST_IDS.common.imageForm',
   },

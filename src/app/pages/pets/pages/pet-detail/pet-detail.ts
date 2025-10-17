@@ -59,7 +59,10 @@ import { SightingsListComponent } from './components/sightings-list/sightings-li
     @if (petResource.hasValue()) {
       @let pet = petResource.value();
 
-      <div [attr.data-testid]="TEST_IDS.petDetail.container" class="container mx-auto max-w-3xl p-4 sm:p-6">
+      <div
+        [attr.data-testid]="TEST_IDS.petDetail.container"
+        class="container mx-auto max-w-3xl p-4 sm:p-6"
+      >
         <main>
           <app-pet-header
             [name]="pet.name"
@@ -128,7 +131,7 @@ import { SightingsListComponent } from './components/sightings-list/sightings-li
 })
 export class PetDetail {
   protected readonly TEST_IDS = TEST_IDS;
-  
+
   public readonly petId = input<string>();
   readonly #petService = inject(PET_SERVICE);
   readonly #dialog = inject(MatDialog);

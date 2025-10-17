@@ -29,7 +29,11 @@ import { ANALYTICS_SERVICE, NOTIFICATION_SERVICE } from '../../../../services';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <form [attr.data-testid]="TEST_IDS.createReport.popup" class="flex flex-col gap-5 p-6 w-[min(92vw,640px)]" (submit)="confirm($event)">
+    <form
+      [attr.data-testid]="TEST_IDS.createReport.popup"
+      class="flex flex-col gap-5 p-6 w-[min(92vw,640px)]"
+      (submit)="confirm($event)"
+    >
       <h2 class="text-lg font-semibold">
         {{ 'CREATE_REPORT.TITLE' | translate }}
       </h2>
@@ -61,11 +65,11 @@ import { ANALYTICS_SERVICE, NOTIFICATION_SERVICE } from '../../../../services';
 
       <mat-form-field appearance="outline">
         <mat-label>{{ 'CREATE_REPORT.MESSAGE' | translate }}</mat-label>
-        <textarea 
+        <textarea
           [attr.data-testid]="TEST_IDS.createReport.descriptionInput"
-          matInput 
-          rows="5" 
-          [control]="form.message" 
+          matInput
+          rows="5"
+          [control]="form.message"
           maxlength="500"
         ></textarea>
         <app-input-error-handler
@@ -76,11 +80,11 @@ import { ANALYTICS_SERVICE, NOTIFICATION_SERVICE } from '../../../../services';
       </mat-form-field>
 
       <div class="flex justify-end gap-3">
-        <button 
+        <button
           [attr.data-testid]="TEST_IDS.createReport.cancelButton"
-          matButton 
-          type="button" 
-          class="rounded-lg" 
+          matButton
+          type="button"
+          class="rounded-lg"
           (click)="cancel($event)"
         >
           {{ 'CREATE_REPORT.CANCEL' | translate }}

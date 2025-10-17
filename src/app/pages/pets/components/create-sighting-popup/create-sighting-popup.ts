@@ -24,14 +24,18 @@ import { ANALYTICS_SERVICE, GEOLOCATION_SERVICE, NOTIFICATION_SERVICE } from '..
     InputErrorHandler,
   ],
   template: `
-    <form [attr.data-testid]="TEST_IDS.reportSighting.popup" class="flex flex-col gap-5 p-6" (submit)="confirm($event)">
+    <form
+      [attr.data-testid]="TEST_IDS.reportSighting.popup"
+      class="flex flex-col gap-5 p-6"
+      (submit)="confirm($event)"
+    >
       <mat-form-field appearance="outline">
         <mat-label>{{ 'CREATE_SIGHTING.MESSAGE' | translate }}</mat-label>
-        <textarea 
+        <textarea
           [attr.data-testid]="TEST_IDS.reportSighting.notesInput"
-          matInput 
-          rows="4" 
-          [control]="form.message" 
+          matInput
+          rows="4"
+          [control]="form.message"
           maxlength="280"
         ></textarea>
         <app-input-error-handler
@@ -52,11 +56,11 @@ import { ANALYTICS_SERVICE, GEOLOCATION_SERVICE, NOTIFICATION_SERVICE } from '..
       </div>
 
       @defer (on immediate; hydrate on interaction; hydrate on viewport) {
-        <app-map-form 
+        <app-map-form
           [attr.data-testid]="TEST_IDS.reportSighting.mapForm"
-          class="h-96" 
-          [(center)]="center" 
-          [control]="form.location" 
+          class="h-96"
+          [(center)]="center"
+          [control]="form.location"
         />
         <app-input-error-handler
           [errors]="form.location().errors()"
@@ -71,11 +75,11 @@ import { ANALYTICS_SERVICE, GEOLOCATION_SERVICE, NOTIFICATION_SERVICE } from '..
       }
 
       <div class="flex justify-end gap-3">
-        <button 
+        <button
           [attr.data-testid]="TEST_IDS.reportSighting.cancelButton"
-          matButton 
-          type="button" 
-          class="rounded-lg" 
+          matButton
+          type="button"
+          class="rounded-lg"
           (click)="cancel($event)"
         >
           {{ 'CREATE_SIGHTING.CANCEL' | translate }}

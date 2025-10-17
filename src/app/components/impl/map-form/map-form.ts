@@ -5,7 +5,7 @@ import { TEST_IDS } from '../../../constants/test-ids';
 
 @Component({
   selector: 'app-map-form',
-  host: { 
+  host: {
     class: 'block',
     '[attr.data-testid]': 'TEST_IDS.common.mapForm',
   },

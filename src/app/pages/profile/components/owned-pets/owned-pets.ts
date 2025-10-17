@@ -11,7 +11,7 @@ import { PetStatusChipComponent } from '../../../pets/components/pet-status-chip
   imports: [TranslatePipe, Info, RouterLink, PetStatusChipComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div 
+    <div
       class="mt-6 grid gap-4 sm:gap-5 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3"
       [attr.data-testid]="TEST_IDS.profile.ownedPetsContainer"
     >
