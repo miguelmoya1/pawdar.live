@@ -22,7 +22,11 @@
                 "output": "."
               }
             ],
-            "styles": ["src/custom-theme.scss", "src/styles.css", "src/animations.css"],
+            "styles": [
+              "src/custom-theme.scss",
+              "src/styles.css",
+              "src/animations.css"
+            ],
             "server": "src/main.server.ts",
             "outputMode": "server",
             "ssr": {
@@ -44,7 +48,10 @@
                 }
               ],
               "outputHashing": "all",
-              "allowedCommonJsDependencies": ["@grpc/grpc-js", "@grpc/proto-loader"]
+              "allowedCommonJsDependencies": [
+                "@grpc/grpc-js",
+                "@grpc/proto-loader"
+              ]
             },
             "development": {
               "optimization": false,
@@ -75,6 +82,17 @@
             "tsConfig": "tsconfig.spec.json",
             "runner": "vitest",
             "buildTarget": "::development"
+          }
+        },
+        "e2e": {
+          "builder": "playwright-ng-schematics:playwright",
+          "options": {
+            "devServerTarget": "pawdar:serve"
+          },
+          "configurations": {
+            "production": {
+              "devServerTarget": "pawdar:serve:production"
+            }
           }
         }
       }

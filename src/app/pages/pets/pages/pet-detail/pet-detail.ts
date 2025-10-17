@@ -1,4 +1,3 @@
-//
 import { afterNextRender, Component, computed, effect, inject, input, signal } from '@angular/core';
 import { MatIconButton } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
@@ -9,6 +8,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Loading } from '../../../../components';
 import { ConfirmDialog } from '../../../../components/impl/confirm-dialog/confirm-dialog';
 import { ImagePreviewDialog } from '../../../../components/impl/image-preview-dialog/image-preview-dialog';
+import { TEST_IDS } from '../../../../constants/test-ids';
 import { AUTH_SERVICE } from '../../../../features/auth';
 import {
   ALL_PETS_SERVICE,
@@ -59,7 +59,7 @@ import { SightingsListComponent } from './components/sightings-list/sightings-li
     @if (petResource.hasValue()) {
       @let pet = petResource.value();
 
-      <div class="container mx-auto max-w-3xl p-4 sm:p-6">
+      <div [attr.data-testid]="TEST_IDS.petDetail.container" class="container mx-auto max-w-3xl p-4 sm:p-6">
         <main>
           <app-pet-header
             [name]="pet.name"
@@ -69,6 +69,7 @@ import { SightingsListComponent } from './components/sightings-list/sightings-li
           >
             @if (actionsVisibility().report) {
               <button
+                [attr.data-testid]="TEST_IDS.petDetail.createReportButton"
                 header-actions
                 mat-icon-button
                 (click)="reportPet(pet.uid)"
@@ -126,6 +127,8 @@ import { SightingsListComponent } from './components/sightings-list/sightings-li
   `,
 })
 export class PetDetail {
+  protected readonly TEST_IDS = TEST_IDS;
+  
   public readonly petId = input<string>();
   readonly #petService = inject(PET_SERVICE);
   readonly #dialog = inject(MatDialog);

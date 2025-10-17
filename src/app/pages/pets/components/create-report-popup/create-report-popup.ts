@@ -8,6 +8,7 @@ import { MatInput } from '@angular/material/input';
 import { MatSelect } from '@angular/material/select';
 import { TranslatePipe } from '@ngx-translate/core';
 import { InputErrorHandler } from '../../../../components/impl/input-error-handler/input-error-handler';
+import { TEST_IDS } from '../../../../constants/test-ids';
 import { AUTH_SERVICE } from '../../../../features/auth';
 import { CreateReportDto } from '../../../../features/reports';
 import { ANALYTICS_SERVICE, NOTIFICATION_SERVICE } from '../../../../services';
@@ -28,7 +29,7 @@ import { ANALYTICS_SERVICE, NOTIFICATION_SERVICE } from '../../../../services';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <form class="flex flex-col gap-5 p-6 w-[min(92vw,640px)]" (submit)="confirm($event)">
+    <form [attr.data-testid]="TEST_IDS.createReport.popup" class="flex flex-col gap-5 p-6 w-[min(92vw,640px)]" (submit)="confirm($event)">
       <h2 class="text-lg font-semibold">
         {{ 'CREATE_REPORT.TITLE' | translate }}
       </h2>
@@ -38,6 +39,7 @@ import { ANALYTICS_SERVICE, NOTIFICATION_SERVICE } from '../../../../services';
         <!-- TODO: mat-select doesn't implement FormValueControl yet in Material v21-next.
              Using manual binding as workaround. When fixed, use: [control]="form.reason" -->
         <mat-select
+          [attr.data-testid]="TEST_IDS.createReport.typeSelect"
           name="reason"
           [value]="form.reason().value()"
           (valueChange)="form.reason().value.set($event)"
@@ -59,7 +61,13 @@ import { ANALYTICS_SERVICE, NOTIFICATION_SERVICE } from '../../../../services';
 
       <mat-form-field appearance="outline">
         <mat-label>{{ 'CREATE_REPORT.MESSAGE' | translate }}</mat-label>
-        <textarea matInput rows="5" [control]="form.message" maxlength="500"></textarea>
+        <textarea 
+          [attr.data-testid]="TEST_IDS.createReport.descriptionInput"
+          matInput 
+          rows="5" 
+          [control]="form.message" 
+          maxlength="500"
+        ></textarea>
         <app-input-error-handler
           [errors]="form.message().errors()"
           [showErrors]="form.message().touched() && form.message().dirty()"
@@ -68,10 +76,17 @@ import { ANALYTICS_SERVICE, NOTIFICATION_SERVICE } from '../../../../services';
       </mat-form-field>
 
       <div class="flex justify-end gap-3">
-        <button matButton type="button" class="rounded-lg" (click)="cancel($event)">
+        <button 
+          [attr.data-testid]="TEST_IDS.createReport.cancelButton"
+          matButton 
+          type="button" 
+          class="rounded-lg" 
+          (click)="cancel($event)"
+        >
           {{ 'CREATE_REPORT.CANCEL' | translate }}
         </button>
         <button
+          [attr.data-testid]="TEST_IDS.createReport.submitButton"
           matButton
           type="submit"
           class="bg-[var(--mat-sys-primary)] text-[var(--mat-sys-on-primary)] rounded-lg px-4 disabled:opacity-50"
@@ -84,6 +99,7 @@ import { ANALYTICS_SERVICE, NOTIFICATION_SERVICE } from '../../../../services';
   `,
 })
 export class CreateReportPopup {
+  protected readonly TEST_IDS = TEST_IDS;
   readonly #dialogRef = inject(MatDialogRef<CreateReportPopup>);
   readonly #data = inject<{ petId: string; source: 'detail' | 'list' }>(MAT_DIALOG_DATA);
   readonly #auth = inject(AUTH_SERVICE);

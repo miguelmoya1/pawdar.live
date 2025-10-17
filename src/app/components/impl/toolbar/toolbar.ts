@@ -7,6 +7,7 @@ import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { MatToolbar } from '@angular/material/toolbar';
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { TEST_IDS } from '../../../constants/test-ids';
 import { AUTH_SERVICE } from '../../../features/auth';
 import { NOTIFICATIONS_SERVICE } from '../../../features/notifications/services/notifications.service.contract';
 import { TOOLBAR_SERVICE } from '../../../services';
@@ -28,13 +29,20 @@ import { TOOLBAR_SERVICE } from '../../../services';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <mat-toolbar
+      [attr.data-testid]="TEST_IDS.nav.toolbar"
       class="sticky top-0 z-20 !pt-4 !pb-4 md:!py-5 mb-2 md:mb-3 border-b border-outline backdrop-blur"
       [style.background-color]="'color-mix(in oklab, var(--mat-sys-surface) 90%, transparent)'"
       [style.border-bottom-color]="'color-mix(in oklab, var(--mat-sys-outline) 35%, transparent)'"
     >
       <div class="mx-auto w-full px-6 md:px-10 flex items-center gap-2">
         @if (showBackButton()) {
-          <button class="w-6 h-6" matIconButton aria-label="Back" (click)="goBack()">
+          <button
+            [attr.data-testid]="TEST_IDS.nav.backButton"
+            class="w-6 h-6"
+            matIconButton
+            aria-label="Back"
+            (click)="goBack()"
+          >
             <mat-icon>arrow_back</mat-icon>
           </button>
         }
@@ -71,12 +79,18 @@ import { TOOLBAR_SERVICE } from '../../../services';
         }
 
         @if (finalShowLoginIcon()) {
-          <button mat-icon-button aria-label="login" (click)="login()">
+          <button
+            [attr.data-testid]="TEST_IDS.auth.loginButton"
+            mat-icon-button
+            aria-label="login"
+            (click)="login()"
+          >
             <mat-icon>login</mat-icon>
           </button>
         }
         @if (finalShowNotificationsIcon()) {
           <button
+            [attr.data-testid]="TEST_IDS.nav.notificationsButton"
             mat-icon-button
             [matMenuTriggerFor]="notifMenu"
             aria-label="notifications"
@@ -105,9 +119,15 @@ import { TOOLBAR_SERVICE } from '../../../services';
           </mat-menu>
         }
         @if (finalShowProfileIcon()) {
-          <button mat-icon-button routerLink="/profile" aria-label="account">
+          <button
+            [attr.data-testid]="TEST_IDS.nav.profileLink"
+            mat-icon-button
+            routerLink="/profile"
+            aria-label="account"
+          >
             @if (avatarUrl(); as url) {
               <img
+                [attr.data-testid]="TEST_IDS.auth.userAvatar"
                 [src]="url"
                 alt="avatar"
                 class="w-7 h-7 rounded-full object-cover"
@@ -119,12 +139,22 @@ import { TOOLBAR_SERVICE } from '../../../services';
           </button>
         }
         @if (finalShowAdminButton()) {
-          <button mat-icon-button routerLink="/admin" [attr.aria-label]="'ADMIN.TITLE' | translate">
+          <button
+            [attr.data-testid]="TEST_IDS.nav.adminButton"
+            mat-icon-button
+            routerLink="/admin"
+            [attr.aria-label]="'ADMIN.TITLE' | translate"
+          >
             <mat-icon>admin_panel_settings</mat-icon>
           </button>
         }
         @if (finalShowSettingsIcon()) {
-          <button mat-icon-button routerLink="/settings" aria-label="settings">
+          <button
+            [attr.data-testid]="TEST_IDS.nav.settingsButton"
+            mat-icon-button
+            routerLink="/settings"
+            aria-label="settings"
+          >
             <mat-icon>settings</mat-icon>
           </button>
         }
@@ -133,6 +163,8 @@ import { TOOLBAR_SERVICE } from '../../../services';
   `,
 })
 export class Toolbar {
+  protected readonly TEST_IDS = TEST_IDS;
+
   readonly #toolbar = inject(TOOLBAR_SERVICE);
   readonly #auth = inject(AUTH_SERVICE);
   readonly #router = inject(Router);

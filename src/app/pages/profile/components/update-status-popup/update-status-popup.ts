@@ -6,6 +6,7 @@ import { MatDialogRef } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
 import { MapForm } from '../../../../components';
+import { TEST_IDS } from '../../../../constants/test-ids';
 import { GEOLOCATION_SERVICE } from '../../../../services';
 
 // Single source of truth for form shape
@@ -29,7 +30,7 @@ export type UpdateStatusFormValue = {
     `,
   ],
   template: `
-    <form class="flex flex-col gap-3 px-4 py-4" (submit)="confirm($event)">
+    <form [attr.data-testid]="TEST_IDS.markMissing.popup" class="flex flex-col gap-3 px-4 py-4" (submit)="confirm($event)">
       <div>
         <label class="block text-sm font-medium text-on-surface">
           {{ 'UPDATE_STATUS.STATUS' | translate }}
@@ -63,14 +64,29 @@ export type UpdateStatusFormValue = {
         <p class="text-xs text-muted">
           {{ 'UPDATE_STATUS.LOCATION_HINT' | translate }}
         </p>
-        <app-map-form class="h-96" [(center)]="center" [control]="form.location" />
+        <app-map-form 
+          [attr.data-testid]="TEST_IDS.markMissing.mapForm"
+          class="h-96" 
+          [(center)]="center" 
+          [control]="form.location" 
+        />
       }
 
       <div class="flex justify-end gap-2">
-        <button matButton type="button" (click)="cancel($event)">
+        <button 
+          [attr.data-testid]="TEST_IDS.markMissing.cancelButton"
+          matButton 
+          type="button" 
+          (click)="cancel($event)"
+        >
           {{ 'UPDATE_STATUS.CANCEL' | translate }}
         </button>
-        <button matButton type="submit" [disabled]="!form().valid()">
+        <button 
+          [attr.data-testid]="TEST_IDS.markMissing.confirmButton"
+          matButton 
+          type="submit" 
+          [disabled]="!form().valid()"
+        >
           {{ 'UPDATE_STATUS.CONFIRM' | translate }}
         </button>
       </div>
@@ -78,6 +94,7 @@ export type UpdateStatusFormValue = {
   `,
 })
 export class UpdateStatusPopup {
+  protected readonly TEST_IDS = TEST_IDS;
   readonly #geolocation = inject(GEOLOCATION_SERVICE);
   readonly #dialogRef = inject(MatDialogRef<UpdateStatusPopup>);
 

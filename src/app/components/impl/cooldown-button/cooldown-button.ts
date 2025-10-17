@@ -10,6 +10,7 @@ import {
 import { MatButton, MatButtonAppearance } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
+import { TEST_IDS } from '../../../constants/test-ids';
 
 @Component({
   selector: 'app-cooldown-button',
@@ -17,6 +18,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'inline-flex',
+    '[attr.data-testid]': 'testId()',
   },
   template: `
     <button
@@ -47,6 +49,7 @@ export class CooldownButton implements OnDestroy {
   public readonly seconds = input(5);
   public readonly disabled = input(false);
   public readonly icon = input<string | undefined>(undefined);
+  public readonly testId = input<string>(TEST_IDS.common.cooldownButton);
 
   // Output when user clicks while enabled
   public readonly action = output<void>();

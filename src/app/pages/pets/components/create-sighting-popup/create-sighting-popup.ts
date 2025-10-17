@@ -6,6 +6,7 @@ import { MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { TranslatePipe } from '@ngx-translate/core';
 import { InputErrorHandler, MapForm } from '../../../../components';
+import { TEST_IDS } from '../../../../constants/test-ids';
 import { AUTH_SERVICE } from '../../../../features/auth';
 import { ANALYTICS_SERVICE, GEOLOCATION_SERVICE, NOTIFICATION_SERVICE } from '../../../../services';
 
@@ -23,10 +24,16 @@ import { ANALYTICS_SERVICE, GEOLOCATION_SERVICE, NOTIFICATION_SERVICE } from '..
     InputErrorHandler,
   ],
   template: `
-    <form class="flex flex-col gap-5 p-6" (submit)="confirm($event)">
+    <form [attr.data-testid]="TEST_IDS.reportSighting.popup" class="flex flex-col gap-5 p-6" (submit)="confirm($event)">
       <mat-form-field appearance="outline">
         <mat-label>{{ 'CREATE_SIGHTING.MESSAGE' | translate }}</mat-label>
-        <textarea matInput rows="4" [control]="form.message" maxlength="280"></textarea>
+        <textarea 
+          [attr.data-testid]="TEST_IDS.reportSighting.notesInput"
+          matInput 
+          rows="4" 
+          [control]="form.message" 
+          maxlength="280"
+        ></textarea>
         <app-input-error-handler
           [errors]="form.message().errors()"
           [showErrors]="form.message().touched() && form.message().dirty()"
@@ -45,7 +52,12 @@ import { ANALYTICS_SERVICE, GEOLOCATION_SERVICE, NOTIFICATION_SERVICE } from '..
       </div>
 
       @defer (on immediate; hydrate on interaction; hydrate on viewport) {
-        <app-map-form class="h-96" [(center)]="center" [control]="form.location" />
+        <app-map-form 
+          [attr.data-testid]="TEST_IDS.reportSighting.mapForm"
+          class="h-96" 
+          [(center)]="center" 
+          [control]="form.location" 
+        />
         <app-input-error-handler
           [errors]="form.location().errors()"
           [showErrors]="form.location().touched() && form.location().dirty()"
@@ -59,10 +71,17 @@ import { ANALYTICS_SERVICE, GEOLOCATION_SERVICE, NOTIFICATION_SERVICE } from '..
       }
 
       <div class="flex justify-end gap-3">
-        <button matButton type="button" class="rounded-lg" (click)="cancel($event)">
+        <button 
+          [attr.data-testid]="TEST_IDS.reportSighting.cancelButton"
+          matButton 
+          type="button" 
+          class="rounded-lg" 
+          (click)="cancel($event)"
+        >
           {{ 'CREATE_SIGHTING.CANCEL' | translate }}
         </button>
         <button
+          [attr.data-testid]="TEST_IDS.reportSighting.submitButton"
           matButton
           type="submit"
           class="bg-brand rounded-lg px-4"
@@ -75,6 +94,7 @@ import { ANALYTICS_SERVICE, GEOLOCATION_SERVICE, NOTIFICATION_SERVICE } from '..
   `,
 })
 export class CreateSightingPopup {
+  protected readonly TEST_IDS = TEST_IDS;
   readonly #geolocation = inject(GEOLOCATION_SERVICE);
   readonly #dialogRef = inject(MatDialogRef<CreateSightingPopup>);
   readonly #data = inject<{ petId: string; source: 'detail' | 'list' }>(MAT_DIALOG_DATA, {

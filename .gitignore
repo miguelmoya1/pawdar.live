@@ -48,3 +48,8 @@ Thumbs.db
 
 # Dataconnect generated files
 dataconnect/.dataconnect
+
+# Playwright
+/test-results/
+/playwright-report/
+/playwright/.cache/

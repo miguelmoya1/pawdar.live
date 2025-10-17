@@ -11,11 +11,15 @@ import {
 import { FormValueControl } from '@angular/forms/signals';
 import { MatError } from '@angular/material/form-field';
 import { TranslatePipe } from '@ngx-translate/core';
+import { TEST_IDS } from '../../../constants/test-ids';
 
 @Component({
   selector: 'app-image-form',
   imports: [NgOptimizedImage, TranslatePipe, MatError],
-  host: { class: 'block' },
+  host: { 
+    class: 'block',
+    '[attr.data-testid]': 'TEST_IDS.common.imageForm',
+  },
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="flex flex-col items-center">
@@ -23,6 +27,7 @@ import { TranslatePipe } from '@ngx-translate/core';
         <button
           type="button"
           class="group relative w-full h-full overflow-hidden rounded-full border border-outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-60 disabled:cursor-not-allowed"
+          [attr.data-testid]="TEST_IDS.common.imageUploadButton"
           (click)="openFilePicker()"
           [style.outline-color]="'var(--mat-sys-primary)'"
           [attr.aria-label]="
@@ -88,6 +93,7 @@ import { TranslatePipe } from '@ngx-translate/core';
           type="file"
           accept="image/jpeg,image/png,image/webp,image/gif"
           class="sr-only"
+          [attr.data-testid]="TEST_IDS.common.imageUploadInput"
           (change)="onFileChange($event)"
         />
       </div>
@@ -105,6 +111,8 @@ import { TranslatePipe } from '@ngx-translate/core';
   `,
 })
 export class ImageForm implements FormValueControl<string | File | null> {
+  protected readonly TEST_IDS = TEST_IDS;
+
   // Required by FormValueControl: model signal synced with the bound FieldTree
   readonly value = model<string | File | null>(null);
 
