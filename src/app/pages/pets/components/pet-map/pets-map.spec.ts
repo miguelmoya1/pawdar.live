@@ -1,9 +1,9 @@
-import { provideZonelessChangeDetection, signal } from '@angular/core';
+import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { CooldownButton } from '../../../../components';
-import { ALL_PETS_SERVICE, PETS_GEOHASH_OVERRIDE } from '../../../../features/pets';
+import { ALL_PETS_SERVICE } from '../../../../features/pets';
 import { PetsMap } from './pets-map';
 
 const reloadAllSpy = vi.fn();
@@ -66,10 +66,6 @@ describe('PetsMap', () => {
       providers: [
         provideZonelessChangeDetection(),
         { provide: ALL_PETS_SERVICE, useValue: allPetsServiceMock },
-        {
-          provide: PETS_GEOHASH_OVERRIDE,
-          useFactory: () => signal<string | undefined>(undefined),
-        },
       ],
     }).compileComponents();
 
@@ -98,11 +94,5 @@ describe('PetsMap', () => {
 
     expect(reloadAllSpy).toHaveBeenCalled();
     expect(button.disabled).toBe(true);
-  });
-
-  it('resets override on destroy and reloads all', () => {
-    reloadAllSpy.mockClear();
-    fixture.destroy();
-    expect(reloadAllSpy).toHaveBeenCalled();
   });
 });

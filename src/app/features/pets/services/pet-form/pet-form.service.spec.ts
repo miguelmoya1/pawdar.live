@@ -22,10 +22,10 @@ describe('PetFormServiceImpl', () => {
     expect(defaults).toBeTruthy();
     expect(defaults.name).toBe('');
     expect(typeof defaults.birthDate).toBe('string');
-    expect(defaults.breed).toBe('');
-    expect(defaults.sex).toBe('male');
-    expect(defaults.color).toBe('');
-    expect(defaults.size).toBe('small');
+    expect(defaults.breed).toBe(null);
+    expect(defaults.sex).toBe('MALE');
+    expect(defaults.color).toBe(null);
+    expect(defaults.size).toBe('SMALL');
     expect(defaults.type).toBeTruthy();
     expect(defaults.description).toBe('');
     expect(defaults.image).toBe(null);
