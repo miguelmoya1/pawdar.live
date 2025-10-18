@@ -22,11 +22,7 @@
                 "output": "."
               }
             ],
-            "styles": [
-              "src/custom-theme.scss",
-              "src/styles.css",
-              "src/animations.css"
-            ],
+            "styles": ["src/custom-theme.scss", "src/styles.css", "src/animations.css"],
             "server": "src/main.server.ts",
             "outputMode": "server",
             "ssr": {
@@ -48,10 +44,7 @@
                 }
               ],
               "outputHashing": "all",
-              "allowedCommonJsDependencies": [
-                "@grpc/grpc-js",
-                "@grpc/proto-loader"
-              ]
+              "allowedCommonJsDependencies": ["@grpc/grpc-js", "@grpc/proto-loader"]
             },
             "development": {
               "optimization": false,
@@ -81,7 +74,9 @@
           "options": {
             "tsConfig": "tsconfig.spec.json",
             "runner": "vitest",
-            "buildTarget": "::development"
+            "buildTarget": "::development",
+            "exclude": ["e2e", "functions"],
+            "include": ["src/**/*.spec.ts"]
           }
         },
         "e2e": {

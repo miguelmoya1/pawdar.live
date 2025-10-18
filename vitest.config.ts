@@ -15,6 +15,7 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./vitest.setup.ts'],
     globals: false,
+    exclude: ['**/node_modules/**', '**/dist/**', '**/e2e/**', '**/.angular/**'],
     server: {
       deps: {
         inline: ['rxfire', /firebase/],
