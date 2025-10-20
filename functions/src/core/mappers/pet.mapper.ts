@@ -1,4 +1,4 @@
-import { Pet, PetEntity } from "../models/pet.model";
+import {Pet, PetEntity} from "../models/pet.model";
 
 const isPet = (pet: unknown): pet is Pet => {
   if (typeof pet !== "object" || pet === null) {

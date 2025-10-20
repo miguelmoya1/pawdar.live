@@ -1,5 +1,5 @@
-import { firestore } from "firebase-admin";
-import { UserRoles } from "../constants/user.constants";
+import {firestore} from "firebase-admin";
+import {UserRoles} from "../constants/user.constants";
 
 export abstract class User {
   readonly email: string;

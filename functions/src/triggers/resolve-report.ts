@@ -1,4 +1,4 @@
-import { logger } from 'firebase-functions';
+import {logger} from "firebase-functions";
 import {
   archivePetByModerator,
   createNotification,
@@ -9,8 +9,8 @@ import {
   resolveReportAsRemoved,
   restorePet,
   updatePetReportCount,
-} from '../data/dataconnect';
-import { sendMulticast } from '../data/push.repository';
+} from "../data/dataconnect";
+import {sendMulticast} from "../data/push.repository";
 
 const NOTIFICATION_COOLDOWN_MS = 60 * 60 * 1000; // 1 hour cooldown
 
@@ -20,31 +20,31 @@ const NOTIFICATION_COOLDOWN_MS = 60 * 60 * 1000; // 1 hour cooldown
  */
 export const resolveReportRemove = async (reportId: string, petId: string, note: string | null) => {
   try {
-    logger.info('Resolving report by removing pet', { reportId, petId, note });
+    logger.info("Resolving report by removing pet", {reportId, petId, note});
 
     // Archive the pet
-    await archivePetByModerator({ petId });
+    await archivePetByModerator({petId});
 
     // Mark report as resolved
-    await resolveReportAsRemoved({ reportId, note: note || null });
+    await resolveReportAsRemoved({reportId, note: note || null});
 
     // Get pet info to notify owner
-    const { data } = await getPetReportCount({ petId });
+    const {data} = await getPetReportCount({petId});
     const pet = data.pet;
 
     if (!pet) {
-      logger.warn('Pet not found after archiving', { petId });
+      logger.warn("Pet not found after archiving", {petId});
       return;
     }
 
     // Check if we already sent a notification recently (deduplication)
-    const lastNotificationTime = pet.lastArchivedNotificationAt
-      ? new Date(pet.lastArchivedNotificationAt).getTime()
-      : 0;
+    const lastNotificationTime = pet.lastArchivedNotificationAt ?
+      new Date(pet.lastArchivedNotificationAt).getTime() :
+      0;
     const timeSinceLastNotification = Date.now() - lastNotificationTime;
 
     if (timeSinceLastNotification < NOTIFICATION_COOLDOWN_MS) {
-      logger.info('Skipping archive notification due to cooldown', {
+      logger.info("Skipping archive notification due to cooldown", {
         petId,
         timeSinceLastNotification,
         cooldownMs: NOTIFICATION_COOLDOWN_MS,
@@ -60,17 +60,17 @@ export const resolveReportRemove = async (reportId: string, petId: string, note:
       await sendMulticast({
         tokens,
         notification: {
-          title: 'Mascota archivada',
-          body: `${pet.name} ha sido archivada por un moderador. ${note || ''}`,
+          title: "Mascota archivada",
+          body: `${pet.name} ha sido archivada por un moderador. ${note || ""}`,
         },
         data: {
-          type: 'pet_archived',
+          type: "pet_archived",
           petId: pet.id,
-          click_action: 'FLUTTER_NOTIFICATION_CLICK',
+          click_action: "FLUTTER_NOTIFICATION_CLICK",
         },
       });
 
-      logger.info('Archive notification sent via FCM', {
+      logger.info("Archive notification sent via FCM", {
         petId,
         ownerId: owner.id,
         tokensCount: tokens.length,
@@ -80,17 +80,17 @@ export const resolveReportRemove = async (reportId: string, petId: string, note:
     // Create in-app notification
     await createNotification({
       recipientId: owner.id,
-      type: 'pet_archived',
-      message: `${pet.name} ha sido archivada por un moderador. ${note || 'Contacta con soporte si tienes dudas.'}`,
+      type: "pet_archived",
+      message: `${pet.name} ha sido archivada por un moderador. ${note || "Contacta con soporte si tienes dudas."}`,
       petId: pet.id,
     });
 
     // Mark notification as sent to prevent spam
-    await markArchivedNotificationSent({ petId });
+    await markArchivedNotificationSent({petId});
 
-    logger.info('Report resolved and pet archived', { reportId, petId });
+    logger.info("Report resolved and pet archived", {reportId, petId});
   } catch (error) {
-    logger.error('Error resolving report', { reportId, petId, error });
+    logger.error("Error resolving report", {reportId, petId, error});
     throw error;
   }
 };
@@ -101,32 +101,32 @@ export const resolveReportRemove = async (reportId: string, petId: string, note:
  */
 export const dismissReportAndDecrementCount = async (reportId: string, petId: string) => {
   try {
-    logger.info('Dismissing report', { reportId, petId });
+    logger.info("Dismissing report", {reportId, petId});
 
     // Dismiss the report
-    await dismissReport({ reportId });
+    await dismissReport({reportId});
 
     // Get current report count
-    const { data } = await getPetReportCount({ petId });
+    const {data} = await getPetReportCount({petId});
     const pet = data.pet;
 
     if (!pet) {
-      logger.warn('Pet not found for report dismissal', { petId });
+      logger.warn("Pet not found for report dismissal", {petId});
       return;
     }
 
     // Decrement report count (but not below 0)
     const newReportCount = Math.max(0, pet.reportCount - 1);
-    await updatePetReportCount({ petId, reportCount: newReportCount });
+    await updatePetReportCount({petId, reportCount: newReportCount});
 
-    logger.info('Report dismissed and count decremented', {
+    logger.info("Report dismissed and count decremented", {
       reportId,
       petId,
       oldCount: pet.reportCount,
       newCount: newReportCount,
     });
   } catch (error) {
-    logger.error('Error dismissing report', { reportId, petId, error });
+    logger.error("Error dismissing report", {reportId, petId, error});
     throw error;
   }
 };
@@ -137,25 +137,25 @@ export const dismissReportAndDecrementCount = async (reportId: string, petId: st
  */
 export const restorePetFully = async (petId: string) => {
   try {
-    logger.info('Restoring pet', { petId });
+    logger.info("Restoring pet", {petId});
 
     // Get pet info before restoring
-    const { data } = await getPetReportCount({ petId });
+    const {data} = await getPetReportCount({petId});
     const pet = data.pet;
 
     if (!pet) {
-      logger.warn('Pet not found for restoration', { petId });
+      logger.warn("Pet not found for restoration", {petId});
       return;
     }
 
     // Check if we already sent a notification recently (deduplication)
-    const lastNotificationTime = pet.lastRestoredNotificationAt
-      ? new Date(pet.lastRestoredNotificationAt).getTime()
-      : 0;
+    const lastNotificationTime = pet.lastRestoredNotificationAt ?
+      new Date(pet.lastRestoredNotificationAt).getTime() :
+      0;
     const timeSinceLastNotification = Date.now() - lastNotificationTime;
 
     if (timeSinceLastNotification < NOTIFICATION_COOLDOWN_MS) {
-      logger.info('Skipping restore notification due to cooldown', {
+      logger.info("Skipping restore notification due to cooldown", {
         petId,
         timeSinceLastNotification,
         cooldownMs: NOTIFICATION_COOLDOWN_MS,
@@ -164,7 +164,7 @@ export const restorePetFully = async (petId: string) => {
     }
 
     // Restore the pet
-    await restorePet({ petId });
+    await restorePet({petId});
 
     // Notify pet owner
     const owner = pet.owner;
@@ -174,17 +174,17 @@ export const restorePetFully = async (petId: string) => {
       await sendMulticast({
         tokens,
         notification: {
-          title: 'Mascota restaurada',
+          title: "Mascota restaurada",
           body: `${pet.name} ha sido restaurada y puede volver a aparecer en las búsquedas.`,
         },
         data: {
-          type: 'pet_restored',
+          type: "pet_restored",
           petId: pet.id,
-          click_action: 'FLUTTER_NOTIFICATION_CLICK',
+          click_action: "FLUTTER_NOTIFICATION_CLICK",
         },
       });
 
-      logger.info('Restore notification sent via FCM', {
+      logger.info("Restore notification sent via FCM", {
         petId,
         ownerId: owner.id,
         tokensCount: tokens.length,
@@ -194,17 +194,17 @@ export const restorePetFully = async (petId: string) => {
     // Create in-app notification
     await createNotification({
       recipientId: owner.id,
-      type: 'pet_restored',
+      type: "pet_restored",
       message: `${pet.name} ha sido restaurada por un moderador. Tu mascota volverá a aparecer en las búsquedas.`,
       petId: pet.id,
     });
 
     // Mark notification as sent to prevent spam
-    await markRestoredNotificationSent({ petId });
+    await markRestoredNotificationSent({petId});
 
-    logger.info('Pet restored and owner notified', { petId });
+    logger.info("Pet restored and owner notified", {petId});
   } catch (error) {
-    logger.error('Error restoring pet', { petId, error });
+    logger.error("Error restoring pet", {petId, error});
     throw error;
   }
 };

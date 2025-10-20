@@ -1,4 +1,4 @@
-import { getStorage } from "firebase-admin/storage";
+import {getStorage} from "firebase-admin/storage";
 
 const storagePathFromUrl = (url?: string | null): string | null => {
   if (!url) return null;

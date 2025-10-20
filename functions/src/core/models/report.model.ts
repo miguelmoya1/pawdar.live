@@ -1,4 +1,4 @@
-import { ReportResolutionStatus } from "../constants/report.constants";
+import {ReportResolutionStatus} from "../constants/report.constants";
 
 export abstract class Report {
   readonly resolution?: {

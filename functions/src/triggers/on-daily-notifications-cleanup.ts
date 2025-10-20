@@ -9,8 +9,8 @@
  * This helps keep the Realtime Database usage low and within free tier limits.
  */
 
-import { deleteOldNotifications, getOldNotifications } from '@dataconnect/generated';
-import { getDatabase } from 'firebase-admin/database';
+import {deleteOldNotifications, getOldNotifications} from "@dataconnect/generated";
+import {getDatabase} from "firebase-admin/database";
 
 const onDailyNotificationsCleanup = async () => {
   try {
@@ -20,7 +20,7 @@ const onDailyNotificationsCleanup = async () => {
     const cutoffTimestamp = sevenDaysAgo.toISOString();
 
     // 1. Get list of old notifications from DataConnect
-    const { data } = await getOldNotifications({ olderThan: cutoffTimestamp });
+    const {data} = await getOldNotifications({olderThan: cutoffTimestamp});
 
     if (!data.notifications || data.notifications.length === 0) {
       return;
@@ -52,10 +52,10 @@ const onDailyNotificationsCleanup = async () => {
     await Promise.allSettled(realtimeDbDeletions);
 
     // 3. Delete from DataConnect (persistent storage)
-    await deleteOldNotifications({ olderThan: cutoffTimestamp });
+    await deleteOldNotifications({olderThan: cutoffTimestamp});
   } catch (error) {
     throw error; // Re-throw to mark the Cloud Function execution as failed
   }
 };
 
-export { onDailyNotificationsCleanup };
+export {onDailyNotificationsCleanup};

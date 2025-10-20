@@ -1,5 +1,5 @@
-import { getDatabase } from 'firebase-admin/database';
-import { createNotification as createNotificationDataConnect } from './dataconnect';
+import {getDatabase} from "firebase-admin/database";
+import {createNotification as createNotificationDataConnect} from "./dataconnect";
 
 type CreateNotificationParams = {
   type: string;
@@ -47,9 +47,9 @@ const createNotification = async (ownerId: string, not: CreateNotificationParams
       } as NotificationEntity,
     };
   } catch (e) {
-    console.error('Failed to create notification:', e);
+    console.error("Failed to create notification:", e);
     return null;
   }
 };
 
-export { createNotification, type CreateNotificationParams };
+export {createNotification, type CreateNotificationParams};

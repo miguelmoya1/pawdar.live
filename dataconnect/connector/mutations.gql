@@ -198,9 +198,7 @@ mutation MarkRestoredNotificationSent($petId: UUID!) @auth(level: NO_ACCESS) {
 
 # Backend-only mutation for cleaning up old notifications
 mutation DeleteOldNotifications($olderThan: Timestamp!) @auth(level: NO_ACCESS) {
-  notification_deleteMany(
-    where: { createdAt: { lt: $olderThan } }
-  )
+  notification_deleteMany(where: { createdAt: { lt: $olderThan } })
 }
 
 # Backend-only mutation for soft-deleting pets

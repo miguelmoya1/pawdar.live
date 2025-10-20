@@ -1,5 +1,5 @@
-import { logger } from 'firebase-functions';
-import { getPetForBackend, updatePetReportCount, updatePetReviewStatus } from '../data/dataconnect';
+import {logger} from "firebase-functions";
+import {getPetForBackend, updatePetReportCount, updatePetReviewStatus} from "../data/dataconnect";
 
 const REPORTS_THRESHOLD = 3; // Number of unique reports to trigger auto-review
 
@@ -10,26 +10,26 @@ export const onReportCreated = async (
   const reporterId = after?.reporterId;
 
   if (!petId) {
-    logger.debug('Report created without petId; skipping quarantine');
+    logger.debug("Report created without petId; skipping quarantine");
     return;
   }
 
   if (!reporterId) {
-    logger.debug('Report created without reporterId; skipping quarantine');
+    logger.debug("Report created without reporterId; skipping quarantine");
     return;
   }
 
   try {
-    const petResponse = await getPetForBackend({ petId });
+    const petResponse = await getPetForBackend({petId});
     const pet = petResponse.data.pet;
 
     if (!pet) {
-      logger.warn('Report created for non-existent pet; ignoring', { petId });
+      logger.warn("Report created for non-existent pet; ignoring", {petId});
       return;
     }
 
     if (pet.deletedAt) {
-      logger.info('Pet already soft-deleted; skipping quarantine update', {
+      logger.info("Pet already soft-deleted; skipping quarantine update", {
         petId,
       });
       return;
@@ -53,13 +53,13 @@ export const onReportCreated = async (
       });
     }
 
-    logger.info('Pet report count updated', {
+    logger.info("Pet report count updated", {
       petId,
       reportCount: newReportCount,
       isUnderReview: shouldQuarantine,
     });
   } catch (e) {
-    logger.error('Failed to process report create', {
+    logger.error("Failed to process report create", {
       petId,
       error: String(e),
     });

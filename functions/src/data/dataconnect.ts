@@ -35,11 +35,11 @@ import {
   UpdatePetReportCountVariables,
   UpdatePetReviewStatusData,
   UpdatePetReviewStatusVariables,
-} from '@dataconnect/generated';
-import { getApp, initializeApp } from 'firebase-admin/app';
-import { ConnectorConfig, getDataConnect } from 'firebase-admin/data-connect';
+} from "@dataconnect/generated";
+import {getApp, initializeApp} from "firebase-admin/app";
+import {ConnectorConfig, getDataConnect} from "firebase-admin/data-connect";
 
-const projectId = process.env.GCLOUD_PROJECT || process.env.PROJECT_ID || 'pawdar-6379f';
+const projectId = process.env.GCLOUD_PROJECT || process.env.PROJECT_ID || "pawdar-6379f";
 
 // Initialize Firebase Admin only if not already initialized
 try {
@@ -59,29 +59,29 @@ const dataConnect = getDataConnect(dataConnectConfig);
 
 export async function createNotification(params: CreateNotificationVariables) {
   return dataConnect.executeGraphql<CreateNotificationData, CreateNotificationVariables>(
-    'CreateNotification',
-    { variables: params },
+    "CreateNotification",
+    {variables: params},
   );
 }
 
 export async function updatePetReviewStatus(params: UpdatePetReviewStatusVariables) {
   return dataConnect.executeGraphql<UpdatePetReviewStatusData, UpdatePetReviewStatusVariables>(
-    'UpdatePetReviewStatus',
-    { variables: params },
+    "UpdatePetReviewStatus",
+    {variables: params},
   );
 }
 
 export async function updatePetReportCount(params: UpdatePetReportCountVariables) {
   return dataConnect.executeGraphql<UpdatePetReportCountData, UpdatePetReportCountVariables>(
-    'UpdatePetReportCount',
-    { variables: params },
+    "UpdatePetReportCount",
+    {variables: params},
   );
 }
 
 export async function archivePetByModerator(params: ArchivePetByModeratorVariables) {
   return dataConnect.executeGraphql<ArchivePetByModeratorData, ArchivePetByModeratorVariables>(
-    'ArchivePetByModerator',
-    { variables: params },
+    "ArchivePetByModerator",
+    {variables: params},
   );
 }
 
@@ -91,25 +91,25 @@ export async function markUnderReviewNotificationSent(
   return dataConnect.executeGraphql<
     MarkUnderReviewNotificationSentData,
     MarkUnderReviewNotificationSentVariables
-  >('MarkUnderReviewNotificationSent', { variables: params });
+  >("MarkUnderReviewNotificationSent", {variables: params});
 }
 
 export async function markArchivedNotificationSent(params: MarkArchivedNotificationSentVariables) {
   return dataConnect.executeGraphql<
     MarkArchivedNotificationSentData,
     MarkArchivedNotificationSentVariables
-  >('MarkArchivedNotificationSent', { variables: params });
+  >("MarkArchivedNotificationSent", {variables: params});
 }
 
 export async function markRestoredNotificationSent(params: MarkRestoredNotificationSentVariables) {
   return dataConnect.executeGraphql<
     MarkRestoredNotificationSentData,
     MarkRestoredNotificationSentVariables
-  >('MarkRestoredNotificationSent', { variables: params });
+  >("MarkRestoredNotificationSent", {variables: params});
 }
 
 export async function softDeletePet(params: SoftDeletePetVariables) {
-  return dataConnect.executeGraphql<SoftDeletePetData, SoftDeletePetVariables>('SoftDeletePet', {
+  return dataConnect.executeGraphql<SoftDeletePetData, SoftDeletePetVariables>("SoftDeletePet", {
     variables: params,
   });
 }
@@ -122,27 +122,27 @@ export async function getSightingForNotification(params: GetSightingForNotificat
   return dataConnect.executeGraphql<
     GetSightingForNotificationData,
     GetSightingForNotificationVariables
-  >('GetSightingForNotification', { variables: params });
+  >("GetSightingForNotification", {variables: params});
 }
 
 export async function getPetReportCount(params: GetPetReportCountVariables) {
   return dataConnect.executeGraphql<GetPetReportCountData, GetPetReportCountVariables>(
-    'GetPetReportCount',
-    { variables: params },
+    "GetPetReportCount",
+    {variables: params},
   );
 }
 
 export async function getAllActivePets() {
   return dataConnect.executeGraphql<GetAllActivePetsData, Record<string, never>>(
-    'GetAllActivePets',
-    { variables: {} },
+    "GetAllActivePets",
+    {variables: {}},
   );
 }
 
 export async function getRecentSightings(params: GetRecentSightingsVariables) {
   return dataConnect.executeGraphql<GetRecentSightingsData, GetRecentSightingsVariables>(
-    'GetRecentSightings',
-    { variables: params },
+    "GetRecentSightings",
+    {variables: params},
   );
 }
 
@@ -150,20 +150,20 @@ export async function getPetsWithHighReportCount(params: GetPetsWithHighReportCo
   return dataConnect.executeGraphql<
     GetPetsWithHighReportCountData,
     GetPetsWithHighReportCountVariables
-  >('GetPetsWithHighReportCount', { variables: params });
+  >("GetPetsWithHighReportCount", {variables: params});
 }
 
 export async function getPetForBackend(params: GetPetForBackendVariables) {
   return dataConnect.executeGraphql<GetPetForBackendData, GetPetForBackendVariables>(
-    'GetPetForBackend',
-    { variables: params },
+    "GetPetForBackend",
+    {variables: params},
   );
 }
 
 export async function getUserForBackend(params: GetUserForBackendVariables) {
   return dataConnect.executeGraphql<GetUserForBackendData, GetUserForBackendVariables>(
-    'GetUserForBackend',
-    { variables: params },
+    "GetUserForBackend",
+    {variables: params},
   );
 }
 
@@ -174,19 +174,19 @@ export async function getUserForBackend(params: GetUserForBackendVariables) {
 
 export async function resolveReportAsRemoved(params: ResolveReportAsRemovedVariables) {
   return dataConnect.executeGraphql<ResolveReportAsRemovedData, ResolveReportAsRemovedVariables>(
-    'ResolveReportAsRemoved',
-    { variables: params },
+    "ResolveReportAsRemoved",
+    {variables: params},
   );
 }
 
 export async function dismissReport(params: DismissReportVariables) {
-  return dataConnect.executeGraphql<DismissReportData, DismissReportVariables>('DismissReport', {
+  return dataConnect.executeGraphql<DismissReportData, DismissReportVariables>("DismissReport", {
     variables: params,
   });
 }
 
 export async function restorePet(params: RestorePetVariables) {
-  return dataConnect.executeGraphql<RestorePetData, RestorePetVariables>('RestorePet', {
+  return dataConnect.executeGraphql<RestorePetData, RestorePetVariables>("RestorePet", {
     variables: params,
   });
 }

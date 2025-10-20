@@ -19,6 +19,7 @@ Esta limpieza ayuda a mantener el uso de Realtime Database dentro de los límite
 ## ⚙️ Funcionamiento
 
 ### 1️⃣ **Query de Notificaciones Antiguas**
+
 ```graphql
 query GetOldNotifications($olderThan: Timestamp!) @auth(level: NO_ACCESS) {
   notifications(where: { createdAt: { lt: $olderThan } }) {
@@ -62,14 +63,15 @@ mutation DeleteOldNotifications($olderThan: Timestamp!) @auth(level: NO_ACCESS) 
 ```typescript
 export const dailyNotificationsCleanup = onSchedule(
   {
-    schedule: '0 2 * * *',      // Cron: Todos los días a las 2:00 AM
-    timeZone: 'Europe/Madrid',  // Zona horaria española
+    schedule: '0 2 * * *', // Cron: Todos los días a las 2:00 AM
+    timeZone: 'Europe/Madrid', // Zona horaria española
   },
   async () => await onDailyNotificationsCleanup(),
 );
 ```
 
 ### ¿Por qué 2:00 AM?
+
 - ✅ Hora de menor tráfico de usuarios
 - ✅ Evita interferir con uso diurno
 - ✅ Diferente a otros crons (3:00 AM para imágenes)
@@ -84,7 +86,8 @@ Ambas queries/mutations usan `@auth(level: NO_ACCESS)`:
 @auth(level: NO_ACCESS)
 ```
 
-**Significado**: 
+**Significado**:
+
 - ❌ **NO accesibles** desde el frontend (cliente)
 - ✅ **Solo accesibles** desde Cloud Functions (backend)
 - 🔐 Requiere Firebase Admin SDK
@@ -94,6 +97,7 @@ Ambas queries/mutations usan `@auth(level: NO_ACCESS)`:
 ## 📊 Logs y Monitoreo
 
 ### Logs de Éxito
+
 ```
 [cron] Starting daily notifications cleanup
 [cron] Cleaning notifications older than: 2025-10-13T02:00:00.000Z
@@ -107,6 +111,7 @@ Ambas queries/mutations usan `@auth(level: NO_ACCESS)`:
 ```
 
 ### Logs de Error
+
 ```
 [cron] Error during notifications cleanup: Error: ...
 ```
@@ -129,17 +134,20 @@ Ambas queries/mutations usan `@auth(level: NO_ACCESS)`:
 ## 💰 Estimación de Costos
 
 ### Realtime Database (Free Tier)
+
 - **Límite**: 1 GB de almacenamiento
 - **Almacenamiento por notificación**: ~500 bytes
 - **Sin limpiar**: ~2M notificaciones ocuparían 1 GB
 - **Con limpieza**: Máximo 7 días de notificaciones
 
 ### Cloud Functions (Free Tier)
+
 - **Invocaciones**: 2M/mes gratis → 1 diaria = 30/mes ✅
 - **Duración**: <30s por ejecución
 - **Costo estimado**: **$0/mes** (dentro del free tier)
 
 ### Cloud SQL (DataConnect)
+
 - `deleteMany` es una operación batch eficiente
 - Costo marginal insignificante
 
@@ -174,12 +182,12 @@ describe('Daily Notifications Cleanup', () => {
     // Create test notifications
     const oldDate = new Date();
     oldDate.setDate(oldDate.getDate() - 10);
-    
+
     await createTestNotification({ createdAt: oldDate });
-    
+
     // Run cleanup
     await onDailyNotificationsCleanup();
-    
+
     // Verify deletion
     const result = await getOldNotifications({ olderThan: sevenDaysAgo });
     expect(result.data.notifications).toHaveLength(0);
@@ -192,17 +200,20 @@ describe('Daily Notifications Cleanup', () => {
 ## 🚀 Deployment
 
 ### Primera vez
+
 ```bash
 # Deploy solo esta función
 firebase deploy --only functions:dailyNotificationsCleanup
 ```
 
 ### Junto con otras funciones
+
 ```bash
 firebase deploy --only functions
 ```
 
 ### Verificar deployment
+
 ```bash
 firebase functions:list | grep dailyNotificationsCleanup
 ```
@@ -215,13 +226,13 @@ firebase functions:list | grep dailyNotificationsCleanup
 
 ```typescript
 // Cada 12 horas
-schedule: '0 */12 * * *'
+schedule: '0 */12 * * *';
 
 // Solo lunes
-schedule: '0 2 * * 1'
+schedule: '0 2 * * 1';
 
 // Primer día de cada mes
-schedule: '0 2 1 * *'
+schedule: '0 2 1 * *';
 ```
 
 ### Cambiar retención (días)
@@ -237,14 +248,17 @@ thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
 ## ⚠️ Consideraciones
 
 ### ❌ **NO borrar inmediatamente**
+
 - Las notificaciones pueden ser útiles por varios días
 - 7 días es un balance entre utilidad y costo
 
 ### ✅ **Soft Delete vs Hard Delete**
+
 - Actualmente: **Hard delete** (borrado permanente)
 - Alternativa: Marcar con `deletedAt` para auditoría
 
 ### 🔄 **Reintentos Automáticos**
+
 - Cloud Scheduler reintenta automáticamente en caso de error
 - Máximo 3 reintentos con backoff exponencial
 
@@ -255,11 +269,13 @@ thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
 ### Función no se ejecuta
 
 1. **Verificar que esté desplegada**
+
    ```bash
    firebase functions:list
    ```
 
 2. **Verificar Cloud Scheduler**
+
    ```bash
    gcloud scheduler jobs list
    ```
@@ -271,6 +287,7 @@ thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
 ### Notificaciones no se borran
 
 1. **Verificar logs de la función**
+
    ```bash
    firebase functions:log --only dailyNotificationsCleanup
    ```

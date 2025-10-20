@@ -1,5 +1,5 @@
-import { Timestamp } from 'firebase-admin/firestore';
-import { logger } from 'firebase-functions';
+import {Timestamp} from "firebase-admin/firestore";
+import {logger} from "firebase-functions";
 
 export const onPetLocationUpdated = async (
   ref: FirebaseFirestore.DocumentReference,
@@ -31,6 +31,6 @@ export const onPetLocationUpdated = async (
       lastLocationUpdate: Timestamp.now(),
     });
   } catch (error) {
-    logger.error('Error updating pet location:', error);
+    logger.error("Error updating pet location:", error);
   }
 };

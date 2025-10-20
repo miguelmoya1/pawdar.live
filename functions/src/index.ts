@@ -1,12 +1,12 @@
-import { setGlobalOptions } from 'firebase-functions/v2';
-import { onSchedule } from 'firebase-functions/v2/scheduler';
-import { onDailyOrphanImageCleanup } from './triggers/on-daily-orphan-image-cleanup';
-import { onDailyNotificationsCleanup } from './triggers/on-daily-notifications-cleanup';
+import {setGlobalOptions} from "firebase-functions/v2";
+import {onSchedule} from "firebase-functions/v2/scheduler";
+import {onDailyNotificationsCleanup} from "./triggers/on-daily-notifications-cleanup";
+import {onDailyOrphanImageCleanup} from "./triggers/on-daily-orphan-image-cleanup";
 
-setGlobalOptions({ region: 'europe-west1', maxInstances: 10 });
+setGlobalOptions({region: "europe-west1", maxInstances: 10});
 
 export const dailyOrphanImageCleanup = onSchedule(
-  '0 3 * * *',
+  "0 3 * * *",
   async () => await onDailyOrphanImageCleanup(),
 );
 
@@ -14,8 +14,8 @@ export const dailyOrphanImageCleanup = onSchedule(
 // Runs at 2:00 AM Europe/Madrid time to avoid peak usage hours
 export const dailyNotificationsCleanup = onSchedule(
   {
-    schedule: '0 2 * * *',
-    timeZone: 'Europe/Madrid',
+    schedule: "0 2 * * *",
+    timeZone: "Europe/Madrid",
   },
   async () => await onDailyNotificationsCleanup(),
 );
@@ -26,4 +26,4 @@ export {
   onReportDismiss,
   onReportResolveRemove,
   onSightingCreated,
-} from './notifications';
+} from "./notifications";

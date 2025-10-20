@@ -226,9 +226,7 @@ query GetUnreadNotificationsCount($recipientId: String!) @auth(level: USER) {
 
 # Backend-only query to get old notifications for cleanup
 query GetOldNotifications($olderThan: Timestamp!) @auth(level: NO_ACCESS) {
-  notifications(
-    where: { createdAt: { lt: $olderThan } }
-  ) {
+  notifications(where: { createdAt: { lt: $olderThan } }) {
     id
     recipientId
   }

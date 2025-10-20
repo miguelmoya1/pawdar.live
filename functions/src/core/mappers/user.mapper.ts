@@ -1,4 +1,4 @@
-import { User, UserEntity } from "../models/user.model";
+import {User, UserEntity} from "../models/user.model";
 
 const isUser = (user: unknown): user is User => {
   if (typeof user !== "object" || user === null) {

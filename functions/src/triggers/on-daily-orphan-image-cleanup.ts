@@ -9,9 +9,9 @@
  */
 const onDailyOrphanImageCleanup = async () => {
   console.warn(
-    '[cron] Image cleanup temporarily disabled during Firestore to Data Connect migration',
+    "[cron] Image cleanup temporarily disabled during Firestore to Data Connect migration",
   );
-  console.warn('[cron] TODO: Implement Data Connect query for active pet images');
+  console.warn("[cron] TODO: Implement Data Connect query for active pet images");
 
   // TODO: Uncomment and update after adding Data Connect query
   /*
@@ -21,7 +21,7 @@ const onDailyOrphanImageCleanup = async () => {
   // Query all active pets and their image URLs
   const { data } = await executeQuery(getAllActivePetsRef());
   const referenced = new Set<string>();
-  
+
   for (const pet of data.pets) {
     const list = pet.imagesUrl ?? [];
     for (const url of list) {
@@ -58,4 +58,4 @@ const onDailyOrphanImageCleanup = async () => {
   */
 };
 
-export { onDailyOrphanImageCleanup };
+export {onDailyOrphanImageCleanup};

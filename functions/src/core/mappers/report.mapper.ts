@@ -1,4 +1,4 @@
-import { ReportEntity, type Report } from "../models/report.model";
+import {ReportEntity, type Report} from "../models/report.model";
 
 const isReport = (obj: unknown): obj is Report => {
   if (typeof obj !== "object" || obj === null) {

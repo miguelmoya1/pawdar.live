@@ -1,4 +1,4 @@
-import { ConnectorConfig, DataConnect, QueryRef, QueryPromise, MutationRef, MutationPromise } from 'firebase/data-connect';
+import {ConnectorConfig, DataConnect, QueryRef, QueryPromise, MutationRef, MutationPromise} from "firebase/data-connect";
 
 export const connectorConfig: ConnectorConfig;
 
@@ -11,20 +11,20 @@ export type DateString = string;
 export enum PetSex {
   MALE = "MALE",
   FEMALE = "FEMALE",
-};
+}
 
 export enum PetSize {
   SMALL = "SMALL",
   MEDIUM = "MEDIUM",
   LARGE = "LARGE",
-};
+}
 
 export enum PetStatus {
   MISSING = "MISSING",
   FOUND = "FOUND",
   SAFE = "SAFE",
   ARCHIVED_BY_MODERATOR = "ARCHIVED_BY_MODERATOR",
-};
+}
 
 export enum PetType {
   DOG = "DOG",
@@ -32,13 +32,12 @@ export enum PetType {
   BIRD = "BIRD",
   RODENT = "RODENT",
   OTHER = "OTHER",
-};
+}
 
 export enum UserRole {
   ADMIN = "ADMIN",
   USER = "USER",
-};
-
+}
 
 
 export interface ArchivePetByModeratorData {
@@ -627,17 +626,17 @@ export interface MarkUnderReviewNotificationSentVariables {
 
 export interface Notification_Key {
   id: UUIDString;
-  __typename?: 'Notification_Key';
+  __typename?: "Notification_Key";
 }
 
 export interface Pet_Key {
   id: UUIDString;
-  __typename?: 'Pet_Key';
+  __typename?: "Pet_Key";
 }
 
 export interface Report_Key {
   id: UUIDString;
-  __typename?: 'Report_Key';
+  __typename?: "Report_Key";
 }
 
 export interface ResolveReportAsRemovedData {
@@ -659,7 +658,7 @@ export interface RestorePetVariables {
 
 export interface Sighting_Key {
   id: UUIDString;
-  __typename?: 'Sighting_Key';
+  __typename?: "Sighting_Key";
 }
 
 export interface SoftDeletePetData {
@@ -734,7 +733,7 @@ export interface UpsertUserVariables {
 
 export interface User_Key {
   id: string;
-  __typename?: 'User_Key';
+  __typename?: "User_Key";
 }
 
 interface UpsertUserRef {

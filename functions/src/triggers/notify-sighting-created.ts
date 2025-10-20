@@ -1,6 +1,6 @@
-import { logger } from 'firebase-functions';
-import { createNotification, getSightingForNotification } from '../data/dataconnect';
-import { sendMulticast } from '../data/push.repository';
+import {logger} from "firebase-functions";
+import {createNotification, getSightingForNotification} from "../data/dataconnect";
+import {sendMulticast} from "../data/push.repository";
 
 /**
  * Sends push notification when a new sighting is created
@@ -9,11 +9,11 @@ import { sendMulticast } from '../data/push.repository';
 export const notifySightingCreated = async (sightingId: string) => {
   try {
     // Query Data Connect for the sighting details
-    const data = await getSightingForNotification({ sightingId });
+    const data = await getSightingForNotification({sightingId});
 
     const sighting = data.data.sighting;
     if (!sighting) {
-      logger.warn('Sighting not found', { sightingId });
+      logger.warn("Sighting not found", {sightingId});
       return;
     }
 
@@ -24,7 +24,7 @@ export const notifySightingCreated = async (sightingId: string) => {
     // Get FCM tokens
     const tokens = (owner.fcmTokens || []).filter((t: string) => t && t.length > 0);
     if (tokens.length === 0) {
-      logger.info('Owner has no FCM tokens', { ownerId: owner.id });
+      logger.info("Owner has no FCM tokens", {ownerId: owner.id});
       // Still create in-app notification even if no FCM tokens
     } else {
       // Send push notification
@@ -35,14 +35,14 @@ export const notifySightingCreated = async (sightingId: string) => {
           body: `${reporter.username}: ${sighting.message}`,
         },
         data: {
-          type: 'sighting_created',
+          type: "sighting_created",
           petId: pet.id,
           sightingId: sighting.id,
-          click_action: 'FLUTTER_NOTIFICATION_CLICK',
+          click_action: "FLUTTER_NOTIFICATION_CLICK",
         },
       });
 
-      logger.info('Sighting notification sent via FCM', {
+      logger.info("Sighting notification sent via FCM", {
         sightingId,
         ownerId: owner.id,
         tokensCount: tokens.length,
@@ -52,14 +52,14 @@ export const notifySightingCreated = async (sightingId: string) => {
     // Create in-app notification in Data Connect
     await createNotification({
       recipientId: owner.id,
-      type: 'sighting_created',
+      type: "sighting_created",
       message: `${reporter.username} ha reportado un avistamiento de ${pet.name}`,
       petId: pet.id,
     });
 
-    logger.info('In-app notification created', { sightingId, ownerId: owner.id });
+    logger.info("In-app notification created", {sightingId, ownerId: owner.id});
   } catch (error) {
-    logger.error('Error sending sighting notification', { sightingId, error });
+    logger.error("Error sending sighting notification", {sightingId, error});
     throw error;
   }
 };

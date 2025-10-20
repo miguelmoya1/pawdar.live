@@ -1,6 +1,6 @@
-import { getMessaging } from 'firebase-admin/messaging';
+import {getMessaging} from "firebase-admin/messaging";
 // Ensure Firebase Admin is initialized
-import './dataconnect';
+import "./dataconnect";
 
 export type PushPayload = {
   tokens: string[];
@@ -8,8 +8,8 @@ export type PushPayload = {
   data?: Record<string, string>;
 };
 
-const sendMulticast = async ({ tokens, notification, data }: PushPayload) => {
-  if (!Array.isArray(tokens) || tokens.length === 0) return { successCount: 0 };
+const sendMulticast = async ({tokens, notification, data}: PushPayload) => {
+  if (!Array.isArray(tokens) || tokens.length === 0) return {successCount: 0};
 
   const messaging = getMessaging();
 
@@ -18,7 +18,7 @@ const sendMulticast = async ({ tokens, notification, data }: PushPayload) => {
     notification,
     data,
   });
-  return { successCount: res.successCount, failureCount: res.failureCount };
+  return {successCount: res.successCount, failureCount: res.failureCount};
 };
 
-export { sendMulticast };
+export {sendMulticast};
