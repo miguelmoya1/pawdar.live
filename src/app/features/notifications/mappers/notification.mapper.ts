@@ -1,20 +1,19 @@
-import { Timestamp } from '@angular/fire/firestore';
 import type { GetMyNotificationsData } from '@dataconnect/generated';
 import { NotificationEntity } from '../entities/notification.entity';
 
 type NotificationDoc = GetMyNotificationsData['notifications'][number];
 
-function parseDate(value: unknown): Timestamp {
+function parseDate(value: unknown): Date {
   if (value instanceof Date) {
-    return Timestamp.fromDate(value);
+    return value;
   }
   if (typeof value === 'string') {
-    return Timestamp.fromDate(new Date(value));
+    return new Date(value);
   }
-  if (value && typeof value === 'object' && 'toDate' in value) {
-    return value as Timestamp;
+  if (typeof value === 'number') {
+    return new Date(value);
   }
-  return Timestamp.now();
+  return new Date();
 }
 
 export function mapNotificationToEntity(doc: NotificationDoc, id: string): NotificationEntity {

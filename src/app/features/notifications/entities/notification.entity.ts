@@ -1,10 +1,8 @@
-import { Timestamp } from '@angular/fire/firestore';
-
 export abstract class Notification {
   declare public readonly uid: string;
   declare public readonly type: string;
   declare public readonly message: string;
-  declare public readonly createdAt: Timestamp;
+  declare public readonly createdAt: Date;
   declare public readonly petId: string | null;
   declare public readonly isRead: boolean | null;
 
@@ -21,14 +19,5 @@ export abstract class Notification {
 export class NotificationEntity extends Notification {
   public static from(n: Notification) {
     return new NotificationEntity(n);
-  }
-
-  public get createdAtLabel(): string {
-    try {
-      // Format using browser locale, similar to other entities convenience fields
-      return this.createdAt?.toDate?.()?.toLocaleString?.() ?? '';
-    } catch {
-      return '';
-    }
   }
 }

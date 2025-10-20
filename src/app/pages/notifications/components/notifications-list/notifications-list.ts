@@ -1,3 +1,4 @@
+import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
@@ -8,7 +9,7 @@ import { NOTIFICATIONS_SERVICE } from '../../../../features/notifications';
 
 @Component({
   selector: 'app-notifications',
-  imports: [Loading, MatButton, MatIcon, TranslatePipe, CooldownButton],
+  imports: [DatePipe, Loading, MatButton, MatIcon, TranslatePipe, CooldownButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="mt-4" data-cy="notifications">
@@ -72,7 +73,7 @@ import { NOTIFICATIONS_SERVICE } from '../../../../features/notifications';
                     {{ n.message }}
                   </p>
                   <p class="text-muted text-xs md:text-[13px] mt-1">
-                    {{ n.createdAtLabel }}
+                    {{ n.createdAt | date: 'short' }}
                   </p>
                   @if (n.type === 'pet_removed') {
                     <div class="mt-2">

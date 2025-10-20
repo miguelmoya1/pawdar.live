@@ -1,5 +1,16 @@
 {
   "rules": {
+    "notifications": {
+      "$uid": {
+        ".read": "$uid === auth.uid",
+        ".write": false,
+        "$notificationId": {
+          "isRead": {
+            ".write": "$uid === auth.uid"
+          }
+        }
+      }
+    },
     ".read": false,
     ".write": false
   }
