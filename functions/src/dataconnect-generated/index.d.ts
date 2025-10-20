@@ -99,6 +99,14 @@ export interface CreateSightingVariables {
   longitude: number;
 }
 
+export interface DeleteOldNotificationsData {
+  notification_deleteMany: number;
+}
+
+export interface DeleteOldNotificationsVariables {
+  olderThan: TimestampString;
+}
+
 export interface DeletePetData {
   pet_update?: Pet_Key | null;
 }
@@ -257,6 +265,17 @@ export interface GetMyPetsData {
 
 export interface GetMyPetsVariables {
   ownerId: string;
+}
+
+export interface GetOldNotificationsData {
+  notifications: ({
+    id: UUIDString;
+    recipientId: string;
+  } & Notification_Key)[];
+}
+
+export interface GetOldNotificationsVariables {
+  olderThan: TimestampString;
 }
 
 export interface GetPendingReportsData {
@@ -958,6 +977,18 @@ export const markRestoredNotificationSentRef: MarkRestoredNotificationSentRef;
 export function markRestoredNotificationSent(vars: MarkRestoredNotificationSentVariables): MutationPromise<MarkRestoredNotificationSentData, MarkRestoredNotificationSentVariables>;
 export function markRestoredNotificationSent(dc: DataConnect, vars: MarkRestoredNotificationSentVariables): MutationPromise<MarkRestoredNotificationSentData, MarkRestoredNotificationSentVariables>;
 
+interface DeleteOldNotificationsRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: DeleteOldNotificationsVariables): MutationRef<DeleteOldNotificationsData, DeleteOldNotificationsVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: DeleteOldNotificationsVariables): MutationRef<DeleteOldNotificationsData, DeleteOldNotificationsVariables>;
+  operationName: string;
+}
+export const deleteOldNotificationsRef: DeleteOldNotificationsRef;
+
+export function deleteOldNotifications(vars: DeleteOldNotificationsVariables): MutationPromise<DeleteOldNotificationsData, DeleteOldNotificationsVariables>;
+export function deleteOldNotifications(dc: DataConnect, vars: DeleteOldNotificationsVariables): MutationPromise<DeleteOldNotificationsData, DeleteOldNotificationsVariables>;
+
 interface SoftDeletePetRef {
   /* Allow users to create refs without passing in DataConnect */
   (vars: SoftDeletePetVariables): MutationRef<SoftDeletePetData, SoftDeletePetVariables>;
@@ -1113,6 +1144,18 @@ export const getUnreadNotificationsCountRef: GetUnreadNotificationsCountRef;
 
 export function getUnreadNotificationsCount(vars: GetUnreadNotificationsCountVariables): QueryPromise<GetUnreadNotificationsCountData, GetUnreadNotificationsCountVariables>;
 export function getUnreadNotificationsCount(dc: DataConnect, vars: GetUnreadNotificationsCountVariables): QueryPromise<GetUnreadNotificationsCountData, GetUnreadNotificationsCountVariables>;
+
+interface GetOldNotificationsRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: GetOldNotificationsVariables): QueryRef<GetOldNotificationsData, GetOldNotificationsVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: GetOldNotificationsVariables): QueryRef<GetOldNotificationsData, GetOldNotificationsVariables>;
+  operationName: string;
+}
+export const getOldNotificationsRef: GetOldNotificationsRef;
+
+export function getOldNotifications(vars: GetOldNotificationsVariables): QueryPromise<GetOldNotificationsData, GetOldNotificationsVariables>;
+export function getOldNotifications(dc: DataConnect, vars: GetOldNotificationsVariables): QueryPromise<GetOldNotificationsData, GetOldNotificationsVariables>;
 
 interface GetPendingReportsRef {
   /* Allow users to create refs without passing in DataConnect */

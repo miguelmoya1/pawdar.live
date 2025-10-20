@@ -19,6 +19,7 @@ This README will guide you through the process of using the generated JavaScript
   - [*GetSightingsByPet*](#getsightingsbypet)
   - [*GetMyNotifications*](#getmynotifications)
   - [*GetUnreadNotificationsCount*](#getunreadnotificationscount)
+  - [*GetOldNotifications*](#getoldnotifications)
   - [*GetPendingReports*](#getpendingreports)
   - [*GetPetsUnderReview*](#getpetsunderreview)
   - [*GetArchivedPets*](#getarchivedpets)
@@ -50,6 +51,7 @@ This README will guide you through the process of using the generated JavaScript
   - [*MarkUnderReviewNotificationSent*](#markunderreviewnotificationsent)
   - [*MarkArchivedNotificationSent*](#markarchivednotificationsent)
   - [*MarkRestoredNotificationSent*](#markrestorednotificationsent)
+  - [*DeleteOldNotifications*](#deleteoldnotifications)
   - [*SoftDeletePet*](#softdeletepet)
   - [*ResolveReportAsRemoved*](#resolvereportasremoved)
   - [*DismissReport*](#dismissreport)
@@ -1213,6 +1215,118 @@ const ref = getUnreadNotificationsCountRef({ recipientId: ..., });
 // You can also pass in a `DataConnect` instance to the `QueryRef` function.
 const dataConnect = getDataConnect(connectorConfig);
 const ref = getUnreadNotificationsCountRef(dataConnect, getUnreadNotificationsCountVars);
+
+// Call `executeQuery()` on the reference to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeQuery(ref);
+
+console.log(data.notifications);
+
+// Or, you can use the `Promise` API.
+executeQuery(ref).then((response) => {
+  const data = response.data;
+  console.log(data.notifications);
+});
+```
+
+## GetOldNotifications
+You can execute the `GetOldNotifications` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+getOldNotifications(vars: GetOldNotificationsVariables): QueryPromise<GetOldNotificationsData, GetOldNotificationsVariables>;
+
+interface GetOldNotificationsRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: GetOldNotificationsVariables): QueryRef<GetOldNotificationsData, GetOldNotificationsVariables>;
+}
+export const getOldNotificationsRef: GetOldNotificationsRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `QueryRef` function.
+```typescript
+getOldNotifications(dc: DataConnect, vars: GetOldNotificationsVariables): QueryPromise<GetOldNotificationsData, GetOldNotificationsVariables>;
+
+interface GetOldNotificationsRef {
+  ...
+  (dc: DataConnect, vars: GetOldNotificationsVariables): QueryRef<GetOldNotificationsData, GetOldNotificationsVariables>;
+}
+export const getOldNotificationsRef: GetOldNotificationsRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the getOldNotificationsRef:
+```typescript
+const name = getOldNotificationsRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `GetOldNotifications` query requires an argument of type `GetOldNotificationsVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface GetOldNotificationsVariables {
+  olderThan: TimestampString;
+}
+```
+### Return Type
+Recall that executing the `GetOldNotifications` query returns a `QueryPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `GetOldNotificationsData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface GetOldNotificationsData {
+  notifications: ({
+    id: UUIDString;
+    recipientId: string;
+  } & Notification_Key)[];
+}
+```
+### Using `GetOldNotifications`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, getOldNotifications, GetOldNotificationsVariables } from '@dataconnect/generated';
+
+// The `GetOldNotifications` query requires an argument of type `GetOldNotificationsVariables`:
+const getOldNotificationsVars: GetOldNotificationsVariables = {
+  olderThan: ..., 
+};
+
+// Call the `getOldNotifications()` function to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await getOldNotifications(getOldNotificationsVars);
+// Variables can be defined inline as well.
+const { data } = await getOldNotifications({ olderThan: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await getOldNotifications(dataConnect, getOldNotificationsVars);
+
+console.log(data.notifications);
+
+// Or, you can use the `Promise` API.
+getOldNotifications(getOldNotificationsVars).then((response) => {
+  const data = response.data;
+  console.log(data.notifications);
+});
+```
+
+### Using `GetOldNotifications`'s `QueryRef` function
+
+```typescript
+import { getDataConnect, executeQuery } from 'firebase/data-connect';
+import { connectorConfig, getOldNotificationsRef, GetOldNotificationsVariables } from '@dataconnect/generated';
+
+// The `GetOldNotifications` query requires an argument of type `GetOldNotificationsVariables`:
+const getOldNotificationsVars: GetOldNotificationsVariables = {
+  olderThan: ..., 
+};
+
+// Call the `getOldNotificationsRef()` function to get a reference to the query.
+const ref = getOldNotificationsRef(getOldNotificationsVars);
+// Variables can be defined inline as well.
+const ref = getOldNotificationsRef({ olderThan: ..., });
+
+// You can also pass in a `DataConnect` instance to the `QueryRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = getOldNotificationsRef(dataConnect, getOldNotificationsVars);
 
 // Call `executeQuery()` on the reference to execute the query.
 // You can use the `await` keyword to wait for the promise to resolve.
@@ -4688,6 +4802,115 @@ console.log(data.pet_update);
 executeMutation(ref).then((response) => {
   const data = response.data;
   console.log(data.pet_update);
+});
+```
+
+## DeleteOldNotifications
+You can execute the `DeleteOldNotifications` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect-generated/index.d.ts](./index.d.ts):
+```typescript
+deleteOldNotifications(vars: DeleteOldNotificationsVariables): MutationPromise<DeleteOldNotificationsData, DeleteOldNotificationsVariables>;
+
+interface DeleteOldNotificationsRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: DeleteOldNotificationsVariables): MutationRef<DeleteOldNotificationsData, DeleteOldNotificationsVariables>;
+}
+export const deleteOldNotificationsRef: DeleteOldNotificationsRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+deleteOldNotifications(dc: DataConnect, vars: DeleteOldNotificationsVariables): MutationPromise<DeleteOldNotificationsData, DeleteOldNotificationsVariables>;
+
+interface DeleteOldNotificationsRef {
+  ...
+  (dc: DataConnect, vars: DeleteOldNotificationsVariables): MutationRef<DeleteOldNotificationsData, DeleteOldNotificationsVariables>;
+}
+export const deleteOldNotificationsRef: DeleteOldNotificationsRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the deleteOldNotificationsRef:
+```typescript
+const name = deleteOldNotificationsRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `DeleteOldNotifications` mutation requires an argument of type `DeleteOldNotificationsVariables`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface DeleteOldNotificationsVariables {
+  olderThan: TimestampString;
+}
+```
+### Return Type
+Recall that executing the `DeleteOldNotifications` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `DeleteOldNotificationsData`, which is defined in [dataconnect-generated/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface DeleteOldNotificationsData {
+  notification_deleteMany: number;
+}
+```
+### Using `DeleteOldNotifications`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, deleteOldNotifications, DeleteOldNotificationsVariables } from '@dataconnect/generated';
+
+// The `DeleteOldNotifications` mutation requires an argument of type `DeleteOldNotificationsVariables`:
+const deleteOldNotificationsVars: DeleteOldNotificationsVariables = {
+  olderThan: ..., 
+};
+
+// Call the `deleteOldNotifications()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await deleteOldNotifications(deleteOldNotificationsVars);
+// Variables can be defined inline as well.
+const { data } = await deleteOldNotifications({ olderThan: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await deleteOldNotifications(dataConnect, deleteOldNotificationsVars);
+
+console.log(data.notification_deleteMany);
+
+// Or, you can use the `Promise` API.
+deleteOldNotifications(deleteOldNotificationsVars).then((response) => {
+  const data = response.data;
+  console.log(data.notification_deleteMany);
+});
+```
+
+### Using `DeleteOldNotifications`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, deleteOldNotificationsRef, DeleteOldNotificationsVariables } from '@dataconnect/generated';
+
+// The `DeleteOldNotifications` mutation requires an argument of type `DeleteOldNotificationsVariables`:
+const deleteOldNotificationsVars: DeleteOldNotificationsVariables = {
+  olderThan: ..., 
+};
+
+// Call the `deleteOldNotificationsRef()` function to get a reference to the mutation.
+const ref = deleteOldNotificationsRef(deleteOldNotificationsVars);
+// Variables can be defined inline as well.
+const ref = deleteOldNotificationsRef({ olderThan: ..., });
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = deleteOldNotificationsRef(dataConnect, deleteOldNotificationsVars);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.notification_deleteMany);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.notification_deleteMany);
 });
 ```
 

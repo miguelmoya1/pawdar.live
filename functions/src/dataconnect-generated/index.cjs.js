@@ -283,6 +283,18 @@ exports.markRestoredNotificationSent = function markRestoredNotificationSent(dcO
   return executeMutation(markRestoredNotificationSentRef(dcOrVars, vars));
 };
 
+const deleteOldNotificationsRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'DeleteOldNotifications', inputVars);
+}
+deleteOldNotificationsRef.operationName = 'DeleteOldNotifications';
+exports.deleteOldNotificationsRef = deleteOldNotificationsRef;
+
+exports.deleteOldNotifications = function deleteOldNotifications(dcOrVars, vars) {
+  return executeMutation(deleteOldNotificationsRef(dcOrVars, vars));
+};
+
 const softDeletePetRef = (dcOrVars, vars) => {
   const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
   dcInstance._useGeneratedSdk();
@@ -437,6 +449,18 @@ exports.getUnreadNotificationsCountRef = getUnreadNotificationsCountRef;
 
 exports.getUnreadNotificationsCount = function getUnreadNotificationsCount(dcOrVars, vars) {
   return executeQuery(getUnreadNotificationsCountRef(dcOrVars, vars));
+};
+
+const getOldNotificationsRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'GetOldNotifications', inputVars);
+}
+getOldNotificationsRef.operationName = 'GetOldNotifications';
+exports.getOldNotificationsRef = getOldNotificationsRef;
+
+exports.getOldNotifications = function getOldNotifications(dcOrVars, vars) {
+  return executeQuery(getOldNotificationsRef(dcOrVars, vars));
 };
 
 const getPendingReportsRef = (dc) => {

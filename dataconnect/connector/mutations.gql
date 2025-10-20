@@ -196,6 +196,13 @@ mutation MarkRestoredNotificationSent($petId: UUID!) @auth(level: NO_ACCESS) {
   pet_update(key: { id: $petId }, data: { lastRestoredNotificationAt_expr: "request.time" })
 }
 
+# Backend-only mutation for cleaning up old notifications
+mutation DeleteOldNotifications($olderThan: Timestamp!) @auth(level: NO_ACCESS) {
+  notification_deleteMany(
+    where: { createdAt: { lt: $olderThan } }
+  )
+}
+
 # Backend-only mutation for soft-deleting pets
 mutation SoftDeletePet($petId: UUID!) @auth(level: NO_ACCESS) {
   pet_update(key: { id: $petId }, data: { deletedAt_expr: "request.time", isUnderReview: false })

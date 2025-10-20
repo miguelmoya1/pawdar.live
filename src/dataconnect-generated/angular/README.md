@@ -25,6 +25,7 @@ You can also follow the instructions from the [Data Connect documentation](https
   - [*GetSightingsByPet*](#getsightingsbypet)
   - [*GetMyNotifications*](#getmynotifications)
   - [*GetUnreadNotificationsCount*](#getunreadnotificationscount)
+  - [*GetOldNotifications*](#getoldnotifications)
   - [*GetPendingReports*](#getpendingreports)
   - [*GetPetsUnderReview*](#getpetsunderreview)
   - [*GetArchivedPets*](#getarchivedpets)
@@ -56,6 +57,7 @@ You can also follow the instructions from the [Data Connect documentation](https
   - [*MarkUnderReviewNotificationSent*](#markunderreviewnotificationsent)
   - [*MarkArchivedNotificationSent*](#markarchivednotificationsent)
   - [*MarkRestoredNotificationSent*](#markrestorednotificationsent)
+  - [*DeleteOldNotifications*](#deleteoldnotifications)
   - [*SoftDeletePet*](#softdeletepet)
   - [*ResolveReportAsRemoved*](#resolvereportasremoved)
   - [*DismissReport*](#dismissreport)
@@ -988,6 +990,87 @@ export class MyComponent {
     };
   };
   query = injectGetUnreadNotificationsCount(this.getUnreadNotificationsCountVars, this.options);
+}
+```
+
+## GetOldNotifications
+You can execute the `GetOldNotifications` Query using the following Query injector, which is defined in [dataconnect-generated/angular/index.d.ts](./index.d.ts):
+
+```javascript
+injectGetOldNotifications(args: GetOldNotificationsArgs, options?: GetOldNotificationsOptions, injector?: Injector): CreateDataConnectQueryResult<GetOldNotificationsData, GetOldNotificationsVariables>;
+```
+
+### Variables
+The `GetOldNotifications` Query requires an argument of type `GetOldNotificationsVariables`, which is defined in [dataconnect-generated/index.d.ts](../index.d.ts). It has the following fields:
+
+```javascript
+export interface GetOldNotificationsVariables {
+  olderThan: TimestampString;
+}
+```
+### Return Type
+Recall that calling the `GetOldNotifications` Query injector returns a `CreateDataConnectQueryResult` object. This object holds the state of your Query, including whether the Query is loading, has completed, or has succeeded/failed, and any data returned by the Query, among other things.
+
+To check the status of a Query, use the `CreateDataConnectQueryResult.status()` function. You can also check for pending / success / error status using the `CreateDataConnectQueryResult.isPending()`, `CreateDataConnectQueryResult.isSuccess()`, and `CreateDataConnectQueryResult.isError()` functions.
+
+To access the data returned by a Query, use the `CreateDataConnectQueryResult.data()` function. The data for the `GetOldNotifications` Query is of type `GetOldNotificationsData`, which is defined in [dataconnect-generated/index.d.ts](../index.d.ts). It has the following fields:
+```javascript
+export interface GetOldNotificationsData {
+  notifications: ({
+    id: UUIDString;
+    recipientId: string;
+  } & Notification_Key)[];
+}
+```
+
+To learn more about the `CreateDataConnectQueryResult` object, see the [TanStack Query Firebase documentation](https://docs.page/invertase/tanstack-query-firebase/angular/data-connect/functions/injectDataConnectQuery) and the [TanStack Angular Query documentation](https://tanstack.com/query/v5/docs/framework/angular/reference/functions/injectquery).
+
+### Using `GetOldNotifications`'s Query injector
+
+```javascript
+... // other imports
+import { connectorConfig, GetOldNotificationsVariables } from '@dataconnect/generated';
+import { injectGetOldNotifications, GetOldNotificationsOptions } from '@dataconnect/generated/angular'
+import { DataConnect } from '@angular/fire/data-connect';
+import { initializeApp } from '@angular/fire/app';
+
+@Component({
+  ... // other component fields
+  template: `
+    <!-- You can render your component dynamically based on the status of the Query. -->
+    @if (query.isPending()) {
+      Loading...
+    }
+    @if (query.error()) {
+      An error has occurred: {{ query.error() }}
+    }
+    <!-- If the Query is successful, you can access the data returned using
+      the CreateDataConnectQueryResult.data() function. -->
+    @if (query.data(); as data) {
+      <!-- use your data to display something -->
+            <div>Query successful!</div>
+    }
+  `,
+})
+export class MyComponent {
+  // The `GetOldNotifications` Query requires an argument of type `GetOldNotificationsVariables`:
+  getOldNotificationsVars: GetOldNotificationsVariables = {
+    olderThan: ..., 
+  };
+
+  // Since the execution of the query is eager, you don't have to call `execute` to "execute" the Query.
+  // Call the Query injector function to get a `CreateDataConnectQueryResult` object which holds the state of your Query.
+  query = injectGetOldNotifications(this.getOldNotificationsVars);
+  // Variables can be defined inline as well.
+  query = injectGetOldNotifications({ olderThan: ..., });
+
+  // You can also pass in an options function (not object) of type `GetOldNotificationsOptions` to the Query injector function.
+  options: GetOldNotificationsOptions = () => {
+    return {
+      staleTime: 5 * 1000
+    };
+  };
+  query = injectGetOldNotifications(this.getOldNotificationsVars, this.options);
 }
 ```
 
@@ -3895,6 +3978,103 @@ export class MyComponent {
 
     // You can also pass in a `MarkRestoredNotificationSentOptions` object (not function) to `CreateDataConnectMutationResult.mutate()`.
     this.mutation.mutate(markRestoredNotificationSentVars, this.options());
+  }
+}
+```
+
+## DeleteOldNotifications
+You can execute the `DeleteOldNotifications` Mutation using the `CreateDataConnectMutationResult` object returned by the following Mutation injector (which is defined in [dataconnect-generated/angular/index.d.ts](./index.d.ts)):
+```javascript
+injectDeleteOldNotifications(options?: DeleteOldNotificationsOptions, injector?: Injector): CreateDataConnectMutationResult<DeleteOldNotificationsData, DeleteOldNotificationsVariables, DeleteOldNotificationsVariables>;
+```
+
+### Variables
+The `DeleteOldNotifications` Mutation requires an argument of type `DeleteOldNotificationsVariables`, which is defined in [dataconnect-generated/index.d.ts](../index.d.ts). It has the following fields:
+
+```javascript
+export interface DeleteOldNotificationsVariables {
+  olderThan: TimestampString;
+}
+```
+### Return Type
+Recall that calling the `DeleteOldNotifications` Mutation injector returns a `CreateDataConnectMutationResult` object. This object holds the state of your Mutation, including whether the Mutation is loading, has completed, or has succeeded/failed, among other things.
+
+To check the status of a Mutation, use the `CreateDataConnectMutationResult.status()` function. You can also check for pending / success / error status using the `CreateDataConnectMutationResult.isPending()`, `CreateDataConnectMutationResult.isSuccess()`, and `CreateDataConnectMutationResult.isError()` functions.
+
+To execute the Mutation, call `CreateDataConnectMutationResult.mutate()`. This function executes the Mutation, but does not return the data from the Mutation. 
+
+To access the data returned by a Mutation, use the `CreateDataConnectMutationResult.data()` function. The data for the `DeleteOldNotifications` Mutation is of type `DeleteOldNotificationsData`, which is defined in [dataconnect-generated/index.d.ts](../index.d.ts). It has the following fields:
+```javascript
+export interface DeleteOldNotificationsData {
+  notification_deleteMany: number;
+}
+```
+
+You can also call `CreateDataConnectMutationResult.mutateAsync()`, which executes the Mutation and returns a promise with the data returned from the Mutation. To learn more, see the [TanStack Angular Query documentation](https://tanstack.com/query/latest/docs/framework/angular/guides/mutations#promises).
+
+To learn more about the `CreateDataConnectMutationResult` object, see the [TanStack Query Firebase documentation](https://docs.page/invertase/tanstack-query-firebase/angular/data-connect/functions/injectDataConnectMutation) and the [TanStack Angular Query documentation](https://tanstack.com/query/v5/docs/framework/angular/reference/functions/injectmutation).
+
+### Using `DeleteOldNotifications`'s Mutation injector
+
+```javascript
+... // other imports
+import { connectorConfig, DeleteOldNotificationsVariables } from '@dataconnect/generated';
+import { injectDeleteOldNotifications, DeleteOldNotificationsOptions } from '@dataconnect/generated/angular'
+import { DataConnect } from '@angular/fire/data-connect';
+import { initializeApp } from '@angular/fire/app';
+
+@Component({
+  ... // other component fields
+  template: `
+    <!-- You can render your component dynamically based on the status of the Mutation. -->
+    @if (mutation.isPending()) {
+      Loading...
+    }
+    @if (mutation.error()) {
+      An error has occurred: {{ mutation.error() }}
+    }
+    <!-- If the Mutation is successful, you can access the data returned using
+      the CreateDataConnectMutationResult.data() function. -->
+    @if (mutation.data(); as data) {
+      <!-- Use your data to display something -->
+      <div>Mutation successful!</div>
+    }
+    <!-- Let's create a button that executes our mutation when clicked. -->
+    <button
+      (disabled)="mutation.isPending()"
+      (click)="executeMutation()"
+    >
+      {{ mutation.isPending() ? 'Pending...' : 'Mutate!' }}
+    </button>
+  `,
+})
+export class MyComponent {
+  // Call the Mutation injector function to get a `CreateDataConnectMutationResult` object which holds the state of your Mutation.
+  mutation = injectDeleteOldNotifications();
+
+  // You can also pass in a `DeleteOldNotificationsOptions` function (not object) to the Mutation injector function.
+  options: DeleteOldNotificationsOptions = () => {
+    return {
+      onSuccess: () => { console.log('Mutation succeeded!'); }
+    };
+  };
+  mutation = injectDeleteOldNotifications(this.options);
+
+  // After calling the Mutation injector function, you must call `CreateDataConnectMutationResult.mutate()` to execute the Mutation.
+  executeMutation() {
+    // The `DeleteOldNotifications` Mutation requires an argument of type `DeleteOldNotificationsVariables`:
+    const deleteOldNotificationsVars: DeleteOldNotificationsVariables = {
+      olderThan: ..., 
+    };
+    this.mutation.mutate(deleteOldNotificationsVars);
+    // Variables can be defined inline as well.
+    this.mutation.mutate({ olderThan: ..., });
+
+    // You can call `CreateDataConnectMutationResult.mutateAsync()` to execute the Mutation and return a promise with the data returned from the Mutation.
+    this.mutation.mutateAsync(deleteOldNotificationsVars);
+
+    // You can also pass in a `DeleteOldNotificationsOptions` object (not function) to `CreateDataConnectMutationResult.mutate()`.
+    this.mutation.mutate(deleteOldNotificationsVars, this.options());
   }
 }
 ```
