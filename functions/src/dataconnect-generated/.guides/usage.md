@@ -14,38 +14,38 @@ If a user is not using a supported framework, they can use the generated SDK dir
 Here's an example of how to use it with the first 5 operations:
 
 ```js
-import { getCurrentUser, getMyPets, getPetById, getPetByIdForOwner, getAllPetsNearby, getMissingPetsNearby, getSightingsByPet, getMyNotifications, getUnreadNotificationsCount, getOldNotifications } from '@dataconnect/generated';
+import { upsertUser, updateUserFcmTokens, createPet, updatePet, updatePetLocation, markPetAsMissing, markPetAsFound, markPetAsSafe, deletePet, createSighting } from '@dataconnect/generated';
 
 
-// Operation GetCurrentUser: 
-const { data } = await GetCurrentUser(dataConnect);
+// Operation UpsertUser:  For variables, look at type UpsertUserVars in ../index.d.ts
+const { data } = await UpsertUser(dataConnect, upsertUserVars);
 
-// Operation GetMyPets:  For variables, look at type GetMyPetsVars in ../index.d.ts
-const { data } = await GetMyPets(dataConnect, getMyPetsVars);
+// Operation UpdateUserFcmTokens:  For variables, look at type UpdateUserFcmTokensVars in ../index.d.ts
+const { data } = await UpdateUserFcmTokens(dataConnect, updateUserFcmTokensVars);
 
-// Operation GetPetById:  For variables, look at type GetPetByIdVars in ../index.d.ts
-const { data } = await GetPetById(dataConnect, getPetByIdVars);
+// Operation CreatePet:  For variables, look at type CreatePetVars in ../index.d.ts
+const { data } = await CreatePet(dataConnect, createPetVars);
 
-// Operation GetPetByIdForOwner:  For variables, look at type GetPetByIdForOwnerVars in ../index.d.ts
-const { data } = await GetPetByIdForOwner(dataConnect, getPetByIdForOwnerVars);
+// Operation UpdatePet:  For variables, look at type UpdatePetVars in ../index.d.ts
+const { data } = await UpdatePet(dataConnect, updatePetVars);
 
-// Operation GetAllPetsNearby:  For variables, look at type GetAllPetsNearbyVars in ../index.d.ts
-const { data } = await GetAllPetsNearby(dataConnect, getAllPetsNearbyVars);
+// Operation UpdatePetLocation:  For variables, look at type UpdatePetLocationVars in ../index.d.ts
+const { data } = await UpdatePetLocation(dataConnect, updatePetLocationVars);
 
-// Operation GetMissingPetsNearby:  For variables, look at type GetMissingPetsNearbyVars in ../index.d.ts
-const { data } = await GetMissingPetsNearby(dataConnect, getMissingPetsNearbyVars);
+// Operation MarkPetAsMissing:  For variables, look at type MarkPetAsMissingVars in ../index.d.ts
+const { data } = await MarkPetAsMissing(dataConnect, markPetAsMissingVars);
 
-// Operation GetSightingsByPet:  For variables, look at type GetSightingsByPetVars in ../index.d.ts
-const { data } = await GetSightingsByPet(dataConnect, getSightingsByPetVars);
+// Operation MarkPetAsFound:  For variables, look at type MarkPetAsFoundVars in ../index.d.ts
+const { data } = await MarkPetAsFound(dataConnect, markPetAsFoundVars);
 
-// Operation GetMyNotifications:  For variables, look at type GetMyNotificationsVars in ../index.d.ts
-const { data } = await GetMyNotifications(dataConnect, getMyNotificationsVars);
+// Operation MarkPetAsSafe:  For variables, look at type MarkPetAsSafeVars in ../index.d.ts
+const { data } = await MarkPetAsSafe(dataConnect, markPetAsSafeVars);
 
-// Operation GetUnreadNotificationsCount:  For variables, look at type GetUnreadNotificationsCountVars in ../index.d.ts
-const { data } = await GetUnreadNotificationsCount(dataConnect, getUnreadNotificationsCountVars);
+// Operation DeletePet:  For variables, look at type DeletePetVars in ../index.d.ts
+const { data } = await DeletePet(dataConnect, deletePetVars);
 
-// Operation GetOldNotifications:  For variables, look at type GetOldNotificationsVars in ../index.d.ts
-const { data } = await GetOldNotifications(dataConnect, getOldNotificationsVars);
+// Operation CreateSighting:  For variables, look at type CreateSightingVars in ../index.d.ts
+const { data } = await CreateSighting(dataConnect, createSightingVars);
 
 
 ```

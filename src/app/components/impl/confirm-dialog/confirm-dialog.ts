@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Control, form } from '@angular/forms/signals';
+import { Field, form } from '@angular/forms/signals';
 import { MatButtonModule } from '@angular/material/button';
 import {
   MAT_DIALOG_DATA,
@@ -42,7 +42,7 @@ export interface ConfirmDialogResult {
     MatInput,
     FormsModule,
     TranslatePipe,
-    Control,
+    Field,
   ],
   template: `
     <h2 mat-dialog-title>{{ title | translate }}</h2>

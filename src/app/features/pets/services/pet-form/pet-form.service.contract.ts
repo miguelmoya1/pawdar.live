@@ -1,5 +1,5 @@
-import { InjectionToken, WritableSignal } from '@angular/core';
-import { FieldTree } from '@angular/forms/signals';
+import { InjectionToken } from '@angular/core';
+import { Schema } from '@angular/forms/signals';
 import { PetSex, PetSize, PetType } from '../../../../constants/pet_type';
 import { PetFormServiceImpl } from './pet-form.service';
 
@@ -17,8 +17,17 @@ export interface PetFormFields {
 }
 
 export interface PetFormService {
+  readonly nameSchema: Schema<string>;
+  readonly birthDateSchema: Schema<string | null>;
+  readonly breedSchema: Schema<string | null>;
+  readonly sexSchema: Schema<string>;
+  readonly colorSchema: Schema<string | null>;
+  readonly sizeSchema: Schema<string>;
+  readonly typeSchema: Schema<string>;
+  readonly descriptionSchema: Schema<string>;
+  readonly imageSchema: Schema<File | string | null>;
+
   readonly buildDefaultProps: () => PetFormFields;
-  readonly buildForm: (pet: WritableSignal<PetFormFields>) => FieldTree<PetFormFields>;
 }
 
 export const PET_FORM_SERVICE = new InjectionToken<PetFormService>('PET_FORM_SERVICE', {
