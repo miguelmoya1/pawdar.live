@@ -20,6 +20,20 @@
       "OPTIONAL_NOTE": "Optional note for the owner",
       "CONFIRM_DISMISS_TITLE": "Dismiss report?",
       "CONFIRM_DISMISS_DESC": "This will delete the report and keep the pet as is."
+    },
+    "MODERATION": {
+      "UNDER_REVIEW_TITLE": "Pets under review",
+      "ARCHIVED_TITLE": "Archived pets",
+      "LOADING": "Loading…",
+      "NO_UNDER_REVIEW": "No pets under review",
+      "NO_ARCHIVED": "No archived pets",
+      "REPORTS": "reports",
+      "OWNER": "Owner",
+      "CREATED": "Created",
+      "RESTORE": "Restore",
+      "ARCHIVED": "Archived",
+      "RESTORE_CONFIRM_TITLE": "Confirm restoration",
+      "RESTORE_CONFIRM_MESSAGE": "Are you sure you want to restore '{{petName}}'? This will clear the review status and report counter."
     }
   },
   "COMMON": {

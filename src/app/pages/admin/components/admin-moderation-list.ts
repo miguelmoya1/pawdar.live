@@ -1,9 +1,15 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButton } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { firstValueFrom } from 'rxjs';
 import { CooldownButton } from '../../../components';
+import {
+  ConfirmDialog,
+  type ConfirmDialogResult,
+} from '../../../components/impl/confirm-dialog/confirm-dialog';
 import { AdminModerationServiceImpl, type ModerationPetItem } from '../../../features/admin';
 
 @Component({
@@ -173,20 +179,31 @@ import { AdminModerationServiceImpl, type ModerationPetItem } from '../../../fea
 export class AdminModerationList {
   readonly service = inject(AdminModerationServiceImpl);
   readonly #translate = inject(TranslateService);
+  readonly #dialog = inject(MatDialog);
 
   async confirmRestore(pet: ModerationPetItem) {
-    const message = await this.#translate
-      .get('ADMIN.MODERATION.RESTORE_CONFIRM_MESSAGE', { petName: pet.name })
-      .toPromise();
-    const confirmed = confirm(message);
+    const message = await firstValueFrom(
+      this.#translate.get('ADMIN.MODERATION.RESTORE_CONFIRM_MESSAGE', { petName: pet.name }),
+    );
 
-    if (confirmed) {
-      try {
-        await this.service.restorePet(pet.id);
-      } catch (error) {
-        console.error('Failed to restore pet:', error);
-        // TODO: Show error message to user
-      }
-    }
+    this.#dialog
+      .open(ConfirmDialog, {
+        data: {
+          title: 'ADMIN.MODERATION.RESTORE_CONFIRM_TITLE',
+          message,
+          confirmLabel: 'ADMIN.MODERATION.RESTORE',
+          confirmColor: 'primary',
+        },
+      })
+      .afterClosed()
+      .subscribe(async (result: ConfirmDialogResult) => {
+        if (!result?.confirmed) return;
+        try {
+          await this.service.restorePet(pet.id);
+        } catch (error) {
+          console.error('Failed to restore pet:', error);
+          // TODO: Show error message to user
+        }
+      });
   }
 }

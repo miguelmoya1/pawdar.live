@@ -1,46 +1,26 @@
 import { DatePipe } from '@angular/common';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  inject,
-  signal,
-} from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButton } from '@angular/material/button';
-import { MatFormField, MatLabel } from '@angular/material/form-field';
+import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
-import { MatInput } from '@angular/material/input';
 import { TranslatePipe } from '@ngx-translate/core';
 import { CooldownButton } from '../../../components';
 import {
-  ADMIN_REPORTS_SERVICE,
-  type AdminReportItem,
-} from '../../../features/admin';
+  ConfirmDialog,
+  type ConfirmDialogResult,
+} from '../../../components/impl/confirm-dialog/confirm-dialog';
+import { ADMIN_REPORTS_SERVICE, type AdminReportItem } from '../../../features/admin';
 
 @Component({
   selector: 'app-admin-reports-list',
-  imports: [
-    DatePipe,
-    MatIcon,
-    MatButton,
-    MatFormField,
-    MatLabel,
-    MatInput,
-    TranslatePipe,
-    FormsModule,
-    CooldownButton,
-  ],
+  imports: [DatePipe, MatIcon, MatButton, TranslatePipe, CooldownButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div
       class="rounded-lg border border-outline shadow-sm"
-      [style.backgroundColor]="
-        'color-mix(in oklab, var(--mat-sys-surface) 90%, transparent)'
-      "
+      [style.backgroundColor]="'color-mix(in oklab, var(--mat-sys-surface) 90%, transparent)'"
     >
-      <div
-        class="flex items-center justify-between border-b px-3 py-2 sm:px-4 sm:py-3"
-      >
+      <div class="flex items-center justify-between border-b px-3 py-2 sm:px-4 sm:py-3">
         <h3 class="text-base font-semibold">
           {{ 'ADMIN.REPORTS.TITLE' | translate }}
         </h3>
@@ -60,10 +40,7 @@ import {
         <div class="p-4 sm:p-6 text-sm text-muted">
           {{ 'ADMIN.REPORTS.LOADING' | translate }}
         </div>
-      } @else if (
-        service.reportsResource.hasValue() &&
-        service.reportsResource.value().length
-      ) {
+      } @else if (service.reportsResource.hasValue() && service.reportsResource.value().length) {
         <ul>
           @for (r of service.reportsResource.value(); track r.id) {
             <li
@@ -74,15 +51,9 @@ import {
               </div>
               <div class="flex-1 min-w-0">
                 <div class="flex flex-wrap items-center gap-x-2">
-                  <span class="font-medium truncate max-w-full">{{
-                    r.petName
-                  }}</span>
-                  <span class="text-xs text-muted break-all"
-                    >#{{ r.petId }}</span
-                  >
-                  <span class="text-xs text-muted">
-                    · {{ r.createdAt | date: 'short' }}
-                  </span>
+                  <span class="font-medium truncate max-w-full">{{ r.petName }}</span>
+                  <span class="text-xs text-muted break-all">#{{ r.petId }}</span>
+                  <span class="text-xs text-muted"> · {{ r.createdAt | date: 'short' }} </span>
                 </div>
                 <div class="mt-1 text-sm text-on-surface">
                   <span
@@ -136,9 +107,7 @@ import {
                     color="warn"
                     (click)="confirmRemove(r)"
                     [disabled]="r.resolution && r.resolution.status !== 'none'"
-                    aria-label="{{
-                      'ADMIN.REPORTS.MARK_INAPPROPRIATE' | translate
-                    }}"
+                    aria-label="{{ 'ADMIN.REPORTS.MARK_INAPPROPRIATE' | translate }}"
                   >
                     <mat-icon>block</mat-icon>
                   </button>
@@ -162,106 +131,49 @@ import {
         </div>
       }
     </div>
-
-    @if (showConfirm()) {
-      <div
-        class="fixed inset-0 z-50 flex items-center justify-center"
-        style="background-color: color-mix(in oklab, var(--mat-sys-surface) 40%, black)"
-      >
-        <div
-          class="w-full max-w-md rounded-lg p-4 shadow-xl mx-3 bg-surface-1 text-on-surface"
-        >
-          <h4 class="text-lg font-semibold">
-            {{ 'ADMIN.REPORTS.CONFIRM_TITLE' | translate }}
-          </h4>
-          <p class="mt-1 text-sm text-muted">
-            {{ 'ADMIN.REPORTS.CONFIRM_DESC' | translate }}
-          </p>
-          <mat-form-field appearance="outline" class="mt-3 w-full">
-            <mat-label>{{
-              'ADMIN.REPORTS.OPTIONAL_NOTE' | translate
-            }}</mat-label>
-            <textarea matInput rows="3" [(ngModel)]="note"></textarea>
-          </mat-form-field>
-          <div class="mt-3 flex justify-end gap-2">
-            <button mat-button (click)="cancel()">
-              {{ 'COMMON.CANCEL' | translate }}
-            </button>
-            <button mat-flat-button color="warn" (click)="performRemove()">
-              {{ 'COMMON.CONFIRM' | translate }}
-            </button>
-          </div>
-        </div>
-      </div>
-    }
-
-    @if (showDismiss()) {
-      <div
-        class="fixed inset-0 z-50 flex items-center justify-center"
-        style="background-color: color-mix(in oklab, var(--mat-sys-surface) 40%, black)"
-      >
-        <div
-          class="w-full max-w-md rounded-lg p-4 shadow-xl mx-3 bg-surface-1 text-on-surface"
-        >
-          <h4 class="text-lg font-semibold">
-            {{ 'ADMIN.REPORTS.CONFIRM_DISMISS_TITLE' | translate }}
-          </h4>
-          <p class="mt-1 text-sm text-muted">
-            {{ 'ADMIN.REPORTS.CONFIRM_DISMISS_DESC' | translate }}
-          </p>
-          <div class="mt-3 flex justify-end gap-2">
-            <button mat-button (click)="cancel()">
-              {{ 'COMMON.CANCEL' | translate }}
-            </button>
-            <button mat-flat-button color="primary" (click)="performDismiss()">
-              {{ 'COMMON.CONFIRM' | translate }}
-            </button>
-          </div>
-        </div>
-      </div>
-    }
   `,
 })
 export class AdminReportsList {
   readonly service = inject(ADMIN_REPORTS_SERVICE);
-  readonly showConfirm = signal(false);
-  readonly showDismiss = signal(false);
-  protected target: AdminReportItem | null = null;
-  protected note = '';
+  readonly #dialog = inject(MatDialog);
 
   reload() {
     this.service.reload();
   }
 
   confirmRemove(item: AdminReportItem) {
-    this.target = item;
-    this.note = '';
-    this.showConfirm.set(true);
+    this.#dialog
+      .open(ConfirmDialog, {
+        data: {
+          title: 'ADMIN.REPORTS.CONFIRM_TITLE',
+          message: 'ADMIN.REPORTS.CONFIRM_DESC',
+          confirmLabel: 'COMMON.CONFIRM',
+          confirmColor: 'warn',
+          allowInput: true,
+          inputLabel: 'ADMIN.REPORTS.OPTIONAL_NOTE',
+        },
+      })
+      .afterClosed()
+      .subscribe(async (result: ConfirmDialogResult) => {
+        if (!result?.confirmed) return;
+        await this.service.resolveAsRemoved(item, result.inputValue);
+      });
   }
 
   confirmDismiss(item: AdminReportItem) {
-    this.target = item;
-    this.showDismiss.set(true);
-  }
-
-  cancel() {
-    this.target = null;
-    this.showConfirm.set(false);
-    this.showDismiss.set(false);
-  }
-
-  async performRemove() {
-    if (!this.target) return;
-    await this.service.resolveAsRemoved(
-      this.target,
-      this.note?.trim() || undefined,
-    );
-    this.cancel();
-  }
-
-  async performDismiss() {
-    if (!this.target) return;
-    await this.service.dismiss(this.target);
-    this.cancel();
+    this.#dialog
+      .open(ConfirmDialog, {
+        data: {
+          title: 'ADMIN.REPORTS.CONFIRM_DISMISS_TITLE',
+          message: 'ADMIN.REPORTS.CONFIRM_DISMISS_DESC',
+          confirmLabel: 'COMMON.CONFIRM',
+          confirmColor: 'primary',
+        },
+      })
+      .afterClosed()
+      .subscribe(async (result: ConfirmDialogResult) => {
+        if (!result?.confirmed) return;
+        await this.service.dismiss(item);
+      });
   }
 }

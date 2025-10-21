@@ -1,28 +1,26 @@
 import { defineConfig } from 'vitest/config';
-// Lazy require to avoid type resolution issues if plugin types are missing
-// eslint-disable-next-line @typescript-eslint/no-var-requires
-const angular = require('@analogjs/vite-plugin-angular').default;
 
 export default defineConfig({
-  plugins: [angular()],
-  optimizeDeps: {
-    include: ['rxfire', 'firebase/app', 'firebase/auth', 'firebase/firestore', 'firebase/storage'],
-  },
-  ssr: {
-    noExternal: ['rxfire', 'firebase'],
-  },
+  // plugins: [angular()],
   test: {
+    globals: true,
     environment: 'jsdom',
-    setupFiles: ['./vitest.setup.ts'],
-    globals: false,
-    exclude: ['**/node_modules/**', '**/dist/**', '**/e2e/**', '**/.angular/**'],
-    server: {
-      deps: {
-        inline: ['rxfire', /firebase/],
-      },
+    setupFiles: ['vitest.setup.ts'],
+    include: ['src/**/*.spec.ts'],
+    reporters: ['default'],
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'json', 'html'],
+      exclude: [
+        'node_modules/',
+        'src/**/*.spec.ts',
+        'src/**/index.ts',
+        'src/dataconnect-generated/**',
+        'e2e/**',
+      ],
     },
-    poolOptions: {
-      forks: { singleFork: true },
-    },
+  },
+  define: {
+    'import.meta.vitest': false,
   },
 });

@@ -1,107 +1,7 @@
-const { upsertUserRef, updateUserFcmTokensRef, createPetRef, updatePetRef, updatePetLocationRef, markPetAsMissingRef, markPetAsFoundRef, markPetAsSafeRef, deletePetRef, createSightingRef, createReportRef, markNotificationAsReadRef, markAllNotificationsAsReadRef, createNotificationRef, updatePetReviewStatusRef, updatePetReportCountRef, archivePetByModeratorRef, markUnderReviewNotificationSentRef, markArchivedNotificationSentRef, markRestoredNotificationSentRef, deleteOldNotificationsRef, softDeletePetRef, resolveReportAsRemovedRef, dismissReportRef, restorePetRef, getCurrentUserRef, getMyPetsRef, getPetByIdRef, getPetByIdForOwnerRef, getAllPetsNearbyRef, getMissingPetsNearbyRef, getSightingsByPetRef, getMyNotificationsRef, getUnreadNotificationsCountRef, getOldNotificationsRef, getPendingReportsRef, getPetsUnderReviewRef, getArchivedPetsRef, getAllActivePetsRef, getRecentSightingsRef, getPetsWithHighReportCountRef, getSightingForNotificationRef, getPetReportCountRef, getPetForBackendRef, getUserForBackendRef } = require('../');
+const { getCurrentUserRef, getMyPetsRef, getPetByIdRef, getPetByIdForOwnerRef, getAllPetsNearbyRef, getMissingPetsNearbyRef, getSightingsByPetRef, getMyNotificationsRef, getUnreadNotificationsCountRef, getOldNotificationsRef, getPendingReportsRef, getPetsUnderReviewRef, getArchivedPetsRef, getAllActivePetsRef, getRecentSightingsRef, getPetsWithHighReportCountRef, getSightingForNotificationRef, getPetReportCountRef, getPetForBackendRef, getUserForBackendRef, upsertUserRef, updateUserFcmTokensRef, createPetRef, updatePetRef, updatePetLocationRef, markPetAsMissingRef, markPetAsFoundRef, markPetAsSafeRef, deletePetRef, createSightingRef, createReportRef, markNotificationAsReadRef, markAllNotificationsAsReadRef, createNotificationRef, updatePetReviewStatusRef, updatePetReportCountRef, archivePetByModeratorRef, markUnderReviewNotificationSentRef, markArchivedNotificationSentRef, markRestoredNotificationSentRef, deleteOldNotificationsRef, softDeletePetRef, resolveReportAsRemovedRef, dismissReportRef, restorePetRef } = require('../');
 const { DataConnect, CallerSdkTypeEnum } = require('@angular/fire/data-connect');
 const { injectDataConnectQuery, injectDataConnectMutation } = require('@tanstack-query-firebase/angular/data-connect');
 const { inject, EnvironmentInjector } = require('@angular/core');
-
-exports.injectUpsertUser = function injectUpsertUser(args, injector) {
-  return injectDataConnectMutation(upsertUserRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
-}
-
-exports.injectUpdateUserFcmTokens = function injectUpdateUserFcmTokens(args, injector) {
-  return injectDataConnectMutation(updateUserFcmTokensRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
-}
-
-exports.injectCreatePet = function injectCreatePet(args, injector) {
-  return injectDataConnectMutation(createPetRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
-}
-
-exports.injectUpdatePet = function injectUpdatePet(args, injector) {
-  return injectDataConnectMutation(updatePetRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
-}
-
-exports.injectUpdatePetLocation = function injectUpdatePetLocation(args, injector) {
-  return injectDataConnectMutation(updatePetLocationRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
-}
-
-exports.injectMarkPetAsMissing = function injectMarkPetAsMissing(args, injector) {
-  return injectDataConnectMutation(markPetAsMissingRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
-}
-
-exports.injectMarkPetAsFound = function injectMarkPetAsFound(args, injector) {
-  return injectDataConnectMutation(markPetAsFoundRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
-}
-
-exports.injectMarkPetAsSafe = function injectMarkPetAsSafe(args, injector) {
-  return injectDataConnectMutation(markPetAsSafeRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
-}
-
-exports.injectDeletePet = function injectDeletePet(args, injector) {
-  return injectDataConnectMutation(deletePetRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
-}
-
-exports.injectCreateSighting = function injectCreateSighting(args, injector) {
-  return injectDataConnectMutation(createSightingRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
-}
-
-exports.injectCreateReport = function injectCreateReport(args, injector) {
-  return injectDataConnectMutation(createReportRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
-}
-
-exports.injectMarkNotificationAsRead = function injectMarkNotificationAsRead(args, injector) {
-  return injectDataConnectMutation(markNotificationAsReadRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
-}
-
-exports.injectMarkAllNotificationsAsRead = function injectMarkAllNotificationsAsRead(args, injector) {
-  return injectDataConnectMutation(markAllNotificationsAsReadRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
-}
-
-exports.injectCreateNotification = function injectCreateNotification(args, injector) {
-  return injectDataConnectMutation(createNotificationRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
-}
-
-exports.injectUpdatePetReviewStatus = function injectUpdatePetReviewStatus(args, injector) {
-  return injectDataConnectMutation(updatePetReviewStatusRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
-}
-
-exports.injectUpdatePetReportCount = function injectUpdatePetReportCount(args, injector) {
-  return injectDataConnectMutation(updatePetReportCountRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
-}
-
-exports.injectArchivePetByModerator = function injectArchivePetByModerator(args, injector) {
-  return injectDataConnectMutation(archivePetByModeratorRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
-}
-
-exports.injectMarkUnderReviewNotificationSent = function injectMarkUnderReviewNotificationSent(args, injector) {
-  return injectDataConnectMutation(markUnderReviewNotificationSentRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
-}
-
-exports.injectMarkArchivedNotificationSent = function injectMarkArchivedNotificationSent(args, injector) {
-  return injectDataConnectMutation(markArchivedNotificationSentRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
-}
-
-exports.injectMarkRestoredNotificationSent = function injectMarkRestoredNotificationSent(args, injector) {
-  return injectDataConnectMutation(markRestoredNotificationSentRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
-}
-
-exports.injectDeleteOldNotifications = function injectDeleteOldNotifications(args, injector) {
-  return injectDataConnectMutation(deleteOldNotificationsRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
-}
-
-exports.injectSoftDeletePet = function injectSoftDeletePet(args, injector) {
-  return injectDataConnectMutation(softDeletePetRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
-}
-
-exports.injectResolveReportAsRemoved = function injectResolveReportAsRemoved(args, injector) {
-  return injectDataConnectMutation(resolveReportAsRemovedRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
-}
-
-exports.injectDismissReport = function injectDismissReport(args, injector) {
-  return injectDataConnectMutation(dismissReportRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
-}
-
-exports.injectRestorePet = function injectRestorePet(args, injector) {
-  return injectDataConnectMutation(restorePetRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
-}
 
 exports.injectGetCurrentUser = function injectGetCurrentUser(options, injector) {
   const finalInjector = injector || inject(EnvironmentInjector);
@@ -356,5 +256,105 @@ exports.injectGetUserForBackend = function injectGetUserForBackend(args, options
       ...addOpn
     };
   }, finalInjector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectUpsertUser = function injectUpsertUser(args, injector) {
+  return injectDataConnectMutation(upsertUserRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectUpdateUserFcmTokens = function injectUpdateUserFcmTokens(args, injector) {
+  return injectDataConnectMutation(updateUserFcmTokensRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectCreatePet = function injectCreatePet(args, injector) {
+  return injectDataConnectMutation(createPetRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectUpdatePet = function injectUpdatePet(args, injector) {
+  return injectDataConnectMutation(updatePetRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectUpdatePetLocation = function injectUpdatePetLocation(args, injector) {
+  return injectDataConnectMutation(updatePetLocationRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectMarkPetAsMissing = function injectMarkPetAsMissing(args, injector) {
+  return injectDataConnectMutation(markPetAsMissingRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectMarkPetAsFound = function injectMarkPetAsFound(args, injector) {
+  return injectDataConnectMutation(markPetAsFoundRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectMarkPetAsSafe = function injectMarkPetAsSafe(args, injector) {
+  return injectDataConnectMutation(markPetAsSafeRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectDeletePet = function injectDeletePet(args, injector) {
+  return injectDataConnectMutation(deletePetRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectCreateSighting = function injectCreateSighting(args, injector) {
+  return injectDataConnectMutation(createSightingRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectCreateReport = function injectCreateReport(args, injector) {
+  return injectDataConnectMutation(createReportRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectMarkNotificationAsRead = function injectMarkNotificationAsRead(args, injector) {
+  return injectDataConnectMutation(markNotificationAsReadRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectMarkAllNotificationsAsRead = function injectMarkAllNotificationsAsRead(args, injector) {
+  return injectDataConnectMutation(markAllNotificationsAsReadRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectCreateNotification = function injectCreateNotification(args, injector) {
+  return injectDataConnectMutation(createNotificationRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectUpdatePetReviewStatus = function injectUpdatePetReviewStatus(args, injector) {
+  return injectDataConnectMutation(updatePetReviewStatusRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectUpdatePetReportCount = function injectUpdatePetReportCount(args, injector) {
+  return injectDataConnectMutation(updatePetReportCountRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectArchivePetByModerator = function injectArchivePetByModerator(args, injector) {
+  return injectDataConnectMutation(archivePetByModeratorRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectMarkUnderReviewNotificationSent = function injectMarkUnderReviewNotificationSent(args, injector) {
+  return injectDataConnectMutation(markUnderReviewNotificationSentRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectMarkArchivedNotificationSent = function injectMarkArchivedNotificationSent(args, injector) {
+  return injectDataConnectMutation(markArchivedNotificationSentRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectMarkRestoredNotificationSent = function injectMarkRestoredNotificationSent(args, injector) {
+  return injectDataConnectMutation(markRestoredNotificationSentRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectDeleteOldNotifications = function injectDeleteOldNotifications(args, injector) {
+  return injectDataConnectMutation(deleteOldNotificationsRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectSoftDeletePet = function injectSoftDeletePet(args, injector) {
+  return injectDataConnectMutation(softDeletePetRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectResolveReportAsRemoved = function injectResolveReportAsRemoved(args, injector) {
+  return injectDataConnectMutation(resolveReportAsRemovedRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectDismissReport = function injectDismissReport(args, injector) {
+  return injectDataConnectMutation(dismissReportRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
+}
+
+exports.injectRestorePet = function injectRestorePet(args, injector) {
+  return injectDataConnectMutation(restorePetRef, args, injector, CallerSdkTypeEnum.GeneratedAngular);
 }
 

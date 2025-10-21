@@ -32,6 +32,7 @@
       "CREATED": "Creado",
       "RESTORE": "Restaurar",
       "ARCHIVED": "Archivada",
+      "RESTORE_CONFIRM_TITLE": "Confirmar restauración",
       "RESTORE_CONFIRM_MESSAGE": "¿Estás seguro de que quieres restaurar '{{petName}}'? Esto limpiará el estado de revisión y el contador de reportes."
     }
   },

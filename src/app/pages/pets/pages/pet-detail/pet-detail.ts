@@ -6,7 +6,10 @@ import { Router } from '@angular/router';
 import { PetStatus } from '@dataconnect/generated';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Loading } from '../../../../components';
-import { ConfirmDialog } from '../../../../components/impl/confirm-dialog/confirm-dialog';
+import {
+  ConfirmDialog,
+  type ConfirmDialogResult,
+} from '../../../../components/impl/confirm-dialog/confirm-dialog';
 import { ImagePreviewDialog } from '../../../../components/impl/image-preview-dialog/image-preview-dialog';
 import { TEST_IDS } from '../../../../constants/test-ids';
 import { AUTH_SERVICE } from '../../../../features/auth';
@@ -320,11 +323,13 @@ export class PetDetail {
         data: {
           title,
           message: this.#i18n.instant(message, { name: pet.name }),
+          confirmLabel: 'COMMON.CONFIRM_DELETE',
+          confirmColor: 'warn',
         },
       })
       .afterClosed()
-      .subscribe(async (confirmed: boolean) => {
-        if (!confirmed) return;
+      .subscribe(async (result: ConfirmDialogResult) => {
+        if (!result?.confirmed) return;
         this.statusUpdating.set(true);
         try {
           await this.#deletePetService.delete(pet.uid);

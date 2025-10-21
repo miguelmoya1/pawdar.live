@@ -5,7 +5,6 @@ import { provideClientHydration, withIncrementalHydration } from '@angular/platf
 import { provideRouter } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { beforeEach, describe, expect, it } from 'vitest';
-import '../../../../../../vitest.setup';
 import { AUTH_SERVICE } from '../../../../features/auth';
 import {
   ALL_PETS_SERVICE,
