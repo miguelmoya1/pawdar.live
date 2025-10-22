@@ -53,3 +53,5 @@ dataconnect/.dataconnect
 /test-results/
 /playwright-report/
 /playwright/.cache/
+
+dataconnect-generated
