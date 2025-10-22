@@ -1,7 +1,7 @@
-export { ADSENSE_SERVICE, type AdsenseService } from './impl/adsense.service.contract';
-export { ANALYTICS_SERVICE, type AnalyticsService } from './impl/analytics.service.contract';
-export { GEOLOCATION_SERVICE, type GeolocationService } from './impl/geolocation.service.contract';
-export { MESSAGING_SERVICE, type MessagingService } from './impl/messaging.service.contract';
+export { ADSENSE_SERVICE } from './adsense/adsense.service.contract';
+export { ANALYTICS_SERVICE } from './analytics/analytics.service.contract';
+export { GEOLOCATION_SERVICE } from './geolocation/geolocation.service.contract';
+export { MESSAGING_SERVICE } from './impl/messaging.service.contract';
 export {
   NOTIFICATION_SERVICE,
   type NotificationService,
