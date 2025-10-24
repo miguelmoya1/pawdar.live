@@ -6,7 +6,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { App } from './app';
 import { AUTH_SERVICE } from './features/auth';
-import { MESSAGING_SERVICE } from './services/impl/messaging.service.contract';
+import { MESSAGING_SERVICE } from './services';
 
 describe('App', () => {
   beforeEach(async () => {

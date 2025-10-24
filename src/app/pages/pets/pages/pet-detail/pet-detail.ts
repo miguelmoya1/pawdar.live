@@ -5,12 +5,11 @@ import { MatIcon } from '@angular/material/icon';
 import { Router } from '@angular/router';
 import { PetStatus } from '@dataconnect/generated';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { Loading } from '../../../../components';
+import { ImagePreviewDialog, Loading } from '../../../../components';
 import {
   ConfirmDialog,
   type ConfirmDialogResult,
 } from '../../../../components/impl/confirm-dialog/confirm-dialog';
-import { ImagePreviewDialog } from '../../../../components/impl/image-preview-dialog/image-preview-dialog';
 import { TEST_IDS } from '../../../../constants/test-ids';
 import { AUTH_SERVICE } from '../../../../features/auth';
 import {
@@ -20,8 +19,8 @@ import {
   PetEntity,
   UPDATE_PET_SERVICE,
 } from '../../../../features/pets';
+import { CREATE_REPORT_SERVICE } from '../../../../features/reports';
 import { CreateReportDto } from '../../../../features/reports/dto/create-report.dto';
-import { CREATE_REPORT_SERVICE } from '../../../../features/reports/services/create-report.service.contract';
 import { CREATE_SIGHTING_SERVICE, SIGHTINGS_SERVICE } from '../../../../features/sightings';
 import { ANALYTICS_SERVICE, NOTIFICATION_SERVICE, TOOLBAR_SERVICE } from '../../../../services';
 import { UpdateStatusPopup } from '../../../profile/components/update-status-popup/update-status-popup';

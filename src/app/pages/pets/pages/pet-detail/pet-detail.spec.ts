@@ -12,7 +12,7 @@ import {
   PET_SERVICE,
   UPDATE_PET_SERVICE,
 } from '../../../../features/pets';
-import { CREATE_REPORT_SERVICE } from '../../../../features/reports/services/create-report.service.contract';
+import { CREATE_REPORT_SERVICE } from '../../../../features/reports';
 import { CREATE_SIGHTING_SERVICE, SIGHTINGS_SERVICE } from '../../../../features/sightings';
 import { ANALYTICS_SERVICE, NOTIFICATION_SERVICE, TOOLBAR_SERVICE } from '../../../../services';
 import { PetDetail } from './pet-detail';

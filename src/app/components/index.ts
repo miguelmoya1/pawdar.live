@@ -1,5 +1,6 @@
 export { CooldownButton } from './impl/cooldown-button/cooldown-button';
 export { ImageForm } from './impl/image-form/image-form';
+export { ImagePreviewDialog } from './impl/image-preview-dialog/image-preview-dialog';
 export { Info } from './impl/info/info';
 export { InputErrorHandler } from './impl/input-error-handler/input-error-handler';
 export { Loading } from './impl/loading/loading';

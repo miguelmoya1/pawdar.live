@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { Control, form, minLength, required, submit } from '@angular/forms/signals';
+import { Field, form, minLength, required, submit } from '@angular/forms/signals';
 import { MatButton } from '@angular/material/button';
 import { MatOption } from '@angular/material/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
@@ -16,7 +16,7 @@ import { ANALYTICS_SERVICE, NOTIFICATION_SERVICE } from '../../../../services';
 @Component({
   selector: 'app-create-report-popup',
   imports: [
-    Control,
+    Field,
     TranslatePipe,
     MatButton,
     MatFormField,
@@ -41,7 +41,7 @@ import { ANALYTICS_SERVICE, NOTIFICATION_SERVICE } from '../../../../services';
       <mat-form-field appearance="outline">
         <mat-label>{{ 'CREATE_REPORT.REASON' | translate }}</mat-label>
         <!-- TODO: mat-select doesn't implement FormValueControl yet in Material v21-next.
-             Using manual binding as workaround. When fixed, use: [control]="form.reason" -->
+             Using manual binding as workaround. When fixed, use: [field]="form.reason" -->
         <mat-select
           [attr.data-testid]="TEST_IDS.createReport.typeSelect"
           name="reason"
@@ -49,12 +49,12 @@ import { ANALYTICS_SERVICE, NOTIFICATION_SERVICE } from '../../../../services';
           (valueChange)="form.reason().value.set($event)"
         >
           <mat-option value="spam">{{ 'CREATE_REPORT.REASONS.SPAM' | translate }}</mat-option>
-          <mat-option value="inappropriate">{{
-            'CREATE_REPORT.REASONS.INAPPROPRIATE' | translate
-          }}</mat-option>
-          <mat-option value="duplicate">{{
-            'CREATE_REPORT.REASONS.DUPLICATE' | translate
-          }}</mat-option>
+          <mat-option value="inappropriate">
+            {{ 'CREATE_REPORT.REASONS.INAPPROPRIATE' | translate }}
+          </mat-option>
+          <mat-option value="duplicate">
+            {{ 'CREATE_REPORT.REASONS.DUPLICATE' | translate }}
+          </mat-option>
           <mat-option value="other">{{ 'CREATE_REPORT.REASONS.OTHER' | translate }}</mat-option>
         </mat-select>
         <app-input-error-handler
@@ -69,7 +69,7 @@ import { ANALYTICS_SERVICE, NOTIFICATION_SERVICE } from '../../../../services';
           [attr.data-testid]="TEST_IDS.createReport.descriptionInput"
           matInput
           rows="5"
-          [control]="form.message"
+          [field]="form.message"
           maxlength="500"
         ></textarea>
         <app-input-error-handler

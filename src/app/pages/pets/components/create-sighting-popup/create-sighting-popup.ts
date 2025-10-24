@@ -1,5 +1,5 @@
 import { Component, inject, linkedSignal, signal } from '@angular/core';
-import { Control, form as buildForm, minLength, required } from '@angular/forms/signals';
+import { Field, form, minLength, required } from '@angular/forms/signals';
 import { MatButton } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
@@ -14,7 +14,7 @@ import { ANALYTICS_SERVICE, GEOLOCATION_SERVICE, NOTIFICATION_SERVICE } from '..
   selector: 'app-create-sighting-popup',
   imports: [
     MapForm,
-    Control,
+    Field,
     MatButton,
     TranslatePipe,
     MatFormField,
@@ -35,7 +35,7 @@ import { ANALYTICS_SERVICE, GEOLOCATION_SERVICE, NOTIFICATION_SERVICE } from '..
           [attr.data-testid]="TEST_IDS.reportSighting.notesInput"
           matInput
           rows="4"
-          [control]="form.message"
+          [field]="form.message"
           maxlength="280"
         ></textarea>
         <app-input-error-handler
@@ -60,7 +60,7 @@ import { ANALYTICS_SERVICE, GEOLOCATION_SERVICE, NOTIFICATION_SERVICE } from '..
           [attr.data-testid]="TEST_IDS.reportSighting.mapForm"
           class="h-96"
           [(center)]="center"
-          [control]="form.location"
+          [field]="form.location"
         />
         <app-input-error-handler
           [errors]="form.location().errors()"
@@ -130,7 +130,7 @@ export class CreateSightingPopup {
     location: null as google.maps.LatLng | null,
   });
 
-  protected readonly form = buildForm(this.initial, (path) => {
+  protected readonly form = form(this.initial, (path) => {
     required(path.message, { message: 'CREATE_SIGHTING.MESSAGE_REQUIRED' });
     minLength(path.message, 4, { message: 'CREATE_SIGHTING.MESSAGE_MIN_LENGTH' });
     required(path.location, { message: 'CREATE_SIGHTING.LOCATION_REQUIRED' });

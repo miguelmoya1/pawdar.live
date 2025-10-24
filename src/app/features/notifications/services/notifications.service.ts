@@ -36,13 +36,13 @@ export class NotificationsServiceImpl implements NotificationsService {
 
           // Convert object to array and sort by createdAt descending
           const notifications: NotificationEntity[] = Object.entries(data)
-            .map(([id, notif]: [string, any]) => ({
+            .map(([id, not]: [string, any]) => ({
               uid: id,
-              type: notif.type,
-              message: notif.message,
-              petId: notif.petId || null,
-              isRead: notif.isRead || false,
-              createdAt: new Date(notif.createdAt),
+              type: not.type,
+              message: not.message,
+              petId: not.petId || null,
+              isRead: not.isRead || false,
+              createdAt: new Date(not.createdAt),
             }))
             .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
 

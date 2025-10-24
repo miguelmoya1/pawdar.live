@@ -9,7 +9,7 @@ import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { TEST_IDS } from '../../../constants/test-ids';
 import { AUTH_SERVICE } from '../../../features/auth';
-import { NOTIFICATIONS_SERVICE } from '../../../features/notifications/services/notifications.service.contract';
+import { NOTIFICATIONS_SERVICE } from '../../../features/notifications';
 import { TOOLBAR_SERVICE } from '../../../services';
 
 @Component({

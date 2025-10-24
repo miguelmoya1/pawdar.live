@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AdsenseServiceImpl } from './adsense.service';
 import { ADSENSE_SERVICE, AdsenseService } from './adsense.service.contract';
 
-describe('InjectionToken', () => {
+describe('ADSENSE_SERVICE', () => {
   it('should be defined', () => {
     expect(ADSENSE_SERVICE).toBeTruthy();
   });

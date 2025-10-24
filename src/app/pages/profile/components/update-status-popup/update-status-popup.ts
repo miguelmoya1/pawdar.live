@@ -1,5 +1,5 @@
 import { Component, inject, linkedSignal, signal } from '@angular/core';
-import { Control, form, required, submit } from '@angular/forms/signals';
+import { Field, form, required, submit } from '@angular/forms/signals';
 import { MatButton } from '@angular/material/button';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatDialogRef } from '@angular/material/dialog';
@@ -17,7 +17,7 @@ export type UpdateStatusFormValue = {
 
 @Component({
   selector: 'app-update-status-popup',
-  imports: [MapForm, Control, TranslatePipe, MatButton, MatButtonToggleModule, MatIcon],
+  imports: [MapForm, Field, TranslatePipe, MatButton, MatButtonToggleModule, MatIcon],
   styles: [
     `
       :host {
@@ -40,7 +40,7 @@ export type UpdateStatusFormValue = {
           {{ 'UPDATE_STATUS.STATUS' | translate }}
         </label>
         <!-- TODO: mat-button-toggle-group doesn't implement FormValueControl yet in Material v21-next.
-             Using manual binding as workaround. When fixed, use: [control]="form.status" -->
+             Using manual binding as workaround. When fixed, use: [field]="form.status" -->
         <mat-button-toggle-group
           class="mt-1 grid grid-cols-3 dense-toggles"
           [value]="form.status().value()"
@@ -72,7 +72,7 @@ export type UpdateStatusFormValue = {
           [attr.data-testid]="TEST_IDS.markMissing.mapForm"
           class="h-96"
           [(center)]="center"
-          [control]="form.location"
+          [field]="form.location"
         />
       }
 

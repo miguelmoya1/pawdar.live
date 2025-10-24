@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { Control, FieldTree } from '@angular/forms/signals';
+import { Field, FieldTree } from '@angular/forms/signals';
 import { MatButton } from '@angular/material/button';
 import { MatNativeDateModule, MatOption } from '@angular/material/core';
 import {
@@ -33,7 +33,7 @@ import { PetFormFields } from '../../services/pet-form/pet-form.service.contract
     MatNativeDateModule,
     TranslatePipe,
     ImageForm,
-    Control,
+    Field,
     InputErrorHandler,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -50,7 +50,7 @@ import { PetFormFields } from '../../services/pet-form/pet-form.service.contract
           </label>
           <app-image-form
             [attr.data-testid]="TEST_IDS.petForm.imageUpload"
-            [control]="form().image"
+            [field]="form().image"
           />
           <app-input-error-handler
             [attr.data-testid]="TEST_IDS.petForm.imageError"
@@ -66,7 +66,7 @@ import { PetFormFields } from '../../services/pet-form/pet-form.service.contract
               [attr.data-testid]="TEST_IDS.petForm.nameInput"
               matInput
               name="name"
-              [control]="form().name"
+              [field]="form().name"
             />
             <app-input-error-handler
               [attr.data-testid]="TEST_IDS.petForm.nameError"
@@ -101,7 +101,7 @@ import { PetFormFields } from '../../services/pet-form/pet-form.service.contract
               [attr.data-testid]="TEST_IDS.petForm.breedInput"
               matInput
               name="breed"
-              [control]="form().breed"
+              [field]="form().breed"
             />
             <app-input-error-handler
               [errors]="form().breed().errors()"
@@ -115,7 +115,7 @@ import { PetFormFields } from '../../services/pet-form/pet-form.service.contract
               [attr.data-testid]="TEST_IDS.petForm.colorInput"
               matInput
               name="color"
-              [control]="form().color"
+              [field]="form().color"
             />
             <app-input-error-handler
               [errors]="form().color().errors()"
@@ -126,7 +126,7 @@ import { PetFormFields } from '../../services/pet-form/pet-form.service.contract
           <mat-form-field appearance="outline">
             <mat-label>{{ 'PET_FORM.SEX' | translate }}</mat-label>
             <!-- TODO: mat-select doesn't implement FormValueControl yet in Material v21-next.
-                 Using manual binding as workaround. When fixed, use: [control]="form().sex" -->
+                 Using manual binding as workaround. When fixed, use: [field]="form().sex" -->
             <mat-select
               [attr.data-testid]="TEST_IDS.petForm.sexSelect"
               name="sex"
@@ -148,7 +148,7 @@ import { PetFormFields } from '../../services/pet-form/pet-form.service.contract
           <mat-form-field appearance="outline">
             <mat-label>{{ 'PET_FORM.SIZE' | translate }}</mat-label>
             <!-- TODO: mat-select doesn't implement FormValueControl yet in Material v21-next.
-                 Using manual binding as workaround. When fixed, use: [control]="form().size" -->
+                 Using manual binding as workaround. When fixed, use: [field]="form().size" -->
             <mat-select
               [attr.data-testid]="TEST_IDS.petForm.sizeSelect"
               name="size"
@@ -170,7 +170,7 @@ import { PetFormFields } from '../../services/pet-form/pet-form.service.contract
           <mat-form-field class="sm:col-span-2" appearance="outline">
             <mat-label>{{ 'PET_FORM.TYPE' | translate }}</mat-label>
             <!-- TODO: mat-select doesn't implement FormValueControl yet in Material v21-next.
-                 Using manual binding as workaround. When fixed, use: [control]="form().type" -->
+                 Using manual binding as workaround. When fixed, use: [field]="form().type" -->
             <mat-select
               [attr.data-testid]="TEST_IDS.petForm.speciesSelect"
               name="type"
@@ -193,7 +193,7 @@ import { PetFormFields } from '../../services/pet-form/pet-form.service.contract
               [attr.data-testid]="TEST_IDS.petForm.descriptionInput"
               matInput
               name="description"
-              [control]="form().description"
+              [field]="form().description"
               rows="3"
             ></textarea>
             <app-input-error-handler

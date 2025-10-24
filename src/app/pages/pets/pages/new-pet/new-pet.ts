@@ -1,5 +1,5 @@
 import { Component, effect, inject, signal } from '@angular/core';
-import { submit } from '@angular/forms/signals';
+import { apply, form, submit } from '@angular/forms/signals';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import {
@@ -37,7 +37,17 @@ export class NewPet {
 
   protected readonly disableForm = signal(false);
   protected readonly petDefault = signal(this.#petFormService.buildDefaultProps());
-  protected readonly petForm = this.#petFormService.buildForm(this.petDefault);
+  protected readonly petForm = form(this.petDefault, (sch) => {
+    apply(sch.name, this.#petFormService.nameSchema);
+    apply(sch.birthDate, this.#petFormService.birthDateSchema);
+    apply(sch.breed, this.#petFormService.breedSchema);
+    apply(sch.sex, this.#petFormService.sexSchema);
+    apply(sch.color, this.#petFormService.colorSchema);
+    apply(sch.size, this.#petFormService.sizeSchema);
+    apply(sch.type, this.#petFormService.typeSchema);
+    apply(sch.description, this.#petFormService.descriptionSchema);
+    apply(sch.image, this.#petFormService.imageSchema);
+  });
 
   constructor() {
     effect((cleanup) => {

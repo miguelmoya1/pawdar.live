@@ -5,7 +5,6 @@ import { MatButtonModule } from '@angular/material/button';
 import {
   MAT_DIALOG_DATA,
   MatDialogActions,
-  MatDialogClose,
   MatDialogContent,
   MatDialogRef,
   MatDialogTitle,
@@ -36,7 +35,6 @@ export interface ConfirmDialogResult {
     MatDialogTitle,
     MatDialogContent,
     MatDialogActions,
-    MatDialogClose,
     MatFormField,
     MatLabel,
     MatInput,
@@ -55,7 +53,7 @@ export interface ConfirmDialogResult {
           <textarea
             matInput
             rows="3"
-            [control]="form.inputValue"
+            [field]="form.inputValue"
             [placeholder]="inputPlaceholder || ''"
           ></textarea>
         </mat-form-field>

@@ -5,7 +5,7 @@ import { MatFormField, MatLabel } from '@angular/material/form-field';
 import { MatSelect } from '@angular/material/select';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { LANG_STORAGE_KEY, SUPPORTED_LANGS, type SupportedLang } from '../../../../constants/i18n';
-import { THEME_SERVICE, type ThemeService } from '../../../../services';
+import { THEME_SERVICE } from '../../../../services';
 
 @Component({
   selector: 'app-account-settings',
@@ -39,7 +39,7 @@ import { THEME_SERVICE, type ThemeService } from '../../../../services';
 })
 export class AccountSettingsComponent {
   readonly #i18n = inject(TranslateService);
-  readonly #theme = inject<ThemeService>(THEME_SERVICE);
+  readonly #theme = inject(THEME_SERVICE);
 
   protected readonly currentLang = signal(this.#i18n.getCurrentLang());
   protected readonly languages = SUPPORTED_LANGS.map((code) => ({

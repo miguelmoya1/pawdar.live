@@ -14,7 +14,7 @@ const SOFT_PROMPT_ACCEPTED_KEY = 'msg_soft_prompt_accepted';
 const SOFT_PROMPT_DISMISSED_KEY = 'msg_soft_prompt_dismissed';
 const VAPID_KEY = undefined as string | undefined;
 
-@Injectable({ providedIn: 'root' })
+@Injectable()
 export class MessagingServiceImpl implements MessagingService {
   readonly #auth = inject(AUTH_SERVICE);
   readonly #state = signal<MessagingState>(this.#initial());

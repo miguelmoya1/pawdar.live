@@ -9,7 +9,7 @@ You are contributing to a modern Angular v21 (next) + SSR + Firebase + Capacitor
 - `pages/` route-level UI (lazy loaded via `loadChildren` / `loadComponent`).
 - `features/` domain verticals (e.g. `notifications`, `auth`, `admin`) exposing public API through their `index.ts` (re-export tokens, entities, guards).
 - `components/impl/` reusable leaf UI components (e.g. `cooldown-button`). `components/index.ts` aggregates exports for root usage.
-- `services/impl/` concrete service classes; each contract defines an `InjectionToken` with a factory returning the implementation (tree‑shake friendly).
+- `services/<service-name>/` each service in its own folder with contract, implementation, tests, and optional mock (e.g. `theme/`, `messaging/`, `geolocation/`). Each contract defines an `InjectionToken` with a factory returning the implementation (tree‑shake friendly).
 - `constants/`, `dto/`, `validators/` share pure types & utilities. Keep them framework‑agnostic where possible.
 - Root composition (`app.ts`, `app.routes.ts`) wires translation, analytics, messaging, and notification services eagerly.
 

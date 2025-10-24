@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
-import { MESSAGING_SERVICE } from '../../../../services/impl/messaging.service.contract';
+import { MESSAGING_SERVICE } from '../../../../services';
 
 @Component({
   selector: 'app-push-permissions',

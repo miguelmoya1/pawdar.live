@@ -12,8 +12,7 @@ import {
   OWNER_PET_SERVICE,
   UPDATE_PET_SERVICE,
 } from '../../features/pets';
-import { NOTIFICATION_SERVICE, TOOLBAR_SERVICE } from '../../services';
-import { MESSAGING_SERVICE } from '../../services/impl/messaging.service.contract';
+import { MESSAGING_SERVICE, NOTIFICATION_SERVICE, TOOLBAR_SERVICE } from '../../services';
 import { Profile } from './profile';
 
 describe('Profile', () => {

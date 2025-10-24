@@ -15,7 +15,7 @@ vi.mock('@angular/fire/analytics', async (importActual) => {
   };
 });
 
-describe('InjectionToken', () => {
+describe('ANALYTICS_SERVICE', () => {
   it('should be defined', () => {
     expect(ANALYTICS_SERVICE).toBeTruthy();
   });

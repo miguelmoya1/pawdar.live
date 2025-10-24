@@ -37,7 +37,7 @@ import {
 } from '@tanstack/angular-query-experimental';
 import { routes } from './app.routes';
 import { DEFAULT_LANG, LANG_STORAGE_KEY } from './constants/i18n';
-import { ADSENSE_SERVICE, THEME_SERVICE, type AdsenseService } from './services';
+import { ADSENSE_SERVICE, THEME_SERVICE } from './services';
 
 const HOST = 'localhost';
 
@@ -119,7 +119,7 @@ export const appConfig: ApplicationConfig = {
 
     provideAppInitializer(() => {
       try {
-        const svc = inject<AdsenseService>(ADSENSE_SERVICE);
+        const svc = inject(ADSENSE_SERVICE);
         svc.init();
       } catch {
         // ignore in non-browser/test contexts

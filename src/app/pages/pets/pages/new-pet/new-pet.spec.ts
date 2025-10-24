@@ -5,8 +5,7 @@ import { provideRouter } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { ALL_PETS_SERVICE, CREATE_PET_SERVICE, OWNER_PET_SERVICE } from '../../../../features/pets';
-import { NOTIFICATION_SERVICE, TOOLBAR_SERVICE } from '../../../../services';
-import { MESSAGING_SERVICE } from '../../../../services/impl/messaging.service.contract';
+import { MESSAGING_SERVICE, NOTIFICATION_SERVICE, TOOLBAR_SERVICE } from '../../../../services';
 import { NewPet } from './new-pet';
 
 describe('NewPet', () => {

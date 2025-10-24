@@ -11,8 +11,7 @@ import {
   type SupportedLang,
 } from './constants/i18n';
 import { NOTIFICATIONS_SERVICE } from './features/notifications';
-import { ANALYTICS_SERVICE } from './services';
-import { MESSAGING_SERVICE } from './services/impl/messaging.service.contract';
+import { ANALYTICS_SERVICE, MESSAGING_SERVICE } from './services';
 
 @Component({
   selector: 'app-root',
