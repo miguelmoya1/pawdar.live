@@ -10,7 +10,7 @@ import {
 import { MatButton, MatButtonAppearance } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
-import { TEST_IDS } from '../../../constants/test-ids';
+import { TEST_IDS } from '../../constants/test-ids';
 
 @Component({
   selector: 'app-cooldown-button',
@@ -26,6 +26,7 @@ import { TEST_IDS } from '../../../constants/test-ids';
       type="button"
       [disabled]="isDisabled()"
       [attr.aria-disabled]="isDisabled()"
+      [attr.data-testid]="testId()"
       (click)="onClick()"
     >
       @if (icon()) {
@@ -44,8 +45,8 @@ import { TEST_IDS } from '../../../constants/test-ids';
 export class CooldownButton implements OnDestroy {
   // Inputs
   public readonly matButtonAppearance = input<MatButtonAppearance | ''>('');
-  public readonly idleLabelKey = input.required<string>();
-  public readonly cooldownLabelKey = input.required<string>();
+  public readonly idleLabelKey = input<string>('');
+  public readonly cooldownLabelKey = input<string>('');
   public readonly seconds = input(5);
   public readonly disabled = input(false);
   public readonly icon = input<string | undefined>(undefined);
@@ -55,8 +56,8 @@ export class CooldownButton implements OnDestroy {
   public readonly action = output<void>();
 
   // Internal cooldown state
-  protected readonly cooldown = signal(0);
-  protected readonly isDisabled = computed(() => this.disabled() || this.cooldown() > 0);
+  public readonly cooldown = signal(0);
+  public readonly isDisabled = computed(() => this.disabled() || this.cooldown() > 0);
 
   #timer?: ReturnType<typeof setInterval>;
 

@@ -9,7 +9,7 @@ import { CooldownButton } from '../../../components';
 import {
   ConfirmDialog,
   type ConfirmDialogResult,
-} from '../../../components/impl/confirm-dialog/confirm-dialog';
+} from '../../../components/confirm-dialog/confirm-dialog';
 import { AdminModerationServiceImpl, type ModerationPetItem } from '../../../features/admin';
 
 @Component({

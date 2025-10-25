@@ -9,7 +9,7 @@ import { ImagePreviewDialog, Loading } from '../../../../components';
 import {
   ConfirmDialog,
   type ConfirmDialogResult,
-} from '../../../../components/impl/confirm-dialog/confirm-dialog';
+} from '../../../../components/confirm-dialog/confirm-dialog';
 import { TEST_IDS } from '../../../../constants/test-ids';
 import { AUTH_SERVICE } from '../../../../features/auth';
 import {

@@ -1,4 +1,5 @@
-export { CooldownButton } from './impl/cooldown-button/cooldown-button';
+export { ConfirmDialog, type ConfirmDialogResult } from './confirm-dialog/confirm-dialog';
+export { CooldownButton } from './cooldown-button/cooldown-button';
 export { ImageForm } from './impl/image-form/image-form';
 export { ImagePreviewDialog } from './impl/image-preview-dialog/image-preview-dialog';
 export { Info } from './impl/info/info';

@@ -44,6 +44,7 @@ export interface ConfirmDialogResult {
   ],
   template: `
     <h2 mat-dialog-title>{{ title | translate }}</h2>
+
     <mat-dialog-content>
       <p>{{ message }}</p>
 
@@ -60,10 +61,16 @@ export interface ConfirmDialogResult {
       }
     </mat-dialog-content>
     <mat-dialog-actions align="end">
-      <button mat-button (click)="cancel()">
+      <button mat-button (click)="cancel()" data-testid="confirm-cancel">
         {{ 'COMMON.CANCEL' | translate }}
       </button>
-      <button mat-flat-button [color]="confirmColor" (click)="confirm()" cdkFocusInitial>
+      <button
+        mat-flat-button
+        [color]="confirmColor"
+        (click)="confirm()"
+        cdkFocusInitial
+        data-testid="confirm-ok"
+      >
         {{ confirmLabel | translate }}
       </button>
     </mat-dialog-actions>
@@ -92,9 +99,12 @@ export class ConfirmDialog {
   }
 
   confirm() {
-    this.#dialogRef.close({
-      confirmed: true,
-      inputValue: this.form.inputValue().value()?.trim() || undefined,
-    });
+    const response: ConfirmDialogResult = { confirmed: true };
+
+    if (this.allowInput) {
+      response.inputValue = this.form.inputValue().value()?.trim() || undefined;
+    }
+
+    this.#dialogRef.close(response);
   }
 }
