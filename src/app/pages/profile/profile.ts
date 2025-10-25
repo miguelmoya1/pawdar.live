@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, effect, inject, linkedSignal } from '@angular/core';
 import { Loading } from '../../components';
-import { TEST_IDS } from '../../constants/test-ids';
+
 import { AUTH_SERVICE } from '../../features/auth';
 import { OWNER_PET_SERVICE } from '../../features/pets';
 import { TOOLBAR_SERVICE } from '../../services';
@@ -11,7 +11,7 @@ import { UserProfile } from './components/user-profile/user-profile';
   selector: 'app-missing-pets',
   imports: [UserProfile, OwnedPets, Loading],
   template: `
-    <div [attr.data-testid]="TEST_IDS.profile.container">
+    <div data-testid=\"profile-container\">
       @if (userResource.hasValue()) {
         <app-user-profile [user]="userResource.value()" />
       } @else {
@@ -40,7 +40,7 @@ import { UserProfile } from './components/user-profile/user-profile';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Profile {
-  protected readonly TEST_IDS = TEST_IDS;
+  
   readonly #toolbarService = inject(TOOLBAR_SERVICE);
   readonly #ownedPetsService = inject(OWNER_PET_SERVICE);
   readonly #authService = inject(AUTH_SERVICE);

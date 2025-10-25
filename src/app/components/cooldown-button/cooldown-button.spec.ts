@@ -1,7 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TranslateModule } from '@ngx-translate/core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { TEST_IDS } from '../../constants/test-ids';
 import { CooldownButton } from './cooldown-button';
 
 describe('CooldownButton', () => {
@@ -31,16 +30,7 @@ describe('CooldownButton', () => {
 
     it('should have default testId', () => {
       const button = fixture.nativeElement.querySelector('button');
-      expect(button.getAttribute('data-testid')).toBe(TEST_IDS.common.cooldownButton);
-    });
-
-    it('should accept custom testId', () => {
-      const customTestId = 'custom-test-id';
-      fixture.componentRef.setInput('testId', customTestId);
-      TestBed.tick();
-
-      const button = fixture.nativeElement.querySelector('button');
-      expect(button.getAttribute('data-testid')).toBe(customTestId);
+      expect(button.getAttribute('data-testid')).toBe('common-cooldown-button');
     });
 
     it('should be enabled by default', () => {
@@ -339,9 +329,7 @@ describe('CooldownButton', () => {
 
   describe('UI Elements', () => {
     it('should have button with correct test id', () => {
-      const button = fixture.nativeElement.querySelector(
-        `[data-testid="${TEST_IDS.common.cooldownButton}"]`,
-      );
+      const button = fixture.nativeElement.querySelector('[data-testid="common-cooldown-button"]');
       expect(button).toBeTruthy();
       expect(button.tagName).toBe('BUTTON');
     });

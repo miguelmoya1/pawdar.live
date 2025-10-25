@@ -8,7 +8,6 @@ import { MatInput } from '@angular/material/input';
 import { MatSelect } from '@angular/material/select';
 import { TranslatePipe } from '@ngx-translate/core';
 import { InputErrorHandler } from '../../../../components/impl/input-error-handler/input-error-handler';
-import { TEST_IDS } from '../../../../constants/test-ids';
 import { AUTH_SERVICE } from '../../../../features/auth';
 import { CreateReportDto } from '../../../../features/reports';
 import { ANALYTICS_SERVICE, NOTIFICATION_SERVICE } from '../../../../services';
@@ -30,7 +29,7 @@ import { ANALYTICS_SERVICE, NOTIFICATION_SERVICE } from '../../../../services';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <form
-      [attr.data-testid]="TEST_IDS.createReport.popup"
+      data-testid="create-report-popup"
       class="flex flex-col gap-5 p-6 w-[min(92vw,640px)]"
       (submit)="confirm($event)"
     >
@@ -43,7 +42,7 @@ import { ANALYTICS_SERVICE, NOTIFICATION_SERVICE } from '../../../../services';
         <!-- TODO: mat-select doesn't implement FormValueControl yet in Material v21-next.
              Using manual binding as workaround. When fixed, use: [field]="form.reason" -->
         <mat-select
-          [attr.data-testid]="TEST_IDS.createReport.typeSelect"
+          data-testid="create-report-type-select"
           name="reason"
           [value]="form.reason().value()"
           (valueChange)="form.reason().value.set($event)"
@@ -66,7 +65,7 @@ import { ANALYTICS_SERVICE, NOTIFICATION_SERVICE } from '../../../../services';
       <mat-form-field appearance="outline">
         <mat-label>{{ 'CREATE_REPORT.MESSAGE' | translate }}</mat-label>
         <textarea
-          [attr.data-testid]="TEST_IDS.createReport.descriptionInput"
+          data-testid="create-report-description-input"
           matInput
           rows="5"
           [field]="form.message"
@@ -81,7 +80,7 @@ import { ANALYTICS_SERVICE, NOTIFICATION_SERVICE } from '../../../../services';
 
       <div class="flex justify-end gap-3">
         <button
-          [attr.data-testid]="TEST_IDS.createReport.cancelButton"
+          data-testid="create-report-cancel-button"
           matButton
           type="button"
           class="rounded-lg"
@@ -90,7 +89,7 @@ import { ANALYTICS_SERVICE, NOTIFICATION_SERVICE } from '../../../../services';
           {{ 'CREATE_REPORT.CANCEL' | translate }}
         </button>
         <button
-          [attr.data-testid]="TEST_IDS.createReport.submitButton"
+          data-testid="create-report-submit-button"
           matButton
           type="submit"
           class="bg-[var(--mat-sys-primary)] text-[var(--mat-sys-on-primary)] rounded-lg px-4 disabled:opacity-50"
@@ -103,7 +102,6 @@ import { ANALYTICS_SERVICE, NOTIFICATION_SERVICE } from '../../../../services';
   `,
 })
 export class CreateReportPopup {
-  protected readonly TEST_IDS = TEST_IDS;
   readonly #dialogRef = inject(MatDialogRef<CreateReportPopup>);
   readonly #data = inject<{ petId: string; source: 'detail' | 'list' }>(MAT_DIALOG_DATA);
   readonly #auth = inject(AUTH_SERVICE);

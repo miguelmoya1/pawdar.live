@@ -2,7 +2,6 @@ import { ChangeDetectionStrategy, Component, input, model } from '@angular/core'
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Info } from '../../../../components';
-import { TEST_IDS } from '../../../../constants/test-ids';
 import { PetEntity } from '../../../../features/pets';
 import { PetStatusChipComponent } from '../../../pets/components/pet-status-chip/pet-status-chip';
 
@@ -13,13 +12,13 @@ import { PetStatusChipComponent } from '../../../pets/components/pet-status-chip
   template: `
     <div
       class="mt-6 grid gap-4 sm:gap-5 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3"
-      [attr.data-testid]="TEST_IDS.profile.ownedPetsContainer"
+      data-testid="profile-owned-pets-container"
     >
       @for (pet of pets(); track pet.uid) {
         <a
           class="group relative flex flex-col rounded-xl border border-outline bg-surface-1 p-3 md:p-4 shadow-sm transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 hover:shadow-md hover:border-outline hover:bg-surface-2 cursor-pointer"
           [routerLink]="['/pets', pet.uid]"
-          [attr.data-testid]="TEST_IDS.profile.petCard + '-' + pet.uid"
+          [attr.data-testid]="'profile-pet-card-' + pet.uid"
         >
           @if (pet.underReview()) {
             <div
@@ -76,7 +75,6 @@ import { PetStatusChipComponent } from '../../../pets/components/pet-status-chip
   `,
 })
 export class OwnedPets {
-  protected readonly TEST_IDS = TEST_IDS;
   public readonly disabled = model<boolean>(false);
   public readonly pets = input.required<PetEntity[]>();
 }

@@ -2,7 +2,6 @@ import { Component, input, output } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
-import { TEST_IDS } from '../../../../../../constants/test-ids';
 import { PetEntity } from '../../../../../../features/pets';
 
 @Component({
@@ -12,7 +11,7 @@ import { PetEntity } from '../../../../../../features/pets';
     <div class="mt-4 mb-4 flex flex-col sm:flex-row gap-3 sm:items-center flex-wrap justify-center">
       @if (showFound()) {
         <button
-          [attr.data-testid]="TEST_IDS.petDetail.reportSightingButton"
+          data-testid="pet-detail-report-sighting-button"
           mat-flat-button
           class="w-full sm:w-auto btn-success flex items-center gap-2 rounded-lg px-4 py-2"
           (click)="reportSighting.emit(pet().uid)"
@@ -25,8 +24,8 @@ import { PetEntity } from '../../../../../../features/pets';
         <button
           [attr.data-testid]="
             pet().status === 'MISSING'
-              ? TEST_IDS.petDetail.markAsFoundButton
-              : TEST_IDS.petDetail.markAsMissingButton
+              ? 'pet-detail-mark-as-found-button'
+              : 'pet-detail-mark-as-missing-button'
           "
           mat-stroked-button
           class="w-full sm:w-auto flex items-center gap-2"
@@ -38,7 +37,7 @@ import { PetEntity } from '../../../../../../features/pets';
         </button>
 
         <button
-          [attr.data-testid]="TEST_IDS.petDetail.editButton"
+          data-testid="pet-detail-edit-button"
           mat-stroked-button
           class="w-full sm:w-auto flex items-center gap-2"
           (click)="editPet.emit(pet())"
@@ -48,7 +47,7 @@ import { PetEntity } from '../../../../../../features/pets';
         </button>
 
         <button
-          [attr.data-testid]="TEST_IDS.petDetail.deleteButton"
+          data-testid="pet-detail-delete-button"
           mat-stroked-button
           class="w-full sm:w-auto btn-danger-stroked flex items-center gap-2"
           (click)="deletePet.emit(pet())"
@@ -62,7 +61,6 @@ import { PetEntity } from '../../../../../../features/pets';
   `,
 })
 export class PetActionButtonsComponent {
-  protected readonly TEST_IDS = TEST_IDS;
   readonly pet = input.required<PetEntity>();
   readonly showFound = input.required<boolean>();
   readonly showManage = input.required<boolean>();

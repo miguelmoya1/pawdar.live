@@ -1,7 +1,6 @@
 import { NgOptimizedImage } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { TEST_IDS } from '../../../../constants/test-ids';
 import { UserEntity } from '../../../../features/users';
 
 @Component({
@@ -9,7 +8,7 @@ import { UserEntity } from '../../../../features/users';
   imports: [TranslatePipe, NgOptimizedImage],
   template: `
     @if (user(); as user) {
-      <div class="flex gap-4 flex-col items-center" [attr.data-testid]="TEST_IDS.profile.userInfo">
+      <div class="flex gap-4 flex-col items-center" data-testid="profile-user-info">
         <div class="relative">
           <div
             class="p-[3px] rounded-full bg-[conic-gradient(from_180deg,_color-mix(in_oklab,_var(--mat-sys-primary)_90%,_transparent),_color-mix(in_oklab,_var(--mat-sys-secondary)_90%,_transparent),_color-mix(in_oklab,_var(--mat-sys-tertiary)_90%,_transparent),_color-mix(in_oklab,_var(--mat-sys-primary)_90%,_transparent))]"
@@ -32,13 +31,13 @@ import { UserEntity } from '../../../../features/users';
         <div class="flex flex-col items-center justify-center">
           <p
             class="text-[22px] font-bold leading-tight tracking-[-0.015em] text-center text-on-surface"
-            [attr.data-testid]="TEST_IDS.profile.userName"
+            data-testid="profile-user-name"
           >
             {{ user.username || ('PROFILE.USER' | translate) }}
           </p>
           <p
             class="text-muted text-base font-normal leading-normal text-center"
-            [attr.data-testid]="TEST_IDS.profile.userEmail"
+            data-testid="profile-user-email"
           >
             {{ user.email || ('PROFILE.NOT_EMAIL_PROVIDER' | translate) }}
           </p>
@@ -51,7 +50,6 @@ import { UserEntity } from '../../../../features/users';
   },
 })
 export class UserProfile {
-  protected readonly TEST_IDS = TEST_IDS;
   public readonly user = input.required<UserEntity>();
 
   protected readonly avatarUrl = computed(() => {

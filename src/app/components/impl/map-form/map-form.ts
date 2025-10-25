@@ -1,13 +1,12 @@
 import { ChangeDetectionStrategy, Component, effect, input, model, signal } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
 import { GoogleMap, MapMarker } from '@angular/google-maps';
-import { TEST_IDS } from '../../../constants/test-ids';
 
 @Component({
   selector: 'app-map-form',
   host: {
     class: 'block',
-    '[attr.data-testid]': 'TEST_IDS.common.mapForm',
+    'data-testid': 'common-map-form',
   },
   imports: [GoogleMap, MapMarker],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -21,13 +20,12 @@ import { TEST_IDS } from '../../../constants/test-ids';
       [options]="options()"
     >
       @if (markerPosition(); as position) {
-        <map-marker [position]="position" [attr.data-testid]="TEST_IDS.common.mapMarker" />
+        <map-marker [position]="position" data-testid="common-map-marker" />
       }
     </google-map>
   `,
 })
 export class MapForm implements FormValueControl<google.maps.LatLng | null> {
-  protected readonly TEST_IDS = TEST_IDS;
   // FormValueControl implementation
   readonly value = model<google.maps.LatLng | null>(null);
   readonly checked?: undefined;

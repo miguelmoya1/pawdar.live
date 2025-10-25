@@ -1,7 +1,6 @@
 import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { GoogleMap, MapAdvancedMarker, MapInfoWindow } from '@angular/google-maps';
 import { Router, RouterLink } from '@angular/router';
-import { TEST_IDS } from '../../../../constants/test-ids';
 import { ALL_PETS_SERVICE } from '../../../../features/pets';
 import { PetEntity } from '../../../../features/pets/entities/pet.entity';
 import { ANALYTICS_SERVICE, GEOLOCATION_SERVICE, TOOLBAR_SERVICE } from '../../../../services';
@@ -21,7 +20,7 @@ import { SearchHereBarComponent } from './components/search-here-bar/search-here
   ],
   host: {
     class: 'block h-full w-full flex flex-col relative',
-    '[attr.data-testid]': 'TEST_IDS.common.mapContainer',
+    'data-testid': 'common-map-container',
   },
   template: `
     <app-search-here-bar class="z-10" (search)="searchHere()" />
@@ -50,7 +49,7 @@ import { SearchHereBarComponent } from './components/search-here-bar/search-here
               [position]="pet.latLng"
               [title]="pet.name"
               [content]="statusCircleContent(pet)"
-              [attr.data-testid]="TEST_IDS.common.mapMarker"
+              data-testid="common-map-marker"
               (mapClick)="onMarkerClick(marker, pet)"
             />
           }
@@ -74,7 +73,6 @@ import { SearchHereBarComponent } from './components/search-here-bar/search-here
   `,
 })
 export class PetsMap {
-  protected readonly TEST_IDS = TEST_IDS;
   readonly mapComp = viewChild(GoogleMap);
   readonly mapInfo = viewChild(MapInfoWindow);
 

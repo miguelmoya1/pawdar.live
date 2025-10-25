@@ -10,7 +10,6 @@ import {
   ConfirmDialog,
   type ConfirmDialogResult,
 } from '../../../../components/confirm-dialog/confirm-dialog';
-import { TEST_IDS } from '../../../../constants/test-ids';
 import { AUTH_SERVICE } from '../../../../features/auth';
 import {
   ALL_PETS_SERVICE,
@@ -62,7 +61,7 @@ import { SightingsListComponent } from './components/sightings-list/sightings-li
       @let pet = petResource.value();
 
       <div
-        [attr.data-testid]="TEST_IDS.petDetail.container"
+        data-testid="pet-detail-container"
         class="container mx-auto max-w-3xl p-4 sm:p-6"
       >
         <main>
@@ -74,7 +73,7 @@ import { SightingsListComponent } from './components/sightings-list/sightings-li
           >
             @if (actionsVisibility().report) {
               <button
-                [attr.data-testid]="TEST_IDS.petDetail.createReportButton"
+                data-testid="pet-detail-create-report-button"
                 header-actions
                 mat-icon-button
                 (click)="reportPet(pet.uid)"
@@ -132,8 +131,6 @@ import { SightingsListComponent } from './components/sightings-list/sightings-li
   `,
 })
 export class PetDetail {
-  protected readonly TEST_IDS = TEST_IDS;
-
   public readonly petId = input<string>();
   readonly #petService = inject(PET_SERVICE);
   readonly #dialog = inject(MatDialog);

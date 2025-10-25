@@ -13,7 +13,6 @@ import { MatSelect } from '@angular/material/select';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ImageForm, InputErrorHandler } from '../../../../components';
 import { PetType } from '../../../../constants/pet_type';
-import { TEST_IDS } from '../../../../constants/test-ids';
 import { PetEntity } from '../../entities/pet.entity';
 import { PetFormFields } from '../../services/pet-form/pet-form.service.contract';
 
@@ -38,22 +37,15 @@ import { PetFormFields } from '../../services/pet-form/pet-form.service.contract
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <form
-      [attr.data-testid]="TEST_IDS.petForm.container"
-      (submit)="submit($event)"
-      class="space-y-4"
-    >
+    <form data-testid="pet-form-container" (submit)="submit($event)" class="space-y-4">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 px-4 py-3 items-start">
         <div class="col-span-1 md:col-span-1 flex flex-col items-center gap-2">
           <label for="image" class="px-1 text-muted font-medium">
             {{ 'PET_FORM.IMAGE' | translate }}
           </label>
-          <app-image-form
-            [attr.data-testid]="TEST_IDS.petForm.imageUpload"
-            [field]="form().image"
-          />
+          <app-image-form data-testid="pet-form-image-upload" [field]="form().image" />
           <app-input-error-handler
-            [attr.data-testid]="TEST_IDS.petForm.imageError"
+            data-testid="pet-form-image-error"
             [errors]="form().image().errors()"
             [showErrors]="form().image().touched() && form().image().dirty()"
           />
@@ -62,14 +54,9 @@ import { PetFormFields } from '../../services/pet-form/pet-form.service.contract
         <div class="col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
           <mat-form-field appearance="outline">
             <mat-label>{{ 'PET_FORM.NAME' | translate }}</mat-label>
-            <input
-              [attr.data-testid]="TEST_IDS.petForm.nameInput"
-              matInput
-              name="name"
-              [field]="form().name"
-            />
+            <input data-testid="pet-form-name-input" matInput name="name" [field]="form().name" />
             <app-input-error-handler
-              [attr.data-testid]="TEST_IDS.petForm.nameError"
+              data-testid="pet-form-name-error"
               [errors]="form().name().errors()"
               [showErrors]="form().name().touched() && form().name().dirty()"
             />
@@ -78,7 +65,7 @@ import { PetFormFields } from '../../services/pet-form/pet-form.service.contract
           <mat-form-field appearance="outline">
             <mat-label>{{ 'PET_FORM.BIRTHDATE' | translate }}</mat-label>
             <input
-              [attr.data-testid]="TEST_IDS.petForm.birthDateInput"
+              data-testid="pet-form-birth-date-input"
               matInput
               [matDatepicker]="picker"
               name="birthDate"
@@ -98,7 +85,7 @@ import { PetFormFields } from '../../services/pet-form/pet-form.service.contract
           <mat-form-field appearance="outline">
             <mat-label>{{ 'PET_FORM.BREED' | translate }}</mat-label>
             <input
-              [attr.data-testid]="TEST_IDS.petForm.breedInput"
+              data-testid="pet-form-breed-input"
               matInput
               name="breed"
               [field]="form().breed"
@@ -112,7 +99,7 @@ import { PetFormFields } from '../../services/pet-form/pet-form.service.contract
           <mat-form-field appearance="outline">
             <mat-label>{{ 'PET_FORM.COLOR' | translate }}</mat-label>
             <input
-              [attr.data-testid]="TEST_IDS.petForm.colorInput"
+              data-testid="pet-form-color-input"
               matInput
               name="color"
               [field]="form().color"
@@ -128,7 +115,7 @@ import { PetFormFields } from '../../services/pet-form/pet-form.service.contract
             <!-- TODO: mat-select doesn't implement FormValueControl yet in Material v21-next.
                  Using manual binding as workaround. When fixed, use: [field]="form().sex" -->
             <mat-select
-              [attr.data-testid]="TEST_IDS.petForm.sexSelect"
+              data-testid="pet-form-sex-select"
               name="sex"
               [value]="form().sex().value()"
               (valueChange)="form().sex().value.set($event)"
@@ -150,7 +137,7 @@ import { PetFormFields } from '../../services/pet-form/pet-form.service.contract
             <!-- TODO: mat-select doesn't implement FormValueControl yet in Material v21-next.
                  Using manual binding as workaround. When fixed, use: [field]="form().size" -->
             <mat-select
-              [attr.data-testid]="TEST_IDS.petForm.sizeSelect"
+              data-testid="pet-form-size-select"
               name="size"
               [value]="form().size().value()"
               (valueChange)="form().size().value.set($event)"
@@ -172,7 +159,7 @@ import { PetFormFields } from '../../services/pet-form/pet-form.service.contract
             <!-- TODO: mat-select doesn't implement FormValueControl yet in Material v21-next.
                  Using manual binding as workaround. When fixed, use: [field]="form().type" -->
             <mat-select
-              [attr.data-testid]="TEST_IDS.petForm.speciesSelect"
+              data-testid="pet-form-species-select"
               name="type"
               [value]="form().type().value()"
               (valueChange)="form().type().value.set($event)"
@@ -190,14 +177,14 @@ import { PetFormFields } from '../../services/pet-form/pet-form.service.contract
           <mat-form-field class="sm:col-span-2" appearance="outline">
             <mat-label>{{ 'PET_FORM.DESCRIPTION' | translate }}</mat-label>
             <textarea
-              [attr.data-testid]="TEST_IDS.petForm.descriptionInput"
+              data-testid="pet-form-description-input"
               matInput
               name="description"
               [field]="form().description"
               rows="3"
             ></textarea>
             <app-input-error-handler
-              [attr.data-testid]="TEST_IDS.petForm.descriptionError"
+              data-testid="pet-form-description-error"
               [errors]="form().description().errors()"
               [showErrors]="form().description().touched() && form().description().dirty()"
             />
@@ -207,7 +194,7 @@ import { PetFormFields } from '../../services/pet-form/pet-form.service.contract
 
       <div class="flex justify-center px-4 py-3">
         <button
-          [attr.data-testid]="TEST_IDS.petForm.submitButton"
+          data-testid="pet-form-submit-button"
           [disabled]="disabled() || !form()().valid()"
           matButton
           type="submit"
@@ -222,7 +209,6 @@ import { PetFormFields } from '../../services/pet-form/pet-form.service.contract
   `,
 })
 export class PetForm {
-  protected readonly TEST_IDS = TEST_IDS;
   public readonly mode = input<'create' | 'edit'>('create');
   public readonly form = input.required<FieldTree<PetFormFields>>();
   public readonly disabled = input(false);

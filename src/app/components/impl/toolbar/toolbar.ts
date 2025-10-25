@@ -7,7 +7,6 @@ import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { MatToolbar } from '@angular/material/toolbar';
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { TEST_IDS } from '../../../constants/test-ids';
 import { AUTH_SERVICE } from '../../../features/auth';
 import { NOTIFICATIONS_SERVICE } from '../../../features/notifications';
 import { TOOLBAR_SERVICE } from '../../../services';
@@ -29,7 +28,7 @@ import { TOOLBAR_SERVICE } from '../../../services';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <mat-toolbar
-      [attr.data-testid]="TEST_IDS.nav.toolbar"
+      data-testid="nav-toolbar"
       class="sticky top-0 z-20 !pt-4 !pb-4 md:!py-5 mb-2 md:mb-3 border-b border-outline backdrop-blur"
       [style.background-color]="'color-mix(in oklab, var(--mat-sys-surface) 90%, transparent)'"
       [style.border-bottom-color]="'color-mix(in oklab, var(--mat-sys-outline) 35%, transparent)'"
@@ -37,7 +36,7 @@ import { TOOLBAR_SERVICE } from '../../../services';
       <div class="mx-auto w-full px-6 md:px-10 flex items-center gap-2">
         @if (showBackButton()) {
           <button
-            [attr.data-testid]="TEST_IDS.nav.backButton"
+            data-testid="nav-back-button"
             class="w-6 h-6"
             matIconButton
             aria-label="Back"
@@ -80,7 +79,7 @@ import { TOOLBAR_SERVICE } from '../../../services';
 
         @if (finalShowLoginIcon()) {
           <button
-            [attr.data-testid]="TEST_IDS.auth.loginButton"
+            data-testid="auth-login-button"
             mat-icon-button
             aria-label="login"
             (click)="login()"
@@ -90,7 +89,7 @@ import { TOOLBAR_SERVICE } from '../../../services';
         }
         @if (finalShowNotificationsIcon()) {
           <button
-            [attr.data-testid]="TEST_IDS.nav.notificationsButton"
+            data-testid="nav-notifications-button"
             mat-icon-button
             [matMenuTriggerFor]="notifMenu"
             aria-label="notifications"
@@ -120,14 +119,14 @@ import { TOOLBAR_SERVICE } from '../../../services';
         }
         @if (finalShowProfileIcon()) {
           <button
-            [attr.data-testid]="TEST_IDS.nav.profileLink"
+            data-testid="nav-profile-link"
             mat-icon-button
             routerLink="/profile"
             aria-label="account"
           >
             @if (avatarUrl(); as url) {
               <img
-                [attr.data-testid]="TEST_IDS.auth.userAvatar"
+                data-testid="auth-user-avatar"
                 [src]="url"
                 alt="avatar"
                 class="w-7 h-7 rounded-full object-cover"
@@ -140,7 +139,7 @@ import { TOOLBAR_SERVICE } from '../../../services';
         }
         @if (finalShowAdminButton()) {
           <button
-            [attr.data-testid]="TEST_IDS.nav.adminButton"
+            data-testid="nav-admin-button"
             mat-icon-button
             routerLink="/admin"
             [attr.aria-label]="'ADMIN.TITLE' | translate"
@@ -150,7 +149,7 @@ import { TOOLBAR_SERVICE } from '../../../services';
         }
         @if (finalShowSettingsIcon()) {
           <button
-            [attr.data-testid]="TEST_IDS.nav.settingsButton"
+            data-testid="nav-settings-button"
             mat-icon-button
             routerLink="/settings"
             aria-label="settings"
@@ -163,8 +162,6 @@ import { TOOLBAR_SERVICE } from '../../../services';
   `,
 })
 export class Toolbar {
-  protected readonly TEST_IDS = TEST_IDS;
-
   readonly #toolbar = inject(TOOLBAR_SERVICE);
   readonly #auth = inject(AUTH_SERVICE);
   readonly #router = inject(Router);

@@ -6,7 +6,6 @@ import { MatDialogRef } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
 import { MapForm } from '../../../../components';
-import { TEST_IDS } from '../../../../constants/test-ids';
 import { GEOLOCATION_SERVICE } from '../../../../services';
 
 // Single source of truth for form shape
@@ -31,7 +30,7 @@ export type UpdateStatusFormValue = {
   ],
   template: `
     <form
-      [attr.data-testid]="TEST_IDS.markMissing.popup"
+      data-testid="mark-missing-popup"
       class="flex flex-col gap-3 px-4 py-4"
       (submit)="confirm($event)"
     >
@@ -69,7 +68,7 @@ export type UpdateStatusFormValue = {
           {{ 'UPDATE_STATUS.LOCATION_HINT' | translate }}
         </p>
         <app-map-form
-          [attr.data-testid]="TEST_IDS.markMissing.mapForm"
+          data-testid="mark-missing-map-form"
           class="h-96"
           [(center)]="center"
           [field]="form.location"
@@ -78,7 +77,7 @@ export type UpdateStatusFormValue = {
 
       <div class="flex justify-end gap-2">
         <button
-          [attr.data-testid]="TEST_IDS.markMissing.cancelButton"
+          data-testid="mark-missing-cancel-button"
           matButton
           type="button"
           (click)="cancel($event)"
@@ -86,7 +85,7 @@ export type UpdateStatusFormValue = {
           {{ 'UPDATE_STATUS.CANCEL' | translate }}
         </button>
         <button
-          [attr.data-testid]="TEST_IDS.markMissing.confirmButton"
+          data-testid="mark-missing-confirm-button"
           matButton
           type="submit"
           [disabled]="!form().valid()"
@@ -98,7 +97,6 @@ export type UpdateStatusFormValue = {
   `,
 })
 export class UpdateStatusPopup {
-  protected readonly TEST_IDS = TEST_IDS;
   readonly #geolocation = inject(GEOLOCATION_SERVICE);
   readonly #dialogRef = inject(MatDialogRef<UpdateStatusPopup>);
 

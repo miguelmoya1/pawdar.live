@@ -6,7 +6,6 @@ import { MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { TranslatePipe } from '@ngx-translate/core';
 import { InputErrorHandler, MapForm } from '../../../../components';
-import { TEST_IDS } from '../../../../constants/test-ids';
 import { AUTH_SERVICE } from '../../../../features/auth';
 import { ANALYTICS_SERVICE, GEOLOCATION_SERVICE, NOTIFICATION_SERVICE } from '../../../../services';
 
@@ -25,14 +24,14 @@ import { ANALYTICS_SERVICE, GEOLOCATION_SERVICE, NOTIFICATION_SERVICE } from '..
   ],
   template: `
     <form
-      [attr.data-testid]="TEST_IDS.reportSighting.popup"
+      data-testid="report-sighting-popup"
       class="flex flex-col gap-5 p-6"
       (submit)="confirm($event)"
     >
       <mat-form-field appearance="outline">
         <mat-label>{{ 'CREATE_SIGHTING.MESSAGE' | translate }}</mat-label>
         <textarea
-          [attr.data-testid]="TEST_IDS.reportSighting.notesInput"
+          data-testid="report-sighting-notes-input"
           matInput
           rows="4"
           [field]="form.message"
@@ -57,7 +56,7 @@ import { ANALYTICS_SERVICE, GEOLOCATION_SERVICE, NOTIFICATION_SERVICE } from '..
 
       @defer (on immediate; hydrate on interaction; hydrate on viewport) {
         <app-map-form
-          [attr.data-testid]="TEST_IDS.reportSighting.mapForm"
+          data-testid="report-sighting-map-form"
           class="h-96"
           [(center)]="center"
           [field]="form.location"
@@ -76,7 +75,7 @@ import { ANALYTICS_SERVICE, GEOLOCATION_SERVICE, NOTIFICATION_SERVICE } from '..
 
       <div class="flex justify-end gap-3">
         <button
-          [attr.data-testid]="TEST_IDS.reportSighting.cancelButton"
+          data-testid="report-sighting-cancel-button"
           matButton
           type="button"
           class="rounded-lg"
@@ -85,7 +84,7 @@ import { ANALYTICS_SERVICE, GEOLOCATION_SERVICE, NOTIFICATION_SERVICE } from '..
           {{ 'CREATE_SIGHTING.CANCEL' | translate }}
         </button>
         <button
-          [attr.data-testid]="TEST_IDS.reportSighting.submitButton"
+          data-testid="report-sighting-submit-button"
           matButton
           type="submit"
           class="bg-brand rounded-lg px-4"
@@ -98,7 +97,6 @@ import { ANALYTICS_SERVICE, GEOLOCATION_SERVICE, NOTIFICATION_SERVICE } from '..
   `,
 })
 export class CreateSightingPopup {
-  protected readonly TEST_IDS = TEST_IDS;
   readonly #geolocation = inject(GEOLOCATION_SERVICE);
   readonly #dialogRef = inject(MatDialogRef<CreateSightingPopup>);
   readonly #data = inject<{ petId: string; source: 'detail' | 'list' }>(MAT_DIALOG_DATA, {
