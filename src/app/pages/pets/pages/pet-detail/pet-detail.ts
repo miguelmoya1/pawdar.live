@@ -60,10 +60,7 @@ import { SightingsListComponent } from './components/sightings-list/sightings-li
     @if (petResource.hasValue()) {
       @let pet = petResource.value();
 
-      <div
-        data-testid="pet-detail-container"
-        class="container mx-auto max-w-3xl p-4 sm:p-6"
-      >
+      <div data-testid="pet-detail-container" class="container mx-auto max-w-3xl p-4 sm:p-6">
         <main>
           <app-pet-header
             [name]="pet.name"

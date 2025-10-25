@@ -13,7 +13,7 @@ describe('ConfirmDialog', () => {
     close: vi.fn(),
   };
 
-  const defaultDialogData: ConfirmDialogData = {
+  const dialogData: ConfirmDialogData = {
     title: 'Test Title',
     message: 'Test Message',
   };
@@ -21,10 +21,18 @@ describe('ConfirmDialog', () => {
   beforeEach(() => {
     vi.clearAllMocks();
 
+    // Reset dialogData to defaults
+    dialogData.title = 'Test Title';
+    dialogData.message = 'Test Message';
+    dialogData.confirmLabel = undefined;
+    dialogData.confirmColor = undefined;
+    dialogData.allowInput = undefined;
+    dialogData.inputLabel = undefined;
+
     TestBed.configureTestingModule({
       imports: [ConfirmDialog, TranslateModule.forRoot()],
       providers: [
-        { provide: MAT_DIALOG_DATA, useValue: defaultDialogData },
+        { provide: MAT_DIALOG_DATA, useValue: dialogData },
         { provide: MatDialogRef, useValue: mockDialogRef },
         TranslateService,
       ],
@@ -56,51 +64,21 @@ describe('ConfirmDialog', () => {
     });
 
     it('should use custom confirm label when provided', () => {
-      TestBed.resetTestingModule();
-      TestBed.configureTestingModule({
-        imports: [ConfirmDialog, TranslateModule.forRoot()],
-        providers: [
-          {
-            provide: MAT_DIALOG_DATA,
-            useValue: {
-              ...defaultDialogData,
-              confirmLabel: 'CUSTOM.DELETE',
-            },
-          },
-          { provide: MatDialogRef, useValue: mockDialogRef },
-          TranslateService,
-        ],
-      });
+      dialogData.confirmLabel = 'CUSTOM.DELETE';
+      fixture = TestBed.createComponent(ConfirmDialog);
+      component = fixture.componentInstance;
+      fixture.detectChanges();
 
-      const customFixture = TestBed.createComponent(ConfirmDialog);
-      const customComponent = customFixture.componentInstance;
-      customFixture.detectChanges();
-
-      expect(customComponent.confirmLabel).toBe('CUSTOM.DELETE');
+      expect(component.confirmLabel).toBe('CUSTOM.DELETE');
     });
 
     it('should use custom confirm color when provided', () => {
-      TestBed.resetTestingModule();
-      TestBed.configureTestingModule({
-        imports: [ConfirmDialog, TranslateModule.forRoot()],
-        providers: [
-          {
-            provide: MAT_DIALOG_DATA,
-            useValue: {
-              ...defaultDialogData,
-              confirmColor: 'primary',
-            },
-          },
-          { provide: MatDialogRef, useValue: mockDialogRef },
-          TranslateService,
-        ],
-      });
+      dialogData.confirmColor = 'primary';
+      fixture = TestBed.createComponent(ConfirmDialog);
+      component = fixture.componentInstance;
+      fixture.detectChanges();
 
-      const customFixture = TestBed.createComponent(ConfirmDialog);
-      const customComponent = customFixture.componentInstance;
-      customFixture.detectChanges();
-
-      expect(customComponent.confirmColor).toBe('primary');
+      expect(component.confirmColor).toBe('primary');
     });
   });
 
@@ -130,84 +108,39 @@ describe('ConfirmDialog', () => {
     });
 
     it('should display input field when allowInput is true', () => {
-      TestBed.resetTestingModule();
-      TestBed.configureTestingModule({
-        imports: [ConfirmDialog, TranslateModule.forRoot()],
-        providers: [
-          {
-            provide: MAT_DIALOG_DATA,
-            useValue: {
-              ...defaultDialogData,
-              allowInput: true,
-              inputLabel: 'Input Label',
-            },
-          },
-          { provide: MatDialogRef, useValue: mockDialogRef },
-          TranslateService,
-        ],
-      });
+      dialogData.allowInput = true;
+      dialogData.inputLabel = 'Input Label';
+      fixture = TestBed.createComponent(ConfirmDialog);
+      fixture.detectChanges();
 
-      const customFixture = TestBed.createComponent(ConfirmDialog);
-      customFixture.detectChanges();
-
-      const inputField = customFixture.nativeElement.querySelector('mat-form-field');
+      const inputField = fixture.nativeElement.querySelector('mat-form-field');
 
       expect(inputField).toBeTruthy();
     });
 
     it('should display custom input label when provided', () => {
-      TestBed.resetTestingModule();
-      TestBed.configureTestingModule({
-        imports: [ConfirmDialog, TranslateModule.forRoot()],
-        providers: [
-          {
-            provide: MAT_DIALOG_DATA,
-            useValue: {
-              ...defaultDialogData,
-              allowInput: true,
-              inputLabel: 'CUSTOM.INPUT_LABEL',
-            },
-          },
-          { provide: MatDialogRef, useValue: mockDialogRef },
-          TranslateService,
-        ],
-      });
+      dialogData.allowInput = true;
+      dialogData.inputLabel = 'CUSTOM.INPUT_LABEL';
+      fixture = TestBed.createComponent(ConfirmDialog);
+      fixture.detectChanges();
 
-      const customFixture = TestBed.createComponent(ConfirmDialog);
-      customFixture.detectChanges();
-
-      const label = customFixture.nativeElement.querySelector('mat-label');
+      const label = fixture.nativeElement.querySelector('mat-label');
 
       expect(label?.textContent).toContain('CUSTOM.INPUT_LABEL');
     });
 
     it('should include input value in response when confirmed with input', () => {
-      TestBed.resetTestingModule();
-      TestBed.configureTestingModule({
-        imports: [ConfirmDialog, TranslateModule.forRoot()],
-        providers: [
-          {
-            provide: MAT_DIALOG_DATA,
-            useValue: {
-              ...defaultDialogData,
-              allowInput: true,
-              inputLabel: 'Reason',
-            },
-          },
-          { provide: MatDialogRef, useValue: mockDialogRef },
-          TranslateService,
-        ],
-      });
-
-      const customFixture = TestBed.createComponent(ConfirmDialog);
-      const customComponent = customFixture.componentInstance;
-      customFixture.detectChanges();
+      dialogData.allowInput = true;
+      dialogData.inputLabel = 'Reason';
+      fixture = TestBed.createComponent(ConfirmDialog);
+      component = fixture.componentInstance;
+      fixture.detectChanges();
 
       // Set input value using the form signal
-      customComponent.form.inputValue().value.set('Test input value');
-      customFixture.detectChanges();
+      component.form.inputValue().value.set('Test input value');
+      fixture.detectChanges();
 
-      const confirmButton = customFixture.nativeElement.querySelector('[data-testid="confirm-ok"]');
+      const confirmButton = fixture.nativeElement.querySelector('[data-testid="confirm-ok"]');
       confirmButton?.click();
 
       const expectedResult: ConfirmDialogResult = {
@@ -219,30 +152,15 @@ describe('ConfirmDialog', () => {
     });
 
     it('should trim input value before including in response', () => {
-      TestBed.resetTestingModule();
-      TestBed.configureTestingModule({
-        imports: [ConfirmDialog, TranslateModule.forRoot()],
-        providers: [
-          {
-            provide: MAT_DIALOG_DATA,
-            useValue: {
-              ...defaultDialogData,
-              allowInput: true,
-            },
-          },
-          { provide: MatDialogRef, useValue: mockDialogRef },
-          TranslateService,
-        ],
-      });
+      dialogData.allowInput = true;
+      fixture = TestBed.createComponent(ConfirmDialog);
+      component = fixture.componentInstance;
+      fixture.detectChanges();
 
-      const customFixture = TestBed.createComponent(ConfirmDialog);
-      const customComponent = customFixture.componentInstance;
-      customFixture.detectChanges();
+      component.form.inputValue().value.set('  trimmed value  ');
+      fixture.detectChanges();
 
-      customComponent.form.inputValue().value.set('  trimmed value  ');
-      customFixture.detectChanges();
-
-      const confirmButton = customFixture.nativeElement.querySelector('[data-testid="confirm-ok"]');
+      const confirmButton = fixture.nativeElement.querySelector('[data-testid="confirm-ok"]');
       confirmButton?.click();
 
       const expectedResult: ConfirmDialogResult = {
@@ -254,30 +172,15 @@ describe('ConfirmDialog', () => {
     });
 
     it('should set inputValue as undefined when input is empty or whitespace', () => {
-      TestBed.resetTestingModule();
-      TestBed.configureTestingModule({
-        imports: [ConfirmDialog, TranslateModule.forRoot()],
-        providers: [
-          {
-            provide: MAT_DIALOG_DATA,
-            useValue: {
-              ...defaultDialogData,
-              allowInput: true,
-            },
-          },
-          { provide: MatDialogRef, useValue: mockDialogRef },
-          TranslateService,
-        ],
-      });
+      dialogData.allowInput = true;
+      fixture = TestBed.createComponent(ConfirmDialog);
+      component = fixture.componentInstance;
+      fixture.detectChanges();
 
-      const customFixture = TestBed.createComponent(ConfirmDialog);
-      const customComponent = customFixture.componentInstance;
-      customFixture.detectChanges();
+      component.form.inputValue().value.set('   ');
+      fixture.detectChanges();
 
-      customComponent.form.inputValue().value.set('   ');
-      customFixture.detectChanges();
-
-      const confirmButton = customFixture.nativeElement.querySelector('[data-testid="confirm-ok"]');
+      const confirmButton = fixture.nativeElement.querySelector('[data-testid="confirm-ok"]');
       confirmButton?.click();
 
       const expectedResult: ConfirmDialogResult = {

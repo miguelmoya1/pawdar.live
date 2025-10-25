@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TranslateModule } from '@ngx-translate/core';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { CooldownButton } from './cooldown-button';
 
 describe('CooldownButton', () => {
@@ -8,8 +8,6 @@ describe('CooldownButton', () => {
   let component: CooldownButton;
 
   beforeEach(async () => {
-    vi.useFakeTimers();
-
     await TestBed.configureTestingModule({
       imports: [CooldownButton, TranslateModule.forRoot()],
     }).compileComponents();
@@ -17,10 +15,6 @@ describe('CooldownButton', () => {
     fixture = TestBed.createComponent(CooldownButton);
     component = fixture.componentInstance;
     fixture.detectChanges();
-  });
-
-  afterEach(() => {
-    vi.useRealTimers();
   });
 
   describe('Initialization', () => {
