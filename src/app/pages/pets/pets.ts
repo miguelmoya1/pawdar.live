@@ -13,7 +13,7 @@ import { MatTab, MatTabChangeEvent, MatTabGroup } from '@angular/material/tabs';
 import { Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Loading } from '../../components';
-import { Info } from '../../components/impl/info/info';
+import { Info } from '../../components/info/info';
 import { AUTH_SERVICE } from '../../features/auth';
 import { ALL_PETS_SERVICE } from '../../features/pets';
 import { CREATE_REPORT_SERVICE } from '../../features/reports';

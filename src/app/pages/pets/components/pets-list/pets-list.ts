@@ -1,7 +1,7 @@
 import { Component, computed, input, output, signal } from '@angular/core';
 import { MatButtonToggle, MatButtonToggleGroup } from '@angular/material/button-toggle';
 import { TranslatePipe } from '@ngx-translate/core';
-import { Info } from '../../../../components/impl/info/info';
+import { Info } from '../../../../components/info/info';
 import { PetEntity } from '../../../../features/pets';
 import { PetCard } from '../pet-card/pet-card';
 

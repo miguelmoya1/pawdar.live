@@ -41,5 +41,8 @@
         "copilot/grok-code-fast-1"
       ]
     }
+  },
+  "vitest.nodeEnv": {
+    "NODE_ENV": "test"
   }
 }

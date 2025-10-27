@@ -1,11 +1,28 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TranslateModule } from '@ngx-translate/core';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CooldownButton } from './cooldown-button';
 
 describe('CooldownButton', () => {
   let fixture: ComponentFixture<CooldownButton>;
   let component: CooldownButton;
+
+  beforeAll(async () => {
+    try {
+      if (typeof process !== 'undefined' && process.versions?.node) {
+        const { readFileSync } = await import('node:fs');
+        const { ɵresolveComponentResources: resolveComponentResources } = await import(
+          '@angular/core'
+        );
+
+        await resolveComponentResources((url) =>
+          Promise.resolve(readFileSync(new URL(url, import.meta.url), 'utf-8')),
+        );
+      }
+    } catch {
+      return;
+    }
+  });
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -14,7 +31,16 @@ describe('CooldownButton', () => {
 
     fixture = TestBed.createComponent(CooldownButton);
     component = fixture.componentInstance;
+
+    fixture.componentRef.setInput('idleLabelKey', 'IDLE_LABEL');
+    fixture.componentRef.setInput('cooldownLabelKey', 'COOLDOWN_LABEL');
+
     fixture.detectChanges();
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
   });
 
   describe('Initialization', () => {
@@ -334,11 +360,12 @@ describe('CooldownButton', () => {
     });
 
     it('should apply matButton appearance', () => {
-      fixture.componentRef.setInput('matButtonAppearance', 'flat');
+      fixture.componentRef.setInput('matButtonAppearance', 'filled');
+
       TestBed.tick();
 
       const button = fixture.nativeElement.querySelector('button');
-      expect(button.hasAttribute('mat-flat-button')).toBe(true);
+      expect(button.hasAttribute('mat-filled-button')).toBe(true);
     });
   });
 });

@@ -42,7 +42,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 })
 export class CooldownButton implements OnDestroy {
   // Inputs
-  public readonly matButtonAppearance = input<MatButtonAppearance | ''>('');
+  public readonly matButtonAppearance = input<MatButtonAppearance>('elevated');
   public readonly idleLabelKey = input.required<string>();
   public readonly cooldownLabelKey = input.required<string>();
   public readonly seconds = input(5);

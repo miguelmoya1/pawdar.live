@@ -7,7 +7,7 @@ import { MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { MatSelect } from '@angular/material/select';
 import { TranslatePipe } from '@ngx-translate/core';
-import { InputErrorHandler } from '../../../../components/impl/input-error-handler/input-error-handler';
+import { InputErrorHandler } from '../../../../components/input-error-handler/input-error-handler';
 import { AUTH_SERVICE } from '../../../../features/auth';
 import { CreateReportDto } from '../../../../features/reports';
 import { ANALYTICS_SERVICE, NOTIFICATION_SERVICE } from '../../../../services';

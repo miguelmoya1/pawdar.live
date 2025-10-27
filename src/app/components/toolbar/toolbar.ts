@@ -7,9 +7,9 @@ import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { MatToolbar } from '@angular/material/toolbar';
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { AUTH_SERVICE } from '../../../features/auth';
-import { NOTIFICATIONS_SERVICE } from '../../../features/notifications';
-import { TOOLBAR_SERVICE } from '../../../services';
+import { AUTH_SERVICE } from '../../features/auth';
+import { NOTIFICATIONS_SERVICE } from '../../features/notifications';
+import { TOOLBAR_SERVICE } from '../../services';
 
 @Component({
   selector: 'app-toolbar',

@@ -1,7 +1,7 @@
 import { Component, output } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { TranslatePipe } from '@ngx-translate/core';
-import { Info } from '../../../../../../components/impl/info/info';
+import { Info } from '../../../../../../components/info/info';
 
 @Component({
   selector: 'app-pet-not-found',

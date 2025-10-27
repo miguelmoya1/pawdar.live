@@ -1,26 +1,25 @@
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
-  // plugins: [angular()],
   test: {
+    root: './',
     globals: true,
-    environment: 'jsdom',
-    setupFiles: ['vitest.setup.ts'],
+    setupFiles: ['./vitest.setup.ts'],
     include: ['src/**/*.spec.ts'],
+    environment: 'jsdom',
+    watch: false,
     reporters: ['default'],
     coverage: {
-      provider: 'v8',
-      reporter: ['text', 'json', 'html'],
-      exclude: [
-        'node_modules/',
-        'src/**/*.spec.ts',
-        'src/**/index.ts',
-        'src/dataconnect-generated/**',
-        'e2e/**',
-      ],
+      enabled: false,
+      excludeAfterRemap: true,
     },
   },
-  define: {
-    'import.meta.vitest': false,
-  },
+  plugins: [
+    {
+      name: 'angular-coverage-exclude',
+      configureVitest(context) {
+        context.project.config.coverage.exclude = ['**/*.{test,spec}.?(c|m)ts'];
+      },
+    },
+  ],
 });

@@ -30,11 +30,7 @@ import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { connectorConfig } from '@dataconnect/generated';
 import { provideTranslateService } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
-import {
-  provideTanStackQuery,
-  QueryClient,
-  withDevtools,
-} from '@tanstack/angular-query-experimental';
+import { provideTanStackQuery, QueryClient } from '@tanstack/angular-query-experimental';
 import { routes } from './app.routes';
 import { DEFAULT_LANG, LANG_STORAGE_KEY } from './constants/i18n';
 import { ADSENSE_SERVICE, THEME_SERVICE } from './services';
@@ -148,6 +144,6 @@ export const appConfig: ApplicationConfig = {
       }
       return db;
     }),
-    provideTanStackQuery(new QueryClient(), withDevtools()),
+    provideTanStackQuery(new QueryClient()),
   ],
 };
