@@ -1,17 +1,18 @@
-/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
-/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "outDir": "./out-tsc/app",
-    "types": [
-      "node"
-    ]
+    "types": ["node"],
+    "baseUrl": ".",
+    "paths": {
+      "@/core/data-access": ["src/app/core/data-access/index.ts"],
+      "@/core/guards": ["src/app/core/guards/index.ts"],
+      "@/core/interceptors": ["src/app/core/interceptors/index.ts"],
+      "@/shared/ui": ["src/app/shared/ui/index.ts"],
+      "@/shared/utils": ["src/app/shared/utils/index.ts"],
+      "@/shared/models": ["src/app/shared/models/index.ts"]
+    }
   },
-  "include": [
-    "src/**/*.ts"
-  ],
-  "exclude": [
-    "src/**/*.spec.ts"
-  ]
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/**/*.spec.ts"]
 }

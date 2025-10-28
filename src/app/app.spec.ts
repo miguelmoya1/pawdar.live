@@ -5,8 +5,8 @@ import { provideRouter } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { App } from './app';
-import { AUTH_SERVICE } from './features/auth';
-import { MESSAGING_SERVICE } from './services';
+import { AUTH_SERVICE } from './core';
+import { MESSAGING_SERVICE } from './shared/utils';
 
 describe('App', () => {
   beforeEach(async () => {

@@ -3,15 +3,16 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterOutlet } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { skip } from 'rxjs/operators';
-import { Toolbar } from './components';
 import {
+  ANALYTICS_SERVICE,
   DEFAULT_LANG,
   LANG_STORAGE_KEY,
+  MESSAGING_SERVICE,
+  NOTIFICATION_SERVICE,
   SUPPORTED_LANGS,
   type SupportedLang,
-} from './constants/i18n';
-import { NOTIFICATIONS_SERVICE } from './features/notifications';
-import { ANALYTICS_SERVICE, MESSAGING_SERVICE } from './services';
+} from '@/shared/utils';
+import { Toolbar } from '@/shared/ui';
 
 @Component({
   selector: 'app-root',
@@ -34,7 +35,7 @@ export class App {
   readonly #translate = inject(TranslateService);
   readonly #analytics = inject(ANALYTICS_SERVICE);
   readonly #messaging = inject(MESSAGING_SERVICE);
-  readonly #notifications = inject(NOTIFICATIONS_SERVICE);
+  readonly #notifications = inject(NOTIFICATION_SERVICE);
 
   constructor() {
     this.#initializeLanguage();

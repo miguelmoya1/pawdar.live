@@ -32,8 +32,12 @@ import { provideTranslateService } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { provideTanStackQuery, QueryClient } from '@tanstack/angular-query-experimental';
 import { routes } from './app.routes';
-import { DEFAULT_LANG, LANG_STORAGE_KEY } from './constants/i18n';
-import { ADSENSE_SERVICE, THEME_SERVICE } from './services';
+import {
+  ADSENSE_SERVICE,
+  DEFAULT_LANG,
+  LANG_STORAGE_KEY,
+  THEME_SERVICE,
+} from '@/shared/utils';
 
 const HOST = 'localhost';
 

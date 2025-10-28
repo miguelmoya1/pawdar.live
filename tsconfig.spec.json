@@ -2,7 +2,16 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "outDir": "./out-tsc/spec",
-    "types": ["vitest"]
+    "types": ["vitest"],
+    "baseUrl": ".",
+    "paths": {
+      "@/core/data-access": ["src/app/core/data-access/index.ts"],
+      "@/core/guards": ["src/app/core/guards/index.ts"],
+      "@/core/interceptors": ["src/app/core/interceptors/index.ts"],
+      "@/shared/ui": ["src/app/shared/ui/index.ts"],
+      "@/shared/utils": ["src/app/shared/utils/index.ts"],
+      "@/shared/models": ["src/app/shared/models/index.ts"]
+    }
   },
   "include": ["src/**/*.ts"],
   "exclude": ["e2e/**/*", "node_modules/**/*"]
