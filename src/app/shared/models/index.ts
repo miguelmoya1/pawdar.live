@@ -20,6 +20,6 @@ export type { UserDocument as UserDocumentDto, CreateUserDto, UserRole } from '.
 // Mappers
 export { mapNotificationToEntity } from './mappers/notification.mapper';
 export { mapPetToEntity } from './mappers/pet.mapper';
-export { mapReportDocToEntity, mapCreateReportToFirestore } from './mappers/report.mapper';
+export { mapReportDocToEntity, mapCreateReportToFirestore, type FirestoreReport } from './mappers/report.mapper';
 export { mapSightingToEntity } from './mappers/sighting.mapper';
 export { mapUserToEntity } from './mappers/user.mapper';

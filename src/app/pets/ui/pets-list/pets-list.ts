@@ -1,8 +1,8 @@
+import { PetEntity } from '@/shared/models';
+import { Info } from '@/shared/ui';
 import { Component, computed, input, output, signal } from '@angular/core';
 import { MatButtonToggle, MatButtonToggleGroup } from '@angular/material/button-toggle';
 import { TranslatePipe } from '@ngx-translate/core';
-import { Info } from '@/shared/ui/info/info';
-import { PetEntity } from '@/shared/models';
 import { PetCard } from '../pet-card/pet-card';
 
 type Filter = 'all' | 'MISSING' | 'FOUND';

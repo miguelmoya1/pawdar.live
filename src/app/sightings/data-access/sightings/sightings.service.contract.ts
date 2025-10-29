@@ -1,5 +1,5 @@
 import { InjectionToken, Resource, WritableSignal } from '@angular/core';
-import { SightingEntity } from '@/shared/models/entities/sighting.entity';
+import { SightingEntity } from '@/shared/models';
 import { SightingsServiceImpl } from './sightings.service';
 
 export interface SightingsService {

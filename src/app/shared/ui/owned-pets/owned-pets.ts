@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { Info } from '@/shared/ui';
-import { PetEntity } from '../../../pets';
-import { PetStatusChipComponent } from '@/pets/components/pet-status-chip/pet-status-chip';
+import { Info } from '../info/info';
+import { PetEntity } from '@/shared/models';
+import { PetStatusChipComponent } from '../../../pets/ui/pet-status-chip/pet-status-chip';
 
 @Component({
   selector: 'app-owned-pets',

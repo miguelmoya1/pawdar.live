@@ -2,12 +2,10 @@ import { inject, Injectable } from '@angular/core';
 import { executeMutation } from '@angular/fire/data-connect';
 import { Functions, httpsCallable } from '@angular/fire/functions';
 import { createSightingRef } from '@dataconnect/generated';
-import { inject, Injectable } from '@angular/core';
 import { addDoc, collection, doc, Firestore, GeoPoint, Timestamp } from '@angular/fire/firestore';
 import { Router } from '@angular/router';
-import type { FirestoreSighting } from '@/shared/models';
 import { AUTH_SERVICE } from '../../../core';
-import { CreateSightingDto } from '@/shared/models/create-sighting.dto';
+import type { CreateSightingDto } from '@/shared/models';
 import { CreateSightingService } from './create-sighting.service.contract';
 
 @Injectable()

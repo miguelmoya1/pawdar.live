@@ -1,5 +1,5 @@
 import { InjectionToken } from '@angular/core';
-import { CreateSightingDto } from '@/shared/models/create-sighting.dto';
+import type { CreateSightingDto } from '@/shared/models';
 import { CreateSightingServiceImpl } from './create-sighting.service';
 
 export interface CreateSightingService {

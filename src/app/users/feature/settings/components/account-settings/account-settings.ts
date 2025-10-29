@@ -1,11 +1,10 @@
+import { LANG_STORAGE_KEY, SUPPORTED_LANGS, SupportedLang, THEME_SERVICE } from '@/shared/utils';
 import { Component, inject, signal } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatOption } from '@angular/material/core';
 import { MatFormField, MatLabel } from '@angular/material/form-field';
 import { MatSelect } from '@angular/material/select';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { LANG_STORAGE_KEY, SUPPORTED_LANGS, type SupportedLang } from '../../../../constants/i18n';
-import { THEME_SERVICE } from '@/shared/utils';
 
 @Component({
   selector: 'app-account-settings',

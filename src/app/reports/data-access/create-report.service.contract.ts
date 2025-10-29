@@ -1,5 +1,5 @@
 import { InjectionToken } from '@angular/core';
-import { CreateReportDto } from '@/shared/models/create-report.dto';
+import type { CreateReportDto } from '@/shared/models';
 import { CreateReportServiceImpl } from './create-report.service';
 
 export interface CreateReportService {

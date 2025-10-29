@@ -1,7 +1,7 @@
 import { Injectable, resource, signal } from '@angular/core';
 import { executeQuery } from '@angular/fire/data-connect';
 import { getSightingsByPetRef } from '@dataconnect/generated';
-import { mapSightingToEntity } from '@/shared/models/mappers/sighting.mapper';
+import { mapSightingToEntity } from '@/shared/models';
 import { SightingsService } from './sightings.service.contract';
 
 @Injectable()

@@ -1,11 +1,10 @@
+import { Loading, OwnedPets } from '@/shared/ui';
 import { ChangeDetectionStrategy, Component, effect, inject, linkedSignal } from '@angular/core';
-import { Loading } from '@/shared/ui';
 
 import { AUTH_SERVICE } from '@/core/data-access';
-import { OWNER_PET_SERVICE } from '../../pets';
 import { TOOLBAR_SERVICE } from '@/shared/utils';
-import { OwnedPets } from './ui/owned-pets/owned-pets';
-import { UserProfile } from './ui/user-profile/user-profile';
+import { OWNER_PET_SERVICE } from '../../pets';
+import { UserProfile } from '../ui/user-profile/user-profile';
 
 @Component({
   selector: 'app-missing-pets',
@@ -40,7 +39,6 @@ import { UserProfile } from './ui/user-profile/user-profile';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Profile {
-
   readonly #toolbarService = inject(TOOLBAR_SERVICE);
   readonly #ownedPetsService = inject(OWNER_PET_SERVICE);
   readonly #authService = inject(AUTH_SERVICE);

@@ -6,5 +6,6 @@ export { Info } from './info/info';
 export { InputErrorHandler } from './input-error-handler/input-error-handler';
 export { Loading } from './loading/loading';
 export { MapForm } from './map-form/map-form';
+export { OwnedPets } from './owned-pets/owned-pets';
 export { Title } from './title/title';
 export { Toolbar } from './toolbar/toolbar';
