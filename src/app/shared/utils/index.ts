@@ -13,10 +13,5 @@ export { allowedMimeTypes } from './allowed-mime-types.validator';
 export { maxFileSize } from './max-file-size.validator';
 
 // Constants
-export {
-  DEFAULT_LANG,
-  LANG_STORAGE_KEY,
-  SUPPORTED_LANGS,
-  type SupportedLang,
-} from './i18n';
-export { PetType, PetSex, PetSize, PetStatus } from './pet_type';
+export { DEFAULT_LANG, LANG_STORAGE_KEY, SUPPORTED_LANGS, type SupportedLang } from './i18n';
+export { PetSex, PetSize, PetStatus, PetType } from './pet_type';

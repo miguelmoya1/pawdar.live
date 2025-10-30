@@ -1,11 +1,11 @@
+import { AUTH_SERVICE } from '@/core/data-access';
+import { ANALYTICS_SERVICE, GEOLOCATION_SERVICE, SNACKBAR_SERVICE } from '@/shared/utils';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { provideClientHydration, withIncrementalHydration } from '@angular/platform-browser';
 import { provideTranslateService } from '@ngx-translate/core';
 import { describe, expect, it, vi } from 'vitest';
-import { AUTH_SERVICE } from '@/core/data-access';
-import { ANALYTICS_SERVICE, GEOLOCATION_SERVICE, SNACKBAR_SERVICE } from '@/shared/utils';
 import { CreateSightingPopup } from './create-sighting-popup';
 
 // NOTE: Using @defer in template; enable incremental hydration in test to avoid NG0508 warning.
@@ -68,7 +68,7 @@ describe('CreateSightingPopup', () => {
           },
         },
         { provide: ANALYTICS_SERVICE, useValue: { sightingLoginAbandoned } },
-        { provide: NOTIFICATION_SERVICE, useValue: { info } },
+        { provide: SNACKBAR_SERVICE, useValue: { info } },
       ],
     }).compileComponents();
 

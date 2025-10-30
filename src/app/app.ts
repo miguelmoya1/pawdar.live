@@ -1,8 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { RouterOutlet } from '@angular/router';
-import { TranslateService } from '@ngx-translate/core';
-import { skip } from 'rxjs/operators';
+import { Toolbar } from '@/shared/ui';
 import {
   ANALYTICS_SERVICE,
   DEFAULT_LANG,
@@ -11,8 +7,12 @@ import {
   SUPPORTED_LANGS,
   type SupportedLang,
 } from '@/shared/utils';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { RouterOutlet } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
+import { skip } from 'rxjs/operators';
 import { NOTIFICATION_SERVICE } from './notifications';
-import { Toolbar } from '@/shared/ui';
 
 @Component({
   selector: 'app-root',

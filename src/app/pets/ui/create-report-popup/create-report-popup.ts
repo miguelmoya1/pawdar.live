@@ -1,3 +1,6 @@
+import { AUTH_SERVICE } from '@/core/data-access';
+import { InputErrorHandler } from '@/shared/ui';
+import { ANALYTICS_SERVICE, SNACKBAR_SERVICE } from '@/shared/utils';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { Field, form, minLength, required, submit } from '@angular/forms/signals';
 import { MatButton } from '@angular/material/button';
@@ -7,10 +10,7 @@ import { MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { MatSelect } from '@angular/material/select';
 import { TranslatePipe } from '@ngx-translate/core';
-import { InputErrorHandler } from '@/shared/ui/input-error-handler/input-error-handler';
-import { AUTH_SERVICE } from '@/core/data-access';
 import { CreateReportDto } from '../../../reports';
-import { ANALYTICS_SERVICE, SNACKBAR_SERVICE } from '@/shared/utils';
 
 @Component({
   selector: 'app-create-report-popup',

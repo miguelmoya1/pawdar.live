@@ -1,12 +1,15 @@
+import { MESSAGING_SERVICE, TOOLBAR_SERVICE } from '@/shared/utils';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Firestore } from '@angular/fire/firestore';
 import { provideRouter } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { ALL_PETS_SERVICE, CREATE_PET_SERVICE, OWNER_PET_SERVICE } from '@/shared/models';
-import { MESSAGING_SERVICE, SNACKBAR_SERVICE, TOOLBAR_SERVICE } from '@/shared/utils';
 import { NewPet } from './new-pet';
+import { NOTIFICATION_SERVICE } from 'src/app/notifications';
+import { ALL_PETS_SERVICE } from '../../data-access/all-pets/all-pets.service.contract';
+import { CREATE_PET_SERVICE } from '../../data-access/create-pet/create-pet.service.contract';
+import { OWNER_PET_SERVICE } from '../../data-access/owner-pets/owner-pet.service.contract';
 
 describe('NewPet', () => {
   let component: NewPet;

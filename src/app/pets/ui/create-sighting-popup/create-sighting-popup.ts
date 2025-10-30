@@ -1,3 +1,6 @@
+import { AUTH_SERVICE } from '@/core/data-access';
+import { InputErrorHandler, MapForm } from '@/shared/ui';
+import { ANALYTICS_SERVICE, GEOLOCATION_SERVICE, SNACKBAR_SERVICE } from '@/shared/utils';
 import { Component, inject, linkedSignal, signal } from '@angular/core';
 import { Field, form, minLength, required } from '@angular/forms/signals';
 import { MatButton } from '@angular/material/button';
@@ -5,9 +8,6 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { TranslatePipe } from '@ngx-translate/core';
-import { InputErrorHandler, MapForm } from '@/shared/ui';
-import { AUTH_SERVICE } from '@/core/data-access';
-import { ANALYTICS_SERVICE, GEOLOCATION_SERVICE, SNACKBAR_SERVICE } from '@/shared/utils';
 
 @Component({
   selector: 'app-create-sighting-popup',

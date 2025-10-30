@@ -1,15 +1,14 @@
+import { TOOLBAR_SERVICE } from '@/shared/utils';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
+import { NOTIFICATION_SERVICE } from 'src/app/notifications';
 import { beforeEach, describe, expect, it } from 'vitest';
-import {
-  ALL_PETS_SERVICE,
-  OWNER_PET_SERVICE,
-  PET_SERVICE,
-  UPDATE_PET_SERVICE,
-} from '@/shared/models';
-import { SNACKBAR_SERVICE, TOOLBAR_SERVICE } from '@/shared/utils';
+import { ALL_PETS_SERVICE } from '../../data-access/all-pets/all-pets.service.contract';
+import { OWNER_PET_SERVICE } from '../../data-access/owner-pets/owner-pet.service.contract';
+import { PET_SERVICE } from '../../data-access/pet/pet.service.contract';
+import { UPDATE_PET_SERVICE } from '../../data-access/update-pet/update-pet.service.contract';
 import { EditPet } from './edit-pet';
 
 class PetResourceStub {

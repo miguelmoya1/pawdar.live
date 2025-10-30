@@ -11,10 +11,7 @@ export interface SnackbarService {
   info: (key: string, params?: Record<string, unknown>) => void;
 }
 
-export const SNACKBAR_SERVICE = new InjectionToken<SnackbarService>(
-  'SNACKBAR_SERVICE',
-  {
-    providedIn: 'root',
-    factory: () => new SnackbarServiceImpl(),
-  },
-); 
+export const SNACKBAR_SERVICE = new InjectionToken<SnackbarService>('SNACKBAR_SERVICE', {
+  providedIn: 'root',
+  factory: () => new SnackbarServiceImpl(),
+});

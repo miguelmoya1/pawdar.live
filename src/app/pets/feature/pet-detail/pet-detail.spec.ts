@@ -1,3 +1,5 @@
+import { AUTH_SERVICE } from '@/core/data-access';
+import { ANALYTICS_SERVICE, TOOLBAR_SERVICE } from '@/shared/utils';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatDialog } from '@angular/material/dialog';
@@ -5,17 +7,14 @@ import { provideClientHydration, withIncrementalHydration } from '@angular/platf
 import { provideRouter } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { AUTH_SERVICE } from '@/core/data-access';
-import {
-  ALL_PETS_SERVICE,
-  DELETE_PET_SERVICE,
-  PET_SERVICE,
-  UPDATE_PET_SERVICE,
-} from '@/shared/models';
-import { CREATE_REPORT_SERVICE } from '../../reports';
-import { CREATE_SIGHTING_SERVICE, SIGHTINGS_SERVICE } from '../../sightings';
-import { ANALYTICS_SERVICE, SNACKBAR_SERVICE, TOOLBAR_SERVICE } from '@/shared/utils';
 import { PetDetail } from './pet-detail';
+import { NOTIFICATION_SERVICE } from 'src/app/notifications';
+import { CREATE_REPORT_SERVICE } from 'src/app/reports';
+import { SIGHTINGS_SERVICE, CREATE_SIGHTING_SERVICE } from 'src/app/sightings';
+import { ALL_PETS_SERVICE } from '../../data-access/all-pets/all-pets.service.contract';
+import { DELETE_PET_SERVICE } from '../../data-access/delete-pet/delete-pet.service.contract';
+import { PET_SERVICE } from '../../data-access/pet/pet.service.contract';
+import { UPDATE_PET_SERVICE } from '../../data-access/update-pet/update-pet.service.contract';
 
 describe('PetDetail', () => {
   let component: PetDetail;

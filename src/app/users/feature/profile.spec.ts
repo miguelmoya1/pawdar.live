@@ -1,3 +1,5 @@
+import { AUTH_SERVICE } from '@/core/data-access';
+import { MESSAGING_SERVICE, SNACKBAR_SERVICE, TOOLBAR_SERVICE } from '@/shared/utils';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Firestore } from '@angular/fire/firestore';
@@ -5,14 +7,12 @@ import { MatDialog } from '@angular/material/dialog';
 import { provideRouter } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { AUTH_SERVICE } from '@/core/data-access';
 import {
   ALL_PETS_SERVICE,
   DELETE_PET_SERVICE,
   OWNER_PET_SERVICE,
   UPDATE_PET_SERVICE,
 } from '../../pets';
-import { MESSAGING_SERVICE, SNACKBAR_SERVICE, TOOLBAR_SERVICE } from '@/shared/utils';
 import { Profile } from './profile';
 
 describe('Profile', () => {
@@ -75,7 +75,7 @@ describe('Profile', () => {
           useValue: { delete: async () => void 0 },
         },
         {
-          provide: NOTIFICATION_SERVICE,
+          provide: SNACKBAR_SERVICE,
           useValue: { success: () => void 0, error: () => void 0 },
         },
         {
