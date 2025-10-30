@@ -2,27 +2,9 @@ import { inject, Injectable, resource } from '@angular/core';
 import { executeQuery } from '@angular/fire/data-connect';
 import { Functions, httpsCallable } from '@angular/fire/functions';
 import { getArchivedPetsRef, getPetsUnderReviewRef } from '@dataconnect/generated';
+import { AdminModerationService, ModerationPetItem } from './admin-moderation.service.contract';
 
-export type ModerationPetItem = {
-  id: string;
-  name: string;
-  images: string[];
-  description: string;
-  type: string;
-  status: string;
-  reportCount: number;
-  isUnderReview: boolean;
-  createdAt: Date;
-  ownerName: string;
-};
-
-export interface AdminModerationService {
-  reloadUnderReview(): void;
-  reloadArchived(): void;
-  restorePet(petId: string): Promise<void>;
-}
-
-@Injectable({ providedIn: 'root' })
+@Injectable()
 export class AdminModerationServiceImpl implements AdminModerationService {
   readonly #functions = inject(Functions);
 

@@ -1,3 +1,6 @@
+import { PetEntity } from '@/shared/models';
+import { ImageForm, InputErrorHandler } from '@/shared/ui';
+import { PetType } from '@/shared/utils';
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { Field, FieldTree } from '@angular/forms/signals';
 import { MatButton } from '@angular/material/button';
@@ -11,10 +14,7 @@ import { MatFormField, MatLabel, MatSuffix } from '@angular/material/form-field'
 import { MatInput } from '@angular/material/input';
 import { MatSelect } from '@angular/material/select';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ImageForm, InputErrorHandler } from '@/shared/ui';
-import { PetType } from '@/shared/utils';
-import { PetEntity } from '@/shared/models/entities/pet.entity';
-import { PetFormFields } from '@/shared/utils/pet-form/pet-form.service.contract';
+import { PetFormFields } from '../../data-access/pet-form/pet-form.service.contract';
 
 @Component({
   selector: 'app-pet-form',

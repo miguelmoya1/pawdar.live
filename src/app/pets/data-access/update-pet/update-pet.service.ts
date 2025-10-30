@@ -1,3 +1,5 @@
+import { UpdatePetDto } from '@/shared/models';
+import { UPLOAD_FILE_SERVICE } from '@/shared/utils';
 import { inject, Injectable } from '@angular/core';
 import { executeMutation } from '@angular/fire/data-connect';
 import {
@@ -6,8 +8,6 @@ import {
   markPetAsSafeRef,
   updatePetRef,
 } from '@dataconnect/generated';
-import { UPLOAD_FILE_SERVICE } from '@/shared/utils';
-import { UpdatePetDto } from '@/shared/models/update-pet.dto';
 import { MissingProps, UpdatePetService } from './update-pet.service.contract';
 
 @Injectable({

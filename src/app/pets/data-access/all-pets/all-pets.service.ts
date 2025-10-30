@@ -1,9 +1,8 @@
+import { mapPetToEntity, PetEntity } from '@/shared/models';
+import { GEOLOCATION_SERVICE } from '@/shared/utils';
 import { inject, Injectable, resource } from '@angular/core';
 import { executeQuery } from '@angular/fire/data-connect';
 import { getAllPetsNearbyRef } from '@dataconnect/generated';
-import { GEOLOCATION_SERVICE } from '@/shared/utils';
-import { PetEntity } from '@/shared/models/entities/pet.entity';
-import { mapPetToEntity } from '@/shared/models/mappers/pet.mapper';
 import { AllPetsService } from './all-pets.service.contract';
 
 interface BoundingBox {

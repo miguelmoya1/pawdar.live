@@ -2,8 +2,8 @@
 export { isAdminFn } from '@/core/guards';
 
 export {
+  ADMIN_MODERATION_SERVICE,
   ADMIN_REPORTS_SERVICE,
-  AdminModerationServiceImpl,
   type AdminModerationService,
   type AdminReportItem,
   type AdminReportsService,

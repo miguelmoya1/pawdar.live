@@ -1,11 +1,8 @@
+import { mapPetToEntity } from '@/shared/models';
 import { computed, inject, Injectable, resource } from '@angular/core';
 import { executeQuery } from '@angular/fire/data-connect';
 import { getMyPetsRef } from '@dataconnect/generated';
-import { inject, Injectable, resource, signal } from '@angular/core';
-import { collection, collectionSnapshots, Firestore, orderBy, query, where } from '@angular/fire/firestore';
-import { toObservable } from '@angular/core/rxjs-interop';
 import { AUTH_SERVICE } from '../../../core';
-import { mapPetToEntity } from '@/shared/models/mappers/pet.mapper';
 import { OwnerPetService } from './owner-pet.service.contract';
 
 @Injectable()

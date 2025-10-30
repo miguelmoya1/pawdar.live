@@ -1,8 +1,8 @@
+import { mapPetToEntity } from '@/shared/models';
 import { inject, Injectable, resource, signal } from '@angular/core';
 import { executeQuery } from '@angular/fire/data-connect';
 import { getPetByIdForOwnerRef, getPetByIdRef } from '@dataconnect/generated';
 import { AUTH_SERVICE } from '../../../core';
-import { mapPetToEntity } from '@/shared/models/mappers/pet.mapper';
 import { PetService } from './pet.service.contract';
 
 @Injectable()
@@ -22,7 +22,6 @@ export class PetServiceImpl implements PetService {
         return undefined;
       }
 
-      // Si el usuario está autenticado, usar la query que incluye sus pets privadas
       if (params.user) {
         const { data } = await executeQuery(
           getPetByIdForOwnerRef({ petId: params.petId, ownerId: params.user.uid }),
@@ -30,7 +29,6 @@ export class PetServiceImpl implements PetService {
         if (!data.pet) return undefined;
         return mapPetToEntity(data.pet, data.pet.id);
       } else {
-        // Si no está autenticado, solo mostrar pets públicas (missing/found)
         const { data } = await executeQuery(getPetByIdRef({ petId: params.petId }));
         if (!data.pet) return undefined;
         return mapPetToEntity(data.pet, data.pet.id);

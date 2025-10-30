@@ -3,7 +3,7 @@ import { deleteObject, getDownloadURL, ref, Storage, uploadBytes } from '@angula
 import { ANALYTICS_SERVICE } from '..';
 import { UploadFileService } from './upload-file.service.contract';
 
-@Injectable({ providedIn: 'root' })
+@Injectable()
 export class UploadFileServiceImpl implements UploadFileService {
   readonly #storage = inject(Storage);
   readonly #analytics = diInject(ANALYTICS_SERVICE);

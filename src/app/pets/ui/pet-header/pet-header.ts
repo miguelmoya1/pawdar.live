@@ -2,7 +2,7 @@ import { NgOptimizedImage } from '@angular/common';
 import { Component, input, output } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import type { Pet } from '@/shared/models';
-import { PetStatusChipComponent } from '@/shared/ui/pet-status-chip/pet-status-chip';
+import { PetStatusChipComponent } from '../pet-status-chip/pet-status-chip';
 
 @Component({
   selector: 'app-pet-header',

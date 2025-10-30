@@ -1,3 +1,4 @@
+import { ConfirmDialog, ConfirmDialogResult, CooldownButton } from '@/shared/ui';
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButton } from '@angular/material/button';
@@ -5,7 +6,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { firstValueFrom } from 'rxjs';
-import { CooldownButton } from '@/shared/ui';
+import { ADMIN_MODERATION_SERVICE, ModerationPetItem } from '../data-access';
 
 @Component({
   selector: 'app-admin-moderation-list',
@@ -172,7 +173,7 @@ import { CooldownButton } from '@/shared/ui';
   `,
 })
 export class AdminModerationList {
-  readonly service = inject(ADMINSER);
+  readonly service = inject(ADMIN_MODERATION_SERVICE);
   readonly #translate = inject(TranslateService);
   readonly #dialog = inject(MatDialog);
 

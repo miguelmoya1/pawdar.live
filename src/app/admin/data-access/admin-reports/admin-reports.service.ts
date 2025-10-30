@@ -2,10 +2,10 @@ import { inject, Injectable, resource } from '@angular/core';
 import { executeQuery } from '@angular/fire/data-connect';
 import { Functions, httpsCallable } from '@angular/fire/functions';
 import { getPendingReportsRef } from '@dataconnect/generated';
-import { type AdminReportItem } from './admin-reports.service.contract';
+import { AdminReportsService, type AdminReportItem } from './admin-reports.service.contract';
 
 @Injectable()
-export class AdminReportsServiceImpl implements Pick<InstanceType<any>, never> {
+export class AdminReportsServiceImpl implements AdminReportsService {
   readonly #functions = inject(Functions);
 
   readonly #resource = resource({

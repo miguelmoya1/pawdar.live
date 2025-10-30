@@ -1,13 +1,9 @@
+import { NotificationEntity } from '@/shared/models';
 import { computed, inject, Injectable, resource, ResourceStreamItem, signal } from '@angular/core';
 import { executeMutation } from '@angular/fire/data-connect';
 import { Database, ref as dbRef, onValue, update } from '@angular/fire/database';
 import { markAllNotificationsAsReadRef, markNotificationAsReadRef } from '@dataconnect/generated';
-import { inject, Injectable, resource, signal } from '@angular/core';
-import { collection, collectionSnapshots, Firestore, limit, orderBy, query, where, writeBatch } from '@angular/fire/firestore';
-import { toObservable } from '@angular/core/rxjs-interop';
-import { switchMap } from 'rxjs';
 import { AUTH_SERVICE } from '../../core';
-import { NotificationEntity } from '../entities/notification.entity';
 import { NotificationsService } from './notifications.service.contract';
 
 @Injectable()

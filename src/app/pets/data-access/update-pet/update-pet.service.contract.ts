@@ -1,5 +1,5 @@
+import { UpdatePetDto } from '@/shared/models';
 import { InjectionToken } from '@angular/core';
-import { UpdatePetDto } from '@/shared/models/update-pet.dto';
 import { UpdatePetServiceImpl } from './update-pet.service';
 
 export type MissingProps = {
@@ -14,10 +14,7 @@ export interface UpdatePetService {
   markAsSafe(petId: string): Promise<void>;
 }
 
-export const UPDATE_PET_SERVICE = new InjectionToken<UpdatePetService>(
-  'UPDATE_PET_SERVICE',
-  {
-    providedIn: 'root',
-    factory: () => new UpdatePetServiceImpl(),
-  },
-);
+export const UPDATE_PET_SERVICE = new InjectionToken<UpdatePetService>('UPDATE_PET_SERVICE', {
+  providedIn: 'root',
+  factory: () => new UpdatePetServiceImpl(),
+});

@@ -1,5 +1,5 @@
+import { PetEntity } from '@/shared/models';
 import { InjectionToken, Resource } from '@angular/core';
-import { PetEntity } from '@/shared/models/entities/pet.entity';
 import { AllPetsServiceImpl } from './all-pets.service';
 
 export interface AllPetsService {
@@ -7,10 +7,7 @@ export interface AllPetsService {
   reload(): void;
 }
 
-export const ALL_PETS_SERVICE = new InjectionToken<AllPetsService>(
-  'ALL_PETS_SERVICE',
-  {
-    providedIn: 'root',
-    factory: () => new AllPetsServiceImpl(),
-  },
-);
+export const ALL_PETS_SERVICE = new InjectionToken<AllPetsService>('ALL_PETS_SERVICE', {
+  providedIn: 'root',
+  factory: () => new AllPetsServiceImpl(),
+});
