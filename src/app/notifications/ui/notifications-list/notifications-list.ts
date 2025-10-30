@@ -1,11 +1,11 @@
+import { CooldownButton, Loading } from '@/shared/ui';
+import { NOTIFICATION_SERVICE } from '../..';
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { CooldownButton, Loading } from '@/shared/ui';
-import { NOTIFICATION_SERVICE } from '@/shared/models';
 
 @Component({
   selector: 'app-notifications',

@@ -1,5 +1,5 @@
+import { PetEntity } from '@/shared/models';
 import { InjectionToken, Resource, WritableSignal } from '@angular/core';
-import { PetEntity } from '@/shared/models/entities/pet.entity';
 import { PetServiceImpl } from './pet.service';
 
 export interface PetService {

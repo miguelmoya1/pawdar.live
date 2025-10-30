@@ -1,3 +1,7 @@
+import { AUTH_SERVICE } from '@/core/data-access';
+import { CreateReportDto, PetEntity } from '@/shared/models';
+import { ConfirmDialog, ConfirmDialogResult, ImagePreviewDialog, Loading } from '@/shared/ui';
+import { ANALYTICS_SERVICE, SNACKBAR_SERVICE, TOOLBAR_SERVICE } from '@/shared/utils';
 import { afterNextRender, Component, computed, effect, inject, input, signal } from '@angular/core';
 import { MatIconButton } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
@@ -5,33 +9,22 @@ import { MatIcon } from '@angular/material/icon';
 import { Router } from '@angular/router';
 import { PetStatus } from '@dataconnect/generated';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { ImagePreviewDialog, Loading } from '@/shared/ui';
-import {
-  ConfirmDialog,
-  type ConfirmDialogResult,
-} from '@/shared/ui/confirm-dialog/confirm-dialog';
-import { AUTH_SERVICE } from '@/core/data-access';
-import {
-  ALL_PETS_SERVICE,
-  DELETE_PET_SERVICE,
-  PET_SERVICE,
-  PetEntity,
-  UPDATE_PET_SERVICE,
-} from '@/shared/models';
-import { CREATE_REPORT_SERVICE } from '../../reports';
-import { CreateReportDto } from '../../reports';
-import { CREATE_SIGHTING_SERVICE, SIGHTINGS_SERVICE } from '../../sightings';
-import { ANALYTICS_SERVICE, NOTIFICATION_SERVICE, TOOLBAR_SERVICE } from '@/shared/utils';
-import { UpdateStatusPopup } from '../../../profile/components/update-status-popup/update-status-popup';
-import { CreateReportPopup } from '@/shared/ui/create-report-popup/create-report-popup';
-import { CreateSightingPopup } from '@/shared/ui/create-sighting-popup/create-sighting-popup';
-import { LastSeenMapComponent } from './ui/last-seen-map/last-seen-map';
-import { PetActionButtonsComponent } from './ui/pet-action-buttons/pet-action-buttons';
-import { PetAttributesComponent } from './ui/pet-attributes/pet-attributes';
-import { PetDescriptionComponent } from './ui/pet-description/pet-description';
-import { PetHeaderComponent } from './ui/pet-header/pet-header';
-import { PetNotFoundComponent } from './ui/pet-not-found/pet-not-found';
-import { SightingsListComponent } from './ui/sightings-list/sightings-list';
+import { CREATE_REPORT_SERVICE } from 'src/app/reports';
+import { CREATE_SIGHTING_SERVICE, SIGHTINGS_SERVICE } from 'src/app/sightings';
+import { UpdateStatusPopup } from 'src/app/users/ui/update-status-popup/update-status-popup';
+import { ALL_PETS_SERVICE } from '../../data-access/all-pets/all-pets.service.contract';
+import { DELETE_PET_SERVICE } from '../../data-access/delete-pet/delete-pet.service.contract';
+import { PET_SERVICE } from '../../data-access/pet/pet.service.contract';
+import { UPDATE_PET_SERVICE } from '../../data-access/update-pet/update-pet.service.contract';
+import { CreateReportPopup } from '../../ui/create-report-popup/create-report-popup';
+import { CreateSightingPopup } from '../../ui/create-sighting-popup/create-sighting-popup';
+import { LastSeenMapComponent } from './components/last-seen-map/last-seen-map';
+import { PetActionButtonsComponent } from './components/pet-action-buttons/pet-action-buttons';
+import { PetAttributesComponent } from './components/pet-attributes/pet-attributes';
+import { PetDescriptionComponent } from './components/pet-description/pet-description';
+import { PetHeaderComponent } from './components/pet-header/pet-header';
+import { PetNotFoundComponent } from './components/pet-not-found/pet-not-found';
+import { SightingsListComponent } from './components/sightings-list/sightings-list';
 
 @Component({
   selector: 'app-pet-detail',
@@ -133,7 +126,7 @@ export class PetDetail {
   readonly #dialog = inject(MatDialog);
   readonly #createSighting = inject(CREATE_SIGHTING_SERVICE);
   readonly #sightingsService = inject(SIGHTINGS_SERVICE);
-  readonly #notify = inject(NOTIFICATION_SERVICE);
+  readonly #notify = inject(SNACKBAR_SERVICE);
   readonly #auth = inject(AUTH_SERVICE);
   readonly #createReport = inject(CREATE_REPORT_SERVICE);
   readonly #analytics = inject(ANALYTICS_SERVICE);

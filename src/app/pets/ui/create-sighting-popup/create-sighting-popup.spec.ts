@@ -5,7 +5,7 @@ import { provideClientHydration, withIncrementalHydration } from '@angular/platf
 import { provideTranslateService } from '@ngx-translate/core';
 import { describe, expect, it, vi } from 'vitest';
 import { AUTH_SERVICE } from '@/core/data-access';
-import { ANALYTICS_SERVICE, GEOLOCATION_SERVICE, NOTIFICATION_SERVICE } from '@/shared/utils';
+import { ANALYTICS_SERVICE, GEOLOCATION_SERVICE, SNACKBAR_SERVICE } from '@/shared/utils';
 import { CreateSightingPopup } from './create-sighting-popup';
 
 // NOTE: Using @defer in template; enable incremental hydration in test to avoid NG0508 warning.

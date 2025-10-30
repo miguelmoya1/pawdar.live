@@ -1,17 +1,15 @@
+import { UpdatePetDto } from '@/shared/models';
+import { Loading } from '@/shared/ui';
+import { SNACKBAR_SERVICE, TOOLBAR_SERVICE } from '@/shared/utils';
 import { Component, effect, inject, input, linkedSignal, signal } from '@angular/core';
 import { apply, form, submit } from '@angular/forms/signals';
 import { Router } from '@angular/router';
-import { Loading } from '@/shared/ui';
-import {
-  ALL_PETS_SERVICE,
-  OWNER_PET_SERVICE,
-  PET_FORM_SERVICE,
-  PET_SERVICE,
-  PetForm,
-  UPDATE_PET_SERVICE,
-  UpdatePetDto,
-} from '@/shared/models';
-import { NOTIFICATION_SERVICE, TOOLBAR_SERVICE } from '@/shared/utils';
+import { ALL_PETS_SERVICE } from '../../data-access/all-pets/all-pets.service.contract';
+import { OWNER_PET_SERVICE } from '../../data-access/owner-pets/owner-pet.service.contract';
+import { PET_FORM_SERVICE } from '../../data-access/pet-form/pet-form.service.contract';
+import { PET_SERVICE } from '../../data-access/pet/pet.service.contract';
+import { UPDATE_PET_SERVICE } from '../../data-access/update-pet/update-pet.service.contract';
+import { PetForm } from '../../ui/pet-form/pet-form';
 
 @Component({
   selector: 'app-edit-pet',
@@ -39,7 +37,7 @@ export class EditPet {
   readonly #ownerPetService = inject(OWNER_PET_SERVICE);
   readonly #allPetsService = inject(ALL_PETS_SERVICE);
   readonly #toolbarService = inject(TOOLBAR_SERVICE);
-  readonly #notify = inject(NOTIFICATION_SERVICE);
+  readonly #notify = inject(SNACKBAR_SERVICE);
   readonly #petFormService = inject(PET_FORM_SERVICE);
   readonly #router = inject(Router);
 

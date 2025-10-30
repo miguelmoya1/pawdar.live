@@ -1,9 +1,9 @@
+import { TOOLBAR_SERVICE } from '@/shared/utils';
 import { ChangeDetectionStrategy, Component, effect, inject } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
-import { TOOLBAR_SERVICE } from '@/shared/utils';
-import { AdminModerationList } from './components/admin-moderation-list';
-import { AdminReportsList } from './components/admin-reports-list';
+import { AdminModerationList } from '../ui/admin-moderation-list';
+import { AdminReportsList } from '../ui/admin-reports-list';
 
 @Component({
   selector: 'app-admin-page',

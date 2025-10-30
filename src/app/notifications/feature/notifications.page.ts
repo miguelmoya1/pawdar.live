@@ -1,11 +1,11 @@
+import { TOOLBAR_SERVICE } from '@/shared/utils';
+import { NOTIFICATION_SERVICE } from '../..';
 import { ChangeDetectionStrategy, Component, effect, inject } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
-import { NOTIFICATION_SERVICE } from '@/shared/models';
-import { TOOLBAR_SERVICE } from '@/shared/utils';
-import { NotificationsListComponent } from './ui/notifications-list/notifications-list';
-import { PushPermissionsComponent } from './ui/push-permissions/push-permissions';
+import { NotificationsListComponent } from '../ui/notifications-list/notifications-list';
+import { PushPermissionsComponent } from '../ui/push-permissions/push-permissions';
 
 @Component({
   selector: 'app-notifications-page',

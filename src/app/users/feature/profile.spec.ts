@@ -12,7 +12,7 @@ import {
   OWNER_PET_SERVICE,
   UPDATE_PET_SERVICE,
 } from '../../pets';
-import { MESSAGING_SERVICE, NOTIFICATION_SERVICE, TOOLBAR_SERVICE } from '@/shared/utils';
+import { MESSAGING_SERVICE, SNACKBAR_SERVICE, TOOLBAR_SERVICE } from '@/shared/utils';
 import { Profile } from './profile';
 
 describe('Profile', () => {

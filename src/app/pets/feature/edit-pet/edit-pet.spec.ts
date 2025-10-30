@@ -9,7 +9,7 @@ import {
   PET_SERVICE,
   UPDATE_PET_SERVICE,
 } from '@/shared/models';
-import { NOTIFICATION_SERVICE, TOOLBAR_SERVICE } from '@/shared/utils';
+import { SNACKBAR_SERVICE, TOOLBAR_SERVICE } from '@/shared/utils';
 import { EditPet } from './edit-pet';
 
 class PetResourceStub {

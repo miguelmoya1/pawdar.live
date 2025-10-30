@@ -8,10 +8,10 @@ import {
   DEFAULT_LANG,
   LANG_STORAGE_KEY,
   MESSAGING_SERVICE,
-  NOTIFICATION_SERVICE,
   SUPPORTED_LANGS,
   type SupportedLang,
 } from '@/shared/utils';
+import { NOTIFICATION_SERVICE } from './notifications';
 import { Toolbar } from '@/shared/ui';
 
 @Component({

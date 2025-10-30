@@ -1,16 +1,14 @@
+import { MESSAGING_SERVICE, SNACKBAR_SERVICE, TOOLBAR_SERVICE } from '@/shared/utils';
 import { Component, effect, inject, signal } from '@angular/core';
 import { apply, form, submit } from '@angular/forms/signals';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
-import {
-  ALL_PETS_SERVICE,
-  CREATE_PET_SERVICE,
-  OWNER_PET_SERVICE,
-  PET_FORM_SERVICE,
-  PetForm,
-} from '@/shared/models';
-import { MESSAGING_SERVICE, NOTIFICATION_SERVICE, TOOLBAR_SERVICE } from '@/shared/utils';
-import { SoftPromptNotificationsComponent } from '@/shared/ui/soft-prompt-notifications/soft-prompt-notifications';
+import { ALL_PETS_SERVICE } from '../../data-access/all-pets/all-pets.service.contract';
+import { CREATE_PET_SERVICE } from '../../data-access/create-pet/create-pet.service.contract';
+import { OWNER_PET_SERVICE } from '../../data-access/owner-pets/owner-pet.service.contract';
+import { PET_FORM_SERVICE } from '../../data-access/pet-form/pet-form.service.contract';
+import { PetForm } from '../../ui/pet-form/pet-form';
+import { SoftPromptNotificationsComponent } from '../../ui/soft-prompt-notifications/soft-prompt-notifications';
 
 @Component({
   selector: 'app-new-pet',
@@ -31,7 +29,7 @@ export class NewPet {
   readonly #allPetsService = inject(ALL_PETS_SERVICE);
   readonly #petFormService = inject(PET_FORM_SERVICE);
   readonly #router = inject(Router);
-  readonly #notify = inject(NOTIFICATION_SERVICE);
+  readonly #notify = inject(SNACKBAR_SERVICE);
   readonly #dialog = inject(MatDialog);
   readonly #messaging = inject(MESSAGING_SERVICE);
 

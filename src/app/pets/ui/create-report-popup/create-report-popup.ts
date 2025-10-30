@@ -10,7 +10,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { InputErrorHandler } from '@/shared/ui/input-error-handler/input-error-handler';
 import { AUTH_SERVICE } from '@/core/data-access';
 import { CreateReportDto } from '../../../reports';
-import { ANALYTICS_SERVICE, NOTIFICATION_SERVICE } from '@/shared/utils';
+import { ANALYTICS_SERVICE, SNACKBAR_SERVICE } from '@/shared/utils';
 
 @Component({
   selector: 'app-create-report-popup',
@@ -105,7 +105,7 @@ export class CreateReportPopup {
   readonly #dialogRef = inject(MatDialogRef<CreateReportPopup>);
   readonly #data = inject<{ petId: string; source: 'detail' | 'list' }>(MAT_DIALOG_DATA);
   readonly #auth = inject(AUTH_SERVICE);
-  readonly #notify = inject(NOTIFICATION_SERVICE);
+  readonly #notify = inject(SNACKBAR_SERVICE);
   readonly #analytics = inject(ANALYTICS_SERVICE);
 
   protected readonly initial = signal({

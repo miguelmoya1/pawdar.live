@@ -3,11 +3,11 @@ import { TestBed } from '@angular/core/testing';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { TranslateService } from '@ngx-translate/core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { NotificationServiceImpl } from './notification.service';
-import { NOTIFICATION_SERVICE, type NotificationService } from './notification.service.contract';
+import { SnackbarServiceImpl } from './snackbar.service';
+import { SNACKBAR_SERVICE, type SnackbarService } from './snackbar.service.contract';
 
-describe('NotificationServiceImpl', () => {
-  let service: NotificationService;
+describe('SnackbarServiceImpl', () => {
+  let service: SnackbarService;
   let snackBarSpy: { open: ReturnType<typeof vi.fn> };
   let translateSpy: { instant: ReturnType<typeof vi.fn> };
 
@@ -27,10 +27,10 @@ describe('NotificationServiceImpl', () => {
         provideZonelessChangeDetection(),
         { provide: MatSnackBar, useValue: snackBarSpy },
         { provide: TranslateService, useValue: translateSpy },
-        { provide: NOTIFICATION_SERVICE, useClass: NotificationServiceImpl },
+        { provide: SNACKBAR_SERVICE, useClass: SnackbarServiceImpl },
       ],
     });
-    service = TestBed.inject(NOTIFICATION_SERVICE);
+    service = TestBed.inject(SNACKBAR_SERVICE);
   });
 
   describe('success', () => {

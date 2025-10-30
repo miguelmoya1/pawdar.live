@@ -4,7 +4,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { provideTranslateService } from '@ngx-translate/core';
 import { describe, expect, it, vi } from 'vitest';
 import { AUTH_SERVICE } from '@/core/data-access';
-import { ANALYTICS_SERVICE, NOTIFICATION_SERVICE } from '@/shared/utils';
+import { ANALYTICS_SERVICE, SNACKBAR_SERVICE } from '@/shared/utils';
 import { CreateReportPopup } from './create-report-popup';
 
 describe('CreateReportPopup', () => {

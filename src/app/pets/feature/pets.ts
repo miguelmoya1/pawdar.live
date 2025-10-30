@@ -1,3 +1,6 @@
+import { AUTH_SERVICE } from '@/core/data-access';
+import { Info, Loading } from '@/shared/ui';
+import { ANALYTICS_SERVICE, SNACKBAR_SERVICE, TOOLBAR_SERVICE } from '@/shared/utils';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -12,18 +15,13 @@ import { MatIcon } from '@angular/material/icon';
 import { MatTab, MatTabChangeEvent, MatTabGroup } from '@angular/material/tabs';
 import { Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { Loading } from '@/shared/ui';
-import { Info } from '@/shared/ui/info/info';
-import { AUTH_SERVICE } from '@/core/data-access';
-import { ALL_PETS_SERVICE } from '@/shared/models';
-import { CREATE_REPORT_SERVICE } from '../../reports';
-import { CreateReportDto } from '../../reports';
+import { CREATE_REPORT_SERVICE, CreateReportDto } from '../../reports';
 import { CREATE_SIGHTING_SERVICE } from '../../sightings';
-import { ANALYTICS_SERVICE, NOTIFICATION_SERVICE, TOOLBAR_SERVICE } from '@/shared/utils';
-import { CreateReportPopup } from './ui/create-report-popup/create-report-popup';
-import { CreateSightingPopup } from './ui/create-sighting-popup/create-sighting-popup';
-import { PetsMap } from './components/pet-map/pets-map';
-import { PetsList } from './ui/pets-list/pets-list';
+import { ALL_PETS_SERVICE } from '../data-access/all-pets/all-pets.service.contract';
+import { CreateReportPopup } from '../ui/create-report-popup/create-report-popup';
+import { CreateSightingPopup } from '../ui/create-sighting-popup/create-sighting-popup';
+import { PetsMap } from '../ui/pet-map/pets-map';
+import { PetsList } from '../ui/pets-list/pets-list';
 
 @Component({
   selector: 'app-pets-home',
@@ -98,7 +96,7 @@ export class PetsPage {
   readonly #dialog = inject(MatDialog);
   readonly #router = inject(Router);
   readonly #analytics = inject(ANALYTICS_SERVICE);
-  readonly #notify = inject(NOTIFICATION_SERVICE);
+  readonly #notify = inject(SNACKBAR_SERVICE);
   readonly #createSighting = inject(CREATE_SIGHTING_SERVICE);
   readonly #createReport = inject(CREATE_REPORT_SERVICE);
   readonly #toolbar = inject(TOOLBAR_SERVICE);

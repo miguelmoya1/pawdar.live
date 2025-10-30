@@ -7,7 +7,7 @@ import { MatInput } from '@angular/material/input';
 import { TranslatePipe } from '@ngx-translate/core';
 import { InputErrorHandler, MapForm } from '@/shared/ui';
 import { AUTH_SERVICE } from '@/core/data-access';
-import { ANALYTICS_SERVICE, GEOLOCATION_SERVICE, NOTIFICATION_SERVICE } from '@/shared/utils';
+import { ANALYTICS_SERVICE, GEOLOCATION_SERVICE, SNACKBAR_SERVICE } from '@/shared/utils';
 
 @Component({
   selector: 'app-create-sighting-popup',
@@ -103,7 +103,7 @@ export class CreateSightingPopup {
     optional: true,
   });
   readonly #auth = inject(AUTH_SERVICE);
-  readonly #notify = inject(NOTIFICATION_SERVICE);
+  readonly #notify = inject(SNACKBAR_SERVICE);
   readonly #analytics = inject(ANALYTICS_SERVICE);
 
   protected readonly center = linkedSignal<google.maps.LatLngLiteral>(() => {

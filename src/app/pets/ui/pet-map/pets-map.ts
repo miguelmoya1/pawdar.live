@@ -1,11 +1,11 @@
+import { PetEntity } from '@/shared/models';
+import { ANALYTICS_SERVICE, GEOLOCATION_SERVICE, TOOLBAR_SERVICE } from '@/shared/utils';
 import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { GoogleMap, MapAdvancedMarker, MapInfoWindow } from '@angular/google-maps';
 import { Router, RouterLink } from '@angular/router';
-import { ALL_PETS_SERVICE } from '@/shared/models';
-import { PetEntity } from '@/shared/models';
-import { ANALYTICS_SERVICE, GEOLOCATION_SERVICE, TOOLBAR_SERVICE } from '@/shared/utils';
-import { PetCard } from '@/shared/ui/pet-card/pet-card';
-import { SearchHereBarComponent } from './ui/search-here-bar/search-here-bar';
+import { ALL_PETS_SERVICE } from '../../data-access/all-pets/all-pets.service.contract';
+import { PetCard } from '../pet-card/pet-card';
+import { SearchHereBarComponent } from './components/search-here-bar/search-here-bar';
 
 // TODO: send the data from parent and check te logic outside
 @Component({

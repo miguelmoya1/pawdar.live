@@ -14,7 +14,7 @@ import {
 } from '@/shared/models';
 import { CREATE_REPORT_SERVICE } from '../../reports';
 import { CREATE_SIGHTING_SERVICE, SIGHTINGS_SERVICE } from '../../sightings';
-import { ANALYTICS_SERVICE, NOTIFICATION_SERVICE, TOOLBAR_SERVICE } from '@/shared/utils';
+import { ANALYTICS_SERVICE, SNACKBAR_SERVICE, TOOLBAR_SERVICE } from '@/shared/utils';
 import { PetDetail } from './pet-detail';
 
 describe('PetDetail', () => {

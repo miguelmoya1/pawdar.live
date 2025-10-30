@@ -5,7 +5,7 @@ import { provideRouter } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { ALL_PETS_SERVICE, CREATE_PET_SERVICE, OWNER_PET_SERVICE } from '@/shared/models';
-import { MESSAGING_SERVICE, NOTIFICATION_SERVICE, TOOLBAR_SERVICE } from '@/shared/utils';
+import { MESSAGING_SERVICE, SNACKBAR_SERVICE, TOOLBAR_SERVICE } from '@/shared/utils';
 import { NewPet } from './new-pet';
 
 describe('NewPet', () => {
