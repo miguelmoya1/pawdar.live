@@ -1,15 +1,11 @@
+import { ConfirmDialog, ConfirmDialogResult, CooldownButton } from '@/shared/ui';
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
-import { CooldownButton } from '@/shared/ui';
-import {
-  ConfirmDialog,
-  type ConfirmDialogResult,
-} from '@/shared/ui/confirm-dialog/confirm-dialog';
-import { ADMIN_REPORTS_SERVICE, type AdminReportItem } from '@/shared/models';
+import { ADMIN_REPORTS_SERVICE, AdminReportItem } from '../data-access';
 
 @Component({
   selector: 'app-admin-reports-list',

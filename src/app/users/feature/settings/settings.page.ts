@@ -1,8 +1,8 @@
 import { TOOLBAR_SERVICE } from '@/shared/utils';
 import { ChangeDetectionStrategy, Component, effect, inject } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { AccountSettingsComponent } from './components/account-settings/account-settings';
-import { SettingsLogoutCardComponent } from './components/logout-card/logout-card';
+import { AccountSettingsComponent } from '../../ui/account-settings/account-settings';
+import { SettingsLogoutCardComponent } from '../../ui/logout-card/logout-card';
 
 @Component({
   selector: 'app-settings-page',

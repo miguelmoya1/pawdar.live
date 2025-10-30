@@ -1,12 +1,10 @@
+import { isAdminFn, isLoggedFn } from '@/core/guards';
 import { Routes } from '@angular/router';
-import { isAdminFn } from './admin';
-import { isLoggedFn } from '@/core/guards';
 
 export const routes: Routes = [
   {
     path: '',
-    loadComponent: () =>
-      import('./public/feature/landing/landing').then((m) => m.LandingPage),
+    loadComponent: () => import('./public/feature/landing/landing').then((m) => m.LandingPage),
   },
   {
     path: 'pets',

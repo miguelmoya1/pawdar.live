@@ -6,11 +6,6 @@ import { MatIcon } from '@angular/material/icon';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { firstValueFrom } from 'rxjs';
 import { CooldownButton } from '@/shared/ui';
-import {
-  ConfirmDialog,
-  type ConfirmDialogResult,
-} from '@/shared/ui/confirm-dialog/confirm-dialog';
-import { AdminModerationServiceImpl, type ModerationPetItem } from '@/shared/models';
 
 @Component({
   selector: 'app-admin-moderation-list',
@@ -177,7 +172,7 @@ import { AdminModerationServiceImpl, type ModerationPetItem } from '@/shared/mod
   `,
 })
 export class AdminModerationList {
-  readonly service = inject(AdminModerationServiceImpl);
+  readonly service = inject(ADMINSER);
   readonly #translate = inject(TranslateService);
   readonly #dialog = inject(MatDialog);
 

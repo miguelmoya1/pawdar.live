@@ -18,13 +18,13 @@ import { PET_SERVICE } from '../../data-access/pet/pet.service.contract';
 import { UPDATE_PET_SERVICE } from '../../data-access/update-pet/update-pet.service.contract';
 import { CreateReportPopup } from '../../ui/create-report-popup/create-report-popup';
 import { CreateSightingPopup } from '../../ui/create-sighting-popup/create-sighting-popup';
-import { LastSeenMapComponent } from './components/last-seen-map/last-seen-map';
-import { PetActionButtonsComponent } from './components/pet-action-buttons/pet-action-buttons';
-import { PetAttributesComponent } from './components/pet-attributes/pet-attributes';
-import { PetDescriptionComponent } from './components/pet-description/pet-description';
-import { PetHeaderComponent } from './components/pet-header/pet-header';
-import { PetNotFoundComponent } from './components/pet-not-found/pet-not-found';
-import { SightingsListComponent } from './components/sightings-list/sightings-list';
+import { LastSeenMapComponent } from '../../ui/last-seen-map/last-seen-map';
+import { PetActionButtonsComponent } from '../../ui/pet-action-buttons/pet-action-buttons';
+import { PetAttributesComponent } from '../../ui/pet-attributes/pet-attributes';
+import { PetDescriptionComponent } from '../../ui/pet-description/pet-description';
+import { PetHeaderComponent } from '../../ui/pet-header/pet-header';
+import { PetNotFoundComponent } from '../../ui/pet-not-found/pet-not-found';
+import { SightingsListComponent } from '../../ui/sightings-list/sightings-list';
 
 @Component({
   selector: 'app-pet-detail',

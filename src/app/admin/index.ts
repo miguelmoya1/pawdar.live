@@ -1,4 +1,6 @@
-export { isAdminFn } from './guards/admin.guard';
+// Re-export guard from core
+export { isAdminFn } from '@/core/guards';
+
 export {
   ADMIN_REPORTS_SERVICE,
   AdminModerationServiceImpl,
