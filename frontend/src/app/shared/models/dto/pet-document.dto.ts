@@ -1,6 +1,6 @@
 import { GeoPoint, Timestamp } from '@angular/fire/firestore';
 import type { WithFieldValue } from 'firebase/firestore';
-import { PetSex, PetSize, PetStatus, PetType } from '@/shared/utils';
+import type { PetSex, PetSize, PetStatus, PetType } from '@pawdar/shared';
 
 export type PetDocument = {
   readonly ownerId: string;

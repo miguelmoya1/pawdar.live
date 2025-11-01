@@ -1,9 +1,9 @@
 export { PetForm } from './ui/pet-form/pet-form';
 
 // Re-export from shared models
-export type { CreatePetDto, PetDto, UpdatePetDto } from '@/shared/models';
-export type { PetDocumentDto } from '@/shared/models';
 export { Pet, PetEntity } from '@/shared/models';
+export type { PetDocumentDto } from '@/shared/models';
+export type { CreatePetDto, PetDto, UpdatePetDto } from '@pawdar/shared';
 
 // Data access services
 export { ALL_PETS_SERVICE } from './data-access/all-pets/all-pets.service.contract';

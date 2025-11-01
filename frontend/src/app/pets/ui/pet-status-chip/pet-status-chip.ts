@@ -1,8 +1,8 @@
+import { Pet, PetEntity } from '@/shared/models';
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
-import { PetStatus } from '@/shared/utils';
-import { Pet, PetEntity } from '@/shared/models';
+import { PetStatus } from '@pawdar/shared';
 
 @Component({
   selector: 'app-pet-status-chip',

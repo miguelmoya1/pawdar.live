@@ -1,13 +1,15 @@
 import { InjectionToken } from '@angular/core';
-import type { CreateSightingDto } from '@/shared/models';
+import type { CreateSightingDto } from '@pawdar/shared';
 import { CreateSightingServiceImpl } from './create-sighting.service';
 
 export interface CreateSightingService {
   readonly create: (create: CreateSightingDto) => Promise<void>;
 }
 
-export const CREATE_SIGHTING_SERVICE =
-  new InjectionToken<CreateSightingService>('CREATE_SIGHTING_SERVICE', {
+export const CREATE_SIGHTING_SERVICE = new InjectionToken<CreateSightingService>(
+  'CREATE_SIGHTING_SERVICE',
+  {
     providedIn: 'root',
     factory: () => new CreateSightingServiceImpl(),
-  });
+  },
+);

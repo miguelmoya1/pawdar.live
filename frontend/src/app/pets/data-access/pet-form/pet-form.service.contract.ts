@@ -1,6 +1,6 @@
 import { InjectionToken } from '@angular/core';
 import { Schema } from '@angular/forms/signals';
-import { PetSex, PetSize, PetType } from '@/shared/utils';
+import { PetSex, PetSize, PetType } from '@pawdar/shared';
 import { PetFormServiceImpl } from './pet-form.service';
 
 export interface PetFormFields {

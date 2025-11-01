@@ -2,10 +2,8 @@ import { inject, Injectable } from '@angular/core';
 import { executeMutation } from '@angular/fire/data-connect';
 import { Functions, httpsCallable } from '@angular/fire/functions';
 import { createReportRef } from '@dataconnect/generated';
-import { addDoc, collection, doc, Firestore, Timestamp } from '@angular/fire/firestore';
-import { Router } from '@angular/router';
+import type { CreateReportDto } from '@pawdar/shared';
 import { AUTH_SERVICE } from '../../core';
-import type { CreateReportDto } from '@/shared/models';
 import { CreateReportService } from './create-report.service.contract';
 
 @Injectable()

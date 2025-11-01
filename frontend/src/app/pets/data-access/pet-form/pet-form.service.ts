@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { required, schema } from '@angular/forms/signals';
-import { PetSex, PetSize, PetType } from '@/shared/utils';
+import { PetSex, PetSize, PetType } from '@pawdar/shared';
 import type { PetFormFields, PetFormService } from './pet-form.service.contract';
 
 @Injectable()

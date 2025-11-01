@@ -1,5 +1,5 @@
 import { GeoPoint, Timestamp } from '@angular/fire/firestore';
-import { PetSex, PetSize, PetStatus, PetType } from '@/shared/utils';
+import { PetSex, PetSize, PetStatus, PetType } from '@pawdar/shared';
 
 export type PetOwner = {
   id: string;

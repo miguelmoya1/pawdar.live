@@ -1,7 +1,6 @@
 import { Timestamp } from '@angular/fire/firestore';
 import type { WithFieldValue } from 'firebase/firestore';
-
-export type UserRole = 'user' | 'admin';
+import type { UserRole } from '@pawdar/shared';
 
 export type UserDocument = {
   readonly name: string;

@@ -1,9 +1,9 @@
-import { UpdatePetDto } from '@/shared/models';
 import { Loading } from '@/shared/ui';
 import { SNACKBAR_SERVICE, TOOLBAR_SERVICE } from '@/shared/utils';
 import { Component, effect, inject, input, linkedSignal, signal } from '@angular/core';
 import { apply, form, submit } from '@angular/forms/signals';
 import { Router } from '@angular/router';
+import type { UpdatePetDto } from '@pawdar/shared';
 import { ALL_PETS_SERVICE } from '../../data-access/all-pets/all-pets.service.contract';
 import { OWNER_PET_SERVICE } from '../../data-access/owner-pets/owner-pet.service.contract';
 import { PET_FORM_SERVICE } from '../../data-access/pet-form/pet-form.service.contract';
@@ -120,7 +120,10 @@ export class EditPet {
           description: payload.description,
           status: pet?.status ?? 'SAFE',
           isUnderReview: pet?.isUnderReview ?? null,
-          location: pet?.location ?? null,
+          location: {
+            lat: pet?.location?.latitude ?? 0,
+            lng: pet?.location?.longitude ?? 0,
+          },
         };
 
         const id = this.petId() || '';

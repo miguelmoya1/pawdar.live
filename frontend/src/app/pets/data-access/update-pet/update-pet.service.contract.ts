@@ -1,5 +1,5 @@
-import { UpdatePetDto } from '@/shared/models';
 import { InjectionToken } from '@angular/core';
+import type { UpdatePetDto } from '@pawdar/shared';
 import { UpdatePetServiceImpl } from './update-pet.service';
 
 export type MissingProps = {

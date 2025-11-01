@@ -1,5 +1,5 @@
 import { AUTH_SERVICE } from '@/core/data-access';
-import { CreateReportDto, PetEntity } from '@/shared/models';
+import { PetEntity } from '@/shared/models';
 import { ConfirmDialog, ConfirmDialogResult, ImagePreviewDialog, Loading } from '@/shared/ui';
 import { ANALYTICS_SERVICE, SNACKBAR_SERVICE, TOOLBAR_SERVICE } from '@/shared/utils';
 import { afterNextRender, Component, computed, effect, inject, input, signal } from '@angular/core';
@@ -9,6 +9,7 @@ import { MatIcon } from '@angular/material/icon';
 import { Router } from '@angular/router';
 import { PetStatus } from '@dataconnect/generated';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import type { CreateReportDto } from '@pawdar/shared';
 import { CREATE_REPORT_SERVICE } from 'src/app/reports';
 import { CREATE_SIGHTING_SERVICE, SIGHTINGS_SERVICE } from 'src/app/sightings';
 import { UpdateStatusPopup } from 'src/app/users/ui/update-status-popup/update-status-popup';

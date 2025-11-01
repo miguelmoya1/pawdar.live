@@ -1,5 +1,5 @@
-import { CreatePetDto } from '@/shared/models';
 import { InjectionToken } from '@angular/core';
+import type { CreatePetDto } from '@pawdar/shared';
 import { CreatePetServiceImpl } from './create-pet.service';
 
 export interface CreatePetService {

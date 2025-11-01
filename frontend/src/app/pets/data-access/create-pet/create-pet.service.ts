@@ -1,8 +1,8 @@
-import { CreatePetDto } from '@/shared/models';
 import { ANALYTICS_SERVICE, UPLOAD_FILE_SERVICE } from '@/shared/utils';
 import { inject, Injectable } from '@angular/core';
 import { executeMutation } from '@angular/fire/data-connect';
 import { createPetRef } from '@dataconnect/generated';
+import type { CreatePetDto } from '@pawdar/shared';
 import { AUTH_SERVICE } from '../../../core';
 import { CreatePetService } from './create-pet.service.contract';
 

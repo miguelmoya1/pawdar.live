@@ -11,6 +11,12 @@ export const CreateUserDtoSchema = z.object({
 
 export type CreateUserDto = z.infer<typeof CreateUserDtoSchema>;
 
+export const UpdateUserDtoSchema = CreateUserDtoSchema.partial().extend({
+  role: UserRoleSchema.optional(),
+});
+
+export type UpdateUserDto = z.infer<typeof UpdateUserDtoSchema>;
+
 export const UserDtoSchema = CreateUserDtoSchema.extend({
   role: UserRoleSchema,
   createdAt: z.date({ error: "INVALID_DATE" }),
@@ -19,7 +25,3 @@ export const UserDtoSchema = CreateUserDtoSchema.extend({
 });
 
 export type UserDto = z.infer<typeof UserDtoSchema>;
-
-export const UpdateUserDtoSchema = CreateUserDtoSchema.partial().extend({
-  role: UserRoleSchema.optional(),
-});

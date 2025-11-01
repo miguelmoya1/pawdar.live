@@ -1,4 +1,3 @@
-import { UpdatePetDto } from '@/shared/models';
 import { UPLOAD_FILE_SERVICE } from '@/shared/utils';
 import { inject, Injectable } from '@angular/core';
 import { executeMutation } from '@angular/fire/data-connect';
@@ -8,6 +7,7 @@ import {
   markPetAsSafeRef,
   updatePetRef,
 } from '@dataconnect/generated';
+import type { UpdatePetDto } from '@pawdar/shared';
 import { MissingProps, UpdatePetService } from './update-pet.service.contract';
 
 @Injectable({
