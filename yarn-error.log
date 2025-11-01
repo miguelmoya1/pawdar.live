@@ -1,0 +1,53 @@
+Arguments: 
+  C:\Program Files\nodejs\node.exe C:\Users\migue\AppData\Local\node\corepack\v1\yarn\1.22.19\bin\yarn.js
+
+PATH: 
+  C:\Program Files\PowerShell\7;C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.9\bin;C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.9\libnvvp;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Razer Chroma SDK\bin;C:\Program Files\Razer Chroma SDK\bin;C:\Program Files (x86)\Razer\ChromaBroadcast\bin;C:\Program Files\Razer\ChromaBroadcast\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Windows\system32\config\systemprofile\AppData\Local\Microsoft\WindowsApps;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Users\migue\AppData\Local\Android\Sdk\platform-tools;C:\Program Files\Java\jre1.8.0_341\bin;D:\Github;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\AutoFirma\AutoFirma;C:\Program Files\Git\cmd;C:\Program Files\GitHub CLI\;C:\Program Files\Wiimm\WIT;C:\Program Files\Git\usr\bin\openssl.exe;C:\Program Files\NVIDIA Corporation\NVIDIA app\NvDLISR;C:\Program Files\dotnet\;C:\Program Files\Docker\Docker\resources\bin;C:\Program Files\OpenSSL-Win64\bin;C:\Program Files\NVIDIA Corporation\Nsight Compute 2025.2.1\;C:\Program Files\nodejs\;C:\Program Files\PowerShell\7\;C:\Users\migue\.console-ninja\.bin;C:\Users\migue\AppData\Local\Microsoft\WindowsApps;C:\Users\migue\AppData\Local\Programs\Microsoft VS Code\bin;C:\Program Files\Wiimm\WIT;C:\Program Files\Git\usr\bin\openssl.exe;;C:\Users\migue\AppData\Local\Microsoft\WindowsApps;C:\Users\migue\AppData\Local\Microsoft\WinGet\Packages\Schniz.fnm_Microsoft.Winget.Source_8wekyb3d8bbwe;C:\Users\migue\.lmstudio\bin;C:\Users\migue\AppData\Roaming\npm;C:\Users\migue\.dotnet\tools;C:\Users\migue\.console-ninja\.bin;c:\Users\migue\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand
+
+Yarn version: 
+  1.22.19
+
+Node version: 
+  22.18.0
+
+Platform: 
+  win32 x64
+
+Trace: 
+  Error: EPERM: operation not permitted, unlink 'C:\Users\migue\Projects\pawdar.live\frontend\node_modules\@esbuild\win32-x64\esbuild.exe'
+
+npm manifest: 
+  {
+    "name": "pawdar.live",
+    "version": "1.0.0",
+    "description": "A brief one-sentence summary of what the application does.\r _(Example: \"A web platform for reporting, finding, and managing lost pets, built with a modern Angular and Firebase stack.\")_",
+    "homepage": "https://github.com/miguelmoya1/pawdar.live#readme",
+    "bugs": {
+      "url": "https://github.com/miguelmoya1/pawdar.live/issues"
+    },
+    "repository": {
+      "type": "git",
+      "url": "git+https://github.com/miguelmoya1/pawdar.live.git"
+    },
+    "private": true,
+    "workspaces": [
+      "frontend",
+      "backend",
+      "shared"
+    ],
+    "scripts": {
+      "dev:front": "npm run start -w frontend",
+      "dev:back": "npm run start -w backend",
+      "dev:shared": "npm run watch -w shared",
+      "build:front": "npm run build -w frontend",
+      "build:back": "npm run build -w backend",
+      "build:shared": "npm run build -w shared",
+      "build:all": "npm run build --workspaces --if-present"
+    }
+  }
+
+yarn manifest: 
+  No manifest
+
+Lockfile: 
+  No lockfile
