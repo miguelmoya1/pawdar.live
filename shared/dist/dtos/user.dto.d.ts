@@ -16,6 +16,8 @@ export type UpdateUserDto = z.infer<typeof UpdateUserDtoSchema>;
 export declare const UserDtoSchema: z.ZodObject<{
     name: z.ZodString;
     email: z.ZodEmail;
+    id: z.ZodUUID;
+    uid: z.ZodString;
     role: z.ZodEnum<{
         USER: "USER";
         ADMIN: "ADMIN";

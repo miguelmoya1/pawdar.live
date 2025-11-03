@@ -13,18 +13,14 @@
     "geolocation",
     "maxlength",
     "networkidle",
+    "nodenext",
     "oklab",
     "Pawdar",
     "referrerpolicy",
+    "uuidv",
     "varchar"
   ],
   "editor.defaultFormatter": "esbenp.prettier-vscode",
-  // "editor.formatOnSave": true,
-  // "editor.codeActionsOnSave": {
-  //   "source.organizeImports": "always",
-  //   "source.fixAll": "always",
-  //   "source.fixAll.eslint": "always"
-  // },
   "chat.mcp.serverSampling": {
     "pawdar.live/.vscode/mcp.json: angular-cli": {
       "allowedModels": [

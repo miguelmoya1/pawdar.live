@@ -18,3 +18,5 @@ dataconnect/.dataconnect
 /playwright/.cache/
 
 dataconnect-generated
+
+postgres-data-local

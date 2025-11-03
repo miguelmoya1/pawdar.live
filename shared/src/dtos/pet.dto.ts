@@ -57,6 +57,10 @@ export type UpdatePetDto = z.infer<typeof UpdatePetDtoSchema>;
 export const PetDtoSchema = CreatePetDtoSchema.extend({
   id: z.string(),
   ownerId: z.string(),
+  owner: z.object({
+    uid: z.string(),
+    name: z.string(),
+  }),
   imagesUrl: z.array(z.string()),
   status: PetStatusSchema,
   isUnderReview: z.boolean(),

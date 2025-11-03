@@ -1,0 +1,169 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Enums
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum PetType {
+  DOG
+  CAT
+  BIRD
+  RODENT
+  OTHER
+}
+
+enum PetSex {
+  MALE
+  FEMALE
+}
+
+enum PetSize {
+  SMALL
+  MEDIUM
+  LARGE
+}
+
+enum PetStatus {
+  MISSING
+  FOUND
+  SAFE
+  ARCHIVED_BY_MODERATOR
+}
+
+enum ReportReason {
+  spam
+  inappropriate
+  duplicate
+  other
+}
+
+enum ResolutionStatus {
+  none
+  dismissed
+  removed
+}
+
+// Models
+model User {
+  id        String   @id @default(uuid())
+  uid       String   @unique
+  name      String
+  email     String   @unique
+  role      UserRole @default(USER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+
+  // Relations
+  pets          Pet[]
+  reports       Report[]
+  sightings     Sighting[]
+  notifications Notification[]
+
+  @@map("users")
+}
+
+model Pet {
+  id            String     @id @default(uuid())
+  ownerId       String
+  name          String
+  birthDate     String
+  breed         String?
+  sex           PetSex
+  color         String?
+  size          PetSize
+  type          PetType
+  description   String
+  imagesUrl     String[]   @default([])
+  status        PetStatus  @default(SAFE)
+  isUnderReview Boolean    @default(false)
+  latitude      Float?
+  longitude     Float?
+  location  Unsupported("geography(Point, 4326)")
+  reportCount   Int        @default(0)
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  // Relations
+  owner         User         @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  reports       Report[]
+  sightings     Sighting[]
+  notifications Notification[]
+
+  @@index([location], type: Gist)
+  @@index([ownerId])
+  @@index([status])
+  @@index([type])
+  @@map("pets")
+}
+
+model Report {
+  id               String            @id @default(uuid())
+  petId            String
+  reporterId       String
+  reason           ReportReason
+  message          String
+  resolutionStatus ResolutionStatus? @default(none)
+  resolutionNote   String?
+  createdAt        DateTime          @default(now())
+
+  // Relations
+  pet      Pet  @relation(fields: [petId], references: [id], onDelete: Cascade)
+  reporter User @relation(fields: [reporterId], references: [id], onDelete: Cascade)
+
+  @@index([petId])
+  @@index([reporterId])
+  @@index([resolutionStatus])
+  @@map("reports")
+}
+
+model Sighting {
+  id        String   @id @default(uuid())
+  petId     String
+  userId    String
+  message   String
+  latitude  Float
+  longitude Float
+  createdAt DateTime @default(now())
+
+  // Relations
+  pet  Pet  @relation(fields: [petId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([petId])
+  @@index([userId])
+  @@map("sightings")
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  uid       String
+  type      String
+  message   String
+  petId     String?
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  // Relations
+  user User  @relation(fields: [uid], references: [id], onDelete: Cascade)
+  pet  Pet?  @relation(fields: [petId], references: [id], onDelete: Cascade)
+
+  @@index([uid])
+  @@index([petId])
+  @@index([isRead])
+  @@map("notifications")
+}
+

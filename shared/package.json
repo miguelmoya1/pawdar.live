@@ -1,12 +1,12 @@
 {
   "name": "@pawdar/shared",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Interfaces, DTOs and shared utilities for pawdar.live",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
     "build": "tsc",
-    "watch": "tsc --watch"
+    "start:dev": "tsc --watch"
   },
   "devDependencies": {
     "typescript": "^5.0.0"

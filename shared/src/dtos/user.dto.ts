@@ -18,6 +18,8 @@ export const UpdateUserDtoSchema = CreateUserDtoSchema.partial().extend({
 export type UpdateUserDto = z.infer<typeof UpdateUserDtoSchema>;
 
 export const UserDtoSchema = CreateUserDtoSchema.extend({
+  id: z.uuidv4({ error: "INVALID_UUID" }),
+  uid: z.string({ error: "UID_MUST_BE_STRING" }),
   role: UserRoleSchema,
   createdAt: z.date({ error: "INVALID_DATE" }),
   updatedAt: z.date({ error: "INVALID_DATE" }),

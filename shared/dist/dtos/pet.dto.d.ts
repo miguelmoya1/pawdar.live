@@ -89,6 +89,10 @@ export declare const PetDtoSchema: z.ZodObject<{
     description: z.ZodString;
     id: z.ZodString;
     ownerId: z.ZodString;
+    owner: z.ZodObject<{
+        uid: z.ZodString;
+        name: z.ZodString;
+    }, z.core.$strip>;
     imagesUrl: z.ZodArray<z.ZodString>;
     status: z.ZodEnum<{
         MISSING: "MISSING";

@@ -48,6 +48,10 @@ exports.UpdatePetDtoSchema = zod_1.default.object({
 exports.PetDtoSchema = exports.CreatePetDtoSchema.extend({
     id: zod_1.default.string(),
     ownerId: zod_1.default.string(),
+    owner: zod_1.default.object({
+        uid: zod_1.default.string(),
+        name: zod_1.default.string(),
+    }),
     imagesUrl: zod_1.default.array(zod_1.default.string()),
     status: pet_constants_1.PetStatusSchema,
     isUnderReview: zod_1.default.boolean(),

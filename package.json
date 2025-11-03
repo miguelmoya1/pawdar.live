@@ -11,18 +11,16 @@
     "url": "git+https://github.com/miguelmoya1/pawdar.live.git"
   },
   "private": true,
-  "workspaces": [
-    "frontend",
-    "backend",
-    "shared"
-  ],
   "scripts": {
-    "dev:front": "npm run start -w frontend",
-    "dev:back": "npm run start -w backend",
-    "dev:shared": "npm run watch -w shared",
-    "build:front": "npm run build -w frontend",
-    "build:back": "npm run build -w backend",
-    "build:shared": "npm run build -w shared",
-    "build:all": "npm run build --workspaces --if-present"
+    "dev:front": "cd frontend && npm run start:dev",
+    "dev:back": "cd backend && npm run start:dev",
+    "dev:shared": "cd shared && npm run start:dev",
+    "dev": "npm-run-all --parallel dev:*"
+  },
+  "devDependencies": {
+    "npm-run-all": "^4.1.5"
+  },
+  "dependencies": {
+    "@dataconnect/generated": "link:src\\dataconnect-generated"
   }
 }

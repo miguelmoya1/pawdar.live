@@ -17,6 +17,8 @@ exports.UpdateUserDtoSchema = exports.CreateUserDtoSchema.partial().extend({
     role: user_constants_1.UserRoleSchema.optional(),
 });
 exports.UserDtoSchema = exports.CreateUserDtoSchema.extend({
+    id: zod_1.default.uuidv4({ error: "INVALID_UUID" }),
+    uid: zod_1.default.string({ error: "UID_MUST_BE_STRING" }),
     role: user_constants_1.UserRoleSchema,
     createdAt: zod_1.default.date({ error: "INVALID_DATE" }),
     updatedAt: zod_1.default.date({ error: "INVALID_DATE" }),
