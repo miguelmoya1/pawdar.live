@@ -1,5 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { app, auth } from 'firebase-admin';
+import { FIREBASE_APP } from '../providers/firebase.provider';
 
 @Injectable()
 export class FirebaseRepository {
@@ -7,7 +8,7 @@ export class FirebaseRepository {
   #collection: FirebaseFirestore.CollectionReference;
   #firebaseApp: app.App;
 
-  constructor(@Inject('FIREBASE_APP') firebaseApp: app.App) {
+  constructor(@Inject(FIREBASE_APP) firebaseApp: app.App) {
     this.#db = firebaseApp.firestore();
     this.#collection = this.#db.collection('<collection_name>');
     this.#firebaseApp = firebaseApp;

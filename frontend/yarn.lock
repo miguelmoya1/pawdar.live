@@ -141,12 +141,12 @@
     "@jridgewell/gen-mapping" "^0.3.5"
     "@jridgewell/trace-mapping" "^0.3.24"
 
-"@angular-devkit/architect@0.2100.0-next.10":
-  version "0.2100.0-next.10"
-  resolved "https://registry.yarnpkg.com/@angular-devkit/architect/-/architect-0.2100.0-next.10.tgz#50e855c71ecf665b57e34e9ad22a123bf8c82080"
-  integrity sha512-J5knRUaQ8LK/a1AviUhqccCoGXO54CgX6dW+huS2EHkt9AqVCzy1gNnOAnCLYh71wgThMa5BzmRz2a1wGm2s/g==
+"@angular-devkit/architect@0.2100.0-rc.0":
+  version "0.2100.0-rc.0"
+  resolved "https://registry.yarnpkg.com/@angular-devkit/architect/-/architect-0.2100.0-rc.0.tgz#0d761370c7c34d19845be4448db5c0cb8bed1f94"
+  integrity sha512-GHNScfffNVVVKLjqD+ZViDccZGFl7ssrPIXtct/AryeeTyE5QKUmZa+NtxIErM4W+vhwb19EQy9KhIm+pG7qOg==
   dependencies:
-    "@angular-devkit/core" "21.0.0-next.10"
+    "@angular-devkit/core" "21.0.0-rc.0"
     rxjs "7.8.2"
 
 "@angular-devkit/architect@>= 0.2000.0 < 0.2100.0":
@@ -169,10 +169,10 @@
     rxjs "7.8.2"
     source-map "0.7.6"
 
-"@angular-devkit/core@21.0.0-next.10":
-  version "21.0.0-next.10"
-  resolved "https://registry.yarnpkg.com/@angular-devkit/core/-/core-21.0.0-next.10.tgz#03994d2c68b5256dce932404999cb2964a8b1159"
-  integrity sha512-clv2vdP45JwfH0AiPTgRjcjQxuM8TP0/UFd5+QIYS2oLit7mHcVKrt0SrOrGPFxQJBss+NENEuoi4JJUyH3rGw==
+"@angular-devkit/core@21.0.0-rc.0":
+  version "21.0.0-rc.0"
+  resolved "https://registry.yarnpkg.com/@angular-devkit/core/-/core-21.0.0-rc.0.tgz#e0c764e083442ad6356bfb8e8a4eb14f8d691e99"
+  integrity sha512-7cTo6gruB30aCz0+MPg8ukAqhUVf/cOsIMog1KRpQNoMYxmI6Xivnks+7Km1Qx3uxmdJ5vtXBkEOhzattQdG2w==
   dependencies:
     ajv "8.17.1"
     ajv-formats "3.0.1"
@@ -192,24 +192,24 @@
     ora "8.2.0"
     rxjs "7.8.2"
 
-"@angular-devkit/schematics@21.0.0-next.10":
-  version "21.0.0-next.10"
-  resolved "https://registry.yarnpkg.com/@angular-devkit/schematics/-/schematics-21.0.0-next.10.tgz#774919d195597e33288937dfb0f1af2c9bb6efdc"
-  integrity sha512-VnwoyCpGKm1mwC0UizmMrZgcpJ+kSZ8SgThLH3zAc6wxRgZ9KZypXVBLSaHhJSgO4wmKM6Ft3e/tIoIPQG9vWA==
+"@angular-devkit/schematics@21.0.0-rc.0":
+  version "21.0.0-rc.0"
+  resolved "https://registry.yarnpkg.com/@angular-devkit/schematics/-/schematics-21.0.0-rc.0.tgz#487a7fb15e5ca919dce15061ac8bd589a6b13fe7"
+  integrity sha512-Z5QltTtZa6ZLrrtc4IQNmlxyirMYiHGX3fep/Z1/TeubXzlbBD8trWezdezkYLau48npbaUQ9oVWLDZPu1PEgA==
   dependencies:
-    "@angular-devkit/core" "21.0.0-next.10"
+    "@angular-devkit/core" "21.0.0-rc.0"
     jsonc-parser "3.3.1"
     magic-string "0.30.19"
     ora "9.0.0"
     rxjs "7.8.2"
 
-"@angular/build@^21.0.0-next.10":
-  version "21.0.0-next.10"
-  resolved "https://registry.yarnpkg.com/@angular/build/-/build-21.0.0-next.10.tgz#594c963492720215067c3f388df4f7b358358e7d"
-  integrity sha512-VTSqkKC8rY5wHmnt1jSTJJg5kLq7WHPtKPr/v7CCvPbMghWSRu/D9/vLP4XN47+dohFIvZV6f81VJh1Z2RW3Wg==
+"@angular/build@^21.0.0-rc.0":
+  version "21.0.0-rc.0"
+  resolved "https://registry.yarnpkg.com/@angular/build/-/build-21.0.0-rc.0.tgz#e3a86a960e16c86bd25c6d6f4411bf18310ec822"
+  integrity sha512-rLHEOrIzYkIkQ7Crakv8o2PO/ZeidLWl94xDP61WjoVEFckemErIb/S9CCbGo4IWM2Oh71ETmSNoi8EMTcKu6A==
   dependencies:
     "@ampproject/remapping" "2.3.0"
-    "@angular-devkit/architect" "0.2100.0-next.10"
+    "@angular-devkit/architect" "0.2100.0-rc.0"
     "@babel/core" "7.28.4"
     "@babel/helper-annotate-as-pure" "7.27.3"
     "@babel/helper-split-export-declaration" "7.24.7"
@@ -237,26 +237,26 @@
   optionalDependencies:
     lmdb "3.4.3"
 
-"@angular/cdk@^21.0.0-next.10":
-  version "21.0.0-next.10"
-  resolved "https://registry.yarnpkg.com/@angular/cdk/-/cdk-21.0.0-next.10.tgz#85ca8076828a44fbffc824a0fa7fc74037001633"
-  integrity sha512-2TrKv6q92eWHx+pB0WcignKqBnW6dY+1lFA1Nh0Dg6Al+/ZWhPP89dQUZylWlRQqKlolClJulRfE5PQXidlOIA==
+"@angular/cdk@^21.0.0-rc.0":
+  version "21.0.0-rc.0"
+  resolved "https://registry.yarnpkg.com/@angular/cdk/-/cdk-21.0.0-rc.0.tgz#974b01cf937c81840e55ed87207a77255f9a4fb4"
+  integrity sha512-bcUYmpXhjOdNmIzbDi9K1Zx394IVDpUoi4SVC9hjUJSlrveFSwm+RmllCYEYZnKnitG7MICI3F6xH/nc+Xkx/Q==
   dependencies:
     parse5 "^8.0.0"
     tslib "^2.3.0"
 
-"@angular/cli@^21.0.0-next.10":
-  version "21.0.0-next.10"
-  resolved "https://registry.yarnpkg.com/@angular/cli/-/cli-21.0.0-next.10.tgz#f77b307906a71a6771c16610d68806306cb6295e"
-  integrity sha512-1UBJ/jek7AdCp4YvJc8S4eINBKNDGZ9POcEggQtMhiKF8t6m6YjzvFHSq3DNRpMGndtdZv2LN3K2q2l6GP3ZiQ==
+"@angular/cli@^21.0.0-rc.0":
+  version "21.0.0-rc.0"
+  resolved "https://registry.yarnpkg.com/@angular/cli/-/cli-21.0.0-rc.0.tgz#81534e7ce0f0e43da99d5b3b4790067e242e883e"
+  integrity sha512-GmN6gg15r734M8W8ZylH6tNgv0xjq+2reEXx8nTIhueuRrHneqQq8dLdSSgq4GqJApQgKURDvB7XimFpZgwItQ==
   dependencies:
-    "@angular-devkit/architect" "0.2100.0-next.10"
-    "@angular-devkit/core" "21.0.0-next.10"
-    "@angular-devkit/schematics" "21.0.0-next.10"
+    "@angular-devkit/architect" "0.2100.0-rc.0"
+    "@angular-devkit/core" "21.0.0-rc.0"
+    "@angular-devkit/schematics" "21.0.0-rc.0"
     "@inquirer/prompts" "7.9.0"
     "@listr2/prompt-adapter-inquirer" "3.0.5"
     "@modelcontextprotocol/sdk" "1.20.1"
-    "@schematics/angular" "21.0.0-next.10"
+    "@schematics/angular" "21.0.0-rc.0"
     "@yarnpkg/lockfile" "1.1.0"
     algoliasearch "5.40.1"
     ini "5.0.0"
@@ -323,18 +323,18 @@
   dependencies:
     tslib "^2.3.0"
 
-"@angular/google-maps@21.0.0-next.10":
-  version "21.0.0-next.10"
-  resolved "https://registry.yarnpkg.com/@angular/google-maps/-/google-maps-21.0.0-next.10.tgz#9f7a0e33f97b1894b159aeec3396fbf9e1695a6d"
-  integrity sha512-t9PurLTSNs8Y87FwHWvm4Vx7Cbzlz3oZvAqDWJi1KUXZYsKhObixYl73UdIKuaLDODIEht7AIG8Y3apyZXmFyA==
+"@angular/google-maps@21.0.0-rc.0":
+  version "21.0.0-rc.0"
+  resolved "https://registry.yarnpkg.com/@angular/google-maps/-/google-maps-21.0.0-rc.0.tgz#90473b6cc3a4a515843d6987e3127079c842fb2e"
+  integrity sha512-ca3dmp5YZqPn4IAmRYEGOQUvZUyxHRWcaOoDe1hTyD765nKIxh4rsv4S1z1s8YBbkYiXkA8oj0JPFXrByIpFag==
   dependencies:
     "@types/google.maps" "^3.54.10"
     tslib "^2.3.0"
 
-"@angular/material@^21.0.0-next.10":
-  version "21.0.0-next.10"
-  resolved "https://registry.yarnpkg.com/@angular/material/-/material-21.0.0-next.10.tgz#d4b9068439934a78f1656a00aa62305a43f2fbaf"
-  integrity sha512-oh3SA4b4SLqBpPEWYO00LOSQKUSrSM96ladmr2O7bOpHk4VfRJBaSiX3Tkr/K1bsNrg88LZp3lBYtMN7soIxoQ==
+"@angular/material@^21.0.0-rc.0":
+  version "21.0.0-rc.0"
+  resolved "https://registry.yarnpkg.com/@angular/material/-/material-21.0.0-rc.0.tgz#1828dcb536ca71ba72c220f92911ad1ef6729c90"
+  integrity sha512-ohBIZLdMCQ8VInX+AMD6WIRzm4iR4c42at+6cISNe04qJsCxaFw8yoIK9wWOLURKxDa7tYiRseFM8vllB/78Ag==
   dependencies:
     tslib "^2.3.0"
 
@@ -360,10 +360,10 @@
   dependencies:
     tslib "^2.3.0"
 
-"@angular/ssr@^21.0.0-next.10":
-  version "21.0.0-next.10"
-  resolved "https://registry.yarnpkg.com/@angular/ssr/-/ssr-21.0.0-next.10.tgz#476e9aef96e3ac80790d407bf7c7a925d65022d0"
-  integrity sha512-euOskZ6QRS1PFdPC4WokFo0BOhkMvhdJCMVk9SS2pf0RJHvd9umeH6lsi+wPtld8q0wViK1k1qi3Qzwsw/femQ==
+"@angular/ssr@^21.0.0-rc.0":
+  version "21.0.0-rc.0"
+  resolved "https://registry.yarnpkg.com/@angular/ssr/-/ssr-21.0.0-rc.0.tgz#67f518b62dad84c8b55259473b8c0cd6442efb17"
+  integrity sha512-nRx3alILlGitSckyC5tYCEmFSqYqDtu7A5Gm0QlvhQkZb1PeEOCXX96mOG7r0LIILl7WD5S5J91xCov27YJwBw==
   dependencies:
     tslib "^2.3.0"
 
@@ -2193,13 +2193,13 @@
   resolved "https://registry.yarnpkg.com/@rollup/rollup-win32-x64-msvc/-/rollup-win32-x64-msvc-4.52.5.tgz#1657f56326bbe0ac80eedc9f9c18fc1ddd24e107"
   integrity sha512-TAcgQh2sSkykPRWLrdyy2AiceMckNf5loITqXxFI5VuQjS5tSuw3WlwdN8qv8vzjLAUTvYaH/mVjSFpbkFbpTg==
 
-"@schematics/angular@21.0.0-next.10":
-  version "21.0.0-next.10"
-  resolved "https://registry.yarnpkg.com/@schematics/angular/-/angular-21.0.0-next.10.tgz#38127ead41411c67b646ede4e3e3bbd9e85f33a0"
-  integrity sha512-SBYLE+BrULLE9566BiOMs6SmmrwOFHVlz673a/PP5pkfzetNEoKs/+/Gi7gTC8grx6KKImdCvElf5ef9kBs6Bg==
+"@schematics/angular@21.0.0-rc.0":
+  version "21.0.0-rc.0"
+  resolved "https://registry.yarnpkg.com/@schematics/angular/-/angular-21.0.0-rc.0.tgz#2ef2db52ae69c531f3ad1f5e14aaf1553baa92c7"
+  integrity sha512-yLHNXvlQ3+Z+23QPOFLWwr61G68abowJWt6MKXPZPnzi6Oh/ZlJTTQCGXWPkcq6IzfcTnq4zZSrPbh6fykiEYA==
   dependencies:
-    "@angular-devkit/core" "21.0.0-next.10"
-    "@angular-devkit/schematics" "21.0.0-next.10"
+    "@angular-devkit/core" "21.0.0-rc.0"
+    "@angular-devkit/schematics" "21.0.0-rc.0"
     jsonc-parser "3.3.1"
 
 "@schematics/angular@^20.0.0":
@@ -4801,7 +4801,7 @@ postcss-media-query-parser@^0.2.3:
   resolved "https://registry.yarnpkg.com/postcss-media-query-parser/-/postcss-media-query-parser-0.2.3.tgz#27b39c6f4d94f81b1a73b8f76351c609e5cef244"
   integrity sha512-3sOlxmbKcSHMjlUXQZKQ06jOswE7oVkXPxmZdoB1r5l0q6gTFTQSHxNxOrCccElbW7dxNytifNEo8qidX2Vsig==
 
-postcss@^8.4.41, postcss@^8.4.49, postcss@^8.5.6:
+postcss@^8.4.41, postcss@^8.4.49, postcss@^8.5.3, postcss@^8.5.6:
   version "8.5.6"
   resolved "https://registry.yarnpkg.com/postcss/-/postcss-8.5.6.tgz#2825006615a619b4f62a9e7426cc120b349a8f3c"
   integrity sha512-3Ybi1tAuwAP9s0r1UQ2J4n5Y0G05bJkpUIO0/bI9MhwmD70S5aTWbXGBwxHrelT+XM1k6dM0pk+SwNkpTRN7Pg==

@@ -24,7 +24,6 @@
     "paths": {
       "@prisma/generated/*": ["./generated/prisma/*"],
       "@/core": ["./src/core/index.ts"],
-      "@/firestore": ["./src/firestore/index.ts"],
       "@/users": ["./src/users/index.ts"]
     }
   }

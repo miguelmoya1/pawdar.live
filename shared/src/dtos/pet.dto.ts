@@ -6,68 +6,44 @@ import {
   PetTypeSchema,
 } from "../constants/pet.constants";
 
-// GeoPoint schema for location
-export const GeoPointSchema = z.object({
-  lat: z.number().min(-90).max(90),
-  lng: z.number().min(-180).max(180),
-});
-
-export type GeoPoint = z.infer<typeof GeoPointSchema>;
-
 // Create Pet DTO
 export const CreatePetDtoSchema = z.object({
   name: z
-    .string({ message: "NAME_REQUIRED" })
-    .min(1, { message: "NAME_TOO_SHORT" })
-    .max(100, { message: "NAME_TOO_LONG" }),
-  birthDate: z.string({ message: "BIRTH_DATE_REQUIRED" }),
-  breed: z.string().nullable(),
-  sex: PetSexSchema,
-  color: z.string().nullable(),
-  size: PetSizeSchema,
-  type: PetTypeSchema,
-  description: z
-    .string({ message: "DESCRIPTION_REQUIRED" })
-    .min(10, { message: "DESCRIPTION_TOO_SHORT" })
-    .max(500, { message: "DESCRIPTION_TOO_LONG" }),
+    .string({ error: "NAME_MUST_BE_STRING" })
+    .min(2, { error: "NAME_TOO_SHORT" })
+    .max(100, { error: "NAME_TOO_LONG" }),
+  imageUrl: z.url({ error: "IMAGE_URL_MUST_BE_URL" }),
 });
 
 export type CreatePetDto = z.infer<typeof CreatePetDtoSchema>;
 
 // Update Pet DTO
-export const UpdatePetDtoSchema = z.object({
-  ownerId: z.string().nullable().optional(),
-  name: z.string().nullable().optional(),
-  birthDate: z.string().nullable().optional(),
-  breed: z.string().nullable().optional(),
-  sex: PetSexSchema.nullable().optional(),
-  color: z.string().nullable().optional(),
-  size: PetSizeSchema.nullable().optional(),
-  type: PetTypeSchema.nullable().optional(),
-  description: z.string().nullable().optional(),
-  imagesUrl: z.array(z.string()).nullable().optional(),
-  status: PetStatusSchema.nullable().optional(),
-  isUnderReview: z.boolean().nullable().optional(),
-  location: GeoPointSchema.nullable().optional(),
-});
+export const UpdatePetDtoSchema = CreatePetDtoSchema.extend({});
 
 export type UpdatePetDto = z.infer<typeof UpdatePetDtoSchema>;
 
 // Pet DTO (full)
-export const PetDtoSchema = CreatePetDtoSchema.extend({
-  id: z.string(),
-  ownerId: z.string(),
-  owner: z.object({
-    uid: z.string(),
-    name: z.string(),
-  }),
-  imagesUrl: z.array(z.string()),
-  status: PetStatusSchema,
-  isUnderReview: z.boolean(),
-  location: GeoPointSchema.nullable(),
-  reportCount: z.number(),
-  createdAt: z.date(),
-  updatedAt: z.date(),
-});
+export const PetDtoSchema = CreatePetDtoSchema.extend({});
 
 export type PetDto = z.infer<typeof PetDtoSchema>;
+
+export const GetNearbyPetsSchema = z.object({
+  latitude: z.coerce
+    .number({ error: "MUST_BE_NUMBER" })
+    .min(-90, "INVALID_LATITUDE")
+    .max(90, ""),
+
+  longitude: z.coerce
+    .number({ error: "MUST_BE_NUMBER" })
+    .min(-180, "INVALID_LONGITUDE")
+    .max(180, "INVALID_LONGITUDE"),
+
+  radiusKm: z.coerce
+    .number({ error: "MUST_BE_NUMBER" })
+    .positive("MUST_BE_POSITIVE")
+    .max(20, "MAX_RADIUS_20")
+    .optional()
+    .default(5),
+});
+
+export type GetNearbyPetsDto = z.infer<typeof GetNearbyPetsSchema>;

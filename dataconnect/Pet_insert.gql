@@ -1,7 +1,0 @@
-# This is a file for you to write an un-named mutation. 
-# Only one un-named mutation is allowed per file.
-mutation {
-  pet_insert(
-    data: {id: "11111111222233334444555555555555", ownerId: "", aiDescription: "", birthDate: "2025-10-09", breed: "", color: "", createdAt: "2025-10-09T22:28:46.032Z", deletedAt: "2025-10-09T22:28:46.032Z", description: "", geohash: "", imagesUrl: [""], isUnderReview: false, lastLocationUpdate: "2025-10-09T22:28:46.032Z", latitude: 0, longitude: 0, missingSince: "2025-10-09T22:28:46.032Z", name: "", reportCount: 0, sex: MALE, size: SMALL, status: MISSING, type: DOG}
-  )
-}

@@ -1,23 +1,41 @@
 import { PrismaRepository } from '@/core';
 import { Injectable } from '@nestjs/common';
+import { UpdateUserDto, UserRole } from '@pawdar/shared';
+import { DecodedIdToken } from 'firebase-admin/auth';
 
 @Injectable()
 export class UserRepository {
   constructor(private _prisma: PrismaRepository) {}
 
+  public async findById(id: string) {
+    return await this._prisma.user.findUnique({
+      where: { id },
+    });
+  }
+
   public async findByUid(uid: string) {
-    try {
-      const userDb = await this._prisma.user.findUnique({
-        where: { uid },
-      });
+    return await this._prisma.user.findUnique({
+      where: { uid },
+    });
+  }
 
-      if (!userDb) {
-        return null;
-      }
+  public async ensureExists(user: DecodedIdToken) {
+    return await this._prisma.user.upsert({
+      where: { uid: user.uid },
+      create: {
+        email: user.email || '',
+        name: user.email?.split('@')[0] || 'Unnamed',
+        uid: user.uid,
+        role: UserRole.USER,
+      },
+      update: {},
+    });
+  }
 
-      return userDb;
-    } catch {
-      return null;
-    }
+  public async update(id: string, data: Partial<UpdateUserDto>) {
+    return await this._prisma.user.update({
+      where: { id },
+      data,
+    });
   }
 }
