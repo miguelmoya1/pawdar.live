@@ -1,15 +1,15 @@
 import { CoreModule } from '@/core';
-import { FirestoreModule } from '@/firestore';
-import { UsersModule } from '@/users';
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { PetsModule } from './pets';
+import { UsersModule } from './users';
 
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true, cache: true }),
-    FirestoreModule,
     CoreModule,
     UsersModule,
+    PetsModule,
   ],
 })
 export class AppModule {}

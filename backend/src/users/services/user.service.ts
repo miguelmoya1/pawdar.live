@@ -4,63 +4,52 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { UserDto, UserRole } from '@pawdar/shared';
-import { User } from '@prisma/generated/edge';
 import { DecodedIdToken } from 'firebase-admin/auth';
+import { UserMapper } from '../mappers/user.mapper';
 import { UserRepository } from '../repositories/user.repository';
 
 @Injectable()
 export class UserService {
-  constructor(private readonly userRepository: UserRepository) {}
+  constructor(
+    private readonly _userRepository: UserRepository,
+    private readonly _userMapper: UserMapper,
+  ) {}
 
   public async ensureExistsAndGet(user: DecodedIdToken) {
-    const userDb = await this.userRepository.ensureExists(user);
+    const userDb = await this._userRepository.ensureExists(user);
 
     if (!userDb) {
       throw new NotFoundException('USER_NOT_FOUND');
     }
 
-    return this.#toDto(userDb);
+    return this._userMapper.toDto(userDb);
   }
 
   public async updateUser(
     userId: string,
     dto: Partial<UserDto>,
-    authUser: DecodedIdToken,
+    user: UserDto,
   ) {
-    const userDb = await this.userRepository.findById(userId);
+    const userDb = await this._userRepository.findById(userId);
 
     if (!userDb) {
       throw new NotFoundException('USER_NOT_FOUND');
     }
 
-    const authUserDb = await this.userRepository.findByUid(authUser.uid);
-
-    if (!authUserDb) {
+    if (!user) {
       throw new NotFoundException('USER_NOT_FOUND');
     }
 
-    if (authUserDb.id !== userId || authUserDb.role !== UserRole.ADMIN) {
+    if (user.id !== userId || user.role !== UserRole.ADMIN) {
       throw new UnauthorizedException('UNAUTHORIZED');
     }
 
-    const updatedUser = await this.userRepository.update(userId, dto);
+    const updatedUser = await this._userRepository.update(userId, dto);
 
     if (!updatedUser) {
       throw new NotFoundException('USER_NOT_FOUND');
     }
 
-    return this.#toDto(updatedUser);
+    return this._userMapper.toDto(updatedUser);
   }
-
-  readonly #toDto = (user: User) =>
-    ({
-      id: user.id,
-      uid: user.uid,
-      email: user.email,
-      name: user.name,
-      role: user.role,
-      createdAt: user.createdAt,
-      updatedAt: user.updatedAt,
-      deletedAt: user.deletedAt,
-    }) satisfies UserDto;
 }

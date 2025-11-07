@@ -21,28 +21,28 @@ exports.UpdatePetDtoSchema = exports.CreatePetDtoSchema.extend({
         .string({ error: "DESCRIPTION_MUST_BE_STRING" })
         .min(10, { error: "DESCRIPTION_TOO_SHORT" })
         .max(1000, { error: "DESCRIPTION_TOO_LONG" })
-        .optional(),
+        .nullable(),
     breed: zod_1.default
         .string({ error: "BREED_MUST_BE_STRING" })
         .min(2, { error: "BREED_TOO_SHORT" })
-        .optional(),
+        .nullable(),
     color: zod_1.default
         .string({ error: "COLOR_MUST_BE_STRING" })
         .min(2, { error: "COLOR_TOO_SHORT" })
-        .optional(),
-    sex: pet_constants_1.PetSexSchema.optional(),
-    size: pet_constants_1.PetSizeSchema.optional(),
-    type: pet_constants_1.PetTypeSchema.optional(),
+        .nullable(),
+    sex: pet_constants_1.PetSexSchema.nullable(),
+    size: pet_constants_1.PetSizeSchema.nullable(),
+    type: pet_constants_1.PetTypeSchema,
 });
-exports.PetDtoSchema = exports.CreatePetDtoSchema.extend({
+exports.PetDtoSchema = exports.UpdatePetDtoSchema.extend({
     id: zod_1.default.string({ error: "ID_MUST_BE_STRING" }),
     status: pet_constants_1.PetStatusSchema.default(pet_constants_1.PetStatus.SAFE),
-    latitude: zod_1.default.number({ error: "LATITUDE_MUST_BE_NUMBER" }).optional(),
-    longitude: zod_1.default.number({ error: "LONGITUDE_MUST_BE_NUMBER" }).optional(),
+    latitude: zod_1.default.number({ error: "LATITUDE_MUST_BE_NUMBER" }).nullable(),
+    longitude: zod_1.default.number({ error: "LONGITUDE_MUST_BE_NUMBER" }).nullable(),
     reportCount: zod_1.default
         .number({ error: "REPORT_COUNT_MUST_BE_NUMBER" })
         .min(0)
-        .optional(),
+        .default(0),
     ownerId: zod_1.default.string({ error: "OWNER_ID_MUST_BE_STRING" }),
     owner: zod_1.default.object({
         id: zod_1.default.string({ error: "OWNER_ID_MUST_BE_STRING" }),
@@ -50,13 +50,13 @@ exports.PetDtoSchema = exports.CreatePetDtoSchema.extend({
     }),
     createdAt: zod_1.default.date({ error: "CREATED_AT_MUST_BE_DATE" }),
     updatedAt: zod_1.default.date({ error: "UPDATED_AT_MUST_BE_DATE" }),
-    deletedAt: zod_1.default.date({ error: "DELETED_AT_MUST_BE_DATE" }).nullable().optional(),
+    deletedAt: zod_1.default.date({ error: "DELETED_AT_MUST_BE_DATE" }).nullable(),
 });
 exports.GetNearbyPetsSchema = zod_1.default.object({
     latitude: zod_1.default.coerce
         .number({ error: "MUST_BE_NUMBER" })
         .min(-90, "INVALID_LATITUDE")
-        .max(90, ""),
+        .max(90, "INVALID_LATITUDE"),
     longitude: zod_1.default.coerce
         .number({ error: "MUST_BE_NUMBER" })
         .min(-180, "INVALID_LONGITUDE")

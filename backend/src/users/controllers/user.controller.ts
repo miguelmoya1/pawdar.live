@@ -1,4 +1,4 @@
-import { AuthGuard, User, ZodValidationPipe } from '@/core';
+import { ZodValidationPipe } from '@/core';
 import {
   Body,
   Controller,
@@ -8,8 +8,13 @@ import {
   UseGuards,
   UsePipes,
 } from '@nestjs/common';
-import { type UpdateUserDto, UpdateUserDtoSchema } from '@pawdar/shared';
-import { type DecodedIdToken } from 'firebase-admin/auth';
+import {
+  type UpdateUserDto,
+  UpdateUserDtoSchema,
+  type UserDto,
+} from '@pawdar/shared';
+import { User } from '../decorators/db-user.decorator';
+import { AuthGuard } from '../guards/auth-guard.guard';
 import { UserService } from '../services/user.service';
 
 @Controller('user')
@@ -18,8 +23,8 @@ export class UserController {
   constructor(private readonly userService: UserService) {}
 
   @Get('me')
-  public async getProfile(@User() user: DecodedIdToken) {
-    return await this.userService.ensureExistsAndGet(user);
+  public getProfile(@User() user: UserDto) {
+    return user;
   }
 
   @Patch(':userId')
@@ -27,7 +32,7 @@ export class UserController {
   public async updateUser(
     @Param('userId') userId: string,
     @Body() dto: UpdateUserDto,
-    @User() user: DecodedIdToken,
+    @User() user: UserDto,
   ) {
     return await this.userService.updateUser(userId, dto, user);
   }

@@ -30,6 +30,23 @@ export class PetRepository {
         AND "Pet"."status" IN ('MISSING', 'FOUND');
     `;
 
-    return petsWithOwners;
+    return petsWithOwners.map((pet) => ({
+      ...pet,
+      owner: { id: pet.ownerId, name: pet.ownerName },
+    }));
+  }
+
+  public async findById(petId: string) {
+    return await this._prisma.pet.findUnique({
+      where: { id: petId },
+      include: { owner: { select: { id: true, name: true } } },
+    });
+  }
+
+  public async findByOwnerId(ownerId: string) {
+    return await this._prisma.pet.findMany({
+      where: { ownerId },
+      include: { owner: { select: { id: true, name: true } } },
+    });
   }
 }
