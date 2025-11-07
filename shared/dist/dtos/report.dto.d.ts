@@ -1,4 +1,10 @@
 import z from "zod";
+import { ReportReason } from "../constants/report.constants";
+export type CreateReportDto = {
+    petId: string;
+    reason: ReportReason;
+    message: string;
+};
 export declare const CreateReportDtoSchema: z.ZodObject<{
     petId: z.ZodString;
     reason: z.ZodEnum<{
@@ -9,7 +15,14 @@ export declare const CreateReportDtoSchema: z.ZodObject<{
     }>;
     message: z.ZodString;
 }, z.core.$strip>;
-export type CreateReportDto = z.infer<typeof CreateReportDtoSchema>;
+export type ReportResolutionStatus = "none" | "dismissed" | "removed";
+export type ReportDto = CreateReportDto & {
+    id: string;
+    reporterId: string;
+    createdAt: Date;
+    resolutionStatus?: ReportResolutionStatus | null;
+    resolutionNote?: string | null;
+};
 export declare const ReportDtoSchema: z.ZodObject<{
     petId: z.ZodString;
     reason: z.ZodEnum<{
@@ -29,5 +42,4 @@ export declare const ReportDtoSchema: z.ZodObject<{
     }>>>;
     resolutionNote: z.ZodOptional<z.ZodNullable<z.ZodString>>;
 }, z.core.$strip>;
-export type ReportDto = z.infer<typeof ReportDtoSchema>;
 //# sourceMappingURL=report.dto.d.ts.map

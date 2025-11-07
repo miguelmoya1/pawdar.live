@@ -1,4 +1,13 @@
-import z from "zod";
+import z, { ZodType } from "zod";
+
+export type NotificationDto = {
+  uid: string;
+  type: string;
+  message: string;
+  createdAt: Date;
+  petId: string | null;
+  isRead: boolean | null;
+};
 
 export const NotificationDtoSchema = z.object({
   uid: z.string(),
@@ -7,6 +16,4 @@ export const NotificationDtoSchema = z.object({
   createdAt: z.date(),
   petId: z.string().nullable(),
   isRead: z.boolean().nullable(),
-});
-
-export type NotificationDto = z.infer<typeof NotificationDtoSchema>;
+}) satisfies ZodType<NotificationDto>;

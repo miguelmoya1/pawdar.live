@@ -1,22 +1,27 @@
 import z from "zod";
-export declare const CreateUserDtoSchema: z.ZodObject<{
-    name: z.ZodString;
-    email: z.ZodEmail;
-}, z.core.$strip>;
-export type CreateUserDto = z.infer<typeof CreateUserDtoSchema>;
+import { UserRole } from "../constants/user.constants";
+export type UpdateUserDto = {
+    name?: string;
+    fcmTokens?: string[];
+};
 export declare const UpdateUserDtoSchema: z.ZodObject<{
     name: z.ZodOptional<z.ZodString>;
-    email: z.ZodOptional<z.ZodEmail>;
-    role: z.ZodOptional<z.ZodEnum<{
-        USER: "USER";
-        ADMIN: "ADMIN";
-    }>>;
+    fcmTokens: z.ZodOptional<z.ZodArray<z.ZodString>>;
 }, z.core.$strip>;
-export type UpdateUserDto = z.infer<typeof UpdateUserDtoSchema>;
+export type UserDto = UpdateUserDto & {
+    id: string;
+    email: string;
+    uid: string;
+    role: UserRole;
+    createdAt: Date;
+    updatedAt: Date;
+    deletedAt?: Date | null;
+};
 export declare const UserDtoSchema: z.ZodObject<{
-    name: z.ZodString;
-    email: z.ZodEmail;
+    name: z.ZodOptional<z.ZodString>;
+    fcmTokens: z.ZodOptional<z.ZodArray<z.ZodString>>;
     id: z.ZodUUID;
+    email: z.ZodEmail;
     uid: z.ZodString;
     role: z.ZodEnum<{
         USER: "USER";
@@ -26,5 +31,4 @@ export declare const UserDtoSchema: z.ZodObject<{
     updatedAt: z.ZodDate;
     deletedAt: z.ZodOptional<z.ZodNullable<z.ZodDate>>;
 }, z.core.$strip>;
-export type UserDto = z.infer<typeof UserDtoSchema>;
 //# sourceMappingURL=user.dto.d.ts.map

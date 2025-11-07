@@ -1,5 +1,14 @@
-import z from "zod";
-import { ReportReasonSchema } from "../constants/report.constants";
+import z, { ZodType } from "zod";
+import {
+  ReportReason,
+  ReportReasonSchema,
+} from "../constants/report.constants";
+
+export type CreateReportDto = {
+  petId: string;
+  reason: ReportReason;
+  message: string;
+};
 
 export const CreateReportDtoSchema = z.object({
   petId: z.string({ message: "PET_ID_REQUIRED" }),
@@ -8,9 +17,17 @@ export const CreateReportDtoSchema = z.object({
     .string({ message: "MESSAGE_REQUIRED" })
     .min(10, { message: "MESSAGE_TOO_SHORT" })
     .max(500, { message: "MESSAGE_TOO_LONG" }),
-});
+}) satisfies ZodType<CreateReportDto>;
 
-export type CreateReportDto = z.infer<typeof CreateReportDtoSchema>;
+export type ReportResolutionStatus = "none" | "dismissed" | "removed";
+
+export type ReportDto = CreateReportDto & {
+  id: string;
+  reporterId: string;
+  createdAt: Date;
+  resolutionStatus?: ReportResolutionStatus | null;
+  resolutionNote?: string | null;
+};
 
 export const ReportDtoSchema = CreateReportDtoSchema.extend({
   id: z.string(),
@@ -21,6 +38,4 @@ export const ReportDtoSchema = CreateReportDtoSchema.extend({
     .nullable()
     .optional(),
   resolutionNote: z.string().nullable().optional(),
-});
-
-export type ReportDto = z.infer<typeof ReportDtoSchema>;
+}) satisfies ZodType<ReportDto>;

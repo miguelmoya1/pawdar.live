@@ -1,3 +1,5 @@
+import { MapForm } from '@/shared/ui';
+import { GEOLOCATION_SERVICE } from '@/shared/utils';
 import { Component, inject, linkedSignal, signal } from '@angular/core';
 import { Field, form, required, submit } from '@angular/forms/signals';
 import { MatButton } from '@angular/material/button';
@@ -5,8 +7,6 @@ import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatDialogRef } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
-import { MapForm } from '@/shared/ui';
-import { GEOLOCATION_SERVICE } from '@/shared/utils';
 
 // Single source of truth for form shape
 export type UpdateStatusFormValue = {

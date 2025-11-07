@@ -1,17 +1,9 @@
 export { UserRole, UserRoleSchema } from "./constants/user.constants";
-export type { UserRole as UserRoleType } from "./constants/user.constants";
 export { PetSex, PetSexSchema, PetSize, PetSizeSchema, PetStatus, PetStatusSchema, PetType, PetTypeSchema, } from "./constants/pet.constants";
-export type { PetSex as PetSexType, PetSize as PetSizeType, PetStatus as PetStatusType, PetType as PetTypeType, } from "./constants/pet.constants";
 export { ReportReason, ReportReasonSchema } from "./constants/report.constants";
-export type { ReportReason as ReportReasonType } from "./constants/report.constants";
-export { CreateUserDtoSchema, UpdateUserDtoSchema, UserDtoSchema, } from "./dtos/user.dto";
-export type { CreateUserDto, UpdateUserDto, UserDto } from "./dtos/user.dto";
-export { CreatePetDtoSchema, GeoPointSchema, PetDtoSchema, UpdatePetDtoSchema, } from "./dtos/pet.dto";
-export type { CreatePetDto, GeoPoint, PetDto, UpdatePetDto, } from "./dtos/pet.dto";
-export { CreateReportDtoSchema, ReportDtoSchema } from "./dtos/report.dto";
-export type { CreateReportDto, ReportDto } from "./dtos/report.dto";
-export { CreateSightingDtoSchema, SightingDtoSchema, } from "./dtos/sighting.dto";
-export type { CreateSightingDto, SightingDto } from "./dtos/sighting.dto";
-export { NotificationDtoSchema } from "./dtos/notification.dto";
-export type { NotificationDto } from "./dtos/notification.dto";
+export { UpdateUserDto, UpdateUserDtoSchema, UserDto, UserDtoSchema, } from "./dtos/user.dto";
+export { CreatePetDto, CreatePetDtoSchema, GetNearbyPetsDto, GetNearbyPetsSchema, PetDto, PetDtoSchema, UpdatePetDto, UpdatePetDtoSchema, UpdateStatusPetDto, UpdateStatusPetDtoSchema, } from "./dtos/pet.dto";
+export { CreateReportDto, CreateReportDtoSchema, ReportDto, ReportDtoSchema, } from "./dtos/report.dto";
+export { CreateSightingDto, CreateSightingDtoSchema, SightingDto, SightingDtoSchema, } from "./dtos/sighting.dto";
+export { NotificationDto, NotificationDtoSchema, } from "./dtos/notification.dto";
 //# sourceMappingURL=index.d.ts.map

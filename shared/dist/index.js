@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.NotificationDtoSchema = exports.SightingDtoSchema = exports.CreateSightingDtoSchema = exports.ReportDtoSchema = exports.CreateReportDtoSchema = exports.UpdatePetDtoSchema = exports.PetDtoSchema = exports.GeoPointSchema = exports.CreatePetDtoSchema = exports.UserDtoSchema = exports.UpdateUserDtoSchema = exports.CreateUserDtoSchema = exports.ReportReasonSchema = exports.ReportReason = exports.PetTypeSchema = exports.PetType = exports.PetStatusSchema = exports.PetStatus = exports.PetSizeSchema = exports.PetSize = exports.PetSexSchema = exports.PetSex = exports.UserRoleSchema = exports.UserRole = void 0;
+exports.NotificationDtoSchema = exports.SightingDtoSchema = exports.CreateSightingDtoSchema = exports.ReportDtoSchema = exports.CreateReportDtoSchema = exports.UpdateStatusPetDtoSchema = exports.UpdatePetDtoSchema = exports.PetDtoSchema = exports.GetNearbyPetsSchema = exports.CreatePetDtoSchema = exports.UserDtoSchema = exports.UpdateUserDtoSchema = exports.ReportReasonSchema = exports.ReportReason = exports.PetTypeSchema = exports.PetType = exports.PetStatusSchema = exports.PetStatus = exports.PetSizeSchema = exports.PetSize = exports.PetSexSchema = exports.PetSex = exports.UserRoleSchema = exports.UserRole = void 0;
 // Constants
 var user_constants_1 = require("./constants/user.constants");
 Object.defineProperty(exports, "UserRole", { enumerable: true, get: function () { return user_constants_1.UserRole; } });
@@ -19,15 +19,15 @@ Object.defineProperty(exports, "ReportReason", { enumerable: true, get: function
 Object.defineProperty(exports, "ReportReasonSchema", { enumerable: true, get: function () { return report_constants_1.ReportReasonSchema; } });
 // DTOs - User
 var user_dto_1 = require("./dtos/user.dto");
-Object.defineProperty(exports, "CreateUserDtoSchema", { enumerable: true, get: function () { return user_dto_1.CreateUserDtoSchema; } });
 Object.defineProperty(exports, "UpdateUserDtoSchema", { enumerable: true, get: function () { return user_dto_1.UpdateUserDtoSchema; } });
 Object.defineProperty(exports, "UserDtoSchema", { enumerable: true, get: function () { return user_dto_1.UserDtoSchema; } });
 // DTOs - Pet
 var pet_dto_1 = require("./dtos/pet.dto");
 Object.defineProperty(exports, "CreatePetDtoSchema", { enumerable: true, get: function () { return pet_dto_1.CreatePetDtoSchema; } });
-Object.defineProperty(exports, "GeoPointSchema", { enumerable: true, get: function () { return pet_dto_1.GeoPointSchema; } });
+Object.defineProperty(exports, "GetNearbyPetsSchema", { enumerable: true, get: function () { return pet_dto_1.GetNearbyPetsSchema; } });
 Object.defineProperty(exports, "PetDtoSchema", { enumerable: true, get: function () { return pet_dto_1.PetDtoSchema; } });
 Object.defineProperty(exports, "UpdatePetDtoSchema", { enumerable: true, get: function () { return pet_dto_1.UpdatePetDtoSchema; } });
+Object.defineProperty(exports, "UpdateStatusPetDtoSchema", { enumerable: true, get: function () { return pet_dto_1.UpdateStatusPetDtoSchema; } });
 // DTOs - Report
 var report_dto_1 = require("./dtos/report.dto");
 Object.defineProperty(exports, "CreateReportDtoSchema", { enumerable: true, get: function () { return report_dto_1.CreateReportDtoSchema; } });

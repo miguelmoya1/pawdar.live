@@ -2,7 +2,7 @@
 # yarn lockfile v1
 
 
-"@dataconnect/generated@link:src\\dataconnect-generated":
+"@dataconnect/generated@link:src/dataconnect-generated":
   version "0.0.0"
   uid ""
 

@@ -1,5 +1,10 @@
-import z from "zod";
-import { UserRoleSchema } from "../constants/user.constants";
+import z, { ZodType } from "zod";
+import { UserRole, UserRoleSchema } from "../constants/user.constants";
+
+export type UpdateUserDto = {
+  name?: string;
+  fcmTokens?: string[];
+};
 
 export const UpdateUserDtoSchema = z.object({
   name: z
@@ -10,9 +15,17 @@ export const UpdateUserDtoSchema = z.object({
   fcmTokens: z
     .array(z.string({ error: "FCM_TOKEN_MUST_BE_STRING" }))
     .optional(),
-});
+}) satisfies ZodType<UpdateUserDto>;
 
-export type UpdateUserDto = z.infer<typeof UpdateUserDtoSchema>;
+export type UserDto = UpdateUserDto & {
+  id: string;
+  email: string;
+  uid: string;
+  role: UserRole;
+  createdAt: Date;
+  updatedAt: Date;
+  deletedAt?: Date | null;
+};
 
 export const UserDtoSchema = UpdateUserDtoSchema.extend({
   id: z.uuidv4({ error: "INVALID_UUID" }),
@@ -22,6 +35,4 @@ export const UserDtoSchema = UpdateUserDtoSchema.extend({
   createdAt: z.date({ error: "INVALID_DATE" }),
   updatedAt: z.date({ error: "INVALID_DATE" }),
   deletedAt: z.date({ error: "INVALID_DATE" }).nullable().optional(),
-});
-
-export type UserDto = z.infer<typeof UserDtoSchema>;
+}) satisfies ZodType<UserDto>;

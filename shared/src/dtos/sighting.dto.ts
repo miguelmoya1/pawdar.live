@@ -1,5 +1,11 @@
-import z from "zod";
-import { GeoPointSchema } from "./pet.dto";
+import z, { ZodType } from "zod";
+
+export type CreateSightingDto = {
+  petId: string;
+  message: string;
+  latitude: number;
+  longitude: number;
+};
 
 export const CreateSightingDtoSchema = z.object({
   petId: z.string({ message: "PET_ID_REQUIRED" }),
@@ -7,15 +13,18 @@ export const CreateSightingDtoSchema = z.object({
     .string({ message: "MESSAGE_REQUIRED" })
     .min(10, { message: "MESSAGE_TOO_SHORT" })
     .max(500, { message: "MESSAGE_TOO_LONG" }),
-  location: GeoPointSchema,
-});
+  latitude: z.number({ message: "LATITUDE_REQUIRED" }),
+  longitude: z.number({ message: "LONGITUDE_REQUIRED" }),
+}) satisfies ZodType<CreateSightingDto>;
 
-export type CreateSightingDto = z.infer<typeof CreateSightingDtoSchema>;
+export type SightingDto = CreateSightingDto & {
+  id: string;
+  userId: string;
+  createdAt: Date;
+};
 
 export const SightingDtoSchema = CreateSightingDtoSchema.extend({
   id: z.string(),
   userId: z.string(),
   createdAt: z.date(),
-});
-
-export type SightingDto = z.infer<typeof SightingDtoSchema>;
+}) satisfies ZodType<SightingDto>;
