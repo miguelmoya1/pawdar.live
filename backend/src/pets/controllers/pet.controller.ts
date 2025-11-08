@@ -1,16 +1,24 @@
 import { ZodValidationPipe } from '@/core';
 import { AuthGuard, OptionalAuthGuard, User } from '@/users';
 import {
+  Body,
   Controller,
+  Delete,
   Get,
   Param,
+  Patch,
+  Post,
   Query,
   UseGuards,
   UsePipes,
 } from '@nestjs/common';
 import {
+  type CreatePetDto,
+  CreatePetDtoSchema,
   type GetNearbyPetsDto,
   GetNearbyPetsSchema,
+  type UpdatePetDto,
+  UpdatePetDtoSchema,
   type UserDto,
 } from '@pawdar/shared';
 import { PetService } from '../services/pet.service';
@@ -42,5 +50,32 @@ export class PetController {
     @User() user: UserDto,
   ) {
     return this.petService.getDetails(petId, user);
+  }
+
+  @Post()
+  @UseGuards(AuthGuard)
+  @UsePipes(new ZodValidationPipe(CreatePetDtoSchema))
+  public async createPet(
+    @Body() createPetDto: CreatePetDto,
+    @User() user: UserDto,
+  ) {
+    return this.petService.create(createPetDto, user);
+  }
+
+  @Patch(':petId')
+  @UseGuards(AuthGuard)
+  @UsePipes(new ZodValidationPipe(UpdatePetDtoSchema))
+  public async updatePet(
+    @Param('petId') petId: string,
+    @Body() updatePetDto: UpdatePetDto,
+    @User() user: UserDto,
+  ) {
+    return this.petService.update(petId, updatePetDto, user);
+  }
+
+  @Delete(':petId')
+  @UseGuards(AuthGuard)
+  public async deletePet(@Param('petId') petId: string, @User() user: UserDto) {
+    return this.petService.delete(petId, user);
   }
 }

@@ -1,10 +1,15 @@
 import { PrismaRepository } from '@/core';
 import { Injectable } from '@nestjs/common';
-import { Pet } from '@prisma/generated/edge';
+import { CreatePetDto, UpdatePetDto } from '@pawdar/shared';
+import { Pet } from '@prisma/generated/index';
 
-export type PetWithOwner = Pet & {
+type PetWithOwner = Pet & {
   ownerId: string;
   ownerName: string;
+};
+
+export type CreatePetDtoParams = CreatePetDto & {
+  ownerId: string;
 };
 
 @Injectable()
@@ -38,15 +43,65 @@ export class PetRepository {
 
   public async findById(petId: string) {
     return await this._prisma.pet.findUnique({
-      where: { id: petId },
+      where: {
+        id: petId,
+        OR: [{ deletedAt: null }, { deletedAt: { gt: new Date() } }],
+      },
       include: { owner: { select: { id: true, name: true } } },
     });
   }
 
   public async findByOwnerId(ownerId: string) {
     return await this._prisma.pet.findMany({
-      where: { ownerId },
+      where: {
+        ownerId,
+        OR: [{ deletedAt: null }, { deletedAt: { gt: new Date() } }],
+      },
       include: { owner: { select: { id: true, name: true } } },
+    });
+  }
+
+  public async create(createPetDto: CreatePetDtoParams) {
+    return await this._prisma.pet.create({
+      data: {
+        ...createPetDto,
+        birthDate: createPetDto.birthDate.toISOString(),
+      },
+      include: { owner: { select: { id: true, name: true } } },
+    });
+  }
+
+  public async update(petId: string, updatePetDto: UpdatePetDto) {
+    return await this._prisma.pet.update({
+      where: {
+        id: petId,
+        OR: [{ deletedAt: null }, { deletedAt: { gt: new Date() } }],
+      },
+      data: {
+        ...updatePetDto,
+        birthDate: updatePetDto.birthDate.toISOString(),
+      },
+      include: { owner: { select: { id: true, name: true } } },
+    });
+  }
+
+  public async delete(petId: string) {
+    return await this._prisma.pet.update({
+      where: { id: petId },
+      data: { deletedAt: new Date() },
+    });
+  }
+
+  public async restore(petId: string) {
+    return await this._prisma.pet.update({
+      where: { id: petId },
+      data: { deletedAt: null },
+    });
+  }
+
+  public async hardDelete(petId: string) {
+    return await this._prisma.pet.delete({
+      where: { id: petId },
     });
   }
 }

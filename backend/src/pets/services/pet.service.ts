@@ -1,9 +1,16 @@
 import {
   Injectable,
+  InternalServerErrorException,
   NotFoundException,
   UnauthorizedException,
 } from '@nestjs/common';
-import { PetStatus, UserDto, UserRole } from '@pawdar/shared';
+import {
+  CreatePetDto,
+  PetStatus,
+  UpdatePetDto,
+  UserDto,
+  UserRole,
+} from '@pawdar/shared';
 import { PetMapper } from '../mappers/pet.mapper';
 import { PetRepository } from '../repositories/pet.repository';
 
@@ -56,5 +63,61 @@ export class PetService {
     const pets = await this._petRepository.findByOwnerId(user.id);
 
     return this._petMapper.toDtoList(pets);
+  }
+
+  public async create(createPetDto: CreatePetDto, user: UserDto) {
+    const createPetDtoWithOwner = {
+      ...createPetDto,
+      ownerId: user.id,
+    };
+
+    try {
+      const pet = await this._petRepository.create(createPetDtoWithOwner);
+
+      return this._petMapper.toDto(pet);
+    } catch {
+      throw new InternalServerErrorException('ERROR_CREATING_PET');
+    }
+  }
+
+  public async update(
+    petId: string,
+    updatePetDto: UpdatePetDto,
+    user: UserDto,
+  ) {
+    const pet = await this._petRepository.findById(petId);
+
+    if (!pet) {
+      throw new NotFoundException('PET_NOT_FOUND');
+    }
+
+    if (pet.ownerId !== user.id && user.role !== UserRole.ADMIN) {
+      throw new UnauthorizedException('UNAUTHORIZED_TO_UPDATE_PET');
+    }
+
+    try {
+      const updatedPet = await this._petRepository.update(petId, updatePetDto);
+      return this._petMapper.toDto(updatedPet);
+    } catch {
+      throw new InternalServerErrorException('ERROR_UPDATING_PET');
+    }
+  }
+
+  public async delete(petId: string, user: UserDto) {
+    const pet = await this._petRepository.findById(petId);
+
+    if (!pet) {
+      throw new NotFoundException('PET_NOT_FOUND');
+    }
+
+    if (pet.ownerId !== user.id && user.role !== UserRole.ADMIN) {
+      throw new UnauthorizedException('UNAUTHORIZED_TO_DELETE_PET');
+    }
+
+    try {
+      await this._petRepository.delete(petId);
+    } catch {
+      throw new InternalServerErrorException('ERROR_DELETING_PET');
+    }
   }
 }

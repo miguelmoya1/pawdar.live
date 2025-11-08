@@ -9,13 +9,19 @@ export class UserRepository {
 
   public async findById(id: string) {
     return await this._prisma.user.findUnique({
-      where: { id },
+      where: {
+        id,
+        OR: [{ deletedAt: null }, { deletedAt: { gt: new Date() } }],
+      },
     });
   }
 
   public async findByUid(uid: string) {
     return await this._prisma.user.findUnique({
-      where: { uid },
+      where: {
+        uid,
+        OR: [{ deletedAt: null }, { deletedAt: { gt: new Date() } }],
+      },
     });
   }
 
@@ -34,8 +40,31 @@ export class UserRepository {
 
   public async update(id: string, data: Partial<UpdateUserDto>) {
     return await this._prisma.user.update({
-      where: { id },
+      where: {
+        id,
+        OR: [{ deletedAt: null }, { deletedAt: { gt: new Date() } }],
+      },
       data,
+    });
+  }
+
+  public async delete(id: string) {
+    return await this._prisma.user.update({
+      where: { id },
+      data: { deletedAt: new Date() },
+    });
+  }
+
+  public async restore(id: string) {
+    return await this._prisma.user.update({
+      where: { id },
+      data: { deletedAt: null },
+    });
+  }
+
+  public async hardDelete(id: string) {
+    return await this._prisma.user.delete({
+      where: { id },
     });
   }
 }

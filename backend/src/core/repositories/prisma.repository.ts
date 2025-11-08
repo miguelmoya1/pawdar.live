@@ -1,5 +1,5 @@
 import { Injectable, OnModuleInit } from '@nestjs/common';
-import { PrismaClient } from '@prisma/generated/edge';
+import { PrismaClient } from '@prisma/generated/index';
 
 @Injectable()
 export class PrismaRepository extends PrismaClient implements OnModuleInit {
