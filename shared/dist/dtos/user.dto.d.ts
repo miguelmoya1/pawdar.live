@@ -1,12 +1,12 @@
 import z from "zod";
 import { UserRole } from "../constants/user.constants";
 export type UpdateUserDto = {
-    name?: string;
-    fcmTokens?: string[];
+    name: string;
+    fcmTokens: string[];
 };
 export declare const UpdateUserDtoSchema: z.ZodObject<{
-    name: z.ZodOptional<z.ZodString>;
-    fcmTokens: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    name: z.ZodString;
+    fcmTokens: z.ZodArray<z.ZodString>;
 }, z.core.$strip>;
 export type UserDto = UpdateUserDto & {
     id: string;
@@ -15,11 +15,11 @@ export type UserDto = UpdateUserDto & {
     role: UserRole;
     createdAt: Date;
     updatedAt: Date;
-    deletedAt?: Date | null;
+    deletedAt: Date | null;
 };
 export declare const UserDtoSchema: z.ZodObject<{
-    name: z.ZodOptional<z.ZodString>;
-    fcmTokens: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    name: z.ZodString;
+    fcmTokens: z.ZodArray<z.ZodString>;
     id: z.ZodUUID;
     email: z.ZodEmail;
     uid: z.ZodString;
@@ -29,6 +29,6 @@ export declare const UserDtoSchema: z.ZodObject<{
     }>;
     createdAt: z.ZodDate;
     updatedAt: z.ZodDate;
-    deletedAt: z.ZodOptional<z.ZodNullable<z.ZodDate>>;
+    deletedAt: z.ZodNullable<z.ZodDate>;
 }, z.core.$strip>;
 //# sourceMappingURL=user.dto.d.ts.map

@@ -10,11 +10,8 @@ exports.UpdateUserDtoSchema = zod_1.default.object({
     name: zod_1.default
         .string({ error: "NAME_MUST_BE_STRING" })
         .min(2, { error: "NAME_TOO_SHORT" })
-        .max(100, { error: "NAME_TOO_LONG" })
-        .optional(),
-    fcmTokens: zod_1.default
-        .array(zod_1.default.string({ error: "FCM_TOKEN_MUST_BE_STRING" }))
-        .optional(),
+        .max(100, { error: "NAME_TOO_LONG" }),
+    fcmTokens: zod_1.default.array(zod_1.default.string({ error: "FCM_TOKEN_MUST_BE_STRING" })),
 });
 exports.UserDtoSchema = exports.UpdateUserDtoSchema.extend({
     id: zod_1.default.uuidv4({ error: "INVALID_UUID" }),
@@ -23,5 +20,5 @@ exports.UserDtoSchema = exports.UpdateUserDtoSchema.extend({
     role: user_constants_1.UserRoleSchema,
     createdAt: zod_1.default.date({ error: "INVALID_DATE" }),
     updatedAt: zod_1.default.date({ error: "INVALID_DATE" }),
-    deletedAt: zod_1.default.date({ error: "INVALID_DATE" }).nullable().optional(),
+    deletedAt: zod_1.default.date({ error: "INVALID_DATE" }).nullable(),
 });

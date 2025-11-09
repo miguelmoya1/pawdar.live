@@ -2,19 +2,16 @@ import z, { ZodType } from "zod";
 import { UserRole, UserRoleSchema } from "../constants/user.constants";
 
 export type UpdateUserDto = {
-  name?: string;
-  fcmTokens?: string[];
+  name: string;
+  fcmTokens: string[];
 };
 
 export const UpdateUserDtoSchema = z.object({
   name: z
     .string({ error: "NAME_MUST_BE_STRING" })
     .min(2, { error: "NAME_TOO_SHORT" })
-    .max(100, { error: "NAME_TOO_LONG" })
-    .optional(),
-  fcmTokens: z
-    .array(z.string({ error: "FCM_TOKEN_MUST_BE_STRING" }))
-    .optional(),
+    .max(100, { error: "NAME_TOO_LONG" }),
+  fcmTokens: z.array(z.string({ error: "FCM_TOKEN_MUST_BE_STRING" })),
 }) satisfies ZodType<UpdateUserDto>;
 
 export type UserDto = UpdateUserDto & {
@@ -24,7 +21,7 @@ export type UserDto = UpdateUserDto & {
   role: UserRole;
   createdAt: Date;
   updatedAt: Date;
-  deletedAt?: Date | null;
+  deletedAt: Date | null;
 };
 
 export const UserDtoSchema = UpdateUserDtoSchema.extend({
@@ -34,5 +31,5 @@ export const UserDtoSchema = UpdateUserDtoSchema.extend({
   role: UserRoleSchema,
   createdAt: z.date({ error: "INVALID_DATE" }),
   updatedAt: z.date({ error: "INVALID_DATE" }),
-  deletedAt: z.date({ error: "INVALID_DATE" }).nullable().optional(),
+  deletedAt: z.date({ error: "INVALID_DATE" }).nullable(),
 }) satisfies ZodType<UserDto>;
