@@ -8,6 +8,7 @@ import {
   Param,
   Patch,
   Post,
+  Put,
   Query,
   UseGuards,
   UsePipes,
@@ -19,6 +20,8 @@ import {
   GetNearbyPetsSchema,
   type UpdatePetDto,
   UpdatePetDtoSchema,
+  type UpdateStatusPetDto,
+  UpdateStatusPetDtoSchema,
   type UserDto,
 } from '@pawdar/shared';
 import { PetService } from '../services/pet.service';
@@ -71,6 +74,17 @@ export class PetController {
     @User() user: UserDto,
   ) {
     return this.petService.update(petId, updatePetDto, user);
+  }
+
+  @Put(':petId/status')
+  @UseGuards(AuthGuard)
+  @UsePipes(new ZodValidationPipe(UpdateStatusPetDtoSchema))
+  public async updatePetStatus(
+    @Param('petId') petId: string,
+    @Body() updatePetStatusDto: UpdateStatusPetDto,
+    @User() user: UserDto,
+  ) {
+    return this.petService.updateStatus(petId, updatePetStatusDto, user);
   }
 
   @Delete(':petId')

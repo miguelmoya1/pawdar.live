@@ -8,6 +8,7 @@ import {
   CreatePetDto,
   PetStatus,
   UpdatePetDto,
+  UpdateStatusPetDto,
   UserDto,
   UserRole,
 } from '@pawdar/shared';
@@ -68,7 +69,10 @@ export class PetService {
   public async create(createPetDto: CreatePetDto, user: UserDto) {
     const createPetDtoWithOwner = {
       ...createPetDto,
-      ownerId: user.id,
+      birthDate: createPetDto.birthDate.toISOString(),
+      owner: {
+        connect: { id: user.id },
+      },
     };
 
     try {
@@ -96,10 +100,40 @@ export class PetService {
     }
 
     try {
-      const updatedPet = await this._petRepository.update(petId, updatePetDto);
+      const updateDto = {
+        ...updatePetDto,
+        birthDate: updatePetDto.birthDate?.toISOString(),
+      };
+      const updatedPet = await this._petRepository.update(petId, updateDto);
       return this._petMapper.toDto(updatedPet);
     } catch {
       throw new InternalServerErrorException('ERROR_UPDATING_PET');
+    }
+  }
+
+  public async updateStatus(
+    petId: string,
+    updatePetStatusDto: UpdateStatusPetDto,
+    user: UserDto,
+  ) {
+    const pet = await this._petRepository.findById(petId);
+
+    if (!pet) {
+      throw new NotFoundException('PET_NOT_FOUND');
+    }
+
+    if (pet.ownerId !== user.id && user.role !== UserRole.ADMIN) {
+      throw new UnauthorizedException('UNAUTHORIZED_TO_UPDATE_PET_STATUS');
+    }
+
+    try {
+      const updatedPet = await this._petRepository.update(
+        petId,
+        updatePetStatusDto,
+      );
+      return this._petMapper.toDto(updatedPet);
+    } catch {
+      throw new InternalServerErrorException('ERROR_UPDATING_PET_STATUS');
     }
   }
 

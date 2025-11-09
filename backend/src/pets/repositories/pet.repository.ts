@@ -1,7 +1,7 @@
 import { PrismaRepository } from '@/core';
 import { Injectable } from '@nestjs/common';
-import { CreatePetDto, UpdatePetDto } from '@pawdar/shared';
-import { Pet } from '@prisma/generated/index';
+import { CreatePetDto } from '@pawdar/shared';
+import { Pet, Prisma } from '@prisma/generated/edge';
 
 type PetWithOwner = Pet & {
   ownerId: string;
@@ -61,26 +61,20 @@ export class PetRepository {
     });
   }
 
-  public async create(createPetDto: CreatePetDtoParams) {
+  public async create(data: Prisma.PetCreateInput) {
     return await this._prisma.pet.create({
-      data: {
-        ...createPetDto,
-        birthDate: createPetDto.birthDate.toISOString(),
-      },
+      data,
       include: { owner: { select: { id: true, name: true } } },
     });
   }
 
-  public async update(petId: string, updatePetDto: UpdatePetDto) {
+  public async update(petId: string, data: Prisma.PetUpdateInput) {
     return await this._prisma.pet.update({
       where: {
         id: petId,
         OR: [{ deletedAt: null }, { deletedAt: { gt: new Date() } }],
       },
-      data: {
-        ...updatePetDto,
-        birthDate: updatePetDto.birthDate.toISOString(),
-      },
+      data,
       include: { owner: { select: { id: true, name: true } } },
     });
   }
