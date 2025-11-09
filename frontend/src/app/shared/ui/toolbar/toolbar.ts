@@ -1,3 +1,6 @@
+import { AUTH } from '@/core/data-access';
+import { TOOLBAR_SERVICE } from '@/shared';
+import { CURRENT_USER } from '@/users';
 import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { MatBadge } from '@angular/material/badge';
@@ -7,9 +10,7 @@ import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { MatToolbar } from '@angular/material/toolbar';
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { AUTH_SERVICE } from '@/core/data-access';
 import { NOTIFICATION_SERVICE } from '../../../notifications';
-import { TOOLBAR_SERVICE } from '@/shared/utils';
 
 @Component({
   selector: 'app-toolbar',
@@ -163,9 +164,10 @@ import { TOOLBAR_SERVICE } from '@/shared/utils';
 })
 export class Toolbar {
   readonly #toolbar = inject(TOOLBAR_SERVICE);
-  readonly #auth = inject(AUTH_SERVICE);
+  readonly #auth = inject(AUTH);
   readonly #router = inject(Router);
   readonly #notifications = inject(NOTIFICATION_SERVICE);
+  readonly #currentUser = inject(CURRENT_USER);
 
   readonly title = this.#toolbar.title;
   readonly showBackButton = this.#toolbar.showBackButton;
@@ -189,18 +191,17 @@ export class Toolbar {
   readonly latest5 = this.#notifications.latest5;
   readonly unreadCount = this.#notifications.unreadCount;
 
-  public isLoggedIn() {
-    return this.#auth.userResource.hasValue() && !!this.#auth.userResource.value();
-  }
+  public isLoggedIn = this.#auth.isLogged;
 
   private isAdmin() {
-    if (!this.#auth.userResource.hasValue()) return false;
-    const user = this.#auth.userResource.value();
-    return !!user && user.role === 'admin';
+    if (!this.#currentUser.current.hasValue()) return false;
+    const user = this.#currentUser.current.value();
+    return !!user && user.isAdmin();
   }
 
   public avatarUrl() {
-    return this.#auth.userResource.hasValue() ? this.#auth.userResource.value().photoURL : null;
+    // TODO: FIX THIS avatar
+    // return this.#currentUser.current.hasValue() ? this.#currentUser.current.value().photoURL : null;
   }
 
   public async logout() {

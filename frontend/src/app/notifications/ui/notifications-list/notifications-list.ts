@@ -1,4 +1,4 @@
-import { CooldownButton, Loading } from '@/shared/ui';
+import { CooldownButton, Loading } from '@/shared';
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButton } from '@angular/material/button';

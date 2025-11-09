@@ -1,4 +1,4 @@
-import { Pet, PetEntity } from '@/shared/models';
+import { Pet, PetEntity } from '@/shared';
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';

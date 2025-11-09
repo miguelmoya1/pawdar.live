@@ -4,7 +4,7 @@ const PROFILE_ROUTES: Routes = [
   {
     path: '',
     title: 'Profile',
-    loadComponent: () => import('../feature/profile').then((m) => m.Profile),
+    loadComponent: () => import('../pages/profile').then((m) => m.Profile),
   },
   {
     path: '**',

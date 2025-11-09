@@ -1,5 +1,4 @@
-import { PetEntity } from '@/shared/models';
-import { Info } from '@/shared/ui';
+import { Info, PetEntity } from '@/shared';
 import { Component, computed, input, output, signal } from '@angular/core';
 import { MatButtonToggle, MatButtonToggleGroup } from '@angular/material/button-toggle';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -27,12 +26,12 @@ type Filter = 'all' | 'MISSING' | 'FOUND';
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
-      @for (pet of filteredPets(); track pet.uid) {
+      @for (pet of filteredPets(); track pet.id) {
         <app-pet-card
           [pet]="pet"
           [showFound]="pet.owner.id !== currentUserId()"
           [showReport]="pet.owner.id !== currentUserId()"
-          (click)="petClick.emit(pet.uid)"
+          (click)="petClick.emit(pet.id)"
           (onFound)="sighting.emit($event)"
           (onReport)="report.emit($event)"
         />

@@ -1,5 +1,5 @@
+import { SightingEntity } from '@/shared';
 import { InjectionToken, Resource, WritableSignal } from '@angular/core';
-import { SightingEntity } from '@/shared/models';
 import { SightingsServiceImpl } from './sightings.service';
 
 export interface SightingsService {
@@ -9,10 +9,7 @@ export interface SightingsService {
   reload: () => void;
 }
 
-export const SIGHTINGS_SERVICE = new InjectionToken<SightingsService>(
-  'SIGHTINGS_SERVICE',
-  {
-    providedIn: 'root',
-    factory: () => new SightingsServiceImpl(),
-  },
-);
+export const SIGHTINGS_SERVICE = new InjectionToken<SightingsService>('SIGHTINGS_SERVICE', {
+  providedIn: 'root',
+  factory: () => new SightingsServiceImpl(),
+});

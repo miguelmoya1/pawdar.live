@@ -1,20 +1,17 @@
-import { NotificationEntity } from '@/shared/models';
+import { AUTH } from '@/core/data-access';
+import { NotificationEntity } from '@/shared';
 import { computed, inject, Injectable, resource, ResourceStreamItem, signal } from '@angular/core';
-import { executeMutation } from '@angular/fire/data-connect';
-import { Database, ref as dbRef, onValue, update } from '@angular/fire/database';
-import { markAllNotificationsAsReadRef, markNotificationAsReadRef } from '@dataconnect/generated';
-import { AUTH_SERVICE } from '../../core';
+import { Database, ref as dbRef, onValue } from '@angular/fire/database';
 import { NotificationsService } from './notifications.service.contract';
 
 @Injectable()
 export class NotificationsServiceImpl implements NotificationsService {
-  readonly #auth = inject(AUTH_SERVICE);
+  readonly #auth = inject(AUTH);
   readonly #database = inject(Database);
-  readonly #uid = computed(() => this.#auth.userResource.value()?.uid ?? null);
 
   // Real-time notifications using resource with stream
   public readonly notificationsResource = resource<NotificationEntity[], string | null>({
-    params: () => this.#uid(),
+    // params: () => this.#auth.userResource.value()?.uid ?? null,
     stream: async ({ params: uid }) => {
       // Create a writable signal for the stream that emits ResourceStreamItem
       const streamSignal = signal<ResourceStreamItem<NotificationEntity[]>>({ value: [] });
@@ -67,51 +64,51 @@ export class NotificationsServiceImpl implements NotificationsService {
   );
 
   async markAsRead(ids: string[]): Promise<void> {
-    const uid = this.#uid();
-    if (!uid) return;
-    try {
-      // Update in DataConnect (persistent storage)
-      for (const id of ids) {
-        await executeMutation(markNotificationAsReadRef({ notificationId: id }));
-      }
-
-      // Update in Realtime Database (real-time sync)
-      const updates: Record<string, any> = {};
-      for (const id of ids) {
-        updates[`notifications/${uid}/${id}/isRead`] = true;
-      }
-      await update(dbRef(this.#database), updates);
-    } catch (err) {
-      console.error('[NotificationsService] Failed to mark notifications as read', {
-        ids,
-        error: err,
-      });
-    }
+    // TODO: Implement API
+    // const uid = this.#uid();
+    // if (!uid) return;
+    // try {
+    //   // Update in DataConnect (persistent storage)
+    //   for (const id of ids) {
+    //     await executeMutation(markNotificationAsReadRef({ notificationId: id }));
+    //   }
+    //   // Update in Realtime Database (real-time sync)
+    //   const updates: Record<string, any> = {};
+    //   for (const id of ids) {
+    //     updates[`notifications/${uid}/${id}/isRead`] = true;
+    //   }
+    //   await update(dbRef(this.#database), updates);
+    // } catch (err) {
+    //   console.error('[NotificationsService] Failed to mark notifications as read', {
+    //     ids,
+    //     error: err,
+    //   });
+    // }
   }
 
   async markAllAsRead(): Promise<void> {
-    const uid = this.#uid();
-    if (!uid) return;
-    try {
-      // Update in DataConnect
-      await executeMutation(markAllNotificationsAsReadRef({ recipientId: uid }));
-
-      // Update all in Realtime Database
-      const notifications = this.notifications();
-      const updates: Record<string, any> = {};
-      for (const notif of notifications) {
-        if (!notif.isRead) {
-          updates[`notifications/${uid}/${notif.uid}/isRead`] = true;
-        }
-      }
-      if (Object.keys(updates).length > 0) {
-        await update(dbRef(this.#database), updates);
-      }
-    } catch (err) {
-      console.error('[NotificationsService] Failed to mark all notifications as read', {
-        error: err,
-      });
-    }
+    // TODO: Implement API
+    // const uid = this.#uid();
+    // if (!uid) return;
+    // try {
+    //   // Update in DataConnect
+    //   await executeMutation(markAllNotificationsAsReadRef({ recipientId: uid }));
+    //   // Update all in Realtime Database
+    //   const notifications = this.notifications();
+    //   const updates: Record<string, any> = {};
+    //   for (const notif of notifications) {
+    //     if (!notif.isRead) {
+    //       updates[`notifications/${uid}/${notif.uid}/isRead`] = true;
+    //     }
+    //   }
+    //   if (Object.keys(updates).length > 0) {
+    //     await update(dbRef(this.#database), updates);
+    //   }
+    // } catch (err) {
+    //   console.error('[NotificationsService] Failed to mark all notifications as read', {
+    //     error: err,
+    //   });
+    // }
   }
 
   reload() {

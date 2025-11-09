@@ -1,9 +1,9 @@
+import { PetEntity } from '@/shared';
 import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { Info } from '../info/info';
-import { PetEntity } from '@/shared/models';
 import { PetStatusChipComponent } from '../../../pets/ui/pet-status-chip/pet-status-chip';
+import { Info } from '../info/info';
 
 @Component({
   selector: 'app-owned-pets',
@@ -14,11 +14,11 @@ import { PetStatusChipComponent } from '../../../pets/ui/pet-status-chip/pet-sta
       class="mt-6 grid gap-4 sm:gap-5 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3"
       data-testid="profile-owned-pets-container"
     >
-      @for (pet of pets(); track pet.uid) {
+      @for (pet of pets(); track pet.id) {
         <a
           class="group relative flex flex-col rounded-xl border border-outline bg-surface-1 p-3 md:p-4 shadow-sm transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 hover:shadow-md hover:border-outline hover:bg-surface-2 cursor-pointer"
-          [routerLink]="['/pets', pet.uid]"
-          [attr.data-testid]="'profile-pet-card-' + pet.uid"
+          [routerLink]="['/pets', pet.id]"
+          [attr.data-testid]="'profile-pet-card-' + pet.id"
         >
           @if (pet.underReview()) {
             <div

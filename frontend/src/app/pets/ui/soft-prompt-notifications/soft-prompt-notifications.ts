@@ -1,8 +1,8 @@
+import { MESSAGING_SERVICE } from '@/shared';
 import { Component, effect, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { TranslatePipe } from '@ngx-translate/core';
-import { MESSAGING_SERVICE } from '@/shared/utils';
 
 @Component({
   selector: 'app-soft-prompt-notifications',

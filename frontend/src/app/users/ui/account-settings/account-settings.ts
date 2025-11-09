@@ -1,4 +1,4 @@
-import { LANG_STORAGE_KEY, SUPPORTED_LANGS, SupportedLang, THEME_SERVICE } from '@/shared/utils';
+import { LANG_STORAGE_KEY, SUPPORTED_LANGS, SupportedLang, THEME_SERVICE } from '@/shared';
 import { Component, inject, signal } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatOption } from '@angular/material/core';

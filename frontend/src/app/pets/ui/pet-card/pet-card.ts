@@ -1,8 +1,8 @@
+import { PetEntity } from '@/shared';
 import { Component, computed, input, output } from '@angular/core';
 import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
-import { PetEntity } from '@/shared/models';
 import { PetStatusChipComponent } from '../pet-status-chip/pet-status-chip';
 
 @Component({
@@ -34,7 +34,7 @@ import { PetStatusChipComponent } from '../pet-status-chip/pet-status-chip';
           matIconButton
           aria-label="Report"
           class="btn-danger-icon !absolute right-2 top-2 rounded-full shadow bg-surface-1 hover:bg-surface-2"
-          (click)="handleReportPet(petTemplate.uid, $event)"
+          (click)="handleReportPet(petTemplate.id, $event)"
         >
           <mat-icon>flag</mat-icon>
         </button>
@@ -78,7 +78,7 @@ import { PetStatusChipComponent } from '../pet-status-chip/pet-status-chip';
             <button
               class="w-full sm:w-auto btn-success flex items-center"
               mat-flat-button
-              (click)="handleFoundPet(petTemplate.uid, $event)"
+              (click)="handleFoundPet(petTemplate.id, $event)"
             >
               <mat-icon class="align-middle">pets</mat-icon>
               <span class="ml-2">{{ 'PET_CARD.I_FOUND_PET' | translate }}</span>
@@ -87,7 +87,7 @@ import { PetStatusChipComponent } from '../pet-status-chip/pet-status-chip';
             <button
               class="w-full sm:w-auto btn-success flex items-center"
               mat-flat-button
-              (click)="handleFoundPet(petTemplate.uid, $event)"
+              (click)="handleFoundPet(petTemplate.id, $event)"
             >
               <mat-icon class="align-middle">how_to_reg</mat-icon>
               <span class="ml-2">{{ 'PET_CARD.IS_MY_PET' | translate }}</span>
@@ -120,7 +120,7 @@ export class PetCard {
   // mainImage already computed in entity
 
   protected readonly description = computed(() =>
-    this.pet().description && this.pet().description.trim().length > 0
+    this.pet().description && (this.pet().description?.trim().length ?? 0) > 0
       ? this.pet().description
       : 'PROFILE.NO_DESCRIPTION',
   );

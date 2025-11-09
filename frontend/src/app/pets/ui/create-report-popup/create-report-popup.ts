@@ -1,6 +1,4 @@
-import { AUTH_SERVICE } from '@/core/data-access';
-import { InputErrorHandler } from '@/shared/ui';
-import { ANALYTICS_SERVICE, SNACKBAR_SERVICE } from '@/shared/utils';
+import { ANALYTICS_SERVICE, InputErrorHandler, SNACKBAR_SERVICE } from '@/shared';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { Field, form, minLength, required, submit } from '@angular/forms/signals';
 import { MatButton } from '@angular/material/button';
@@ -10,6 +8,7 @@ import { MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { MatSelect } from '@angular/material/select';
 import { TranslatePipe } from '@ngx-translate/core';
+import { AUTH } from 'src/app/core/services';
 import { CreateReportDto } from '../../../reports';
 
 @Component({
@@ -104,7 +103,7 @@ import { CreateReportDto } from '../../../reports';
 export class CreateReportPopup {
   readonly #dialogRef = inject(MatDialogRef<CreateReportPopup>);
   readonly #data = inject<{ petId: string; source: 'detail' | 'list' }>(MAT_DIALOG_DATA);
-  readonly #auth = inject(AUTH_SERVICE);
+  readonly #auth = inject(AUTH);
   readonly #notify = inject(SNACKBAR_SERVICE);
   readonly #analytics = inject(ANALYTICS_SERVICE);
 
@@ -126,7 +125,7 @@ export class CreateReportPopup {
 
     await submit(this.form, async (result) => {
       try {
-        const isLogged = this.#auth.userResource.hasValue() && !!this.#auth.userResource.value();
+        const isLogged = this.#auth.isLogged();
 
         if (!isLogged) {
           const ok = await this.#auth.loginGoogle();

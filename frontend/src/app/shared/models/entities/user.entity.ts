@@ -1,32 +1,35 @@
-import { Timestamp } from '@angular/fire/firestore';
+import { UserDto, UserRole } from '@pawdar/shared';
 
 export abstract class User {
+  declare public readonly id: string;
   declare public readonly uid: string;
   declare public readonly email: string;
-  declare public readonly username: string;
-  declare public readonly role: 'user' | 'admin';
-  declare public readonly photoURL: string | null;
+  declare public readonly fcmTokens: string[];
+  declare public readonly name: string;
+  declare public readonly role: UserRole;
+  declare public readonly createdAt: Date;
+  declare public readonly updatedAt: Date;
+  declare public readonly deletedAt: Date | null;
 
-  declare public readonly createdAt: Timestamp;
-  declare public readonly lastLogin: Timestamp;
-
-  protected constructor(user: User) {
+  protected constructor(user: UserDto) {
+    this.id = user.id;
     this.uid = user.uid;
     this.email = user.email;
-    this.username = user.username;
-    this.photoURL = user.photoURL;
+    this.fcmTokens = user.fcmTokens;
+    this.name = user.name;
     this.role = user.role;
     this.createdAt = user.createdAt;
-    this.lastLogin = user.lastLogin;
+    this.updatedAt = user.updatedAt;
+    this.deletedAt = user.deletedAt;
   }
 }
 
 export class UserEntity extends User {
-  public static from(user: User) {
-    return new UserEntity(user);
+  public static from(userDto: UserDto) {
+    return new UserEntity(userDto);
   }
 
   public isAdmin() {
-    return this.role === 'admin';
+    return this.role === UserRole.ADMIN;
   }
 }

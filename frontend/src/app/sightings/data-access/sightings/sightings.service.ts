@@ -1,7 +1,4 @@
 import { Injectable, resource, signal } from '@angular/core';
-import { executeQuery } from '@angular/fire/data-connect';
-import { getSightingsByPetRef } from '@dataconnect/generated';
-import { mapSightingToEntity } from '@/shared/models';
 import { SightingsService } from './sightings.service.contract';
 
 @Injectable()
@@ -13,9 +10,10 @@ export class SightingsServiceImpl implements SightingsService {
     loader: async ({ params }) => {
       if (!params.petId) return undefined;
 
-      const { data } = await executeQuery(getSightingsByPetRef({ petId: params.petId }));
+      // TODO: Implement API
+      // const { data } = await executeQuery(getSightingsByPetRef({ petId: params.petId }));
 
-      return data.sightings.map((d) => mapSightingToEntity(d, d.id));
+      // return data.sightings.map((d) => mapSightingToEntity(d, d.id));
     },
   });
 

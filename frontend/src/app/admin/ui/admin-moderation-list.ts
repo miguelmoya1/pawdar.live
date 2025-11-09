@@ -1,4 +1,4 @@
-import { ConfirmDialog, ConfirmDialogResult, CooldownButton } from '@/shared/ui';
+import { ConfirmDialog, ConfirmDialogResult, CooldownButton } from '@/shared';
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButton } from '@angular/material/button';

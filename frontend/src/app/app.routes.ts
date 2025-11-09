@@ -1,10 +1,11 @@
-import { isAdminFn, isLoggedFn } from '@/core/guards';
+import { isLoggedFn } from '@/core/guards';
+import { isAdminGuard } from '@/users';
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
   {
     path: '',
-    loadComponent: () => import('./public/feature/landing/landing').then((m) => m.LandingPage),
+    loadComponent: () => import('./public/pages/landing/landing').then((m) => m.LandingPage),
   },
   {
     path: 'pets',
@@ -18,24 +19,23 @@ export const routes: Routes = [
   {
     path: 'settings',
     canMatch: [isLoggedFn],
-    loadComponent: () =>
-      import('./users/feature/settings/settings.page').then((m) => m.SettingsPage),
+    loadComponent: () => import('./users/pages/settings/settings.page').then((m) => m.SettingsPage),
   },
   {
     path: 'notifications',
     canMatch: [isLoggedFn],
     loadComponent: () =>
-      import('./notifications/feature/notifications.page').then((m) => m.NotificationsPage),
+      import('./notifications/pages/notifications.page').then((m) => m.NotificationsPage),
   },
   {
     path: 'admin',
-    canMatch: [isAdminFn],
+    canMatch: [isAdminGuard],
     loadChildren: () => import('./admin/routes/admin.route'),
   },
   {
     path: 'guidelines',
     loadComponent: () =>
-      import('./public/feature/guidelines/guidelines').then((m) => m.GuidelinesPage),
+      import('./public/pages/guidelines/guidelines').then((m) => m.GuidelinesPage),
   },
   {
     path: '**',

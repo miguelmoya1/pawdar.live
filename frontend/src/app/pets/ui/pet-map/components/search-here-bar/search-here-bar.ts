@@ -1,6 +1,6 @@
+import { CooldownButton } from '@/shared';
 import { ChangeDetectionStrategy, Component, output } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
-import { CooldownButton } from '@/shared/ui';
 
 @Component({
   selector: 'app-search-here-bar',

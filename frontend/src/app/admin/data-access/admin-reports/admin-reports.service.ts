@@ -1,7 +1,5 @@
 import { inject, Injectable, resource } from '@angular/core';
-import { executeQuery } from '@angular/fire/data-connect';
 import { Functions, httpsCallable } from '@angular/fire/functions';
-import { getPendingReportsRef } from '@dataconnect/generated';
 import { AdminReportsService, type AdminReportItem } from './admin-reports.service.contract';
 
 @Injectable()
@@ -10,43 +8,42 @@ export class AdminReportsServiceImpl implements AdminReportsService {
 
   readonly #resource = resource({
     loader: async () => {
-      const { data } = await executeQuery(getPendingReportsRef());
-
-      const items: AdminReportItem[] = data.reports.map((report) => {
-        const parseDate = (val: unknown): Date => {
-          if (val instanceof Date) return val;
-          if (typeof val === 'string') return new Date(val);
-          if (
-            val &&
-            typeof val === 'object' &&
-            'toDate' in val &&
-            typeof val.toDate === 'function'
-          ) {
-            return val.toDate();
-          }
-          return new Date(0);
-        };
-
-        return {
-          id: report.id,
-          petId: report.pet?.id ?? '',
-          petName: report.pet?.name ?? 'Unknown',
-          petOwnerId: report.pet?.owner?.id ?? 'unknown',
-          reporterName: report.reporter?.username ?? 'Anonymous',
-          reason: report.reason,
-          message: report.message ?? undefined,
-          createdAt: parseDate(report.createdAt),
-          resolution: report.resolutionStatus
-            ? {
-                status: report.resolutionStatus as 'none' | 'dismissed' | 'removed',
-                note: report.resolutionNote ?? undefined,
-              }
-            : undefined,
-        };
-      });
-
-      items.sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
-      return items;
+      // const { data } = await executeQuery(getPendingReportsRef());
+      // TODO: implement mapping when API is ready
+      // const items: AdminReportItem[] = data.reports.map((report) => {
+      //   const parseDate = (val: unknown): Date => {
+      //     if (val instanceof Date) return val;
+      //     if (typeof val === 'string') return new Date(val);
+      //     if (
+      //       val &&
+      //       typeof val === 'object' &&
+      //       'toDate' in val &&
+      //       typeof val.toDate === 'function'
+      //     ) {
+      //       return val.toDate();
+      //     }
+      //     return new Date(0);
+      //   };
+      //   return {
+      //     id: report.id,
+      //     petId: report.pet?.id ?? '',
+      //     petName: report.pet?.name ?? 'Unknown',
+      //     petOwnerId: report.pet?.owner?.id ?? 'unknown',
+      //     reporterName: report.reporter?.username ?? 'Anonymous',
+      //     reason: report.reason,
+      //     message: report.message ?? undefined,
+      //     createdAt: parseDate(report.createdAt),
+      //     resolution: report.resolutionStatus
+      //       ? {
+      //           status: report.resolutionStatus as 'none' | 'dismissed' | 'removed',
+      //           note: report.resolutionNote ?? undefined,
+      //         }
+      //       : undefined,
+      //   };
+      // });
+      // items.sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
+      // return items;
+      return [];
     },
   });
 

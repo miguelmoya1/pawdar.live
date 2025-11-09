@@ -1,8 +1,8 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TranslateModule } from '@ngx-translate/core';
+import { AUTH_SERVICE } from 'src/app/core/services';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { AUTH_SERVICE } from '@/core/data-access';
 import { Toolbar } from './toolbar';
 
 describe('Toolbar', () => {

@@ -10,11 +10,28 @@ export type FirestoreReport = {
   resolution?: { status: 'none' | 'dismissed' | 'removed'; note?: string };
 };
 
-export const mapCreateReportToFirestore = (input: {
+interface CreateReportInput {
   reporterId: string;
   reason: string;
   message?: string;
-}) => {
+}
+
+const isCreateReportInput = (obj: unknown): obj is CreateReportInput => {
+  return (
+    typeof obj === 'object' &&
+    obj !== null &&
+    'reporterId' in obj &&
+    typeof obj.reporterId === 'string' &&
+    'reason' in obj &&
+    typeof obj.reason === 'string'
+  );
+};
+
+export const mapCreateReportToFirestore = (input: unknown) => {
+  if (!isCreateReportInput(input)) {
+    throw new TypeError('INVALID_CREATE_REPORT_INPUT');
+  }
+
   const base = {
     reporterId: input.reporterId,
     reason: input.reason,

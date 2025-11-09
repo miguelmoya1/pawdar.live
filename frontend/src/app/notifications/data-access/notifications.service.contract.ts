@@ -1,4 +1,4 @@
-import { NotificationEntity } from '@/shared/models';
+import { NotificationEntity } from '@/shared';
 import { InjectionToken, Resource, Signal } from '@angular/core';
 import { NotificationsServiceImpl } from './notifications.service';
 

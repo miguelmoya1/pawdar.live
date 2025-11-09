@@ -1,8 +1,6 @@
 import { inject, Injectable, resource } from '@angular/core';
-import { executeQuery } from '@angular/fire/data-connect';
 import { Functions, httpsCallable } from '@angular/fire/functions';
-import { getArchivedPetsRef, getPetsUnderReviewRef } from '@dataconnect/generated';
-import { AdminModerationService, ModerationPetItem } from './admin-moderation.service.contract';
+import { AdminModerationService } from './admin-moderation.service.contract';
 
 @Injectable()
 export class AdminModerationServiceImpl implements AdminModerationService {
@@ -10,77 +8,81 @@ export class AdminModerationServiceImpl implements AdminModerationService {
 
   readonly #petsUnderReviewResource = resource({
     loader: async () => {
-      const { data } = await executeQuery(getPetsUnderReviewRef());
+      // TODO: implement when API is ready
+      // const { data } = await executeQuery(getPetsUnderReviewRef());
 
-      const items: ModerationPetItem[] = data.pets.map((pet) => {
-        const parseDate = (val: unknown): Date => {
-          if (val instanceof Date) return val;
-          if (typeof val === 'string') return new Date(val);
-          if (
-            val &&
-            typeof val === 'object' &&
-            'toDate' in val &&
-            typeof val.toDate === 'function'
-          ) {
-            return val.toDate();
-          }
-          return new Date(0);
-        };
+      // const items: ModerationPetItem[] = data.pets.map((pet) => {
+      //   const parseDate = (val: unknown): Date => {
+      //     if (val instanceof Date) return val;
+      //     if (typeof val === 'string') return new Date(val);
+      //     if (
+      //       val &&
+      //       typeof val === 'object' &&
+      //       'toDate' in val &&
+      //       typeof val.toDate === 'function'
+      //     ) {
+      //       return val.toDate();
+      //     }
+      //     return new Date(0);
+      //   };
 
-        return {
-          id: pet.id,
-          name: pet.name,
-          images: pet.imagesUrl || [],
-          description: pet.description,
-          type: pet.type,
-          status: pet.status,
-          reportCount: pet.reportCount,
-          isUnderReview: pet.isUnderReview,
-          createdAt: parseDate(pet.createdAt),
-          ownerName: pet.owner?.username ?? 'Unknown',
-        };
-      });
+      //   return {
+      //     id: pet.id,
+      //     name: pet.name,
+      //     images: pet.imagesUrl || [],
+      //     description: pet.description,
+      //     type: pet.type,
+      //     status: pet.status,
+      //     reportCount: pet.reportCount,
+      //     isUnderReview: pet.isUnderReview,
+      //     createdAt: parseDate(pet.createdAt),
+      //     ownerName: pet.owner?.username ?? 'Unknown',
+      //   };
+      // });
 
-      items.sort((a, b) => b.reportCount - a.reportCount);
-      return items;
+      // items.sort((a, b) => b.reportCount - a.reportCount);
+      // return items;
+      return [];
     },
   });
 
   readonly #archivedPetsResource = resource({
     loader: async () => {
-      const { data } = await executeQuery(getArchivedPetsRef());
+      return [];
+      // TODO: implement when API is ready
+      // const { data } = await executeQuery(getArchivedPetsRef());
 
-      const items: ModerationPetItem[] = data.pets.map((pet) => {
-        const parseDate = (val: unknown): Date => {
-          if (val instanceof Date) return val;
-          if (typeof val === 'string') return new Date(val);
-          if (
-            val &&
-            typeof val === 'object' &&
-            'toDate' in val &&
-            typeof val.toDate === 'function'
-          ) {
-            return val.toDate();
-          }
-          return new Date(0);
-        };
+      // const items: ModerationPetItem[] = data.pets.map((pet) => {
+      //   const parseDate = (val: unknown): Date => {
+      //     if (val instanceof Date) return val;
+      //     if (typeof val === 'string') return new Date(val);
+      //     if (
+      //       val &&
+      //       typeof val === 'object' &&
+      //       'toDate' in val &&
+      //       typeof val.toDate === 'function'
+      //     ) {
+      //       return val.toDate();
+      //     }
+      //     return new Date(0);
+      //   };
 
-        return {
-          id: pet.id,
-          name: pet.name,
-          images: pet.imagesUrl || [],
-          description: pet.description,
-          type: pet.type,
-          status: pet.status,
-          reportCount: pet.reportCount,
-          isUnderReview: pet.isUnderReview,
-          createdAt: parseDate(pet.createdAt),
-          ownerName: pet.owner?.username ?? 'Unknown',
-        };
-      });
+      //   return {
+      //     id: pet.id,
+      //     name: pet.name,
+      //     images: pet.imagesUrl || [],
+      //     description: pet.description,
+      //     type: pet.type,
+      //     status: pet.status,
+      //     reportCount: pet.reportCount,
+      //     isUnderReview: pet.isUnderReview,
+      //     createdAt: parseDate(pet.createdAt),
+      //     ownerName: pet.owner?.username ?? 'Unknown',
+      //   };
+      // });
 
-      items.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
-      return items;
+      // items.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+      // return items;
     },
   });
 

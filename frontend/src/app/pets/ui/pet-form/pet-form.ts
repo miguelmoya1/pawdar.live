@@ -1,5 +1,4 @@
-import { PetEntity } from '@/shared/models';
-import { ImageForm, InputErrorHandler } from '@/shared/ui';
+import { ImageForm, InputErrorHandler, PetEntity } from '@/shared';
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { Field, FieldTree } from '@angular/forms/signals';
 import { MatButton } from '@angular/material/button';

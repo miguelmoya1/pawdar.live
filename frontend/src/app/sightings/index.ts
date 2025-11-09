@@ -1,5 +1,3 @@
-// Re-export from shared models
-export { Sighting, SightingEntity } from '@/shared/models';
 export type { CreateSightingDto } from '@pawdar/shared';
 
 // Data access services

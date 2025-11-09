@@ -1,8 +1,8 @@
+import { MESSAGING_SERVICE } from '@/shared';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
-import { MESSAGING_SERVICE } from '@/shared/utils';
 
 @Component({
   selector: 'app-push-permissions',

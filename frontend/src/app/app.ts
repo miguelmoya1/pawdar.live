@@ -1,12 +1,12 @@
-import { Toolbar } from '@/shared/ui';
 import {
   ANALYTICS_SERVICE,
   DEFAULT_LANG,
   LANG_STORAGE_KEY,
   MESSAGING_SERVICE,
   SUPPORTED_LANGS,
+  Toolbar,
   type SupportedLang,
-} from '@/shared/utils';
+} from '@/shared';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterOutlet } from '@angular/router';

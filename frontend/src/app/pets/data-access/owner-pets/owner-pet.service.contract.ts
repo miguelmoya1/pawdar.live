@@ -1,4 +1,4 @@
-import { PetEntity } from '@/shared/models';
+import { PetEntity } from '@/shared';
 import { InjectionToken, Resource } from '@angular/core';
 import { OwnerPetServiceImpl } from './owner-pet.service';
 

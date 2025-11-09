@@ -1,6 +1,11 @@
-import { AUTH_SERVICE } from '@/core/data-access';
-import { InputErrorHandler, MapForm } from '@/shared/ui';
-import { ANALYTICS_SERVICE, GEOLOCATION_SERVICE, SNACKBAR_SERVICE } from '@/shared/utils';
+import { AUTH } from '@/core/data-access';
+import {
+  ANALYTICS_SERVICE,
+  GEOLOCATION_SERVICE,
+  InputErrorHandler,
+  MapForm,
+  SNACKBAR_SERVICE,
+} from '@/shared';
 import { Component, inject, linkedSignal, signal } from '@angular/core';
 import { Field, form, minLength, required } from '@angular/forms/signals';
 import { MatButton } from '@angular/material/button';
@@ -46,9 +51,9 @@ import { TranslatePipe } from '@ngx-translate/core';
       </mat-form-field>
 
       <div>
-        <label class="block text-sm font-medium text-on-surface">{{
-          'CREATE_SIGHTING.LOCATION' | translate
-        }}</label>
+        <label class="block text-sm font-medium text-on-surface">
+          {{ 'CREATE_SIGHTING.LOCATION' | translate }}
+        </label>
         <p class="text-xs text-muted mt-1">
           {{ 'CREATE_SIGHTING.LOCATION_HINT' | translate }}
         </p>
@@ -102,7 +107,7 @@ export class CreateSightingPopup {
   readonly #data = inject<{ petId: string; source: 'detail' | 'list' }>(MAT_DIALOG_DATA, {
     optional: true,
   });
-  readonly #auth = inject(AUTH_SERVICE);
+  readonly #auth = inject(AUTH);
   readonly #notify = inject(SNACKBAR_SERVICE);
   readonly #analytics = inject(ANALYTICS_SERVICE);
 
@@ -138,7 +143,7 @@ export class CreateSightingPopup {
     event?.preventDefault();
     if (!this.form().valid()) return;
 
-    const isLogged = this.#auth.userResource.hasValue() && !!this.#auth.userResource.value();
+    const isLogged = this.#auth.isLogged();
 
     if (!isLogged) {
       const ok = await this.#auth.loginGoogle();

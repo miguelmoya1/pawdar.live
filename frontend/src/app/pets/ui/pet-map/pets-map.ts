@@ -1,5 +1,4 @@
-import { PetEntity } from '@/shared/models';
-import { ANALYTICS_SERVICE, GEOLOCATION_SERVICE, TOOLBAR_SERVICE } from '@/shared/utils';
+import { ANALYTICS_SERVICE, GEOLOCATION_SERVICE, PetEntity, TOOLBAR_SERVICE } from '@/shared';
 import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { GoogleMap, MapAdvancedMarker, MapInfoWindow } from '@angular/google-maps';
 import { Router, RouterLink } from '@angular/router';
@@ -60,12 +59,12 @@ import { SearchHereBarComponent } from './components/search-here-bar/search-here
         @if (selectedPet(); as pet) {
           <app-pet-card
             class="cursor-pointer"
-            [routerLink]="'/pets/' + pet.uid"
+            [routerLink]="'/pets/' + pet.id"
             [pet]="pet"
             [showFound]="false"
             [showReport]="false"
             [showBorder]="false"
-            (click)="goToPetDetail(pet.uid)"
+            (click)="goToPetDetail(pet.id)"
           />
         }
       </map-info-window>

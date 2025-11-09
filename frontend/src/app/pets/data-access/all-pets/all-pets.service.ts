@@ -1,8 +1,5 @@
-import { mapPetToEntity, PetEntity } from '@/shared/models';
-import { GEOLOCATION_SERVICE } from '@/shared/utils';
+import { GEOLOCATION_SERVICE, PetEntity } from '@/shared';
 import { inject, Injectable, resource } from '@angular/core';
-import { executeQuery } from '@angular/fire/data-connect';
-import { getAllPetsNearbyRef } from '@dataconnect/generated';
 import { AllPetsService } from './all-pets.service.contract';
 
 interface BoundingBox {
@@ -23,16 +20,18 @@ export class AllPetsServiceImpl implements AllPetsService {
         return [];
       }
 
-      const petsRaw = await executeQuery(
-        getAllPetsNearbyRef({
-          maxLat: params.maxLat,
-          minLat: params.minLat,
-          maxLng: params.maxLng,
-          minLng: params.minLng,
-        }),
-      );
+      // TODO: fix this with API
+      // const petsRaw = await executeQuery(
+      // getAllPetsNearbyRef({
+      //   maxLat: params.maxLat,
+      //   minLat: params.minLat,
+      //   maxLng: params.maxLng,
+      //   minLng: params.minLng,
+      // }),
+      // );
 
-      return petsRaw.data.pets.map((doc) => mapPetToEntity(doc, doc.id));
+      // return petsRaw.data.pets.map((doc) => mapPetToEntity(doc, doc.id));
+      return [];
     },
   });
 

@@ -1,10 +1,10 @@
-import { AUTH_SERVICE } from '@/core/data-access';
 import { ANALYTICS_SERVICE, GEOLOCATION_SERVICE, SNACKBAR_SERVICE } from '@/shared/utils';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { provideClientHydration, withIncrementalHydration } from '@angular/platform-browser';
 import { provideTranslateService } from '@ngx-translate/core';
+import { AUTH_SERVICE } from 'src/app/core/services';
 import { describe, expect, it, vi } from 'vitest';
 import { CreateSightingPopup } from './create-sighting-popup';
 

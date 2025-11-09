@@ -1,7 +1,7 @@
+import { UserEntity } from '@/shared';
 import { NgOptimizedImage } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { UserEntity } from '@/shared/models';
 
 @Component({
   selector: 'app-user-profile',
@@ -33,7 +33,7 @@ import { UserEntity } from '@/shared/models';
             class="text-[22px] font-bold leading-tight tracking-[-0.015em] text-center text-on-surface"
             data-testid="profile-user-name"
           >
-            {{ user.username || ('PROFILE.USER' | translate) }}
+            {{ user.name | translate }}
           </p>
           <p
             class="text-muted text-base font-normal leading-normal text-center"
@@ -53,7 +53,9 @@ export class UserProfile {
   public readonly user = input.required<UserEntity>();
 
   protected readonly avatarUrl = computed(() => {
-    const src = this.user().photoURL?.trim();
-    return src ? src : 'imgs/profile.png';
+    // TODO: Check this !important!
+    // const src = this.user().?.trim();
+    // return src ? src : 'imgs/profile.png';
+    return 'imgs/profile.png';
   });
 }

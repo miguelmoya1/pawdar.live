@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { AUTH_SERVICE } from '@/core/data-access';
+import { AUTH } from 'src/app/core/services';
 
 @Component({
   selector: 'app-settings-logout-card',
@@ -22,7 +22,7 @@ import { AUTH_SERVICE } from '@/core/data-access';
   `,
 })
 export class SettingsLogoutCardComponent {
-  readonly #auth = inject(AUTH_SERVICE);
+  readonly #auth = inject(AUTH);
   readonly #router = inject(Router);
   async logout() {
     await this.#auth.logout();

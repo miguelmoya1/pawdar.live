@@ -1,15 +1,9 @@
+import { GEOLOCATION_SERVICE, MapForm } from '@/shared';
 import { Component, inject, linkedSignal } from '@angular/core';
-import {
-  FormControl,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
 import { MatDialogRef } from '@angular/material/dialog';
 import { TranslatePipe } from '@ngx-translate/core';
-import { MapForm } from '@/shared/ui';
-import { GEOLOCATION_SERVICE } from '@/shared/utils';
 
 @Component({
   selector: 'app-mark-as-missing-popup',
@@ -25,22 +19,13 @@ import { GEOLOCATION_SERVICE } from '@/shared/utils';
         </p>
       </div>
 
-      <app-map-form
-        class="h-96"
-        [(center)]="center"
-        formControlName="location"
-      />
+      <app-map-form class="h-96" [(center)]="center" formControlName="location" />
 
       <div class="flex justify-end gap-2">
         <button matButton type="button" (click)="cancel()">
           {{ 'MARK_AS_MISSING.CANCEL' | translate }}
         </button>
-        <button
-          matButton
-          type="button"
-          (click)="confirm()"
-          [disabled]="!form.valid"
-        >
+        <button matButton type="button" (click)="confirm()" [disabled]="!form.valid">
           {{ 'MARK_AS_MISSING.CONFIRM' | translate }}
         </button>
       </div>

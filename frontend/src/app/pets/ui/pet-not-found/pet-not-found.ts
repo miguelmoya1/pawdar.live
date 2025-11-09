@@ -1,4 +1,4 @@
-import { Info } from '@/shared/ui';
+import { Info } from '@/shared';
 import { Component, output } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { TranslatePipe } from '@ngx-translate/core';

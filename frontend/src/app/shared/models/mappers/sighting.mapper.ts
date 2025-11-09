@@ -1,6 +1,16 @@
 import { GeoPoint, Timestamp } from '@angular/fire/firestore';
 import { SightingEntity } from '../entities/sighting.entity';
 
+interface SightingData {
+  reporterId?: string;
+  reporter?: { id?: string; username?: string };
+  message: string;
+  location?: GeoPoint;
+  latitude?: number;
+  longitude?: number;
+  createdAt?: unknown;
+}
+
 const parseDate = (value: unknown): Timestamp => {
   if (value instanceof Timestamp) return value;
   if (value instanceof Date) return Timestamp.fromDate(value);
@@ -22,7 +32,7 @@ const parseDate = (value: unknown): Timestamp => {
   return Timestamp.now();
 };
 
-const parseLocation = (data: any): GeoPoint => {
+const parseLocation = (data: SightingData): GeoPoint => {
   // Si ya es un GeoPoint, devolverlo
   if (data.location instanceof GeoPoint) {
     return data.location;
@@ -35,13 +45,18 @@ const parseLocation = (data: any): GeoPoint => {
   return new GeoPoint(0, 0);
 };
 
+const isSightingData = (obj: unknown): obj is SightingData => {
+  return (
+    typeof obj === 'object' && obj !== null && 'message' in obj && typeof obj.message === 'string'
+  );
+};
+
 /**
  * Maps sighting data from Data Connect or Firestore to SightingEntity.
  */
-export const mapSightingToEntity = (data: any, uid: string) => {
-  if (!data || typeof data !== 'object') {
-    console.error('Invalid data structure for Sighting:', data);
-    throw new TypeError('Invalid data for Sighting');
+export const mapSightingToEntity = (data: unknown, uid: string) => {
+  if (!isSightingData(data)) {
+    throw new TypeError('INVALID_SIGHTING_DATA');
   }
 
   return SightingEntity.from({

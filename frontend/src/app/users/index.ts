@@ -1,4 +1,2 @@
-// Re-export from shared models
-export type { UserDocumentDto } from '@/shared/models';
-export { UserEntity } from '@/shared/models';
-export { mapUserToEntity } from '@/shared/models';
+export * from './guards/is-admin-guard';
+export * from './services/current-user.contract';

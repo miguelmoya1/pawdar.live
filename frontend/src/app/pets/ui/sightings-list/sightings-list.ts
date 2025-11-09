@@ -1,8 +1,8 @@
+import { Loading } from '@/shared';
 import { DatePipe } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { GoogleMap, MapMarker } from '@angular/google-maps';
 import { TranslatePipe } from '@ngx-translate/core';
-import { Loading } from '@/shared/ui';
 
 type SightingVM = {
   uid: string;

@@ -1,8 +1,8 @@
+import { PetEntity } from '@/shared';
 import { Component, input, output } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
-import { PetEntity } from '@/shared/models';
 
 @Component({
   selector: 'app-pet-action-buttons',
@@ -14,7 +14,7 @@ import { PetEntity } from '@/shared/models';
           data-testid="pet-detail-report-sighting-button"
           mat-flat-button
           class="w-full sm:w-auto btn-success flex items-center gap-2 rounded-lg px-4 py-2"
-          (click)="reportSighting.emit(pet().uid)"
+          (click)="reportSighting.emit(pet().id)"
         >
           <mat-icon>pets</mat-icon>
           <span>{{ 'PET_DETAIL.I_FOUND_PET' | translate: { name: pet().name } }}</span>

@@ -1,5 +1,4 @@
-import { MapForm } from '@/shared/ui';
-import { GEOLOCATION_SERVICE } from '@/shared/utils';
+import { GEOLOCATION_SERVICE, MapForm } from '@/shared';
 import { Component, inject, linkedSignal, signal } from '@angular/core';
 import { Field, form, required, submit } from '@angular/forms/signals';
 import { MatButton } from '@angular/material/button';

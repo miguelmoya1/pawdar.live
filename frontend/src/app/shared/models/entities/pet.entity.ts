@@ -1,64 +1,47 @@
 import { GeoPoint, Timestamp } from '@angular/fire/firestore';
-import { PetSex, PetSize, PetStatus, PetType } from '@pawdar/shared';
+import { PetDto, PetSex, PetSize, PetStatus, PetType } from '@pawdar/shared';
 
-export type PetOwner = {
-  id: string;
-  username: string;
-};
+export abstract class Pet implements PetDto {
+  public readonly id: string;
+  public readonly name: string;
+  public readonly imagesUrl: string[];
+  public readonly birthDate: Date;
+  public readonly type: PetType;
+  public readonly description: string | null;
+  public readonly breed: string | null;
+  public readonly color: string | null;
+  public readonly sex: PetSex | null;
+  public readonly size: PetSize | null;
+  public readonly status: PetStatus;
+  public readonly latitude: number | null;
+  public readonly longitude: number | null;
+  public readonly reportCount: number;
+  public readonly ownerId: string;
+  public readonly owner: { id: string; name: string };
+  public readonly createdAt: Date;
+  public readonly updatedAt: Date;
+  public readonly deletedAt: Date | null;
 
-export abstract class Pet {
-  declare public readonly uid: string;
-  declare public readonly owner: PetOwner;
-
-  declare public readonly name: string;
-  declare public readonly imagesUrl: string[];
-  declare public readonly description: string;
-  declare public readonly aiDescription: string | null;
-  declare public readonly status: PetStatus;
-  declare public readonly isUnderReview: boolean;
-  declare public readonly reportCount: number;
-
-  declare public readonly type: PetType;
-  declare public readonly birthDate: Timestamp | null;
-  declare public readonly breed: string | null;
-  declare public readonly sex: PetSex;
-  declare public readonly color: string | null;
-  declare public readonly size: PetSize;
-
-  declare public readonly latitude: number | null;
-  declare public readonly longitude: number | null;
-  declare public readonly lastLocationUpdate: Timestamp | null;
-  declare public readonly missingSince: Timestamp | null;
-  declare public readonly deletedAt: Timestamp | null;
-
-  declare public readonly createdAt: Timestamp;
-
-  protected constructor(pet: Pet) {
-    this.uid = pet.uid;
-    this.owner = pet.owner;
-
+  protected constructor(pet: PetDto) {
+    this.id = pet.id;
     this.name = pet.name;
-    this.type = pet.type;
     this.imagesUrl = pet.imagesUrl;
+    this.birthDate = pet.birthDate;
+    this.type = pet.type;
     this.description = pet.description;
-    this.aiDescription = pet.aiDescription ?? null;
-    this.status = pet.status;
-    this.isUnderReview = pet.isUnderReview ?? false;
-    this.reportCount = pet.reportCount ?? 0;
-
-    this.birthDate = pet.birthDate ?? null;
-    this.breed = pet.breed ?? null;
+    this.breed = pet.breed;
+    this.color = pet.color;
     this.sex = pet.sex;
-    this.color = pet.color ?? null;
     this.size = pet.size;
-
-    this.latitude = pet.latitude ?? null;
-    this.longitude = pet.longitude ?? null;
-    this.lastLocationUpdate = pet.lastLocationUpdate ?? null;
-    this.missingSince = pet.missingSince ?? null;
-    this.deletedAt = pet.deletedAt ?? null;
-
+    this.status = pet.status;
+    this.latitude = pet.latitude;
+    this.longitude = pet.longitude;
+    this.reportCount = pet.reportCount;
+    this.ownerId = pet.ownerId;
+    this.owner = pet.owner;
     this.createdAt = pet.createdAt;
+    this.updatedAt = pet.updatedAt;
+    this.deletedAt = pet.deletedAt;
   }
 }
 
@@ -107,7 +90,9 @@ export class PetEntity extends Pet {
   }
 
   public underReview() {
-    return !!this.isUnderReview;
+    // TODO: implementar cuando tengamos esa propiedad
+    // return !!this.isUnderReview;
+    return false;
   }
 
   public isDeleted() {
