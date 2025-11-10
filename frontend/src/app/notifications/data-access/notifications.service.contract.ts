@@ -1,9 +1,9 @@
 import { NotificationEntity } from '@/shared';
-import { InjectionToken, Resource, Signal } from '@angular/core';
+import { InjectionToken, ResourceRef, Signal } from '@angular/core';
 import { NotificationsServiceImpl } from './notifications.service';
 
 export interface NotificationsService {
-  readonly notificationsResource: Resource<NotificationEntity[]>;
+  readonly notificationsResource: ResourceRef<NotificationEntity[] | undefined>;
   readonly notifications: Signal<NotificationEntity[]>;
   readonly latest5: Signal<NotificationEntity[]>;
   readonly unreadCount: Signal<number>;

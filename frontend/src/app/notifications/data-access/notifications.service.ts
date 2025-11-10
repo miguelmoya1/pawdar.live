@@ -1,62 +1,62 @@
-import { AUTH } from '@/core/data-access';
+import { AUTH } from '@/core/services';
 import { NotificationEntity } from '@/shared';
-import { computed, inject, Injectable, resource, ResourceStreamItem, signal } from '@angular/core';
+import { computed, inject, Injectable, resource } from '@angular/core';
 // import { Database, ref as dbRef, onValue } from '@angular/fire/database';
 import { NotificationsService } from './notifications.service.contract';
 
 @Injectable()
 export class NotificationsServiceImpl implements NotificationsService {
+  readonly #auth = inject(AUTH);
   // readonly #database = inject(Database);
 
-  // Real-time notifications using resource with stream
-  public readonly notificationsResource = resource<NotificationEntity[], string | null>({
-    // params: () => this.#auth.userResource.value()?.uid ?? null,
-    stream: async ({ params: uid }) => {
-      // Create a writable signal for the stream that emits ResourceStreamItem
-      const streamSignal = signal<ResourceStreamItem<NotificationEntity[]>>({ value: [] });
-
-      if (!uid) {
-        return streamSignal;
+  // Real-time notifications using resource
+  public readonly notificationsResource = resource<NotificationEntity[], unknown>({
+    loader: async (): Promise<NotificationEntity[]> => {
+      // TODO: Implement API - For now return empty array
+      // Wait for auth to be ready
+      if (!this.#auth.isReady()) {
+        return [];
       }
 
-      return streamSignal;
-      // TODO: Implement API
+      if (!this.#auth.isLogged()) {
+        return [];
+      }
+
+      return [];
 
       // Listen to Realtime Database changes
+      // const uid = this.#auth.user()?.uid;
+      // if (!uid) return [];
       // const notificationsRef = dbRef(this.#database, `notifications/${uid}`);
-      // onValue(
-      //   notificationsRef,
-      //   (snapshot) => {
-      //     const data = snapshot.val();
-      //     if (!data) {
-      //       streamSignal.set({ value: [] });
-      //       return;
-      //     }
-
-      //     // Convert object to array and sort by createdAt descending
-      //     const notifications: NotificationEntity[] = Object.entries(data)
-      //       .map(([id, not]: [string, any]) => ({
-      //         uid: id,
-      //         type: not.type,
-      //         message: not.message,
-      //         petId: not.petId || null,
-      //         isRead: not.isRead || false,
-      //         createdAt: new Date(not.createdAt),
-      //       }))
-      //       .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
-
-      //     streamSignal.set({ value: notifications });
-      //   },
-      //   (error) => {
-      //     console.error('[NotificationsService] Realtime DB error:', error);
-      //     streamSignal.set({ error: error as Error });
-      //   },
-      // );
-
-      // // Return the signal - Angular's resource will handle cleanup
-      // return streamSignal;
+      // return new Promise((resolve, reject) => {
+      //   onValue(
+      //     notificationsRef,
+      //     (snapshot) => {
+      //       const data = snapshot.val();
+      //       if (!data) {
+      //         resolve([]);
+      //         return;
+      //       }
+      //       // Convert object to array and sort by createdAt descending
+      //       const notifications: NotificationEntity[] = Object.entries(data)
+      //         .map(([id, not]: [string, any]) => ({
+      //           uid: id,
+      //           type: not.type,
+      //           message: not.message,
+      //           petId: not.petId || null,
+      //           isRead: not.isRead || false,
+      //           createdAt: new Date(not.createdAt),
+      //         }))
+      //         .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+      //       resolve(notifications);
+      //     },
+      //     (error) => {
+      //       console.error('[NotificationsService] Realtime DB error:', error);
+      //       reject(error);
+      //     },
+      //   );
+      // });
     },
-    defaultValue: [],
   });
 
   public readonly notifications = computed(() => this.notificationsResource.value() ?? []);

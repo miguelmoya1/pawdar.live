@@ -1,4 +1,4 @@
-import { AUTH } from '@/core/data-access';
+import { AUTH } from '@/core/services';
 import { TOOLBAR_SERVICE } from '@/shared';
 import { CURRENT_USER } from '@/users';
 import { NgOptimizedImage } from '@angular/common';

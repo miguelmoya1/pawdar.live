@@ -21,7 +21,7 @@ import { NOTIFICATION_SERVICE } from './notifications';
     <app-toolbar class="md:col-start-2 md:row-start-1" />
 
     <main class="overflow-y-auto flex-1">
-      <router-outlet />
+      <!-- <router-outlet /> -->
     </main>
   `,
   host: {

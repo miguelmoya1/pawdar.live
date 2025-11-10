@@ -1,4 +1,4 @@
-import { AUTH } from '@/core/data-access';
+import { AUTH } from '@/core/services';
 import {
   ANALYTICS_SERVICE,
   GEOLOCATION_SERVICE,
