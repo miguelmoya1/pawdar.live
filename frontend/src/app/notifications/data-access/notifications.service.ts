@@ -1,13 +1,12 @@
 import { AUTH } from '@/core/data-access';
 import { NotificationEntity } from '@/shared';
 import { computed, inject, Injectable, resource, ResourceStreamItem, signal } from '@angular/core';
-import { Database, ref as dbRef, onValue } from '@angular/fire/database';
+// import { Database, ref as dbRef, onValue } from '@angular/fire/database';
 import { NotificationsService } from './notifications.service.contract';
 
 @Injectable()
 export class NotificationsServiceImpl implements NotificationsService {
-  readonly #auth = inject(AUTH);
-  readonly #database = inject(Database);
+  // readonly #database = inject(Database);
 
   // Real-time notifications using resource with stream
   public readonly notificationsResource = resource<NotificationEntity[], string | null>({
@@ -20,39 +19,42 @@ export class NotificationsServiceImpl implements NotificationsService {
         return streamSignal;
       }
 
-      // Listen to Realtime Database changes
-      const notificationsRef = dbRef(this.#database, `notifications/${uid}`);
-      onValue(
-        notificationsRef,
-        (snapshot) => {
-          const data = snapshot.val();
-          if (!data) {
-            streamSignal.set({ value: [] });
-            return;
-          }
-
-          // Convert object to array and sort by createdAt descending
-          const notifications: NotificationEntity[] = Object.entries(data)
-            .map(([id, not]: [string, any]) => ({
-              uid: id,
-              type: not.type,
-              message: not.message,
-              petId: not.petId || null,
-              isRead: not.isRead || false,
-              createdAt: new Date(not.createdAt),
-            }))
-            .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
-
-          streamSignal.set({ value: notifications });
-        },
-        (error) => {
-          console.error('[NotificationsService] Realtime DB error:', error);
-          streamSignal.set({ error: error as Error });
-        },
-      );
-
-      // Return the signal - Angular's resource will handle cleanup
       return streamSignal;
+      // TODO: Implement API
+
+      // Listen to Realtime Database changes
+      // const notificationsRef = dbRef(this.#database, `notifications/${uid}`);
+      // onValue(
+      //   notificationsRef,
+      //   (snapshot) => {
+      //     const data = snapshot.val();
+      //     if (!data) {
+      //       streamSignal.set({ value: [] });
+      //       return;
+      //     }
+
+      //     // Convert object to array and sort by createdAt descending
+      //     const notifications: NotificationEntity[] = Object.entries(data)
+      //       .map(([id, not]: [string, any]) => ({
+      //         uid: id,
+      //         type: not.type,
+      //         message: not.message,
+      //         petId: not.petId || null,
+      //         isRead: not.isRead || false,
+      //         createdAt: new Date(not.createdAt),
+      //       }))
+      //       .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+
+      //     streamSignal.set({ value: notifications });
+      //   },
+      //   (error) => {
+      //     console.error('[NotificationsService] Realtime DB error:', error);
+      //     streamSignal.set({ error: error as Error });
+      //   },
+      // );
+
+      // // Return the signal - Angular's resource will handle cleanup
+      // return streamSignal;
     },
     defaultValue: [],
   });

@@ -1,23 +1,14 @@
 version: "3.8"
 
 services:
-  db:
-    image: postgis/postgis:15-3.4
-
-    container_name: pawdar-postgres-local
-
+  database:
+    image: postgis/postgis:18-3.6
     restart: always
-
     environment:
-      POSTGRES_USER: tu_usuario
-      POSTGRES_PASSWORD: tu_clave_secreta
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
       POSTGRES_DB: pawdar_db
-
     ports:
       - "5432:5432"
-
     volumes:
-      - ./postgres-data-local:/var/lib/postgresql/data
-
-volumes:
-  postgres-data-local:
+      - ./postgres-data-local:/var/lib/postgresql

@@ -41,7 +41,7 @@ import { SearchHereBarComponent } from './components/search-here-bar/search-here
       }
 
       @if (drawMarkers() && petsResource.hasValue()) {
-        @for (pet of petsResource.value(); track pet.uid) {
+        @for (pet of petsResource.value(); track pet.id) {
           @if (pet.location) {
             <map-advanced-marker
               #marker="mapAdvancedMarker"
