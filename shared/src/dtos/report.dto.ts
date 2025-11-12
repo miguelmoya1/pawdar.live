@@ -2,40 +2,38 @@ import z, { ZodType } from "zod";
 import {
   ReportReason,
   ReportReasonSchema,
+  ReportResolutionStatus,
+  ReportResolutionStatusSchema,
 } from "../constants/report.constants";
 
-export type CreateReportDto = {
+export type ReportDto = {
+  id: string;
   petId: string;
   reason: ReportReason;
   message: string;
-};
-
-export const CreateReportDtoSchema = z.object({
-  petId: z.string({ message: "PET_ID_REQUIRED" }),
-  reason: ReportReasonSchema,
-  message: z
-    .string({ message: "MESSAGE_REQUIRED" })
-    .min(10, { message: "MESSAGE_TOO_SHORT" })
-    .max(500, { message: "MESSAGE_TOO_LONG" }),
-}) satisfies ZodType<CreateReportDto>;
-
-export type ReportResolutionStatus = "none" | "dismissed" | "removed";
-
-export type ReportDto = CreateReportDto & {
-  id: string;
   reporterId: string;
   createdAt: Date;
   resolutionStatus?: ReportResolutionStatus | null;
   resolutionNote?: string | null;
 };
 
-export const ReportDtoSchema = CreateReportDtoSchema.extend({
+export type CreateReportDto = Partial<
+  Pick<ReportDto, "petId" | "reason" | "message">
+>;
+
+export const ReportDtoSchema = z.object({
   id: z.string(),
+  petId: z.string(),
+  reason: ReportReasonSchema,
+  message: z.string(),
   reporterId: z.string(),
   createdAt: z.date(),
-  resolutionStatus: z
-    .enum(["none", "dismissed", "removed"])
-    .nullable()
-    .optional(),
+  resolutionStatus: ReportResolutionStatusSchema.nullable().optional(),
   resolutionNote: z.string().nullable().optional(),
 }) satisfies ZodType<ReportDto>;
+
+export const CreateReportDtoSchema = ReportDtoSchema.pick({
+  petId: true,
+  reason: true,
+  message: true,
+}).partial() satisfies ZodType<CreateReportDto>;

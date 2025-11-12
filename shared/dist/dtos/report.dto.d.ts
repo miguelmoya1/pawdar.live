@@ -1,29 +1,18 @@
 import z from "zod";
-import { ReportReason } from "../constants/report.constants";
-export type CreateReportDto = {
+import { ReportReason, ReportResolutionStatus } from "../constants/report.constants";
+export type ReportDto = {
+    id: string;
     petId: string;
     reason: ReportReason;
     message: string;
-};
-export declare const CreateReportDtoSchema: z.ZodObject<{
-    petId: z.ZodString;
-    reason: z.ZodEnum<{
-        spam: "spam";
-        inappropriate: "inappropriate";
-        duplicate: "duplicate";
-        other: "other";
-    }>;
-    message: z.ZodString;
-}, z.core.$strip>;
-export type ReportResolutionStatus = "none" | "dismissed" | "removed";
-export type ReportDto = CreateReportDto & {
-    id: string;
     reporterId: string;
     createdAt: Date;
     resolutionStatus?: ReportResolutionStatus | null;
     resolutionNote?: string | null;
 };
+export type CreateReportDto = Partial<Pick<ReportDto, "petId" | "reason" | "message">>;
 export declare const ReportDtoSchema: z.ZodObject<{
+    id: z.ZodString;
     petId: z.ZodString;
     reason: z.ZodEnum<{
         spam: "spam";
@@ -32,7 +21,6 @@ export declare const ReportDtoSchema: z.ZodObject<{
         other: "other";
     }>;
     message: z.ZodString;
-    id: z.ZodString;
     reporterId: z.ZodString;
     createdAt: z.ZodDate;
     resolutionStatus: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
@@ -41,5 +29,15 @@ export declare const ReportDtoSchema: z.ZodObject<{
         removed: "removed";
     }>>>;
     resolutionNote: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+}, z.core.$strip>;
+export declare const CreateReportDtoSchema: z.ZodObject<{
+    message: z.ZodOptional<z.ZodString>;
+    petId: z.ZodOptional<z.ZodString>;
+    reason: z.ZodOptional<z.ZodEnum<{
+        spam: "spam";
+        inappropriate: "inappropriate";
+        duplicate: "duplicate";
+        other: "other";
+    }>>;
 }, z.core.$strip>;
 //# sourceMappingURL=report.dto.d.ts.map

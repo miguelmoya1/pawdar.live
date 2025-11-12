@@ -6,10 +6,10 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.NotificationDtoSchema = void 0;
 const zod_1 = __importDefault(require("zod"));
 exports.NotificationDtoSchema = zod_1.default.object({
-    uid: zod_1.default.string(),
-    type: zod_1.default.string(),
-    message: zod_1.default.string(),
-    createdAt: zod_1.default.date(),
-    petId: zod_1.default.string().nullable(),
-    isRead: zod_1.default.boolean().nullable(),
+    id: zod_1.default.uuidv4({ error: "ID_MUST_BE_UUID_V4" }),
+    type: zod_1.default.string({ error: "TYPE_MUST_BE_STRING" }),
+    message: zod_1.default.string({ error: "MESSAGE_MUST_BE_STRING" }),
+    createdAt: zod_1.default.date({ error: "CREATED_AT_MUST_BE_DATE" }),
+    petId: zod_1.default.string({ error: "PET_ID_MUST_BE_STRING" }).nullable(),
+    isRead: zod_1.default.boolean({ error: "IS_READ_MUST_BE_BOOLEAN" }).nullable(),
 });

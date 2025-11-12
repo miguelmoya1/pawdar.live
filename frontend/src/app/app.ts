@@ -1,50 +1,22 @@
-import {
-  ANALYTICS_SERVICE,
-  DEFAULT_LANG,
-  LANG_STORAGE_KEY,
-  MESSAGING_SERVICE,
-  SUPPORTED_LANGS,
-  Toolbar,
-  type SupportedLang,
-} from '@/shared';
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { DEFAULT_LANG, LANG_STORAGE_KEY, SUPPORTED_LANGS, SupportedLang } from '@/shared';
+import { Component, effect, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterOutlet } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { skip } from 'rxjs/operators';
-import { NOTIFICATION_SERVICE } from './notifications';
+import { take } from 'rxjs';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Toolbar],
-  template: `
-    <app-toolbar class="md:col-start-2 md:row-start-1" />
-
-    <main class="overflow-y-auto flex-1">
-      <!-- <router-outlet /> -->
-    </main>
-  `,
-  host: {
-    class: 'flex flex-col h-full w-full',
-  },
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [RouterOutlet],
+  template: ` <router-outlet /> `,
 })
 export class App {
-  protected readonly title = signal('pawdar');
-
+  protected readonly title = signal('pawdar.live');
   readonly #translate = inject(TranslateService);
-  readonly #analytics = inject(ANALYTICS_SERVICE);
-  readonly #messaging = inject(MESSAGING_SERVICE);
-  readonly #notifications = inject(NOTIFICATION_SERVICE);
+  readonly #onLangChange = toSignal(this.#translate.onLangChange.pipe(take(1)));
 
   constructor() {
-    this.#initializeLanguage();
-    void this.#messaging.state();
-    void this.#notifications.notifications();
-  }
-
-  #initializeLanguage() {
-    const langs = SUPPORTED_LANGS as readonly SupportedLang[];
+    const langs = SUPPORTED_LANGS;
     this.#translate.addLangs([...langs] as string[]);
     this.#translate.setFallbackLang(DEFAULT_LANG);
 
@@ -55,17 +27,24 @@ export class App {
       // ignore storage errors, we'll fall back below
     }
 
-    const browser = this.#translate.getBrowserLang(); // e.g., 'en', 'es'
+    const browser = this.#translate.getBrowserLang();
 
-    const initial: SupportedLang =
+    const initial =
       [saved, browser, DEFAULT_LANG].find(
         (l): l is SupportedLang => !!l && (langs as readonly string[]).includes(l),
       ) ?? DEFAULT_LANG;
 
     this.#translate.use(initial);
 
-    this.#translate.onLangChange
-      .pipe(skip(1), takeUntilDestroyed())
-      .subscribe((e) => this.#analytics.languageChanged(e.lang));
+    effect(() => {
+      const lang = this.#onLangChange()?.lang;
+      if (lang) {
+        try {
+          localStorage.setItem(LANG_STORAGE_KEY, lang);
+        } catch {
+          // ignore storage errors
+        }
+      }
+    });
   }
 }

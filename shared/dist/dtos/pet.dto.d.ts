@@ -1,49 +1,16 @@
 import z from "zod";
 import { PetSex, PetSize, PetStatus, PetType } from "../constants/pet.constants";
-export type CreatePetDto = {
+export type PetDto = {
+    id: string;
     name: string;
     imagesUrl: string[];
     birthDate: Date;
-};
-export declare const CreatePetDtoSchema: z.ZodObject<{
-    name: z.ZodString;
-    imagesUrl: z.ZodArray<z.ZodURL>;
-    birthDate: z.ZodCoercedDate<unknown>;
-}, z.core.$strip>;
-export type UpdatePetDto = CreatePetDto & {
     type: PetType;
     description: string | null;
     breed: string | null;
     color: string | null;
     sex: PetSex | null;
     size: PetSize | null;
-};
-export declare const UpdatePetDtoSchema: z.ZodObject<{
-    name: z.ZodString;
-    imagesUrl: z.ZodArray<z.ZodURL>;
-    birthDate: z.ZodCoercedDate<unknown>;
-    description: z.ZodNullable<z.ZodString>;
-    breed: z.ZodNullable<z.ZodString>;
-    color: z.ZodNullable<z.ZodString>;
-    sex: z.ZodNullable<z.ZodEnum<{
-        MALE: "MALE";
-        FEMALE: "FEMALE";
-    }>>;
-    size: z.ZodNullable<z.ZodEnum<{
-        SMALL: "SMALL";
-        MEDIUM: "MEDIUM";
-        LARGE: "LARGE";
-    }>>;
-    type: z.ZodEnum<{
-        DOG: "DOG";
-        CAT: "CAT";
-        BIRD: "BIRD";
-        RODENT: "RODENT";
-        OTHER: "OTHER";
-    }>;
-}, z.core.$strip>;
-export type PetDto = UpdatePetDto & {
-    id: string;
     status: PetStatus;
     latitude: number | null;
     longitude: number | null;
@@ -57,10 +24,20 @@ export type PetDto = UpdatePetDto & {
     updatedAt: Date;
     deletedAt: Date | null;
 };
+export type CreatePetDto = Pick<PetDto, "name" | "imagesUrl" | "birthDate">;
+export type UpdatePetDto = Partial<Pick<PetDto, "name" | "imagesUrl" | "birthDate" | "type" | "description" | "breed" | "color" | "sex" | "size">>;
 export declare const PetDtoSchema: z.ZodObject<{
+    id: z.ZodString;
     name: z.ZodString;
-    imagesUrl: z.ZodArray<z.ZodURL>;
-    birthDate: z.ZodCoercedDate<unknown>;
+    imagesUrl: z.ZodArray<z.ZodString>;
+    birthDate: z.ZodDate;
+    type: z.ZodEnum<{
+        DOG: "DOG";
+        CAT: "CAT";
+        BIRD: "BIRD";
+        RODENT: "RODENT";
+        OTHER: "OTHER";
+    }>;
     description: z.ZodNullable<z.ZodString>;
     breed: z.ZodNullable<z.ZodString>;
     color: z.ZodNullable<z.ZodString>;
@@ -73,20 +50,12 @@ export declare const PetDtoSchema: z.ZodObject<{
         MEDIUM: "MEDIUM";
         LARGE: "LARGE";
     }>>;
-    type: z.ZodEnum<{
-        DOG: "DOG";
-        CAT: "CAT";
-        BIRD: "BIRD";
-        RODENT: "RODENT";
-        OTHER: "OTHER";
-    }>;
-    id: z.ZodString;
-    status: z.ZodDefault<z.ZodEnum<{
+    status: z.ZodEnum<{
         MISSING: "MISSING";
         FOUND: "FOUND";
         SAFE: "SAFE";
         ARCHIVED_BY_MODERATOR: "ARCHIVED_BY_MODERATOR";
-    }>>;
+    }>;
     latitude: z.ZodNullable<z.ZodNumber>;
     longitude: z.ZodNullable<z.ZodNumber>;
     reportCount: z.ZodDefault<z.ZodNumber>;
@@ -99,21 +68,37 @@ export declare const PetDtoSchema: z.ZodObject<{
     updatedAt: z.ZodDate;
     deletedAt: z.ZodNullable<z.ZodDate>;
 }, z.core.$strip>;
-export type GetNearbyPetsDto = {
-    latitude: number;
-    longitude: number;
-    radiusKm: number;
+export declare const CreatePetDtoSchema: z.ZodObject<{
+    name: z.ZodNonOptional<z.ZodString>;
+    imagesUrl: z.ZodNonOptional<z.ZodArray<z.ZodString>>;
+    birthDate: z.ZodNonOptional<z.ZodDate>;
+}, z.core.$strip>;
+export declare const UpdatePetDtoSchema: z.ZodObject<{
+    description: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    name: z.ZodOptional<z.ZodString>;
+    imagesUrl: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    birthDate: z.ZodOptional<z.ZodDate>;
+    breed: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    color: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    sex: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+        MALE: "MALE";
+        FEMALE: "FEMALE";
+    }>>>;
+    size: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+        SMALL: "SMALL";
+        MEDIUM: "MEDIUM";
+        LARGE: "LARGE";
+    }>>>;
+}, z.core.$strip>;
+export type GetNearbyPetsDto = Pick<PetDto, "latitude" | "longitude"> & {
+    radiusKm?: number;
 };
 export declare const GetNearbyPetsSchema: z.ZodObject<{
-    latitude: z.ZodCoercedNumber<unknown>;
-    longitude: z.ZodCoercedNumber<unknown>;
+    latitude: z.ZodNullable<z.ZodNumber>;
+    longitude: z.ZodNullable<z.ZodNumber>;
     radiusKm: z.ZodDefault<z.ZodOptional<z.ZodCoercedNumber<unknown>>>;
 }, z.core.$strip>;
-export type UpdateStatusPetDto = {
-    status: PetStatus;
-    latitude?: number;
-    longitude?: number;
-};
+export type UpdateStatusPetDto = Pick<PetDto, "status"> & Partial<Pick<PetDto, "latitude" | "longitude">>;
 export declare const UpdateStatusPetDtoSchema: z.ZodObject<{
     status: z.ZodEnum<{
         MISSING: "MISSING";
@@ -121,7 +106,7 @@ export declare const UpdateStatusPetDtoSchema: z.ZodObject<{
         SAFE: "SAFE";
         ARCHIVED_BY_MODERATOR: "ARCHIVED_BY_MODERATOR";
     }>;
-    latitude: z.ZodOptional<z.ZodNumber>;
-    longitude: z.ZodOptional<z.ZodNumber>;
+    latitude: z.ZodOptional<z.ZodCoercedNumber<unknown>>;
+    longitude: z.ZodOptional<z.ZodCoercedNumber<unknown>>;
 }, z.core.$strip>;
 //# sourceMappingURL=pet.dto.d.ts.map

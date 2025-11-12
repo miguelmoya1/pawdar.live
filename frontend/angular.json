@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "pawdar": {
+    "pawdar.live": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -18,11 +18,10 @@
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public",
-                "output": "."
+                "input": "public"
               }
             ],
-            "styles": ["src/custom-theme.scss", "src/styles.css", "src/animations.css"],
+            "styles": ["src/theme.css", "src/styles.css"],
             "server": "src/main.server.ts",
             "outputMode": "server",
             "ssr": {
@@ -34,8 +33,8 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "750kB",
-                  "maximumError": "1.6MB"
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
                 },
                 {
                   "type": "anyComponentStyle",
@@ -43,8 +42,7 @@
                   "maximumError": "8kB"
                 }
               ],
-              "outputHashing": "all",
-              "allowedCommonJsDependencies": ["@grpc/grpc-js", "@grpc/proto-loader"]
+              "outputHashing": "all"
             },
             "development": {
               "optimization": false,
@@ -58,10 +56,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "pawdar:build:production"
+              "buildTarget": "pawdar.live:build:production"
             },
             "development": {
-              "buildTarget": "pawdar:build:development"
+              "buildTarget": "pawdar.live:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -74,26 +72,13 @@
           "options": {
             "tsConfig": "tsconfig.spec.json",
             "runner": "vitest",
-            "buildTarget": "::development",
-            "exclude": ["e2e", "functions"],
-            "include": ["src/**/*.spec.ts"]
-          }
-        },
-        "e2e": {
-          "builder": "playwright-ng-schematics:playwright",
-          "options": {
-            "devServerTarget": "pawdar:serve"
-          },
-          "configurations": {
-            "production": {
-              "devServerTarget": "pawdar:serve:production"
-            }
+            "buildTarget": "::development"
           }
         }
       }
     }
   },
   "cli": {
-    "analytics": "99dda445-b6fb-4e0a-a270-5c22a6e64e24"
+    "analytics": false
   }
 }

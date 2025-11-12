@@ -1,6 +1,6 @@
 import { UserDto, UserRole } from '@pawdar/shared';
 
-export abstract class User {
+export abstract class User implements UserDto {
   declare public readonly id: string;
   declare public readonly uid: string;
   declare public readonly email: string;

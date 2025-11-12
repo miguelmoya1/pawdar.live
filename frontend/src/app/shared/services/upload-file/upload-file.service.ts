@@ -1,18 +1,17 @@
-import { inject as diInject, inject, Injectable } from '@angular/core';
-import { deleteObject, getDownloadURL, ref, Storage, uploadBytes } from '@angular/fire/storage';
+import { inject as diInject, Injectable } from '@angular/core';
+// import { deleteObject, getDownloadURL, ref, Storage, uploadBytes } from '@angular/fire/storage';
 import { ANALYTICS_SERVICE } from '..';
 import { UploadFileService } from './upload-file.service.contract';
 
 @Injectable()
 export class UploadFileServiceImpl implements UploadFileService {
-  readonly #storage = inject(Storage);
   readonly #analytics = diInject(ANALYTICS_SERVICE);
 
   async uploadPetImage(userId: string, petId: string, file: File, oldImageUrl?: string) {
     if (oldImageUrl) {
       try {
-        const oldRef = ref(this.#storage, oldImageUrl);
-        await deleteObject(oldRef);
+        // const oldRef = ref(this.#storage, oldImageUrl);
+        // await deleteObject(oldRef);
       } catch (e) {
         try {
           this.#analytics.error('storage', 'delete_old_image', e, {
@@ -23,10 +22,10 @@ export class UploadFileServiceImpl implements UploadFileService {
     }
 
     const filePath = `/users/${userId}/pets/${petId}/images/${Date.now()}_${file.name}`;
-    const storageRef = ref(this.#storage, filePath);
+    // const storageRef = ref(this.#storage, filePath);
 
     try {
-      await uploadBytes(storageRef, file);
+      // await uploadBytes(storageRef, file);
     } catch (e) {
       try {
         console.error('Error uploading file', e);
@@ -35,10 +34,12 @@ export class UploadFileServiceImpl implements UploadFileService {
       throw e;
     }
 
-    const url = await getDownloadURL(storageRef);
+    // const url = await getDownloadURL(storageRef);
     try {
       this.#analytics.imageUploaded(filePath, file.size);
     } catch {}
-    return url;
+    // return url;
+    // TODO: use when api is ready
+    return filePath;
   }
 }

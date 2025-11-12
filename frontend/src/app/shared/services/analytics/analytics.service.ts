@@ -1,25 +1,26 @@
-import { inject, Injectable } from '@angular/core';
-import { Analytics, isSupported, logEvent, setUserId } from '@angular/fire/analytics';
+import { Injectable } from '@angular/core';
+// import { Analytics, isSupported, logEvent, setUserId } from '@angular/fire/analytics';
 import type { AnalyticsParams, AnalyticsService } from './analytics.service.contract';
 
+// TODO: Re-enable when Firebase Analytics supports Angular 21
 @Injectable()
 export class AnalyticsServiceImpl implements AnalyticsService {
-  readonly #analytics = inject(Analytics, { optional: true });
+  // readonly #analytics = inject(Analytics, { optional: true });
   #enabled: boolean | null = null;
 
-  public async logEvent(eventName: string, params?: AnalyticsParams) {
-    if (!(await this.supported()) || !this.#analytics) return;
+  public async logEvent(_eventName: string, _params?: AnalyticsParams) {
+    // if (!(await this.supported()) || !this.#analytics) return;
     try {
-      logEvent(this.#analytics, eventName, params);
+      // logEvent(this.#analytics, eventName, params);
     } catch {
       // Ignore errors logging analytics
     }
   }
 
-  public async setUserId(userId: string | null) {
-    if (!(await this.supported()) || !this.#analytics) return;
+  public async setUserId(_userId: string | null) {
+    // if (!(await this.supported()) || !this.#analytics) return;
     try {
-      setUserId(this.#analytics, userId ?? null);
+      // setUserId(this.#analytics, userId ?? null);
     } catch {
       // Ignore errors setting user ID
     }
@@ -81,7 +82,7 @@ export class AnalyticsServiceImpl implements AnalyticsService {
   private async supported() {
     if (this.#enabled === null) {
       try {
-        this.#enabled = this.#analytics != null && (await isSupported());
+        // this.#enabled = this.#analytics != null && (await isSupported());
       } catch {
         this.#enabled = false;
       }

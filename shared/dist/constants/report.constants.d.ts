@@ -12,4 +12,15 @@ export declare const ReportReason: {
     duplicate: "duplicate";
     other: "other";
 };
+export declare const ReportResolutionStatusSchema: z.ZodEnum<{
+    none: "none";
+    dismissed: "dismissed";
+    removed: "removed";
+}>;
+export type ReportResolutionStatus = z.infer<typeof ReportResolutionStatusSchema>;
+export declare const ReportResolutionStatus: {
+    none: "none";
+    dismissed: "dismissed";
+    removed: "removed";
+};
 //# sourceMappingURL=report.constants.d.ts.map

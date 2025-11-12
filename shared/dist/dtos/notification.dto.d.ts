@@ -1,6 +1,6 @@
 import z from "zod";
 export type NotificationDto = {
-    uid: string;
+    id: string;
     type: string;
     message: string;
     createdAt: Date;
@@ -8,7 +8,7 @@ export type NotificationDto = {
     isRead: boolean | null;
 };
 export declare const NotificationDtoSchema: z.ZodObject<{
-    uid: z.ZodString;
+    id: z.ZodUUID;
     type: z.ZodString;
     message: z.ZodString;
     createdAt: z.ZodDate;
