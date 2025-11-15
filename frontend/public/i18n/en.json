@@ -1,1 +1,56 @@
-{}
+{
+  "LANDING": {
+    "HERO": {
+      "TITLE": "Find Your Lost Pet with Pawdar",
+      "SUBTITLE": "Connect with your community in real-time to reunite with your furry friends. Get instant alerts when pets matching your search are spotted nearby."
+    },
+    "CTA": {
+      "START_NOW": "Start Now",
+      "TITLE": "Ready to Find Your Pet?",
+      "SUBTITLE": "Join thousands of pet owners who have successfully reunited with their pets using Pawdar.",
+      "OPEN_WEB": "Open Web App"
+    },
+    "FEATURES": {
+      "TITLE": "How Pawdar Helps",
+      "SUBTITLE": "Powerful tools designed to help you find your lost pet quickly and efficiently.",
+      "REALTIME": {
+        "TITLE": "Real-Time Alerts",
+        "DESC": "Receive instant notifications when someone spots a pet matching your description in your area."
+      },
+      "MAP": {
+        "TITLE": "Interactive Map",
+        "DESC": "Visualize sightings and lost pets on an interactive map to track patterns and focus your search."
+      },
+      "COMMUNITY": {
+        "TITLE": "Community Support",
+        "DESC": "Connect with local pet lovers who are ready to help you find your missing companion."
+      }
+    },
+    "HOW": {
+      "TITLE": "How It Works",
+      "STEP1": {
+        "TITLE": "Report Your Lost Pet",
+        "DESC": "Create a profile with photos and details about your missing pet."
+      },
+      "STEP2": {
+        "TITLE": "Get Notified",
+        "DESC": "Receive alerts when someone spots a pet matching your description nearby."
+      },
+      "STEP3": {
+        "TITLE": "Reunite",
+        "DESC": "Use the map and community tips to locate and bring your pet home safely."
+      }
+    },
+    "COMMUNITY": {
+      "TITLE": "Join Our Community",
+      "DESC": "Thousands of pet owners and animal lovers are working together to reunite pets with their families. Be part of something special.",
+      "CTA": "Get Started"
+    },
+    "FOOTER": {
+      "ALL_RIGHTS": "All rights reserved.",
+      "TERMS": "Terms of Service",
+      "PRIVACY": "Privacy Policy",
+      "CONTACT": "Contact"
+    }
+  }
+}

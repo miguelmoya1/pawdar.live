@@ -1,1 +1,56 @@
-{}
+{
+  "LANDING": {
+    "HERO": {
+      "TITLE": "Encuentra a tu Mascota Perdida con Pawdar",
+      "SUBTITLE": "Conéctate con tu comunidad en tiempo real para reunirte con tus amigos peludos. Recibe alertas instantáneas cuando se detecten mascotas que coincidan con tu búsqueda cerca de ti."
+    },
+    "CTA": {
+      "START_NOW": "Comenzar Ahora",
+      "TITLE": "¿Listo para Encontrar a tu Mascota?",
+      "SUBTITLE": "Únete a miles de dueños de mascotas que se han reunido con éxito con sus mascotas usando Pawdar.",
+      "OPEN_WEB": "Abrir Aplicación Web"
+    },
+    "FEATURES": {
+      "TITLE": "Cómo Pawdar Ayuda",
+      "SUBTITLE": "Herramientas poderosas diseñadas para ayudarte a encontrar a tu mascota perdida de forma rápida y eficiente.",
+      "REALTIME": {
+        "TITLE": "Alertas en Tiempo Real",
+        "DESC": "Recibe notificaciones instantáneas cuando alguien detecte una mascota que coincida con tu descripción en tu área."
+      },
+      "MAP": {
+        "TITLE": "Mapa Interactivo",
+        "DESC": "Visualiza avistamientos y mascotas perdidas en un mapa interactivo para rastrear patrones y enfocar tu búsqueda."
+      },
+      "COMMUNITY": {
+        "TITLE": "Apoyo Comunitario",
+        "DESC": "Conéctate con amantes de mascotas locales que están listos para ayudarte a encontrar a tu compañero perdido."
+      }
+    },
+    "HOW": {
+      "TITLE": "Cómo Funciona",
+      "STEP1": {
+        "TITLE": "Reporta tu Mascota Perdida",
+        "DESC": "Crea un perfil con fotos y detalles sobre tu mascota desaparecida."
+      },
+      "STEP2": {
+        "TITLE": "Recibe Notificaciones",
+        "DESC": "Recibe alertas cuando alguien detecte una mascota que coincida con tu descripción cerca de ti."
+      },
+      "STEP3": {
+        "TITLE": "Reencuéntrate",
+        "DESC": "Usa el mapa y los consejos de la comunidad para localizar y traer a tu mascota de vuelta a casa de forma segura."
+      }
+    },
+    "COMMUNITY": {
+      "TITLE": "Únete a Nuestra Comunidad",
+      "DESC": "Miles de dueños de mascotas y amantes de los animales están trabajando juntos para reunir mascotas con sus familias. Sé parte de algo especial.",
+      "CTA": "Comenzar"
+    },
+    "FOOTER": {
+      "ALL_RIGHTS": "Todos los derechos reservados.",
+      "TERMS": "Términos de Servicio",
+      "PRIVACY": "Política de Privacidad",
+      "CONTACT": "Contacto"
+    }
+  }
+}
