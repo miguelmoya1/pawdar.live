@@ -1,19 +1,25 @@
 import { DEFAULT_LANG, LANG_STORAGE_KEY, SUPPORTED_LANGS, SupportedLang } from '@/shared';
 import { Component, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { RouterOutlet } from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { take } from 'rxjs';
+import { Toolbar } from './core';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  template: ` <router-outlet /> `,
+  imports: [RouterOutlet, Toolbar],
+  template: `
+    <app-toolbar (onBackClick)="handleBackClick()" />
+
+    <router-outlet />
+  `,
 })
 export class App {
   protected readonly title = signal('pawdar.live');
   readonly #translate = inject(TranslateService);
   readonly #onLangChange = toSignal(this.#translate.onLangChange.pipe(take(1)));
+  readonly #router = inject(Router);
 
   constructor() {
     const langs = SUPPORTED_LANGS;
@@ -30,7 +36,7 @@ export class App {
     const browser = this.#translate.getBrowserLang();
 
     const initial =
-      [saved, browser, DEFAULT_LANG].find(
+      [saved, browser].find(
         (l): l is SupportedLang => !!l && (langs as readonly string[]).includes(l),
       ) ?? DEFAULT_LANG;
 
@@ -46,5 +52,9 @@ export class App {
         }
       }
     });
+  }
+
+  protected handleBackClick() {
+    this.#router.navigate(['/']);
   }
 }

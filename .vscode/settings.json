@@ -52,5 +52,8 @@
   "files.associations": {
     "*.css": "tailwindcss"
   },
-  "tailwindCSS.experimental.configFile": "./frontend/src/theme.css"
+  "tailwindCSS.experimental.configFile": "./frontend/src/theme.css",
+  "htmlhint.options": {
+    "doctype-first": false
+  }
 }

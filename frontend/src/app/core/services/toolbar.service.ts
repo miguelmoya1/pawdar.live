@@ -9,9 +9,11 @@ export class ToolbarServiceImpl implements ToolbarService {
 
   public readonly title = signal(this.#defaultTitle);
   public readonly showBackButton = signal(false);
+  public readonly showExtraButton = signal(false);
 
   reset() {
     this.title.set(this.#defaultTitle);
     this.showBackButton.set(false);
+    this.showExtraButton.set(false);
   }
 }

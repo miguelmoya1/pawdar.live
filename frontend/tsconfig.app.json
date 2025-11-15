@@ -1,5 +1,3 @@
-/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
-/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
@@ -11,6 +9,7 @@
       "@/core/guards": ["src/app/core/guards/index.ts"],
       "@/core/interceptors": ["src/app/core/interceptors/index.ts"],
       "@/shared": ["src/app/shared/index.ts"],
+      "@/landing": ["src/app/landing/index.ts"],
       "@/pets": ["src/app/pets/index.ts"],
       "@/users": ["src/app/users/index.ts"],
       "@/admin": ["src/app/admin/index.ts"],
@@ -18,5 +17,5 @@
     }
   },
   "include": ["src/**/*.ts"],
-  "exclude": ["src/**/*.spec.ts"]
+  "exclude": ["src/**/*.spec.ts", "src/**/*.mock.ts"]
 }
