@@ -1,9 +1,10 @@
-export const API_ROUTES = {
-  HOME: () => ['/'] as const,
+export const APP_ROUTES = {
+  HOME: () => ['/'],
   PROFILE: {
-    ME: () => ['/profile'] as const,
+    ME: () => ['/profile'],
   },
   PETS: {
-    LIST: () => ['/pets'] as const,
+    LIST: () => ['/pets'],
+    NEW: () => ['/pets/new'],
   },
-} as const;
+};

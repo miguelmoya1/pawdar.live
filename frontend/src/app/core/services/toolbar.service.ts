@@ -1,8 +1,10 @@
 import { Injectable, InjectionToken, signal, WritableSignal } from '@angular/core';
-interface ToolbarService {
+
+export interface ToolbarService {
   readonly title: WritableSignal<string>;
   readonly showBackButton: WritableSignal<boolean>;
   readonly showExtraButton: WritableSignal<boolean>;
+  readonly backNavigation: WritableSignal<unknown[] | undefined>;
 
   reset(): void;
 }
@@ -13,16 +15,18 @@ export const TOOLBAR_SERVICE = new InjectionToken<ToolbarService>('TOOLBAR_SERVI
 });
 
 @Injectable()
-class ToolbarServiceImpl implements ToolbarService {
+export class ToolbarServiceImpl implements ToolbarService {
   readonly #defaultTitle = 'pawdar.live';
 
   public readonly title = signal(this.#defaultTitle);
   public readonly showBackButton = signal(false);
   public readonly showExtraButton = signal(false);
+  public readonly backNavigation = signal<unknown[] | undefined>(undefined);
 
-  reset() {
+  public reset() {
     this.title.set(this.#defaultTitle);
     this.showBackButton.set(false);
     this.showExtraButton.set(false);
+    this.backNavigation.set(undefined);
   }
 }

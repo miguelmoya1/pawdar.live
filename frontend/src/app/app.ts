@@ -5,6 +5,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { Router, RouterOutlet } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { take } from 'rxjs';
+import { TOOLBAR_SERVICE } from './core/services/toolbar.service';
 
 @Component({
   selector: 'app-root',
@@ -16,10 +17,10 @@ import { take } from 'rxjs';
   `,
 })
 export class App {
-  protected readonly title = signal('pawdar.live');
   readonly #translate = inject(TranslateService);
   readonly #onLangChange = toSignal(this.#translate.onLangChange.pipe(take(1)));
   readonly #router = inject(Router);
+  readonly #toolbar = inject(TOOLBAR_SERVICE);
 
   constructor() {
     const langs = SUPPORTED_LANGS;
@@ -55,6 +56,10 @@ export class App {
   }
 
   protected handleBackClick() {
-    this.#router.navigate(['/']);
+    const navigation = this.#toolbar.backNavigation();
+
+    if (navigation) {
+      this.#router.navigate(navigation);
+    }
   }
 }

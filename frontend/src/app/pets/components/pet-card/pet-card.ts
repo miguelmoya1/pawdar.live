@@ -4,9 +4,13 @@ import { PetDto } from '@pawdar/shared';
 @Component({
   selector: 'pawdar-pet-card',
   imports: [],
-  templateUrl: './pet-card.html',
-  styleUrl: './pet-card.css',
+  template: `
+    <div>
+      <h2>{{ pet().name }}</h2>
+      <p>{{ pet().description }}</p>
+    </div>
+  `,
 })
 export class PetCard {
-  public readonly pet = input<PetDto>();
+  public readonly pet = input.required<PetDto>();
 }

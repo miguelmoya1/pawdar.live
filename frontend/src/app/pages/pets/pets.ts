@@ -1,11 +1,15 @@
 import { PETS, PetCard } from '@/pets';
 import { ResultState } from '@/shared';
 import { Component, inject } from '@angular/core';
+import { MatButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
 import { Title } from '@angular/platform-browser';
+import { RouterLink } from '@angular/router';
+import { APP_ROUTES } from '@/core/constants';
 
 @Component({
   selector: 'pawdar-pets',
-  imports: [ResultState, PetCard],
+  imports: [ResultState, PetCard, MatButton, MatIcon, RouterLink],
   template: `
     @if (petsResource.error()) {
       <pawdar-result-state
@@ -28,10 +32,21 @@ import { Title } from '@angular/platform-browser';
         />
       }
     }
+
+    <button
+      animate.enter="fade-in-up"
+      matButton="outlined"
+      class="fixed! bottom-8 right-8"
+      [routerLink]="routes.PETS.NEW()"
+    >
+      <mat-icon>add</mat-icon>
+      Add Pet
+    </button>
   `,
 })
 class Pets {
   readonly #title = inject(Title);
+  protected readonly routes = APP_ROUTES;
 
   constructor() {
     // TODO: Translate

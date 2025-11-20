@@ -6,6 +6,10 @@ const PETS_ROUTES: Routes = [
     loadComponent: () => import('./pets'),
   },
   {
+    path: 'new',
+    loadComponent: () => import('./pages/pet-new/pet-new'),
+  },
+  {
     path: ':petId',
     loadChildren: () => import('./pages/pet-detail/pets.routes'),
   },
