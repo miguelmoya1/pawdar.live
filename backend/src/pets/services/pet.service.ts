@@ -22,8 +22,17 @@ export class PetService {
     private _petMapper: PetMapper,
   ) {}
 
-  public async getNearby(latitude: number, longitude: number, radiusKm = 5) {
+  public async getNearby(
+    latitude?: number | null,
+    longitude?: number | null,
+    radiusKm = 5,
+  ) {
     const radiusInMeters = radiusKm * 1000;
+
+    if (latitude == null || longitude == null) {
+      const pets = await this._petRepository.findWithoutCoordinates();
+      return this._petMapper.toDtoList(pets);
+    }
 
     const pets = await this._petRepository.findNearby(
       latitude,

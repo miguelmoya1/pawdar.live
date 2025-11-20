@@ -90,12 +90,14 @@ export declare const UpdatePetDtoSchema: z.ZodObject<{
         LARGE: "LARGE";
     }>>>;
 }, z.core.$strip>;
-export type GetNearbyPetsDto = Pick<PetDto, "latitude" | "longitude"> & {
+export type GetNearbyPetsDto = {
+    latitude?: number | null;
+    longitude?: number | null;
     radiusKm?: number;
 };
 export declare const GetNearbyPetsSchema: z.ZodObject<{
-    latitude: z.ZodNullable<z.ZodNumber>;
-    longitude: z.ZodNullable<z.ZodNumber>;
+    latitude: z.ZodOptional<z.ZodNullable<z.ZodCoercedNumber<unknown>>>;
+    longitude: z.ZodOptional<z.ZodNullable<z.ZodCoercedNumber<unknown>>>;
     radiusKm: z.ZodDefault<z.ZodOptional<z.ZodCoercedNumber<unknown>>>;
 }, z.core.$strip>;
 export type UpdateStatusPetDto = Pick<PetDto, "status"> & Partial<Pick<PetDto, "latitude" | "longitude">>;

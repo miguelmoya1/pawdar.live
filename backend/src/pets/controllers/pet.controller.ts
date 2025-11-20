@@ -1,5 +1,3 @@
-import { ZodValidationPipe } from '@/core';
-import { AuthGuard, OptionalAuthGuard, User } from '@/users';
 import {
   Body,
   Controller,
@@ -24,6 +22,8 @@ import {
   UpdateStatusPetDtoSchema,
   type UserDto,
 } from '@pawdar/shared';
+import { ZodValidationPipe } from '../../core/pipes/zod.pipe';
+import { AuthGuard, OptionalAuthGuard, User } from '../../users';
 import { PetService } from '../services/pet.service';
 
 @Controller('pets')

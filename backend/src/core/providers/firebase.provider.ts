@@ -1,20 +1,16 @@
 import { Provider } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import * as admin from 'firebase-admin';
+import googleCredentials from '../../../google.json';
 
 export const FIREBASE_APP = Symbol('FIREBASE_APP');
 
 const factory = (configService: ConfigService) => {
-  const firebaseConfig: admin.ServiceAccount = {
-    projectId: configService.get('PROJECT_ID'),
-    privateKey: configService.get('PRIVATE_KEY'),
-    clientEmail: configService.get('CLIENT_EMAIL'),
-  };
-
   return admin.initializeApp({
-    credential: admin.credential.cert(firebaseConfig),
-    databaseURL: `https://${firebaseConfig.projectId}.firebaseio.com`,
-    storageBucket: `${firebaseConfig.projectId}.appspot.com`,
+    credential: admin.credential.cert(
+      googleCredentials as admin.ServiceAccount,
+    ),
+    storageBucket: `${configService.get('PROJECT_ID')}.appspot.com`,
   });
 };
 

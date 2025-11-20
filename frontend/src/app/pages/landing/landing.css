@@ -1,0 +1,25 @@
+:host {
+  display: block;
+}
+
+.hero-bg {
+  /* Subtle brand glows that work in both light and dark themes */
+  background-image:
+    radial-gradient(
+      1000px 600px at 10% 20%,
+      color-mix(in oklab, var(--mat-sys-primary) 14%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      800px 500px at 90% 10%,
+      color-mix(in oklab, var(--mat-sys-tertiary) 12%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      1000px 700px at 50% 100%,
+      color-mix(in oklab, var(--mat-sys-secondary) 12%, transparent),
+      transparent 60%
+    );
+  /* Let the section's bg-surface define the base color */
+  background-color: var(--mat-sys-surface);
+}

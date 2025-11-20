@@ -1,15 +1,11 @@
 import { PrismaRepository } from '@/core';
 import { Injectable } from '@nestjs/common';
-import { CreatePetDto } from '@pawdar/shared';
-import { Pet, Prisma } from '@prisma/generated/edge';
+import { PetStatus } from '@pawdar/shared';
+import { Pet, Prisma } from '@prisma/generated/default';
 
 type PetWithOwner = Pet & {
   ownerId: string;
   ownerName: string;
-};
-
-export type CreatePetDtoParams = CreatePetDto & {
-  ownerId: string;
 };
 
 @Injectable()
@@ -30,15 +26,29 @@ export class PetRepository {
         ST_DWithin(
           "Pet"."location",
           ST_MakePoint(${longitude}, ${latitude})::geography,
-          ${radius * 1000}
+          ${radius}
         )
-        AND "Pet"."status" IN ('MISSING', 'FOUND');
+        AND "Pet"."status" IN ('MISSING', 'FOUND')
+        AND ("Pet"."deletedAt" IS NULL OR "Pet"."deletedAt" > NOW())
+        LIMIT 50;
     `;
 
     return petsWithOwners.map((pet) => ({
       ...pet,
       owner: { id: pet.ownerId, name: pet.ownerName },
     }));
+  }
+
+  public findWithoutCoordinates() {
+    return this._prisma.pet.findMany({
+      where: {
+        status: { in: [PetStatus.MISSING, PetStatus.FOUND] },
+        OR: [{ deletedAt: null }, { deletedAt: { gt: new Date() } }],
+      },
+      include: { owner: { select: { id: true, name: true } } },
+      take: 50,
+      skip: 0,
+    });
   }
 
   public async findById(petId: string) {

@@ -13,7 +13,7 @@ export class ZodValidationPipe implements PipeTransform {
         throw new BadRequestException({
           statusCode: 400,
           message: 'Validation failed',
-          errors: error.flatten().fieldErrors,
+          errors: z.treeifyError(error),
         });
       }
 

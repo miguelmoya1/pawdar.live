@@ -20,8 +20,8 @@ export declare const SightingDtoSchema: z.ZodObject<{
 }, z.core.$strip>;
 export declare const CreateSightingDtoSchema: z.ZodObject<{
     message: z.ZodOptional<z.ZodString>;
+    petId: z.ZodOptional<z.ZodString>;
     latitude: z.ZodOptional<z.ZodNumber>;
     longitude: z.ZodOptional<z.ZodNumber>;
-    petId: z.ZodOptional<z.ZodString>;
 }, z.core.$strip>;
 //# sourceMappingURL=sighting.dto.d.ts.map

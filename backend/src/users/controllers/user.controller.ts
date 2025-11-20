@@ -1,4 +1,3 @@
-import { ZodValidationPipe } from '@/core';
 import {
   Body,
   Controller,
@@ -13,11 +12,12 @@ import {
   UpdateUserDtoSchema,
   type UserDto,
 } from '@pawdar/shared';
+import { ZodValidationPipe } from '../../core/pipes/zod.pipe';
 import { User } from '../decorators/db-user.decorator';
 import { AuthGuard } from '../guards/auth-guard.guard';
 import { UserService } from '../services/user.service';
 
-@Controller('user')
+@Controller('users')
 @UseGuards(AuthGuard)
 export class UserController {
   constructor(private readonly userService: UserService) {}

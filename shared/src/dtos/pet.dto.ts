@@ -94,14 +94,25 @@ export const UpdatePetDtoSchema = PetDtoSchema.pick({
   size: true,
 }).partial() satisfies ZodType<UpdatePetDto>;
 
-export type GetNearbyPetsDto = Pick<PetDto, "latitude" | "longitude"> & {
+export type GetNearbyPetsDto = {
+  latitude?: number | null;
+  longitude?: number | null;
   radiusKm?: number;
 };
 
-export const GetNearbyPetsSchema = PetDtoSchema.pick({
-  latitude: true,
-  longitude: true,
-}).extend({
+export const GetNearbyPetsSchema = z.object({
+  latitude: z.coerce
+    .number({ error: "MUST_BE_NUMBER" })
+    .min(-90, "INVALID_LATITUDE")
+    .max(90, "INVALID_LATITUDE")
+    .nullable()
+    .optional(),
+  longitude: z.coerce
+    .number({ error: "MUST_BE_NUMBER" })
+    .min(-180, "INVALID_LONGITUDE")
+    .max(180, "INVALID_LONGITUDE")
+    .nullable()
+    .optional(),
   radiusKm: z.coerce
     .number({ error: "MUST_BE_NUMBER" })
     .max(20, "MAX_RADIUS_20")

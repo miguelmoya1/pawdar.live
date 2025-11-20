@@ -1,6 +1,6 @@
-import { BaseAuthGuard } from '@/core';
 import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
 import { FastifyRequest } from 'fastify';
+import { BaseAuthGuard } from '../../core/guards/base-auth.guard';
 import { UserService } from '../services/user.service';
 
 @Injectable()

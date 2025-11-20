@@ -1,4 +1,4 @@
-import { DEFAULT_LANG, LANG_STORAGE_KEY } from '@/shared';
+import { DEFAULT_LANG, LANG_STORAGE_KEY } from '@/core/constants';
 import { provideHttpClient, withFetch } from '@angular/common/http';
 import {
   ApplicationConfig,

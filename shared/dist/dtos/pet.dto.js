@@ -45,10 +45,19 @@ exports.UpdatePetDtoSchema = exports.PetDtoSchema.pick({
     sex: true,
     size: true,
 }).partial();
-exports.GetNearbyPetsSchema = exports.PetDtoSchema.pick({
-    latitude: true,
-    longitude: true,
-}).extend({
+exports.GetNearbyPetsSchema = zod_1.default.object({
+    latitude: zod_1.default.coerce
+        .number({ error: "MUST_BE_NUMBER" })
+        .min(-90, "INVALID_LATITUDE")
+        .max(90, "INVALID_LATITUDE")
+        .nullable()
+        .optional(),
+    longitude: zod_1.default.coerce
+        .number({ error: "MUST_BE_NUMBER" })
+        .min(-180, "INVALID_LONGITUDE")
+        .max(180, "INVALID_LONGITUDE")
+        .nullable()
+        .optional(),
     radiusKm: zod_1.default.coerce
         .number({ error: "MUST_BE_NUMBER" })
         .max(20, "MAX_RADIUS_20")

@@ -52,5 +52,9 @@
       "PRIVACY": "Privacy Policy",
       "CONTACT": "Contact"
     }
+  },
+  "EMPTY_PETS": {
+    "LABEL": "No Pets Found",
+    "SUBTITLE": "It looks like there are no pets listed here yet. Be the first to add a lost or found pet and help reunite them with their family!"
   }
 }

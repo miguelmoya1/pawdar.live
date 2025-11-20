@@ -52,5 +52,9 @@
       "PRIVACY": "Política de Privacidad",
       "CONTACT": "Contacto"
     }
+  },
+  "EMPTY_PETS": {
+    "LABEL": "No se encontraron mascotas",
+    "SUBTITLE": "Parece que aún no hay mascotas listadas aquí. ¡Sé el primero en agregar una mascota perdida o encontrada y ayuda a reunirla con su familia!"
   }
 }

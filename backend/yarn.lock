@@ -1314,7 +1314,7 @@
     "@noble/hashes" "^1.1.5"
 
 "@pawdar/shared@file:../shared":
-  version "1.0.3"
+  version "1.0.4"
   dependencies:
     zod "^4.1.12"
 

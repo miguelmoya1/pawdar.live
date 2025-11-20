@@ -7,3 +7,99 @@ html,
 body {
   height: 100%;
 }
+
+.fade-in-up {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 1s ease-out,
+    transform 1s ease-out;
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+
+.fade-in-down {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 1s ease-out,
+    transform 1s ease-out;
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+}
+
+.fade-out-up {
+  opacity: 0;
+  transform: translateY(-30px);
+  transition:
+    opacity 1s ease-out,
+    transform 1s ease-out;
+
+  @starting-style {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-out-down {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 1s ease-out,
+    transform 1s ease-out;
+
+  @starting-style {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  opacity: 1;
+  transition: opacity 1s ease-out;
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+.fade-out {
+  opacity: 0;
+  transition: opacity 1s ease-out;
+
+  @starting-style {
+    opacity: 1;
+  }
+}
+
+.scale-in {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 1s ease-out,
+    transform 1s ease-out;
+
+  @starting-style {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+
+.scale-out {
+  opacity: 0;
+  transform: scale(0.2);
+  transition:
+    opacity 1s ease-out,
+    transform 1s ease-out;
+
+  @starting-style {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

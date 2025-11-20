@@ -1,10 +1,19 @@
-import { Injectable, signal } from '@angular/core';
-import { ToolbarService } from './toolbar.service.contract';
+import { Injectable, InjectionToken, signal, WritableSignal } from '@angular/core';
+interface ToolbarService {
+  readonly title: WritableSignal<string>;
+  readonly showBackButton: WritableSignal<boolean>;
+  readonly showExtraButton: WritableSignal<boolean>;
 
-@Injectable({
+  reset(): void;
+}
+
+export const TOOLBAR_SERVICE = new InjectionToken<ToolbarService>('TOOLBAR_SERVICE', {
   providedIn: 'root',
-})
-export class ToolbarServiceImpl implements ToolbarService {
+  factory: () => new ToolbarServiceImpl(),
+});
+
+@Injectable()
+class ToolbarServiceImpl implements ToolbarService {
   readonly #defaultTitle = 'pawdar.live';
 
   public readonly title = signal(this.#defaultTitle);

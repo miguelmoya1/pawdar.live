@@ -1,0 +1,256 @@
+<main>
+  <section
+    class="hero-bg min-h-screen flex flex-col items-center justify-center bg-(--mat-sys-surface) gap-8"
+  >
+    <h1
+      animate.enter="fade-in-down"
+      class="text-5xl md:text-7xl text-center font-black text-(--mat-sys-on-surface) leading-tight mb-6"
+    >
+      {{ 'LANDING.HERO.TITLE' | translate }}
+    </h1>
+    <button
+      animate.enter="scale-in"
+      routerLink="/pets"
+      class="cursor-pointer bg-primary text-on-primary font-bold text-lg px-8 py-3 rounded-xl shadow-lg hover:brightness-95"
+    >
+      {{ 'LANDING.CTA.OPEN_WEB' | translate }}
+    </button>
+    <p animate.enter="fade-in-up" class="text-lg md:text-xl max-w-3xl mx-auto mb-10">
+      {{ 'LANDING.HERO.SUBTITLE' | translate }}
+    </p>
+  </section>
+
+  @defer (on viewport; prefetch on idle) {
+    <section id="features" animate.enter="fade-in" class="py-28 md:py-40 bg-(--mat-sys-surface)">
+      <div class="container mx-auto px-6">
+        <h2
+          animate.enter="fade-in-up"
+          class="text-4xl md:text-5xl font-extrabold text-(--mat-sys-on-surface) text-center mb-4"
+        >
+          {{ 'LANDING.FEATURES.TITLE' | translate }}
+        </h2>
+        <p
+          animate.enter="fade-in-up"
+          class="text-xl text-(--mat-sys-on-surface-variant) text-center max-w-2xl mx-auto mb-20"
+        >
+          {{ 'LANDING.FEATURES.SUBTITLE' | translate }}
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+          <div
+            animate.enter="scale-in"
+            class="bg-(--mat-sys-surface-container) p-10 rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300 border border-(--mat-sys-outline)"
+          >
+            <div
+              class="flex items-center justify-center h-16 w-16 rounded-xl bg-primary/10 text-primary mx-auto mb-6"
+            >
+              <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
+                ></path>
+              </svg>
+            </div>
+            <h3 class="text-2xl font-bold text-center mb-3 text-(--mat-sys-on-surface)">
+              {{ 'LANDING.FEATURES.REALTIME.TITLE' | translate }}
+            </h3>
+            <p class="text-(--mat-sys-on-surface)/80 text-center">
+              {{ 'LANDING.FEATURES.REALTIME.DESC' | translate }}
+            </p>
+          </div>
+          <div
+            animate.enter="scale-in"
+            class="bg-(--mat-sys-surface-container) p-10 rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300 border border-(--mat-sys-outline)"
+          >
+            <div
+              class="flex items-center justify-center h-16 w-16 rounded-xl bg-primary/10 text-primary mx-auto mb-6"
+            >
+              <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                ></path>
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                ></path>
+              </svg>
+            </div>
+            <h3 class="text-2xl font-bold text-center mb-3 text-(--mat-sys-on-surface)">
+              {{ 'LANDING.FEATURES.MAP.TITLE' | translate }}
+            </h3>
+            <p class="text-(--mat-sys-on-surface)/80 text-center">
+              {{ 'LANDING.FEATURES.MAP.DESC' | translate }}
+            </p>
+          </div>
+          <div
+            animate.enter="scale-in"
+            class="bg-(--mat-sys-surface-container) p-10 rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300 border border-(--mat-sys-outline)"
+          >
+            <div
+              class="flex items-center justify-center h-16 w-16 rounded-xl bg-primary/10 text-primary mx-auto mb-6"
+            >
+              <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 016-6h6a6 6 0 016 6v1h-3"
+                ></path>
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M18 13a3 3 0 100-6 3 3 0 000 6z"
+                ></path>
+              </svg>
+            </div>
+            <h3 class="text-2xl font-bold text-center mb-3 text-(--mat-sys-on-surface)">
+              {{ 'LANDING.FEATURES.COMMUNITY.TITLE' | translate }}
+            </h3>
+            <p class="text-(--mat-sys-on-surface)/80 text-center">
+              {{ 'LANDING.FEATURES.COMMUNITY.DESC' | translate }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  } @placeholder {
+    <div class="min-h-[600px]"></div>
+  }
+
+  @defer (on viewport; prefetch on idle) {
+    <section
+      id="how-it-works"
+      animate.enter="fade-in"
+      class="py-28 md:py-40 bg-(--mat-sys-surface-container)"
+    >
+      <div class="container mx-auto px-6">
+        <h2
+          animate.enter="fade-in-up"
+          class="text-4xl md:text-5xl font-extrabold text-(--mat-sys-on-surface) text-center mb-20"
+        >
+          {{ 'LANDING.HOW.TITLE' | translate }}
+        </h2>
+        <div class="relative">
+          <div
+            class="hidden md:block absolute top-10 left-0 w-full h-1 border-t border-(--mat-sys-outline)"
+          ></div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-16 relative">
+            <div animate.enter="scale-in" class="text-center">
+              <div
+                class="flex items-center justify-center h-20 w-20 rounded-full bg-(--mat-sys-surface) text-primary font-black text-3xl mx-auto shadow-lg border-4 border-(--mat-sys-outline) mb-6 relative z-10"
+              >
+                1
+              </div>
+              <h3 class="text-2xl font-bold mb-2 text-(--mat-sys-on-surface)">
+                {{ 'LANDING.HOW.STEP1.TITLE' | translate }}
+              </h3>
+              <p class="text-(--mat-sys-on-surface)/80">
+                {{ 'LANDING.HOW.STEP1.DESC' | translate }}
+              </p>
+            </div>
+            <div animate.enter="scale-in" class="text-center">
+              <div
+                class="flex items-center justify-center h-20 w-20 rounded-full bg-(--mat-sys-surface) text-primary font-black text-3xl mx-auto shadow-lg border-4 border-(--mat-sys-outline) mb-6 relative z-10"
+              >
+                2
+              </div>
+              <h3 class="text-2xl font-bold mb-2 text-(--mat-sys-on-surface)">
+                {{ 'LANDING.HOW.STEP2.TITLE' | translate }}
+              </h3>
+              <p class="text-(--mat-sys-on-surface)/80">
+                {{ 'LANDING.HOW.STEP2.DESC' | translate }}
+              </p>
+            </div>
+            <div animate.enter="scale-in" class="text-center">
+              <div
+                class="flex items-center justify-center h-20 w-20 rounded-full bg-(--mat-sys-surface) text-primary font-black text-3xl mx-auto shadow-lg border-4 border-(--mat-sys-outline) mb-6 relative z-10"
+              >
+                3
+              </div>
+              <h3 class="text-2xl font-bold mb-2 text-(--mat-sys-on-surface)">
+                {{ 'LANDING.HOW.STEP3.TITLE' | translate }}
+              </h3>
+              <p class="text-(--mat-sys-on-surface)/80">
+                {{ 'LANDING.HOW.STEP3.DESC' | translate }}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  } @placeholder {
+    <div class="min-h-[500px]"></div>
+  }
+
+  @defer (on viewport; prefetch on idle) {
+    <section id="community" animate.enter="fade-in" class="py-28 md:py-40 bg-(--mat-sys-surface)">
+      <div class="container mx-auto px-6 text-center max-w-4xl text-(--mat-sys-on-surface)">
+        <div
+          animate.enter="scale-in"
+          class="flex items-center justify-center h-24 w-24 rounded-2xl bg-primary/10 text-primary mx-auto mb-8"
+        >
+          <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+            ></path>
+          </svg>
+        </div>
+        <h2 animate.enter="fade-in-up" class="text-4xl md:text-5xl font-extrabold">
+          {{ 'LANDING.COMMUNITY.TITLE' | translate }}
+        </h2>
+        <p animate.enter="fade-in-up" class="text-xl text-(--mat-sys-on-surface)/80 mt-6">
+          {{ 'LANDING.COMMUNITY.DESC' | translate }}
+        </p>
+        <button
+          animate.enter="scale-in"
+          routerLink="/pets"
+          class="mt-10 cursor-pointer bg-primary text-on-primary font-bold px-10 py-4 rounded-xl shadow-lg hover:brightness-95 cta-button"
+        >
+          {{ 'LANDING.COMMUNITY.CTA' | translate }}
+        </button>
+      </div>
+    </section>
+  } @placeholder {
+    <div class="min-h-[400px]"></div>
+  }
+
+  @defer (on viewport; prefetch on idle) {
+    <section id="cta" animate.enter="fade-in" class="py-28 md:py-40 bg-primary text-on-primary">
+      <div class="container mx-auto px-6 text-center">
+        <h2 animate.enter="fade-in-up" class="text-4xl md:text-5xl font-extrabold mb-6">
+          {{ 'LANDING.CTA.TITLE' | translate }}
+        </h2>
+        <p animate.enter="fade-in-up" class="text-xl max-w-2xl mx-auto mb-10 text-on-primary/88">
+          {{ 'LANDING.CTA.SUBTITLE' | translate }}
+        </p>
+        <button
+          animate.enter="scale-in"
+          routerLink="/pets"
+          class="cursor-pointer bg-(--mat-sys-surface) text-primary font-bold text-xl px-10 py-5 rounded-2xl shadow-2xl hover:brightness-95"
+        >
+          {{ 'LANDING.CTA.OPEN_WEB' | translate }}
+        </button>
+      </div>
+    </section>
+  } @placeholder {
+    <div class="min-h-[300px]"></div>
+  }
+</main>
+
+<footer
+  class="bg-(--mat-sys-surface-container-high) text-(--mat-sys-on-surface) py-16 border-t border-(--mat-sys-outline)"
+>
+  <div class="container mx-auto px-6 text-center">
+    <p class="text-(--mat-sys-on-surface)/80">&copy; 2025 Pawdar.</p>
+  </div>
+</footer>

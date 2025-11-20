@@ -21,9 +21,10 @@
     "noImplicitAny": false,
     "strictBindCallApply": false,
     "noFallthroughCasesInSwitch": false,
+    "preserveWatchOutput": true,
     "paths": {
       "@prisma/generated/*": ["./generated/prisma/*"],
-      "@/core": ["./src/core/index.ts"],
+      "@/core": ["./src/core"],
       "@/users": ["./src/users"]
     }
   }
