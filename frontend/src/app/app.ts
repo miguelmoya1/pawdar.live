@@ -1,11 +1,11 @@
 import { Toolbar } from '@/core/components';
 import { DEFAULT_LANG, LANG_STORAGE_KEY, SUPPORTED_LANGS, SupportedLang } from '@/core/constants';
-import { Component, effect, inject, signal } from '@angular/core';
+import { Component, effect, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router, RouterOutlet } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { take } from 'rxjs';
-import { TOOLBAR_SERVICE } from './core/services/toolbar.service';
+import { TOOLBAR_SERVICE } from './core/services/toolbar/toolbar.service';
 
 @Component({
   selector: 'app-root',

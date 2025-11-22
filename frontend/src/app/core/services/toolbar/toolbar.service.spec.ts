@@ -1,10 +1,7 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import {
-  TOOLBAR_SERVICE,
-  ToolbarService,
-  ToolbarServiceImpl,
-} from '../../core/services/toolbar.service';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { TOOLBAR_SERVICE, ToolbarService, ToolbarServiceImpl } from './toolbar.service';
 
 describe('ToolbarServiceImpl', () => {
   let service: ToolbarService;

@@ -99,3 +99,20 @@ body {
     transform: scale(1);
   }
 }
+
+.safe-bottom {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 0.5rem);
+}
+
+.mdc-notched-outline__notch {
+  border-right: none !important;
+}
+
+.mat-mdc-form-field-hint-wrapper,
+.mat-mdc-form-field-error-wrapper {
+  padding: 0 !important;
+}
+
+.mat-mdc-tab-body-wrapper {
+  height: 100%;
+}

@@ -1,29 +1,4 @@
 {
-  "cSpell.words": [
-    "Adsense",
-    "bcdefghjkmnpqrstuvwxyz",
-    "cooldown",
-    "dtos",
-    "firebaseapp",
-    "firebasestorage",
-    "firestore",
-    "Firestore",
-    "geofire",
-    "geohash",
-    "geolocation",
-    "maxlength",
-    "networkidle",
-    "nodenext",
-    "oklab",
-    "oklch",
-    "Pawdar",
-    "postgis",
-    "referrerpolicy",
-    "rgba",
-    "Roboto",
-    "uuidv",
-    "varchar"
-  ],
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "chat.mcp.serverSampling": {
     "pawdar.live/.vscode/mcp.json: angular-cli": {
@@ -44,16 +19,15 @@
     }
   },
   "[prisma]": {
-    "editor.defaultFormatter": "Prisma.prisma"
-  },
-  "material-icon-theme.folders.associations": {
-    "mappers": "Mappings"
+    "editor.defaultFormatter": "Prisma.prisma-insider"
   },
   "files.associations": {
     "*.css": "tailwindcss"
   },
   "tailwindCSS.experimental.configFile": "./frontend/src/theme.css",
-  "htmlhint.options": {
-    "doctype-first": false
+  "editor.codeActionsOnSave": {
+    "source.fixAll": "always",
+    "source.removeUnusedImports": "always",
+    "source.organizeImports": "always"
   }
 }

@@ -2,7 +2,7 @@ import { Component, inject, output } from '@angular/core';
 import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatToolbar } from '@angular/material/toolbar';
-import { TOOLBAR_SERVICE } from '../../services/toolbar.service';
+import { TOOLBAR_SERVICE } from '../../services/toolbar/toolbar.service';
 
 @Component({
   selector: 'app-toolbar',
