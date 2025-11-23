@@ -5,7 +5,7 @@ export enum BirthdateErrors {
   TOO_OLD_ERROR = 'tooOldError',
 }
 
-export const validateBirthdateNotInFuture = (field: SchemaPath<string>) => {
+export const validateBirthdateNotInFuture = (field: SchemaPath<string | Date | null>) => {
   validate(field, ({ value }) => {
     const currentValue = value();
     if (!currentValue) {
@@ -28,7 +28,7 @@ export const validateBirthdateNotInFuture = (field: SchemaPath<string>) => {
   });
 };
 
-export const validatePetBirthdateNotTooOld = (field: SchemaPath<string>) => {
+export const validatePetBirthdateNotTooOld = (field: SchemaPath<string | Date | null>) => {
   validate(field, ({ value }) => {
     const currentValue = value();
     if (!currentValue) {

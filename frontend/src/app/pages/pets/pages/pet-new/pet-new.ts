@@ -1,5 +1,6 @@
 import { APP_ROUTES } from '@/core/constants';
-import { TOOLBAR_SERVICE } from '@/core/services';
+import { CURRENT_USER, FILE_MANAGER, TOOLBAR_SERVICE } from '@/core/services';
+import { CREATE_PET } from '@/pets';
 import {
   ImageForm,
   validateBirthdateNotInFuture,
@@ -27,7 +28,13 @@ import { MatError, MatFormField, MatLabel, MatSuffix } from '@angular/material/f
 import { MatInput } from '@angular/material/input';
 import { Title } from '@angular/platform-browser';
 import { TranslatePipe } from '@ngx-translate/core';
-import { CreatePetDto } from '@pawdar/shared';
+import { CreatePetDto, CreatePetDtoSchema } from '@pawdar/shared';
+
+interface FormType {
+  birthDate: Date | null;
+  imageUrl: File | string | null;
+  name: string;
+}
 
 @Component({
   selector: 'pawdar-pet-new',
@@ -50,50 +57,19 @@ import { CreatePetDto } from '@pawdar/shared';
   host: {
     class: 'flex flex-col justify-center items-center w-full gap-4 mt-16',
   },
-  template: `
-    <form
-      class="flex flex-col justify-center items-center gap-8 min-w-3xs w-10/12 max-w-3xl"
-      (submit)="handleSubmit($event)"
-    >
-      <app-image-form class="w-full" />
-      @if (imageError(); as error) {
-        <mat-error>{{ error }}</mat-error>
-      }
-
-      <mat-form-field appearance="outline" class="w-full">
-        <mat-label>{{ 'COMMON.NAME' | translate }}</mat-label>
-        <input matInput [field]="form.name" placeholder="Ex. Mushu" />
-        @if (nameError(); as error) {
-          <mat-error>{{ error }}</mat-error>
-        }
-      </mat-form-field>
-
-      <mat-form-field appearance="outline" class="w-full">
-        <mat-label>{{ 'COMMON.BIRTHDATE' | translate }}</mat-label>
-        <input matInput [matDatepicker]="picker" [field]="$any(form.birthDate)" />
-        <mat-datepicker-toggle matSuffix [for]="picker" />
-        <mat-datepicker #picker />
-        @if (birthdateError(); as error) {
-          <mat-error>{{ error }}</mat-error>
-        }
-      </mat-form-field>
-
-      <div class="w-full flex justify-end">
-        <button type="submit" mat-button [disabled]="!form().valid()">
-          {{ 'COMMON.CREATE' | translate }}
-        </button>
-      </div>
-    </form>
-  `,
+  templateUrl: './pet-new.html',
 })
 class PetNew {
   readonly #title = inject(Title);
   readonly #toolbar = inject(TOOLBAR_SERVICE);
+  readonly #createPet = inject(CREATE_PET);
+  readonly #fileManager = inject(FILE_MANAGER);
+  readonly #currentUser = inject(CURRENT_USER);
   readonly #routes = APP_ROUTES;
 
-  protected readonly basePetCreate = signal({
-    birthDate: '',
-    imageUrl: '',
+  protected readonly basePetCreate = signal<FormType>({
+    birthDate: null,
+    imageUrl: null,
     name: '',
   });
   protected readonly form = form(this.basePetCreate, (schema) => {
@@ -156,6 +132,10 @@ class PetNew {
     });
   }
 
+  protected formIsValid(value: FormType): value is NonNullable<FormType> {
+    return value !== null && value !== undefined;
+  }
+
   protected handleSubmit(event: Event) {
     event.preventDefault();
     event.stopPropagation();
@@ -165,13 +145,49 @@ class PetNew {
     }
 
     submit(this.form, async (formResult) => {
+      const value = formResult().value();
+
+      if (!this.formIsValid(value)) {
+        console.error('Invalid form');
+        return;
+      }
+
+      const currentUser = this.#currentUser.current;
+
+      if (!currentUser.hasValue()) {
+        console.error('No current user');
+        return;
+      }
+
+      if (value.imageUrl instanceof File) {
+        console.log('Uploading image');
+        value.imageUrl = await this.#fileManager.uploadTemp(value.imageUrl, currentUser.value().id);
+      }
+
+      console.log('Creating pet');
       const createPetDto: CreatePetDto = {
-        birthDate: new Date(formResult.birthDate().value()),
-        imagesUrl: [formResult.imageUrl().value()],
-        name: formResult.name().value(),
+        birthDate: new Date(value.birthDate!),
+        imageUrl: value.imageUrl!,
+        name: value.name,
       };
 
-      console.log(createPetDto);
+      console.log('Validating pet');
+      const zodResult = CreatePetDtoSchema.safeParse(createPetDto);
+
+      if (!zodResult.success) {
+        return {
+          kind: 'error',
+          message: zodResult.error.message,
+        };
+      }
+
+      console.log('Creating pet');
+      // TODO: Show loading, check try catch
+      await this.#createPet.create(zodResult.data);
+      // TODO: refresh the list
+
+      console.log('Pet created');
+      return null;
     });
   }
 }

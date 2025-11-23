@@ -1,7 +1,7 @@
 import { PrismaRepository } from '@/core';
 import { Injectable } from '@nestjs/common';
 import { PetStatus } from '@pawdar/shared';
-import { Pet, Prisma } from '@prisma/generated/default';
+import { Pet, Prisma } from '@prisma/generated/client';
 
 type PetWithOwner = Pet & {
   ownerId: string;

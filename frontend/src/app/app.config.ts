@@ -1,10 +1,17 @@
 import { DEFAULT_LANG, LANG_STORAGE_KEY } from '@/core/constants';
-import { provideHttpClient, withFetch } from '@angular/common/http';
+import { apiInterceptor } from '@/core/interceptors';
+import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
 import {
   ApplicationConfig,
+  isDevMode,
   provideBrowserGlobalErrorListeners,
   provideZonelessChangeDetection,
 } from '@angular/core';
+import { initializeApp, provideFirebaseApp } from '@angular/fire/app';
+import { connectAuthEmulator, getAuth, provideAuth } from '@angular/fire/auth';
+import { connectFirestoreEmulator, getFirestore, provideFirestore } from '@angular/fire/firestore';
+import { connectStorageEmulator, getStorage, provideStorage } from '@angular/fire/storage';
+import { provideNativeDateAdapter } from '@angular/material/core';
 import {
   provideClientHydration,
   withEventReplay,
@@ -14,14 +21,13 @@ import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { routes } from './app.routes';
-import { provideNativeDateAdapter } from '@angular/material/core';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
     provideRouter(routes, withComponentInputBinding()),
-    provideHttpClient(withFetch()),
+    provideHttpClient(withFetch(), withInterceptors([apiInterceptor])),
     provideClientHydration(withEventReplay(), withIncrementalHydration()),
     provideNativeDateAdapter({
       parse: {
@@ -43,6 +49,43 @@ export const appConfig: ApplicationConfig = {
       lang:
         (typeof localStorage !== 'undefined' && localStorage.getItem(LANG_STORAGE_KEY)) ||
         DEFAULT_LANG,
+    }),
+    provideFirebaseApp(() =>
+      initializeApp({
+        projectId: 'pawdar-6379f',
+        appId: '1:532914901023:web:f8c5faf887982000c9452a',
+        storageBucket: 'pawdar-6379f.firebasestorage.app',
+        apiKey: 'AIzaSyAfGGhEACySwEhUYD3ZAamJNplB8AMBjIg',
+        authDomain: 'pawdar-6379f.firebaseapp.com',
+        messagingSenderId: '532914901023',
+      }),
+    ),
+    provideAuth(() => {
+      const auth = getAuth();
+
+      if (isDevMode()) {
+        connectAuthEmulator(auth, 'http://localhost:9099');
+      }
+
+      return auth;
+    }),
+    provideFirestore(() => {
+      const firestore = getFirestore();
+
+      if (isDevMode()) {
+        connectFirestoreEmulator(firestore, 'localhost', 8080);
+      }
+
+      return firestore;
+    }),
+    provideStorage(() => {
+      const storage = getStorage();
+
+      if (isDevMode()) {
+        connectStorageEmulator(storage, 'localhost', 9199);
+      }
+
+      return storage;
     }),
   ],
 };

@@ -1,3 +1,4 @@
+import { isLoggedFn } from '@/core/guards';
 import { Routes } from '@angular/router';
 
 const PETS_ROUTES: Routes = [
@@ -7,6 +8,7 @@ const PETS_ROUTES: Routes = [
   },
   {
     path: 'new',
+    canActivate: [isLoggedFn],
     loadComponent: () => import('./pages/pet-new/pet-new'),
   },
   {

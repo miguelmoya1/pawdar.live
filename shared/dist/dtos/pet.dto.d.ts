@@ -6,6 +6,8 @@ export type PetDto = {
     imagesUrl: string[];
     birthDate: Date;
     type: PetType;
+    aiDescription: string | null;
+    aiTags: string[];
     description: string | null;
     breed: string | null;
     color: string | null;
@@ -24,7 +26,9 @@ export type PetDto = {
     updatedAt: Date;
     deletedAt: Date | null;
 };
-export type CreatePetDto = Pick<PetDto, "name" | "imagesUrl" | "birthDate">;
+export type CreatePetDto = Pick<PetDto, "name" | "birthDate"> & {
+    imageUrl: string;
+};
 export type UpdatePetDto = Partial<Pick<PetDto, "name" | "imagesUrl" | "birthDate" | "type" | "description" | "breed" | "color" | "sex" | "size">>;
 export declare const PetDtoSchema: z.ZodObject<{
     id: z.ZodString;
@@ -38,6 +42,8 @@ export declare const PetDtoSchema: z.ZodObject<{
         RODENT: "RODENT";
         OTHER: "OTHER";
     }>;
+    aiDescription: z.ZodNullable<z.ZodString>;
+    aiTags: z.ZodArray<z.ZodString>;
     description: z.ZodNullable<z.ZodString>;
     breed: z.ZodNullable<z.ZodString>;
     color: z.ZodNullable<z.ZodString>;
@@ -70,8 +76,8 @@ export declare const PetDtoSchema: z.ZodObject<{
 }, z.core.$strip>;
 export declare const CreatePetDtoSchema: z.ZodObject<{
     name: z.ZodNonOptional<z.ZodString>;
-    imagesUrl: z.ZodNonOptional<z.ZodArray<z.ZodString>>;
     birthDate: z.ZodNonOptional<z.ZodDate>;
+    imageUrl: z.ZodNonOptional<z.ZodString>;
 }, z.core.$strip>;
 export declare const UpdatePetDtoSchema: z.ZodObject<{
     description: z.ZodOptional<z.ZodNullable<z.ZodString>>;

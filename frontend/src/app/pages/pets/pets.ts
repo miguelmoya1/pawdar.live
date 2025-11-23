@@ -1,15 +1,16 @@
+import { APP_ROUTES } from '@/core/constants';
+import { AUTH } from '@/core/services';
 import { PETS, PetCard } from '@/pets';
 import { ResultState } from '@/shared';
 import { Component, inject } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { Title } from '@angular/platform-browser';
-import { RouterLink } from '@angular/router';
-import { APP_ROUTES } from '@/core/constants';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'pawdar-pets',
-  imports: [ResultState, PetCard, MatButton, MatIcon, RouterLink],
+  imports: [ResultState, PetCard, MatButton, MatIcon],
   template: `
     @if (petsResource.error()) {
       <pawdar-result-state
@@ -37,7 +38,7 @@ import { APP_ROUTES } from '@/core/constants';
       animate.enter="fade-in-up"
       matButton="outlined"
       class="fixed! bottom-8 right-8"
-      [routerLink]="routes.PETS.NEW()"
+      (click)="handleAddPet()"
     >
       <mat-icon>add</mat-icon>
       Add Pet
@@ -46,8 +47,8 @@ import { APP_ROUTES } from '@/core/constants';
 })
 class Pets {
   readonly #title = inject(Title);
-  protected readonly routes = APP_ROUTES;
-
+  readonly #router = inject(Router);
+  readonly #auth = inject(AUTH);
   constructor() {
     // TODO: Translate
     this.#title.setTitle('PAWDAR - All Pets');
@@ -56,6 +57,18 @@ class Pets {
   readonly #pets = inject(PETS);
 
   protected readonly petsResource = this.#pets.pets;
+
+  protected async handleAddPet() {
+    let isLoggedIn = this.#auth.isLoggedIn();
+
+    if (!isLoggedIn) {
+      isLoggedIn = await this.#auth.loginGoogle();
+    }
+
+    if (isLoggedIn) {
+      this.#router.navigate(APP_ROUTES.PETS.NEW());
+    }
+  }
 }
 
 export default Pets;

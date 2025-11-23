@@ -1,3 +1,4 @@
+import { IaService } from '@/core';
 import {
   Injectable,
   InternalServerErrorException,
@@ -20,6 +21,7 @@ export class PetService {
   constructor(
     private _petRepository: PetRepository,
     private _petMapper: PetMapper,
+    private _iaService: IaService,
   ) {}
 
   public async getNearby(
@@ -84,8 +86,17 @@ export class PetService {
       },
     };
 
+    const petData = await this._iaService.generatePetData(createPetDto);
+
+    if (!petData) {
+      throw new InternalServerErrorException('ERROR_GENERATING_PET_DATA');
+    }
+
     try {
-      const pet = await this._petRepository.create(createPetDtoWithOwner);
+      const pet = await this._petRepository.create({
+        ...createPetDtoWithOwner,
+        ...petData,
+      });
 
       return this._petMapper.toDto(pet);
     } catch {

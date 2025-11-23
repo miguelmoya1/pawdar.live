@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { PetDto } from '@pawdar/shared';
-import { Pet, PetType } from '@prisma/generated/default';
+import { Pet, PetType } from '@prisma/generated/client';
 
 type PetParam = Pet & { owner: { id: string; name: string } };
 
@@ -13,6 +13,8 @@ export class PetMapper {
       type: pet.type as PetType,
       breed: pet.breed,
       birthDate: new Date(pet.birthDate),
+      aiDescription: pet.aiDescription,
+      aiTags: pet.aiTags,
       status: pet.status,
       createdAt: pet.createdAt,
       owner: {

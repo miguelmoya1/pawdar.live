@@ -5,14 +5,14 @@
     "types": ["vitest"],
     "baseUrl": ".",
     "paths": {
+      "@/core/constants": ["src/app/core/constants/index.ts"],
       "@/core/services": ["src/app/core/services/index.ts"],
+      "@/core/components": ["src/app/core/components/index.ts"],
       "@/core/guards": ["src/app/core/guards/index.ts"],
       "@/core/interceptors": ["src/app/core/interceptors/index.ts"],
       "@/shared": ["src/app/shared/index.ts"],
       "@/pets": ["src/app/pets/index.ts"],
-      "@/users": ["src/app/users/index.ts"],
-      "@/admin": ["src/app/admin/index.ts"],
-      "@/notifications": ["src/app/notifications/index.ts"]
+      "@/users": ["src/app/users/index.ts"]
     }
   },
   "include": ["src/**/*.ts"]

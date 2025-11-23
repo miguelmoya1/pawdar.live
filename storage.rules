@@ -17,6 +17,12 @@ service firebase.storage {
         && request.resource.contentType.matches('image/.*');
     }
 
+    match /users/{userId}/temp/{imageId} {
+      allow read: if true;
+      allow write: if isOwner(userId) && isValidImage();
+      allow delete: if isOwner(userId);
+    }
+
     match /users/{userId}/pets/{petId}/images/{imageId} {
       allow read: if true;
       allow write: if isOwner(userId) && isValidImage();

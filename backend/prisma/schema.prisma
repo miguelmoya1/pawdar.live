@@ -1,6 +1,7 @@
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+  provider     = "prisma-client"
+  output       = "../generated/prisma"
+  moduleFormat = "cjs"
 }
 
 datasource db {
@@ -78,6 +79,8 @@ model Pet {
   name          String
   imagesUrl     String[]                               @default([])
   birthDate     String
+  aiDescription String?
+  aiTags        String[]                               @default([])
   description   String?
   breed         String?
   color         String?

@@ -1,6 +1,11 @@
-import { Injectable, InjectionToken } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable, InjectionToken } from '@angular/core';
+import { CreatePetDto, PetDto } from '@pawdar/shared';
+import { firstValueFrom } from 'rxjs';
 
-interface PetsApi {}
+interface PetsApi {
+  create(createPetDto: CreatePetDto): Promise<PetDto>;
+}
 
 export const PETS_API = new InjectionToken<PetsApi>('PETS_API', {
   providedIn: 'root',
@@ -8,4 +13,10 @@ export const PETS_API = new InjectionToken<PetsApi>('PETS_API', {
 });
 
 @Injectable()
-class PetsApiImpl {}
+class PetsApiImpl implements PetsApi {
+  readonly #httpClient = inject(HttpClient);
+
+  public async create(createPetDto: CreatePetDto) {
+    return await firstValueFrom(this.#httpClient.post<PetDto>('/pets', createPetDto));
+  }
+}

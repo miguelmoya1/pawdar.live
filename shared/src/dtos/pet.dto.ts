@@ -16,6 +16,10 @@ export type PetDto = {
   imagesUrl: string[];
   birthDate: Date;
   type: PetType;
+
+  aiDescription: string | null;
+  aiTags: string[];
+
   description: string | null;
   breed: string | null;
   color: string | null;
@@ -35,7 +39,9 @@ export type PetDto = {
   deletedAt: Date | null;
 };
 
-export type CreatePetDto = Pick<PetDto, "name" | "imagesUrl" | "birthDate">;
+export type CreatePetDto = Pick<PetDto, "name" | "birthDate"> & {
+  imageUrl: string;
+};
 
 export type UpdatePetDto = Partial<
   Pick<
@@ -58,6 +64,12 @@ export const PetDtoSchema = z.object({
   imagesUrl: z.array(z.string({ error: "IMAGE_URL_MUST_BE_STRING" })),
   birthDate: z.date({ error: "BIRTHDATE_MUST_BE_DATE" }),
   type: PetTypeSchema,
+
+  aiDescription: z
+    .string({ error: "AI_DESCRIPTION_MUST_BE_STRING" })
+    .nullable(),
+  aiTags: z.array(z.string({ error: "AI_TAGS_MUST_BE_STRING" })),
+
   description: z.string({ error: "DESCRIPTION_MUST_BE_STRING" }).nullable(),
   breed: z.string({ error: "BREED_MUST_BE_STRING" }).nullable(),
   color: z.string({ error: "COLOR_MUST_BE_STRING" }).nullable(),
@@ -79,9 +91,12 @@ export const PetDtoSchema = z.object({
 
 export const CreatePetDtoSchema = PetDtoSchema.pick({
   name: true,
-  imagesUrl: true,
   birthDate: true,
-}).required() satisfies ZodType<CreatePetDto>;
+})
+  .extend({
+    imageUrl: z.string({ error: "IMAGE_URL_MUST_BE_STRING" }),
+  })
+  .required() satisfies ZodType<CreatePetDto>;
 
 export const UpdatePetDtoSchema = PetDtoSchema.pick({
   name: true,

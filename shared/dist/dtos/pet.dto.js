@@ -12,6 +12,10 @@ exports.PetDtoSchema = zod_1.default.object({
     imagesUrl: zod_1.default.array(zod_1.default.string({ error: "IMAGE_URL_MUST_BE_STRING" })),
     birthDate: zod_1.default.date({ error: "BIRTHDATE_MUST_BE_DATE" }),
     type: pet_constants_1.PetTypeSchema,
+    aiDescription: zod_1.default
+        .string({ error: "AI_DESCRIPTION_MUST_BE_STRING" })
+        .nullable(),
+    aiTags: zod_1.default.array(zod_1.default.string({ error: "AI_TAGS_MUST_BE_STRING" })),
     description: zod_1.default.string({ error: "DESCRIPTION_MUST_BE_STRING" }).nullable(),
     breed: zod_1.default.string({ error: "BREED_MUST_BE_STRING" }).nullable(),
     color: zod_1.default.string({ error: "COLOR_MUST_BE_STRING" }).nullable(),
@@ -32,9 +36,12 @@ exports.PetDtoSchema = zod_1.default.object({
 });
 exports.CreatePetDtoSchema = exports.PetDtoSchema.pick({
     name: true,
-    imagesUrl: true,
     birthDate: true,
-}).required();
+})
+    .extend({
+    imageUrl: zod_1.default.string({ error: "IMAGE_URL_MUST_BE_STRING" }),
+})
+    .required();
 exports.UpdatePetDtoSchema = exports.PetDtoSchema.pick({
     name: true,
     imagesUrl: true,
