@@ -1,5 +1,5 @@
 import { DEFAULT_LANG, LANG_STORAGE_KEY } from '@/core/constants';
-import { apiInterceptor } from '@/core/interceptors';
+import { apiInterceptor, authInterceptor } from '@/core/interceptors';
 import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
 import {
   ApplicationConfig,
@@ -27,7 +27,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
     provideRouter(routes, withComponentInputBinding()),
-    provideHttpClient(withFetch(), withInterceptors([apiInterceptor])),
+    provideHttpClient(withFetch(), withInterceptors([apiInterceptor, authInterceptor])),
     provideClientHydration(withEventReplay(), withIncrementalHydration()),
     provideNativeDateAdapter({
       parse: {

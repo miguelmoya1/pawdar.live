@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import {
   Auth as FirebaseAuth,
   GoogleAuthProvider,
+  idToken,
   signInWithPopup,
   signOut,
   user,
@@ -11,6 +12,7 @@ import {
 export interface Auth {
   readonly isLoggedIn: Signal<boolean>;
   readonly isReady: Signal<boolean>;
+  readonly idToken: Signal<string | null | undefined>;
 
   loginGoogle(): Promise<boolean>;
   logout(): Promise<void>;
@@ -22,6 +24,8 @@ class AuthImpl implements Auth {
   readonly #googleProvider = new GoogleAuthProvider();
   readonly #user$ = user(this.#auth);
   readonly #user = toSignal(this.#user$);
+  readonly #idToken$ = idToken(this.#auth);
+  public readonly idToken = toSignal(this.#idToken$);
   public readonly isReady = computed(() => this.#user() !== undefined);
   public readonly isLoggedIn = computed(() => !!this.#user());
 
