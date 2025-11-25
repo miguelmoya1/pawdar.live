@@ -1,9 +1,6 @@
-import z, { ZodType } from "zod";
 import {
   ReportReason,
-  ReportReasonSchema,
   ReportResolutionStatus,
-  ReportResolutionStatusSchema,
 } from "../constants/report.constants";
 
 export type ReportDto = {
@@ -21,6 +18,7 @@ export type CreateReportDto = Partial<
   Pick<ReportDto, "petId" | "reason" | "message">
 >;
 
+/*
 export const ReportDtoSchema = z.object({
   id: z.string(),
   petId: z.string(),
@@ -37,3 +35,4 @@ export const CreateReportDtoSchema = ReportDtoSchema.pick({
   reason: true,
   message: true,
 }).partial() satisfies ZodType<CreateReportDto>;
+*/

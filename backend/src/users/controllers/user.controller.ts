@@ -1,19 +1,7 @@
-import {
-  Body,
-  Controller,
-  Get,
-  Param,
-  Patch,
-  UseGuards,
-  UsePipes,
-} from '@nestjs/common';
-import {
-  type UpdateUserDto,
-  UpdateUserDtoSchema,
-  type UserDto,
-} from '@pawdar/shared';
-import { ZodValidationPipe } from '../../core/pipes/zod.pipe';
+import { Body, Controller, Get, Param, Patch, UseGuards } from '@nestjs/common';
+import { type UserDto } from '@pawdar/shared';
 import { User } from '../decorators/db-user.decorator';
+import { UpdateUserDtoImpl } from '../dtos';
 import { AuthGuard } from '../guards/auth-guard.guard';
 import { UserService } from '../services/user.service';
 
@@ -28,10 +16,9 @@ export class UserController {
   }
 
   @Patch(':userId')
-  @UsePipes(new ZodValidationPipe(UpdateUserDtoSchema))
   public async updateUser(
     @Param('userId') userId: string,
-    @Body() dto: UpdateUserDto,
+    @Body() dto: UpdateUserDtoImpl,
     @User() user: UserDto,
   ) {
     return await this.userService.updateUser(userId, dto, user);

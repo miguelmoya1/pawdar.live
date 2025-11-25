@@ -1,5 +1,3 @@
-import z, { ZodType } from "zod";
-
 export type SightingDto = {
   id: string;
   petId: string;
@@ -14,6 +12,7 @@ export type CreateSightingDto = Partial<
   Pick<SightingDto, "petId" | "message" | "latitude" | "longitude">
 >;
 
+/*
 export const SightingDtoSchema = z.object({
   id: z.string(),
   userId: z.string(),
@@ -33,3 +32,4 @@ export const CreateSightingDtoSchema = SightingDtoSchema.pick({
   latitude: true,
   longitude: true,
 }).partial() satisfies ZodType<CreateSightingDto>;
+*/

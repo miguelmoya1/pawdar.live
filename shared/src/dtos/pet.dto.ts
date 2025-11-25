@@ -1,13 +1,8 @@
-import z, { ZodType } from "zod";
 import {
   PetSex,
-  PetSexSchema,
   PetSize,
-  PetSizeSchema,
   PetStatus,
-  PetStatusSchema,
   PetType,
-  PetTypeSchema,
 } from "../constants/pet.constants";
 
 export type PetDto = {
@@ -39,7 +34,9 @@ export type PetDto = {
   deletedAt: Date | null;
 };
 
-export type CreatePetDto = Pick<PetDto, "name" | "birthDate"> & {
+export type CreatePetDto = {
+  name: string;
+  birthDate: string;
   imageUrl: string;
 };
 
@@ -58,6 +55,7 @@ export type UpdatePetDto = Partial<
   >
 >;
 
+/*
 export const PetDtoSchema = z.object({
   id: z.string({ error: "ID_MUST_BE_STRING" }),
   name: z.string({ error: "NAME_MUST_BE_STRING" }),
@@ -89,14 +87,11 @@ export const PetDtoSchema = z.object({
   deletedAt: z.date({ error: "DELETED_AT_MUST_BE_DATE" }).nullable(),
 }) satisfies ZodType<PetDto>;
 
-export const CreatePetDtoSchema = PetDtoSchema.pick({
-  name: true,
-  birthDate: true,
-})
-  .extend({
-    imageUrl: z.string({ error: "IMAGE_URL_MUST_BE_STRING" }),
-  })
-  .required() satisfies ZodType<CreatePetDto>;
+export const CreatePetDtoSchema = z.object({
+  name: z.string({ error: "NAME_MUST_BE_STRING" }),
+  birthDate: z.string({ error: "BIRTHDATE_MUST_BE_DATE" }),
+  imageUrl: z.string({ error: "IMAGE_URL_MUST_BE_STRING" }),
+}) satisfies ZodType<CreatePetDto>;
 
 export const UpdatePetDtoSchema = PetDtoSchema.pick({
   name: true,
@@ -108,6 +103,7 @@ export const UpdatePetDtoSchema = PetDtoSchema.pick({
   sex: true,
   size: true,
 }).partial() satisfies ZodType<UpdatePetDto>;
+*/
 
 export type GetNearbyPetsDto = {
   latitude?: number | null;
@@ -115,6 +111,7 @@ export type GetNearbyPetsDto = {
   radiusKm?: number;
 };
 
+/*
 export const GetNearbyPetsSchema = z.object({
   latitude: z.coerce
     .number({ error: "MUST_BE_NUMBER" })
@@ -138,6 +135,7 @@ export const GetNearbyPetsSchema = z.object({
 
 export type UpdateStatusPetDto = Pick<PetDto, "status"> &
   Partial<Pick<PetDto, "latitude" | "longitude">>;
+
 
 export const UpdateStatusPetDtoSchema = z
   .object({
@@ -171,3 +169,4 @@ export const UpdateStatusPetDtoSchema = z
       path: ["latitude", "longitude"],
     }
   ) satisfies ZodType<UpdateStatusPetDto>;
+*/

@@ -1,5 +1,3 @@
-import z, { ZodType } from "zod";
-
 export type NotificationDto = {
   id: string;
   type: string;
@@ -9,6 +7,7 @@ export type NotificationDto = {
   isRead: boolean | null;
 };
 
+/*
 export const NotificationDtoSchema = z.object({
   id: z.uuidv4({ error: "ID_MUST_BE_UUID_V4" }),
   type: z.string({ error: "TYPE_MUST_BE_STRING" }),
@@ -17,3 +16,4 @@ export const NotificationDtoSchema = z.object({
   petId: z.string({ error: "PET_ID_MUST_BE_STRING" }).nullable(),
   isRead: z.boolean({ error: "IS_READ_MUST_BE_BOOLEAN" }).nullable(),
 }) satisfies ZodType<NotificationDto>;
+*/

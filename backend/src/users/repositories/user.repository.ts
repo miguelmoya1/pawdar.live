@@ -1,6 +1,6 @@
 import { PrismaRepository } from '@/core';
 import { Injectable } from '@nestjs/common';
-import { UpdateUserDto, UserRole } from '@pawdar/shared';
+import { UpdateUserDto } from '@pawdar/shared';
 import { DecodedIdToken } from 'firebase-admin/auth';
 
 @Injectable()
@@ -32,7 +32,7 @@ export class UserRepository {
         email: user.email || '',
         name: user.email?.split('@')[0] || 'Unnamed',
         uid: user.uid,
-        role: UserRole.USER,
+        role: 'USER',
       },
       update: {},
     });

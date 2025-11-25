@@ -19,7 +19,8 @@ export abstract class BaseAuthGuard {
     try {
       const firebaseUser = await admin.auth().verifyIdToken(token);
       return firebaseUser;
-    } catch {
+    } catch (error) {
+      console.log(error);
       throw new UnauthorizedException('INVALID_AUTH_TOKEN');
     }
   }

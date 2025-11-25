@@ -7,11 +7,9 @@ import {
 } from '@nestjs/common';
 import {
   CreatePetDto,
-  PetStatus,
   UpdatePetDto,
   UpdateStatusPetDto,
   UserDto,
-  UserRole,
 } from '@pawdar/shared';
 import { PetMapper } from '../mappers/pet.mapper';
 import { PetRepository } from '../repositories/pet.repository';
@@ -52,7 +50,7 @@ export class PetService {
       throw new NotFoundException('PET_NOT_FOUND');
     }
 
-    if (pet.status === PetStatus.MISSING || pet.status === PetStatus.FOUND) {
+    if (pet.status === 'MISSING' || pet.status === 'FOUND') {
       return this._petMapper.toDto(pet);
     }
 
@@ -64,7 +62,7 @@ export class PetService {
       return this._petMapper.toDto(pet);
     }
 
-    if (user.role === UserRole.ADMIN) {
+    if (user.role === 'ADMIN') {
       return this._petMapper.toDto(pet);
     }
 
@@ -80,7 +78,7 @@ export class PetService {
   public async create(createPetDto: CreatePetDto, user: UserDto) {
     const createPetDtoWithOwner = {
       ...createPetDto,
-      birthDate: createPetDto.birthDate.toISOString(),
+      birthDate: createPetDto.birthDate,
       owner: {
         connect: { id: user.id },
       },
@@ -115,7 +113,7 @@ export class PetService {
       throw new NotFoundException('PET_NOT_FOUND');
     }
 
-    if (pet.ownerId !== user.id && user.role !== UserRole.ADMIN) {
+    if (pet.ownerId !== user.id && user.role !== 'ADMIN') {
       throw new UnauthorizedException('UNAUTHORIZED_TO_UPDATE_PET');
     }
 
@@ -142,7 +140,7 @@ export class PetService {
       throw new NotFoundException('PET_NOT_FOUND');
     }
 
-    if (pet.ownerId !== user.id && user.role !== UserRole.ADMIN) {
+    if (pet.ownerId !== user.id && user.role !== 'ADMIN') {
       throw new UnauthorizedException('UNAUTHORIZED_TO_UPDATE_PET_STATUS');
     }
 
@@ -164,7 +162,7 @@ export class PetService {
       throw new NotFoundException('PET_NOT_FOUND');
     }
 
-    if (pet.ownerId !== user.id && user.role !== UserRole.ADMIN) {
+    if (pet.ownerId !== user.id && user.role !== 'ADMIN') {
       throw new UnauthorizedException('UNAUTHORIZED_TO_DELETE_PET');
     }
 

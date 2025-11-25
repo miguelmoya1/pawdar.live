@@ -1,5 +1,4 @@
-import z, { ZodType } from "zod";
-import { UserRole, UserRoleSchema } from "../constants/user.constants";
+import { UserRole } from "../constants/user.constants";
 
 export type UserDto = {
   id: string;
@@ -18,6 +17,7 @@ export type UserDto = {
 
 export type UpdateUserDto = Partial<Pick<UserDto, "name" | "fcmTokens">>;
 
+/*
 export const UserDtoSchema = z.object({
   id: z.uuidv4({ error: "INVALID_UUID" }),
   name: z.string({ error: "NAME_MUST_BE_STRING" }),
@@ -34,3 +34,4 @@ export const UpdateUserDtoSchema = UserDtoSchema.pick({
   name: true,
   fcmTokens: true,
 }).partial() satisfies ZodType<UpdateUserDto>;
+*/

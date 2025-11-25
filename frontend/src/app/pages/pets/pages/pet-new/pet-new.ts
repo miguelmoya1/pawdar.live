@@ -28,7 +28,7 @@ import { MatError, MatFormField, MatLabel, MatSuffix } from '@angular/material/f
 import { MatInput } from '@angular/material/input';
 import { Title } from '@angular/platform-browser';
 import { TranslatePipe } from '@ngx-translate/core';
-import { CreatePetDto, CreatePetDtoSchema } from '@pawdar/shared';
+import { CreatePetDto } from '@pawdar/shared';
 
 interface FormType {
   birthDate: Date | null;
@@ -161,29 +161,35 @@ class PetNew {
 
       if (value.imageUrl instanceof File) {
         console.log('Uploading image');
-        value.imageUrl = await this.#fileManager.uploadTemp(value.imageUrl, currentUser.value().id);
+        value.imageUrl = await this.#fileManager.uploadTemp(
+          value.imageUrl,
+          currentUser.value().uid,
+        );
       }
 
       console.log('Creating pet');
       const createPetDto: CreatePetDto = {
-        birthDate: new Date(value.birthDate!),
+        birthDate: value.birthDate?.toISOString() ?? '',
         imageUrl: value.imageUrl!,
         name: value.name,
       };
 
-      console.log('Validating pet');
+      /*
+      console.log('Validating pet', createPetDto);
       const zodResult = CreatePetDtoSchema.safeParse(createPetDto);
 
       if (!zodResult.success) {
+        console.error('Invalid pet', zodResult.error.message);
         return {
           kind: 'error',
           message: zodResult.error.message,
         };
       }
+      */
 
       console.log('Creating pet');
       // TODO: Show loading, check try catch
-      await this.#createPet.create(zodResult.data);
+      await this.#createPet.create(createPetDto);
       // TODO: refresh the list
 
       console.log('Pet created');

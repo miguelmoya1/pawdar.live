@@ -1,6 +1,6 @@
+import { Pet, PetType } from '@/generated';
 import { Injectable } from '@nestjs/common';
 import { PetDto } from '@pawdar/shared';
-import { Pet, PetType } from '@prisma/generated/client';
 
 type PetParam = Pet & { owner: { id: string; name: string } };
 

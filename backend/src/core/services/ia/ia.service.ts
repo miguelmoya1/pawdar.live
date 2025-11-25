@@ -1,20 +1,35 @@
 import { GoogleGenAI } from '@google/genai';
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { CreatePetDto, PetDtoSchema } from '@pawdar/shared';
-import z from 'zod';
-
+import { CreatePetDto } from '@pawdar/shared';
 @Injectable()
 export class IaService {
   readonly #genAI: GoogleGenAI;
-  readonly #petSchemaGenerate = PetDtoSchema.pick({
-    type: true,
-    sex: true,
-    size: true,
-    color: true,
-    breed: true,
-    description: true,
-  });
+
+  readonly #petSchemaGenerate = {
+    type: 'object',
+    properties: {
+      type: {
+        type: 'string',
+        enum: ['DOG', 'CAT', 'BIRD', 'RODENT', 'OTHER'],
+      },
+      sex: {
+        type: 'string',
+        enum: ['MALE', 'FEMALE'],
+        nullable: true,
+      },
+      size: {
+        type: 'string',
+        enum: ['SMALL', 'MEDIUM', 'LARGE'],
+        nullable: true,
+      },
+      color: { type: 'string', nullable: true },
+      breed: { type: 'string', nullable: true },
+      description: { type: 'string', nullable: true },
+    },
+    required: ['type'],
+  };
+
   readonly #promptPetImageGenerate = `You are a pet expert. Generate a description and data for the following pet image`;
 
   constructor(private readonly _config: ConfigService) {
@@ -24,7 +39,7 @@ export class IaService {
   }
 
   public async generatePetData(createPetDto: CreatePetDto) {
-    const response = await fetch(createPetDto.imageUrl as string);
+    const response = await fetch(createPetDto.imageUrl);
     const imageArrayBuffer = await response.arrayBuffer();
     const base64ImageData = Buffer.from(imageArrayBuffer).toString('base64');
 
@@ -32,7 +47,7 @@ export class IaService {
       model: 'gemini-2.0-flash-lite',
       config: {
         responseMimeType: 'application/json',
-        responseJsonSchema: z.toJSONSchema(this.#petSchemaGenerate),
+        responseJsonSchema: this.#petSchemaGenerate,
       },
       contents: [
         {
@@ -51,6 +66,6 @@ export class IaService {
       return null;
     }
 
-    return this.#petSchemaGenerate.parse(JSON.parse(result.text));
+    return JSON.parse(result.text);
   }
 }

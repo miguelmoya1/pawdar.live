@@ -9,21 +9,15 @@ import {
   Put,
   Query,
   UseGuards,
-  UsePipes,
 } from '@nestjs/common';
-import {
-  type CreatePetDto,
-  CreatePetDtoSchema,
-  type GetNearbyPetsDto,
-  GetNearbyPetsSchema,
-  type UpdatePetDto,
-  UpdatePetDtoSchema,
-  type UpdateStatusPetDto,
-  UpdateStatusPetDtoSchema,
-  type UserDto,
-} from '@pawdar/shared';
-import { ZodValidationPipe } from '../../core/pipes/zod.pipe';
+import { type UserDto } from '@pawdar/shared';
 import { AuthGuard, OptionalAuthGuard, User } from '../../users';
+import {
+  CreatePetDtoImpl,
+  GetNearbyPetsDtoImpl,
+  UpdatePetDtoImpl,
+  UpdateStatusPetDtoImpl,
+} from '../dtos';
 import { PetService } from '../services/pet.service';
 
 @Controller('pets')
@@ -31,8 +25,7 @@ export class PetController {
   constructor(private readonly petService: PetService) {}
 
   @Get('nearby')
-  @UsePipes(new ZodValidationPipe(GetNearbyPetsSchema))
-  public async findNearbyPets(@Query() query: GetNearbyPetsDto) {
+  public async findNearbyPets(@Query() query: GetNearbyPetsDtoImpl) {
     return this.petService.getNearby(
       query.latitude,
       query.longitude,
@@ -57,9 +50,8 @@ export class PetController {
 
   @Post()
   @UseGuards(AuthGuard)
-  @UsePipes(new ZodValidationPipe(CreatePetDtoSchema))
   public async createPet(
-    @Body() createPetDto: CreatePetDto,
+    @Body() createPetDto: CreatePetDtoImpl,
     @User() user: UserDto,
   ) {
     return this.petService.create(createPetDto, user);
@@ -67,10 +59,9 @@ export class PetController {
 
   @Patch(':petId')
   @UseGuards(AuthGuard)
-  @UsePipes(new ZodValidationPipe(UpdatePetDtoSchema))
   public async updatePet(
     @Param('petId') petId: string,
-    @Body() updatePetDto: UpdatePetDto,
+    @Body() updatePetDto: UpdatePetDtoImpl,
     @User() user: UserDto,
   ) {
     return this.petService.update(petId, updatePetDto, user);
@@ -78,10 +69,9 @@ export class PetController {
 
   @Put(':petId/status')
   @UseGuards(AuthGuard)
-  @UsePipes(new ZodValidationPipe(UpdateStatusPetDtoSchema))
   public async updatePetStatus(
     @Param('petId') petId: string,
-    @Body() updatePetStatusDto: UpdateStatusPetDto,
+    @Body() updatePetStatusDto: UpdateStatusPetDtoImpl,
     @User() user: UserDto,
   ) {
     return this.petService.updateStatus(petId, updatePetStatusDto, user);

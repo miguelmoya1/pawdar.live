@@ -23,7 +23,7 @@
     "noFallthroughCasesInSwitch": false,
     "preserveWatchOutput": true,
     "paths": {
-      "@prisma/generated/*": ["./generated/prisma/*"],
+      "@/generated/*": ["./src/generated/prisma/*"],
       "@/core": ["./src/core"],
       "@/users": ["./src/users"]
     }

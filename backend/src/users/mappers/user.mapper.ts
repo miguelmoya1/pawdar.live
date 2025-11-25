@@ -1,6 +1,6 @@
+import { User } from '@/generated';
 import { Injectable } from '@nestjs/common';
 import { UserDto } from '@pawdar/shared';
-import { User } from '@prisma/generated/client';
 
 @Injectable()
 export class UserMapper {

@@ -3,7 +3,7 @@ import {
   NotFoundException,
   UnauthorizedException,
 } from '@nestjs/common';
-import { UserDto, UserRole } from '@pawdar/shared';
+import { UserDto } from '@pawdar/shared';
 import { DecodedIdToken } from 'firebase-admin/auth';
 import { UserMapper } from '../mappers/user.mapper';
 import { UserRepository } from '../repositories/user.repository';
@@ -40,7 +40,7 @@ export class UserService {
       throw new NotFoundException('USER_NOT_FOUND');
     }
 
-    if (user.id !== userId || user.role !== UserRole.ADMIN) {
+    if (user.id !== userId || user.role !== 'ADMIN') {
       throw new UnauthorizedException('UNAUTHORIZED');
     }
 
