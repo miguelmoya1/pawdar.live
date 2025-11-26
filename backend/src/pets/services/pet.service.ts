@@ -5,7 +5,7 @@ import {
   NotFoundException,
   UnauthorizedException,
 } from '@nestjs/common';
-import {
+import type {
   CreatePetDto,
   UpdatePetDto,
   UpdateStatusPetDto,
@@ -79,9 +79,7 @@ export class PetService {
     const createPetDtoWithOwner = {
       ...createPetDto,
       birthDate: createPetDto.birthDate,
-      owner: {
-        connect: { id: user.id },
-      },
+      ownerId: user.id,
     };
 
     const petData = await this._iaService.generatePetData(createPetDto);

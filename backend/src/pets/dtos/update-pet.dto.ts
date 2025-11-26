@@ -1,4 +1,4 @@
-import { PetSex, PetSize, PetType, UpdatePetDto } from '@pawdar/shared';
+import type { PetSex, PetSize, PetType, UpdatePetDto } from '@pawdar/shared';
 import { Type } from 'class-transformer';
 import { IsArray, IsDate, IsEnum, IsOptional, IsString } from 'class-validator';
 
@@ -37,9 +37,9 @@ export class UpdatePetDtoImpl implements UpdatePetDto {
 
   @IsOptional()
   @IsEnum(['MALE', 'FEMALE'])
-  sex?: PetSex | null;
+  sex?: PetSex;
 
   @IsOptional()
   @IsEnum(['SMALL', 'MEDIUM', 'LARGE'])
-  size?: PetSize | null;
+  size?: PetSize;
 }

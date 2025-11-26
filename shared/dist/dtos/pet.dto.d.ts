@@ -36,4 +36,5 @@ export type GetNearbyPetsDto = {
     longitude?: number | null;
     radiusKm?: number;
 };
+export type UpdateStatusPetDto = Pick<PetDto, "status"> & Partial<Pick<PetDto, "latitude" | "longitude">>;
 //# sourceMappingURL=pet.dto.d.ts.map

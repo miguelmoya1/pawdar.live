@@ -1,4 +1,6 @@
+import { IaService } from '@/core';
 import { Test, TestingModule } from '@nestjs/testing';
+import { PetMapper } from '../mappers/pet.mapper';
 import { PetRepository } from '../repositories/pet.repository';
 import { PetService } from './pet.service';
 
@@ -13,6 +15,18 @@ describe('PetService', () => {
           provide: PetRepository,
           useValue: {
             // TODO: Mock repository methods
+          },
+        },
+        {
+          provide: PetMapper,
+          useValue: {
+            toDto: jest.fn(),
+          },
+        },
+        {
+          provide: IaService,
+          useValue: {
+            generatePetData: jest.fn(),
           },
         },
       ],

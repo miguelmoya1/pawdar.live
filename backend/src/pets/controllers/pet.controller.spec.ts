@@ -1,4 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
+import { UserService } from '../../users/services/user.service';
 import { PetService } from '../services/pet.service';
 import { PetController } from './pet.controller';
 
@@ -13,6 +14,12 @@ describe('PetController', () => {
           provide: PetService,
           useValue: {
             // TODO: Mock service methods
+          },
+        },
+        {
+          provide: UserService,
+          useValue: {
+            ensureExistsAndGet: jest.fn(),
           },
         },
       ],

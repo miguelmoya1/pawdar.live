@@ -1,7 +1,11 @@
-import { AuthGuardGuard } from './auth-guard.guard';
+import { UserService } from '../services/user.service';
+import { AuthGuard } from './auth-guard.guard';
 
-describe('AuthGuardGuard', () => {
+describe('AuthGuard', () => {
   it('should be defined', () => {
-    expect(new AuthGuardGuard()).toBeDefined();
+    const userService = {
+      ensureExistsAndGet: jest.fn(),
+    } as any as UserService;
+    expect(new AuthGuard(userService)).toBeDefined();
   });
 });

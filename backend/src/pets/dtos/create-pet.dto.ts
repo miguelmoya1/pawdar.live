@@ -1,4 +1,4 @@
-import { CreatePetDto } from '@pawdar/shared';
+import type { CreatePetDto } from '@pawdar/shared';
 import { IsDateString, IsString } from 'class-validator';
 
 export class CreatePetDtoImpl implements CreatePetDto {

@@ -1,7 +1,16 @@
 import { GoogleGenAI } from '@google/genai';
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { CreatePetDto } from '@pawdar/shared';
+import type { CreatePetDto, PetSex, PetSize, PetType } from '@pawdar/shared';
+
+export interface GeneratedPetData {
+  type: PetType;
+  sex?: PetSex | null;
+  size?: PetSize | null;
+  color?: string | null;
+  breed?: string | null;
+  description?: string | null;
+}
 @Injectable()
 export class IaService {
   readonly #genAI: GoogleGenAI;
@@ -66,6 +75,6 @@ export class IaService {
       return null;
     }
 
-    return JSON.parse(result.text);
+    return JSON.parse(result.text) as GeneratedPetData;
   }
 }

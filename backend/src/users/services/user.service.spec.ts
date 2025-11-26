@@ -1,4 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
+import { UserMapper } from '../mappers/user.mapper';
+import { UserRepository } from '../repositories/user.repository';
 import { UserService } from './user.service';
 
 describe('UserService', () => {
@@ -6,7 +8,23 @@ describe('UserService', () => {
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [UserService],
+      providers: [
+        UserService,
+        {
+          provide: UserRepository,
+          useValue: {
+            ensureExists: jest.fn(),
+            findById: jest.fn(),
+            update: jest.fn(),
+          },
+        },
+        {
+          provide: UserMapper,
+          useValue: {
+            toDto: jest.fn(),
+          },
+        },
+      ],
     }).compile();
 
     service = module.get<UserService>(UserService);

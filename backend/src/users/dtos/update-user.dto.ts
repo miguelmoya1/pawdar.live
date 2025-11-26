@@ -1,4 +1,4 @@
-import { UpdateUserDto } from '@pawdar/shared';
+import type { UpdateUserDto } from '@pawdar/shared';
 import { IsArray, IsOptional, IsString } from 'class-validator';
 
 export class UpdateUserDtoImpl implements UpdateUserDto {

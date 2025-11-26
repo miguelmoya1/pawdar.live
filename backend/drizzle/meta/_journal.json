@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1764182470035,
+      "tag": "0000_cloudy_rafael_vega",
+      "breakpoints": true
+    }
+  ]
+}

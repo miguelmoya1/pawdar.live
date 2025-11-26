@@ -80,13 +80,7 @@
           "builder": "@angular/build:extract-i18n"
         },
         "test": {
-          "builder": "@angular/build:unit-test",
-          "options": {
-            "runnerConfig": true,
-            "tsConfig": "tsconfig.spec.json",
-            "runner": "vitest",
-            "buildTarget": "::development"
-          }
+          "builder": "@angular/build:unit-test"
         }
       }
     }

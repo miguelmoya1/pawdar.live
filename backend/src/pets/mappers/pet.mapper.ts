@@ -1,6 +1,6 @@
-import { Pet, PetType } from '@/generated';
 import { Injectable } from '@nestjs/common';
-import { PetDto } from '@pawdar/shared';
+import type { PetDto, PetSex, PetSize, PetType } from '@pawdar/shared';
+import { Pet } from '../../core/database/schema';
 
 type PetParam = Pet & { owner: { id: string; name: string } };
 
@@ -30,8 +30,8 @@ export class PetMapper {
       latitude: pet.latitude,
       longitude: pet.longitude,
       reportCount: pet.reportCount,
-      sex: pet.sex,
-      size: pet.size,
+      sex: pet.sex as PetSex,
+      size: pet.size as PetSize,
     } satisfies PetDto;
   }
 

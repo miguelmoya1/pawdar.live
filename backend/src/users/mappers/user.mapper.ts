@@ -1,6 +1,6 @@
-import { User } from '@/generated';
 import { Injectable } from '@nestjs/common';
-import { UserDto } from '@pawdar/shared';
+import type { UserDto } from '@pawdar/shared';
+import { User } from '../../core/database/schema';
 
 @Injectable()
 export class UserMapper {

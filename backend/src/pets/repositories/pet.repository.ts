@@ -1,111 +1,171 @@
-import { PrismaRepository } from '@/core';
-import { Pet, Prisma } from '@/generated';
+import { DatabaseRepository } from '@/core';
 import { Injectable } from '@nestjs/common';
-import { PetStatus } from '@pawdar/shared';
+import {
+  and,
+  eq,
+  getTableColumns,
+  gt,
+  inArray,
+  isNull,
+  or,
+  sql,
+} from 'drizzle-orm';
+import { NewPet, Pet, pets, users } from '../../core/database/schema';
 
 type PetWithOwner = Pet & {
-  ownerId: string;
-  ownerName: string;
+  owner: {
+    id: string;
+    name: string;
+  };
 };
 
 @Injectable()
 export class PetRepository {
-  constructor(private _prisma: PrismaRepository) {}
+  constructor(private _db: DatabaseRepository) {}
 
   public async findNearby(latitude: number, longitude: number, radius: number) {
-    const petsWithOwners = await this._prisma.$queryRaw<PetWithOwner[]>`
-      SELECT 
-        "Pet".*,
-        "User"."id" AS "ownerId",
-        "User"."name" AS "ownerName"
-      FROM 
-        "Pet"
-      LEFT JOIN 
-        "User" ON "Pet"."ownerId" = "User"."id"
-      WHERE 
-        ST_DWithin(
-          "Pet"."location",
-          ST_MakePoint(${longitude}, ${latitude})::geography,
-          ${radius}
-        )
-        AND "Pet"."status" IN ('MISSING', 'FOUND')
-        AND ("Pet"."deletedAt" IS NULL OR "Pet"."deletedAt" > NOW())
-        LIMIT 50;
-    `;
+    // radius is in meters
+    const petsWithOwners = await this._db.db
+      .select({
+        ...getTableColumns(pets),
+        ownerId: users.id,
+        ownerName: users.name,
+      })
+      .from(pets)
+      .leftJoin(users, eq(pets.ownerId, users.id))
+      .where(
+        and(
+          sql`ST_DWithin(
+            ${pets.location},
+            ST_MakePoint(${longitude}, ${latitude})::geography,
+            ${radius}
+          )`,
+          inArray(pets.status, ['MISSING', 'FOUND']),
+          or(isNull(pets.deletedAt), gt(pets.deletedAt, new Date())),
+        ),
+      )
+      .limit(50);
 
     return petsWithOwners.map((pet) => ({
       ...pet,
-      owner: { id: pet.ownerId, name: pet.ownerName },
-    }));
+      owner: { id: pet.ownerId!, name: pet.ownerName! },
+    })) as PetWithOwner[];
   }
 
-  public findWithoutCoordinates() {
-    return this._prisma.pet.findMany({
-      where: {
-        status: { in: [PetStatus.MISSING, PetStatus.FOUND] },
-        OR: [{ deletedAt: null }, { deletedAt: { gt: new Date() } }],
+  public async findWithoutCoordinates() {
+    const result = await this._db.db.query.pets.findMany({
+      where: and(
+        inArray(pets.status, ['MISSING', 'FOUND']),
+        or(isNull(pets.deletedAt), gt(pets.deletedAt, new Date())),
+      ),
+      with: {
+        owner: {
+          columns: {
+            id: true,
+            name: true,
+          },
+        },
       },
-      include: { owner: { select: { id: true, name: true } } },
-      take: 50,
-      skip: 0,
+      limit: 50,
     });
+    return result as PetWithOwner[];
   }
 
   public async findById(petId: string) {
-    return await this._prisma.pet.findUnique({
-      where: {
-        id: petId,
-        OR: [{ deletedAt: null }, { deletedAt: { gt: new Date() } }],
+    const result = await this._db.db.query.pets.findFirst({
+      where: and(
+        eq(pets.id, petId),
+        or(isNull(pets.deletedAt), gt(pets.deletedAt, new Date())),
+      ),
+      with: {
+        owner: {
+          columns: {
+            id: true,
+            name: true,
+          },
+        },
       },
-      include: { owner: { select: { id: true, name: true } } },
     });
+    return result as PetWithOwner | undefined;
   }
 
   public async findByOwnerId(ownerId: string) {
-    return await this._prisma.pet.findMany({
-      where: {
-        ownerId,
-        OR: [{ deletedAt: null }, { deletedAt: { gt: new Date() } }],
+    const result = await this._db.db.query.pets.findMany({
+      where: and(
+        eq(pets.ownerId, ownerId),
+        or(isNull(pets.deletedAt), gt(pets.deletedAt, new Date())),
+      ),
+      with: {
+        owner: {
+          columns: {
+            id: true,
+            name: true,
+          },
+        },
       },
-      include: { owner: { select: { id: true, name: true } } },
     });
+    return result as PetWithOwner[];
   }
 
-  public async create(data: Prisma.PetCreateInput) {
-    return await this._prisma.pet.create({
-      data,
-      include: { owner: { select: { id: true, name: true } } },
-    });
+  public async create(data: NewPet) {
+    // Handle location if lat/lng are present
+    const values = { ...data };
+    if (values.latitude && values.longitude) {
+      // We need to cast to any because customType expects string but we pass sql
+      values.location =
+        sql`ST_SetSRID(ST_MakePoint(${values.longitude}, ${values.latitude}), 4326)` as unknown as string;
+    }
+
+    const result = await this._db.db
+      .insert(pets)
+      .values(values)
+      .returning()
+      .then((res) => res[0]);
+
+    // Fetch owner to return PetWithOwner
+    // Or just return Pet and let service handle it?
+    // The service expects Pet with owner for mapping?
+    // Service: return this._petMapper.toDto(pet);
+    // PetMapper likely needs owner.
+    // So I should fetch it.
+    return this.findById(result.id) as Promise<PetWithOwner>;
   }
 
-  public async update(petId: string, data: Prisma.PetUpdateInput) {
-    return await this._prisma.pet.update({
-      where: {
-        id: petId,
-        OR: [{ deletedAt: null }, { deletedAt: { gt: new Date() } }],
-      },
-      data,
-      include: { owner: { select: { id: true, name: true } } },
-    });
+  public async update(petId: string, data: Partial<NewPet>) {
+    const values = { ...data };
+    if (values.latitude && values.longitude) {
+      values.location =
+        sql`ST_SetSRID(ST_MakePoint(${values.longitude}, ${values.latitude}), 4326)` as unknown as string;
+    }
+
+    await this._db.db
+      .update(pets)
+      .set({ ...values, updatedAt: new Date() })
+      .where(
+        and(
+          eq(pets.id, petId),
+          or(isNull(pets.deletedAt), gt(pets.deletedAt, new Date())),
+        ),
+      );
+
+    return this.findById(petId) as Promise<PetWithOwner>;
   }
 
   public async delete(petId: string) {
-    return await this._prisma.pet.update({
-      where: { id: petId },
-      data: { deletedAt: new Date() },
-    });
+    await this._db.db
+      .update(pets)
+      .set({ deletedAt: new Date() })
+      .where(eq(pets.id, petId));
   }
 
   public async restore(petId: string) {
-    return await this._prisma.pet.update({
-      where: { id: petId },
-      data: { deletedAt: null },
-    });
+    await this._db.db
+      .update(pets)
+      .set({ deletedAt: null })
+      .where(eq(pets.id, petId));
   }
 
   public async hardDelete(petId: string) {
-    return await this._prisma.pet.delete({
-      where: { id: petId },
-    });
+    await this._db.db.delete(pets).where(eq(pets.id, petId));
   }
 }

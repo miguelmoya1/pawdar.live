@@ -3,7 +3,7 @@ import {
   NotFoundException,
   UnauthorizedException,
 } from '@nestjs/common';
-import { UserDto } from '@pawdar/shared';
+import type { UserDto } from '@pawdar/shared';
 import { DecodedIdToken } from 'firebase-admin/auth';
 import { UserMapper } from '../mappers/user.mapper';
 import { UserRepository } from '../repositories/user.repository';

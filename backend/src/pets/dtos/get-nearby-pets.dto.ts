@@ -1,4 +1,4 @@
-import { GetNearbyPetsDto } from '@pawdar/shared';
+import type { GetNearbyPetsDto } from '@pawdar/shared';
 import { Type } from 'class-transformer';
 import { IsNumber, IsOptional, IsPositive, Max, Min } from 'class-validator';
 
