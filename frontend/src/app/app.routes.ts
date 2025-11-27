@@ -1,3 +1,4 @@
+import { isLoggedFn } from '@/core/guards';
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
@@ -8,6 +9,11 @@ export const routes: Routes = [
   {
     path: 'pets',
     loadChildren: () => import('./pages/pets/pets.routes'),
+  },
+  {
+    path: 'profile',
+    canActivate: [isLoggedFn],
+    loadChildren: () => import('./pages/profile/profile.routes'),
   },
   {
     path: '**',

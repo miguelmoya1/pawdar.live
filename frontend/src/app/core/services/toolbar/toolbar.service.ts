@@ -3,7 +3,7 @@ import { Injectable, InjectionToken, signal, WritableSignal } from '@angular/cor
 export interface ToolbarService {
   readonly title: WritableSignal<string>;
   readonly showBackButton: WritableSignal<boolean>;
-  readonly showExtraButton: WritableSignal<boolean>;
+  readonly showProfileButton: WritableSignal<boolean>;
   readonly backNavigation: WritableSignal<unknown[] | undefined>;
 
   reset(): void;
@@ -20,13 +20,13 @@ export class ToolbarServiceImpl implements ToolbarService {
 
   public readonly title = signal(this.#defaultTitle);
   public readonly showBackButton = signal(false);
-  public readonly showExtraButton = signal(false);
+  public readonly showProfileButton = signal(false);
   public readonly backNavigation = signal<unknown[] | undefined>(undefined);
 
   public reset() {
     this.title.set(this.#defaultTitle);
     this.showBackButton.set(false);
-    this.showExtraButton.set(false);
+    this.showProfileButton.set(false);
     this.backNavigation.set(undefined);
   }
 }

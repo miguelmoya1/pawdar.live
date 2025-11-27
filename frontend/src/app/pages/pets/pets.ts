@@ -1,8 +1,8 @@
 import { APP_ROUTES } from '@/core/constants';
-import { AUTH } from '@/core/services';
+import { AUTH, TOOLBAR_SERVICE } from '@/core/services';
 import { PETS, PetCard } from '@/pets';
 import { ResultState } from '@/shared';
-import { Component, inject } from '@angular/core';
+import { Component, effect, inject } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { Title } from '@angular/platform-browser';
@@ -48,10 +48,20 @@ import { Router } from '@angular/router';
 class Pets {
   readonly #title = inject(Title);
   readonly #router = inject(Router);
+  readonly #toolbarService = inject(TOOLBAR_SERVICE);
   readonly #auth = inject(AUTH);
   constructor() {
     // TODO: Translate
     this.#title.setTitle('PAWDAR - All Pets');
+
+    effect((cleanup) => {
+      this.#toolbarService.title.set('PAWDAR - All Pets');
+      this.#toolbarService.showProfileButton.set(true);
+
+      cleanup(() => {
+        this.#toolbarService.reset();
+      });
+    });
   }
 
   readonly #pets = inject(PETS);
