@@ -80,22 +80,22 @@ export const pets = pgTable(
     size: petSizeEnum('size'),
     type: petTypeEnum('type'),
     status: petStatusEnum('status').default('SAFE').notNull(),
+    location: geography('location'),
     latitude: doublePrecision('latitude'),
     longitude: doublePrecision('longitude'),
     isUnderReview: boolean('isUnderReview').default(false).notNull(),
-    location: geography('location'),
     reportCount: integer('reportCount').default(0).notNull(),
     ownerId: text('ownerId').notNull(),
     createdAt: timestamp('createdAt').defaultNow().notNull(),
     updatedAt: timestamp('updatedAt').defaultNow().notNull(),
     deletedAt: timestamp('deletedAt'),
   },
-  (table) => ({
-    locationIdx: index('pets_location_idx').using('gist', table.location),
-    ownerIdIdx: index('pets_ownerId_idx').on(table.ownerId),
-    statusIdx: index('pets_status_idx').on(table.status),
-    typeIdx: index('pets_type_idx').on(table.type),
-  }),
+  (table) => [
+    index('pets_location_idx').using('gist', table.location),
+    index('pets_ownerId_idx').on(table.ownerId),
+    index('pets_status_idx').on(table.status),
+    index('pets_type_idx').on(table.type),
+  ],
 );
 
 export const reports = pgTable(
@@ -112,13 +112,11 @@ export const reports = pgTable(
     resolutionNote: text('resolutionNote'),
     createdAt: timestamp('createdAt').defaultNow().notNull(),
   },
-  (table) => ({
-    petIdIdx: index('reports_petId_idx').on(table.petId),
-    reporterIdIdx: index('reports_reporterId_idx').on(table.reporterId),
-    resolutionStatusIdx: index('reports_resolutionStatus_idx').on(
-      table.resolutionStatus,
-    ),
-  }),
+  (table) => [
+    index('reports_petId_idx').on(table.petId),
+    index('reports_reporterId_idx').on(table.reporterId),
+    index('reports_resolutionStatus_idx').on(table.resolutionStatus),
+  ],
 );
 
 export const sightings = pgTable(
@@ -134,10 +132,10 @@ export const sightings = pgTable(
     longitude: doublePrecision('longitude').notNull(),
     createdAt: timestamp('createdAt').defaultNow().notNull(),
   },
-  (table) => ({
-    petIdIdx: index('sightings_petId_idx').on(table.petId),
-    userIdIdx: index('sightings_userId_idx').on(table.userId),
-  }),
+  (table) => [
+    index('sightings_petId_idx').on(table.petId),
+    index('sightings_userId_idx').on(table.userId),
+  ],
 );
 
 export const notifications = pgTable(
@@ -153,11 +151,11 @@ export const notifications = pgTable(
     isRead: boolean('isRead').default(false).notNull(),
     createdAt: timestamp('createdAt').defaultNow().notNull(),
   },
-  (table) => ({
-    uidIdx: index('notifications_uid_idx').on(table.uid),
-    petIdIdx: index('notifications_petId_idx').on(table.petId),
-    isReadIdx: index('notifications_isRead_idx').on(table.isRead),
-  }),
+  (table) => [
+    index('notifications_uid_idx').on(table.uid),
+    index('notifications_petId_idx').on(table.petId),
+    index('notifications_isRead_idx').on(table.isRead),
+  ],
 );
 
 // Relations

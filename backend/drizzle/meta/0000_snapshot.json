@@ -1,5 +1,5 @@
 {
-  "id": "c7bad286-8a50-4576-91e2-32f47a3d3d02",
+  "id": "b525c271-db49-4f59-8bc7-2eaf1fc6b381",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -196,6 +196,12 @@
           "notNull": true,
           "default": "'SAFE'"
         },
+        "location": {
+          "name": "location",
+          "type": "geography(Point, 4326)",
+          "primaryKey": false,
+          "notNull": false
+        },
         "latitude": {
           "name": "latitude",
           "type": "double precision",
@@ -214,12 +220,6 @@
           "primaryKey": false,
           "notNull": true,
           "default": false
-        },
-        "location": {
-          "name": "location",
-          "type": "geography(Point, 4326)",
-          "primaryKey": false,
-          "notNull": false
         },
         "reportCount": {
           "name": "reportCount",
