@@ -1,7 +1,7 @@
 import { APP_ROUTES } from '@/core/constants';
 import { AUTH, TOOLBAR_SERVICE } from '@/core/services';
-import { PETS, PetCard } from '@/pets';
-import { ResultState } from '@/shared';
+import { PETS, PetsList } from '@/pets';
+import { Loading, ResultState } from '@/shared';
 import { Component, effect, inject } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
@@ -10,7 +10,7 @@ import { Router } from '@angular/router';
 
 @Component({
   selector: 'pawdar-pets',
-  imports: [ResultState, PetCard, MatButton, MatIcon],
+  imports: [ResultState, MatButton, MatIcon, Loading, PetsList],
   template: `
     @if (petsResource.error()) {
       <pawdar-result-state
@@ -20,18 +20,12 @@ import { Router } from '@angular/router';
       />
     }
 
-    @if (petsResource.isLoading()) {}
+    @if (petsResource.isLoading()) {
+      <pawdar-loading />
+    }
 
     @if (petsResource.hasValue()) {
-      @for (pet of petsResource.value(); track pet.id) {
-        <pawdar-pet-card [pet]="pet" />
-      } @empty {
-        <pawdar-result-state
-          variant="primary"
-          label="EMPTY_PETS.LABEL"
-          subtitle="EMPTY_PETS.SUBTITLE"
-        />
-      }
+      <pawdar-pets-list [pets]="petsResource.value()" />
     }
 
     <button

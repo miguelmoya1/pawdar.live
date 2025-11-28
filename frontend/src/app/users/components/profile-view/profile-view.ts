@@ -1,6 +1,6 @@
-import { AUTH, CURRENT_USER } from '@/core/services';
-import { Component, computed, inject } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
+import { UserDto } from '@pawdar/shared';
 
 @Component({
   selector: 'pawdar-profile-view',
@@ -10,17 +10,15 @@ import { MatIcon } from '@angular/material/icon';
       'flex flex-col items-center rounded-2xl border border-outline-variant bg-surface shadow p-6',
   },
   template: `
-    @if (userResource.hasValue()) {
-      @let user = userResource.value();
-
+    @if (user(); as user) {
       <div class="relative mx-auto w-28 h-28 mb-6 group">
         <div
           class="absolute -inset-1 bg-linear-to-r from-primary to-tertiary rounded-full blur opacity-25 group-hover:opacity-50 transition duration-500"
         ></div>
 
-        @if (photoUrl()) {
+        @if (photoUrl(); as photoUrl) {
           <img
-            [src]="photoUrl()"
+            [src]="photoUrl"
             [alt]="user.name"
             class="relative w-full h-full object-cover rounded-full border border-outline-variant shadow-sm"
           />
@@ -44,16 +42,6 @@ import { MatIcon } from '@angular/material/icon';
   `,
 })
 export class ProfileView {
-  readonly #currentUser = inject(CURRENT_USER);
-  readonly #auth = inject(AUTH);
-
-  readonly authUser = this.#auth.user;
-  readonly userResource = this.#currentUser.current;
-
-  protected readonly photoUrl = computed(() => this.authUser()?.photoURL || '');
-
-  async logout() {
-    await this.#auth.logout();
-    window.location.reload();
-  }
+  public readonly user = input.required<UserDto>();
+  public readonly photoUrl = input.required<string>();
 }

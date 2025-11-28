@@ -1,0 +1,19 @@
+import { httpResource } from '@angular/common/http';
+import { Injectable, InjectionToken, Resource } from '@angular/core';
+import { PetDto } from '@pawdar/shared';
+
+interface OwnedPets {
+  readonly all: Resource<PetDto[] | undefined>;
+}
+
+@Injectable()
+export class OwnedPetsImpl implements OwnedPets {
+  readonly #all = httpResource<PetDto[]>(() => '/pets/owned');
+
+  public readonly all = this.#all.asReadonly();
+}
+
+export const OWNED_PETS = new InjectionToken<OwnedPets>('OWNED_PETS', {
+  providedIn: 'root',
+  factory: () => new OwnedPetsImpl(),
+});

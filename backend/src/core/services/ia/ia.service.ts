@@ -69,8 +69,6 @@ export class IaService {
       ],
     });
 
-    console.log(result.text);
-
     if (!result.text) {
       return null;
     }

@@ -27,6 +27,7 @@ import {
 import { MatError, MatFormField, MatLabel, MatSuffix } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { Title } from '@angular/platform-browser';
+import { Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { CreatePetDto } from '@pawdar/shared';
 
@@ -66,6 +67,7 @@ class PetNew {
   readonly #fileManager = inject(FILE_MANAGER);
   readonly #currentUser = inject(CURRENT_USER);
   readonly #routes = APP_ROUTES;
+  readonly #router = inject(Router);
 
   protected readonly basePetCreate = signal<FormType>({
     birthDate: null,
@@ -148,51 +150,33 @@ class PetNew {
       const value = formResult().value();
 
       if (!this.formIsValid(value)) {
-        console.error('Invalid form');
         return;
       }
 
       const currentUser = this.#currentUser.current;
 
       if (!currentUser.hasValue()) {
-        console.error('No current user');
         return;
       }
 
       if (value.imageUrl instanceof File) {
-        console.log('Uploading image');
         value.imageUrl = await this.#fileManager.uploadTemp(
           value.imageUrl,
           currentUser.value().uid,
         );
       }
 
-      console.log('Creating pet');
       const createPetDto: CreatePetDto = {
         birthDate: value.birthDate?.toISOString() ?? '',
         imageUrl: value.imageUrl!,
         name: value.name,
       };
 
-      /*
-      console.log('Validating pet', createPetDto);
-      const zodResult = CreatePetDtoSchema.safeParse(createPetDto);
-
-      if (!zodResult.success) {
-        console.error('Invalid pet', zodResult.error.message);
-        return {
-          kind: 'error',
-          message: zodResult.error.message,
-        };
-      }
-      */
-
-      console.log('Creating pet');
       // TODO: Show loading, check try catch
       await this.#createPet.create(createPetDto);
       // TODO: refresh the list
 
-      console.log('Pet created');
+      await this.#router.navigate([this.#routes.PETS.LIST()]);
       return null;
     });
   }
