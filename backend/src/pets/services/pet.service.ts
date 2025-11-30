@@ -43,8 +43,13 @@ export class PetService {
     return this._petMapper.toDtoList(pets);
   }
 
-  public async getDetails(petId: string, user?: UserDto) {
-    const pet = await this._petRepository.findById(petId);
+  public async getDetails(
+    petId: string,
+    user?: UserDto,
+    latitude?: number,
+    longitude?: number,
+  ) {
+    const pet = await this._petRepository.findById(petId, latitude, longitude);
 
     if (!pet) {
       throw new NotFoundException('PET_NOT_FOUND');
@@ -78,7 +83,6 @@ export class PetService {
   public async create(createPetDto: CreatePetDto, user: UserDto) {
     const createPetDtoWithOwner = {
       ...createPetDto,
-      birthDate: createPetDto.birthDate,
       ownerId: user.id,
     };
 
@@ -89,9 +93,12 @@ export class PetService {
     }
 
     try {
+      const { imageUrl, ...rest } = createPetDtoWithOwner;
+
       const pet = await this._petRepository.create({
-        ...createPetDtoWithOwner,
+        ...rest,
         ...petData,
+        imagesUrl: [imageUrl],
       });
 
       return this._petMapper.toDto(pet);

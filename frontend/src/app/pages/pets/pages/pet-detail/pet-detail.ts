@@ -1,9 +1,41 @@
-import { Component } from '@angular/core';
+import { PET } from '@/pets';
+import { DatePipe } from '@angular/common';
+import { Component, inject, input, signal } from '@angular/core';
+import { MatButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
+import { MatProgressBar } from '@angular/material/progress-bar';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'pawdar-pet-detail',
-  imports: [],
+  imports: [MatIcon, DatePipe, TranslatePipe, MatProgressBar, MatButton],
   templateUrl: './pet-detail.html',
-  styleUrl: './pet-detail.css',
 })
-export class PetDetail {}
+export class PetDetail {
+  public readonly petId = input.required<string>();
+
+  readonly #pet = inject(PET);
+
+  protected readonly petResource = this.#pet.getCurrent(this.petId);
+
+  protected readonly currentImageIndex = signal(0);
+
+  protected nextImage(total: number) {
+    this.currentImageIndex.update((val) => (val + 1) % total);
+  }
+
+  protected prevImage(total: number) {
+    this.currentImageIndex.update((val) => (val - 1 + total) % total);
+  }
+
+  protected getStatusClass(status: string) {
+    switch (status) {
+      case 'LOST':
+        return 'bg-error text-on-error';
+      case 'FOUND':
+        return 'bg-primary text-on-primary';
+      default:
+        return 'bg-tertiary text-on-tertiary';
+    }
+  }
+}

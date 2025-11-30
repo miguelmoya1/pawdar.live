@@ -1,1 +1,211 @@
-<p>pet-detail works!</p>
+@if (petResource.isLoading()) {
+  <mat-progress-bar mode="indeterminate" />
+}
+
+@if (petResource.hasValue()) {
+  @let pet = petResource.value();
+  <div
+    class="container mx-auto max-w-7xl p-4 md:p-6 grid grid-cols-1 md:grid-cols-[1.2fr_0.8fr] gap-8 items-start"
+  >
+    <!-- LEFT COLUMN: Images & Description -->
+    <div class="space-y-6">
+      <!-- Image Carousel -->
+      <div
+        class="relative aspect-square md:aspect-4/3 rounded-[28px] overflow-hidden shadow-lg bg-(--mat-sys-surface-container-low) group"
+      >
+        <img [src]="pet.imagesUrl[currentImageIndex()]" class="w-full h-full object-cover" />
+
+        <!-- Status Overlay -->
+        @if (pet.status === 'MISSING' || pet.status === 'FOUND') {
+          <div
+            class="absolute top-4 left-4 px-4 py-2 rounded-full text-sm font-bold tracking-wider uppercase shadow-lg backdrop-blur-md"
+            [class]="getStatusClass(pet.status)"
+          >
+            @switch (pet.status) {
+              @case ('MISSING') {
+                {{ 'PET_DETAIL.STATUS_MISSING' | translate }}
+              }
+              @case ('FOUND') {
+                {{ 'PET_DETAIL.STATUS_FOUND' | translate }}
+              }
+            }
+          </div>
+        }
+
+        <!-- Carousel Controls -->
+        @if (pet.imagesUrl.length > 1) {
+          <div
+            class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 p-2 rounded-full bg-neutral/20 backdrop-blur-sm"
+          >
+            @for (img of pet.imagesUrl; track i; let i = $index) {
+              <button
+                (click)="currentImageIndex.set(i)"
+                class="w-2.5 h-2.5 rounded-full transition-all"
+                [class]="
+                  currentImageIndex() === i ? 'bg-surface w-6' : 'bg-surface/50 hover:bg-surface/80'
+                "
+              ></button>
+            }
+          </div>
+
+          <!-- Arrows for Desktop -->
+          <button
+            (click)="prevImage(pet.imagesUrl.length)"
+            class="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-surface/20 hover:bg-surface/40 backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity"
+          >
+            <mat-icon>chevron_left</mat-icon>
+          </button>
+          <button
+            (click)="nextImage(pet.imagesUrl.length)"
+            class="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-surface/20 hover:bg-surface/40 backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity"
+          >
+            <mat-icon>chevron_right</mat-icon>
+          </button>
+        }
+      </div>
+
+      <!-- Main Info -->
+      <div>
+        <div class="flex justify-between items-start mb-2">
+          <h1 class="text-4xl font-bold text-(--mat-sys-on-surface)">
+            {{ pet.name }}
+          </h1>
+          <span
+            class="text-sm font-medium px-3 py-1 rounded-full border text-(--mat-sys-on-surface-variant) border-(--mat-sys-outline)"
+          >
+            {{ pet.createdAt | date: 'longDate' }}
+          </span>
+        </div>
+        <div class="flex items-center gap-2 mb-6 text-primary">
+          <mat-icon>location_on</mat-icon>
+          <span class="font-medium underline cursor-pointer">{{
+            'PET_DETAIL.VIEW_LOCATION' | translate
+          }}</span>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+          <div
+            class="p-3 rounded-2xl border text-center bg-(--mat-sys-surface-container-low) border-(--mat-sys-outline-variant)"
+          >
+            <div class="text-xs uppercase font-bold opacity-60 mb-1">
+              {{ 'PET_DETAIL.BREED' | translate }}
+            </div>
+            <div class="font-medium truncate">{{ pet.breed || 'N/A' }}</div>
+          </div>
+          <div
+            class="p-3 rounded-2xl border text-center bg-(--mat-sys-surface-container-low) border-(--mat-sys-outline-variant)"
+          >
+            <div class="text-xs uppercase font-bold opacity-60 mb-1">
+              {{ 'PET_DETAIL.SEX' | translate }}
+            </div>
+            <div class="font-medium">
+              @switch (pet.sex) {
+                @case ('MALE') {
+                  {{ 'PET_DETAIL.MALE' | translate }}
+                }
+                @case ('FEMALE') {
+                  {{ 'PET_DETAIL.FEMALE' | translate }}
+                }
+                @default {
+                  {{ 'PET_DETAIL.GENDER' | translate }}
+                }
+              }
+            </div>
+          </div>
+          <div
+            class="p-3 rounded-2xl border text-center bg-(--mat-sys-surface-container-low) border-(--mat-sys-outline-variant)"
+          >
+            <div class="text-xs uppercase font-bold opacity-60 mb-1">
+              {{ 'PET_DETAIL.SIZE' | translate }}
+            </div>
+            <div class="font-medium">{{ pet.size || 'N/A' }}</div>
+          </div>
+          <div
+            class="p-3 rounded-2xl border text-center bg-(--mat-sys-surface-container-low) border-(--mat-sys-outline-variant)"
+          >
+            <div class="text-xs uppercase font-bold opacity-60 mb-1">
+              {{ 'PET_DETAIL.COLOR' | translate }}
+            </div>
+            <div class="font-medium">{{ pet.color || 'N/A' }}</div>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="p-5 rounded-3xl bg-(--mat-sys-surface-container-low)">
+          <h3 class="text-lg font-bold mb-2 flex items-center gap-2">
+            <mat-icon class="text-primary">auto_awesome</mat-icon>
+            {{ 'PET_DETAIL.AI_ANALYSIS' | translate }}
+          </h3>
+          <p class="leading-relaxed opacity-80 mb-4">{{ pet.aiDescription }}</p>
+
+          @if (pet.description) {
+            <h3 class="text-lg font-bold mb-2">{{ 'PET_DETAIL.OWNER_NOTE' | translate }}</h3>
+            <p class="leading-relaxed opacity-80 italic">"{{ pet.description }}"</p>
+          }
+
+          <div class="flex flex-wrap gap-2 mt-4">
+            @for (tag of pet.aiTags; track tag) {
+              <span
+                class="px-3 py-1 rounded-full text-xs font-bold border bg-surface border-(--mat-sys-outline-variant)"
+              >
+                #{{ tag }}
+              </span>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: Map & Actions (Sticky on Desktop) -->
+    <div class="space-y-6 md:sticky md:top-24">
+      <!-- Owner Card -->
+      <div
+        class="p-5 pb-0 rounded-3xl border shadow-sm bg-(--mat-sys-surface-container-high) border-(--mat-sys-outline-variant)"
+      >
+        <div class="flex items-center gap-4 mb-4">
+          <div
+            class="w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold bg-linear-to-br from-primary to-tertiary text-on-primary"
+          >
+            {{ pet.owner.name.charAt(0) }}
+          </div>
+          <div>
+            <div class="text-sm opacity-60">{{ 'PET_DETAIL.PUBLISHED_BY' | translate }}</div>
+            <div class="font-bold text-lg leading-none">{{ pet.owner.name }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map Placeholder -->
+      <div
+        class="rounded-3xl overflow-hidden border relative h-48 bg-(--mat-sys-surface-container) flex items-center justify-center group cursor-pointer border-(--mat-sys-outline-variant)"
+      >
+        <!-- Background pattern to simulate map -->
+        <div
+          class="absolute inset-0 opacity-10 bg-[radial-gradient(#000_1px,transparent_1px)] bg-size-[16px_16px]"
+        ></div>
+
+        <div
+          class="z-10 flex flex-col items-center gap-2 text-(--mat-sys-on-surface-variant) group-hover:scale-110 transition-transform"
+        >
+          <mat-icon class="text-4xl text-error drop-shadow-md">location_on</mat-icon>
+          <span class="font-medium text-sm bg-surface/80 px-2 py-1 rounded-md backdrop-blur-sm">
+            {{ 'PET_DETAIL.VIEW_GOOGLE_MAPS' | translate }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Alert Button -->
+      <button mat-flat-button class="w-full py-6! text-lg!">
+        <mat-icon>visibility</mat-icon>
+        {{ 'PET_DETAIL.REPORT_SIGHTING' | translate }}
+      </button>
+
+      <!-- Report Post Button -->
+      <button mat-button class="w-full">
+        <mat-icon>flag</mat-icon>
+        {{ 'PET_DETAIL.REPORT_POST' | translate }}
+      </button>
+    </div>
+  </div>
+}

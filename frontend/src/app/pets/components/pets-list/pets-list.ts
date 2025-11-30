@@ -1,23 +1,51 @@
-import { ResultState } from '@/shared';
-import { Component, input } from '@angular/core';
+import { ResultState, StatusVariant } from '@/shared';
+import { Component, input, output } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { PetDto } from '@pawdar/shared';
 import { PetCard } from '../pet-card/pet-card';
 
 @Component({
   selector: 'pawdar-pets-list',
-  imports: [ResultState, PetCard],
+  imports: [ResultState, PetCard, TranslatePipe],
+  host: {
+    class: 'flex flex-col gap-4',
+  },
   template: `
     @for (pet of pets(); track pet.id) {
-      <pawdar-pet-card [pet]="pet" />
+      <pawdar-pet-card
+        [pet]="pet"
+        (cardClick)="handleCardClick(pet)"
+        (sightingClick)="handleSightingClick(pet)"
+        (reportClick)="handleReportClick(pet)"
+      />
     } @empty {
       <pawdar-result-state
-        variant="primary"
-        label="EMPTY_PETS.LABEL"
-        subtitle="EMPTY_PETS.SUBTITLE"
+        [variant]="emptyVariant()"
+        [label]="emptyLabel() | translate"
+        [subtitle]="emptySubtitle() | translate"
       />
     }
   `,
 })
 export class PetsList {
   public readonly pets = input.required<PetDto[]>();
+  public readonly emptyLabel = input<string>('EMPTY_PETS.LABEL');
+  public readonly emptySubtitle = input<string>('EMPTY_PETS.SUBTITLE');
+  public readonly emptyVariant = input<StatusVariant>('primary');
+
+  public readonly petClick = output<PetDto>();
+  public readonly sightingClick = output<PetDto>();
+  public readonly reportClick = output<PetDto>();
+
+  public handleCardClick(pet: PetDto) {
+    this.petClick.emit(pet);
+  }
+
+  public handleSightingClick(pet: PetDto) {
+    this.sightingClick.emit(pet);
+  }
+
+  public handleReportClick(pet: PetDto) {
+    this.reportClick.emit(pet);
+  }
 }

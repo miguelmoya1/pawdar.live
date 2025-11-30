@@ -44,8 +44,10 @@ export class PetController {
   public async getPetDetails(
     @Param('petId') petId: string,
     @User() user: UserDto,
+    @Query('latitude') latitude?: number,
+    @Query('longitude') longitude?: number,
   ) {
-    return this.petService.getDetails(petId, user);
+    return this.petService.getDetails(petId, user, latitude, longitude);
   }
 
   @Post()

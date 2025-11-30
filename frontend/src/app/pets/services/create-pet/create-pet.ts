@@ -1,6 +1,6 @@
 import { inject, Injectable, InjectionToken } from '@angular/core';
 import { CreatePetDto, PetDto } from '@pawdar/shared';
-import { PETS_API } from '../data-access/pets-api';
+import { PETS_API } from '../../data-access/pets-api';
 
 interface CreatePet {
   create(createPetDto: CreatePetDto): Promise<PetDto>;

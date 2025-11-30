@@ -26,6 +26,7 @@ import {
 } from '@angular/material/datepicker';
 import { MatError, MatFormField, MatLabel, MatSuffix } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -53,6 +54,7 @@ interface FormType {
     MatButton,
     MatError,
     Field,
+    MatProgressSpinner,
   ],
   providers: [provideNativeDateAdapter()],
   host: {
@@ -62,12 +64,15 @@ interface FormType {
 })
 class PetNew {
   readonly #title = inject(Title);
+  readonly #router = inject(Router);
+
   readonly #toolbar = inject(TOOLBAR_SERVICE);
   readonly #createPet = inject(CREATE_PET);
   readonly #fileManager = inject(FILE_MANAGER);
   readonly #currentUser = inject(CURRENT_USER);
   readonly #routes = APP_ROUTES;
-  readonly #router = inject(Router);
+
+  protected readonly isLoading = signal(false);
 
   protected readonly basePetCreate = signal<FormType>({
     birthDate: null,
@@ -139,10 +144,12 @@ class PetNew {
   }
 
   protected handleSubmit(event: Event) {
+    this.isLoading.set(true);
     event.preventDefault();
     event.stopPropagation();
 
     if (!this.form().valid()) {
+      this.isLoading.set(false);
       return;
     }
 
@@ -150,12 +157,14 @@ class PetNew {
       const value = formResult().value();
 
       if (!this.formIsValid(value)) {
+        this.isLoading.set(false);
         return;
       }
 
       const currentUser = this.#currentUser.current;
 
       if (!currentUser.hasValue()) {
+        this.isLoading.set(false);
         return;
       }
 
@@ -177,6 +186,8 @@ class PetNew {
       // TODO: refresh the list
 
       await this.#router.navigate([this.#routes.PETS.LIST()]);
+
+      this.isLoading.set(false);
       return null;
     });
   }

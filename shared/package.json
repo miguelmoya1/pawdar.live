@@ -1,6 +1,6 @@
 {
   "name": "@pawdar/shared",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "Interfaces, DTOs and shared utilities for pawdar.live",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

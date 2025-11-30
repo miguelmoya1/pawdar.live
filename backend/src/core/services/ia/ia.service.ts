@@ -9,7 +9,8 @@ export interface GeneratedPetData {
   size?: PetSize | null;
   color?: string | null;
   breed?: string | null;
-  description?: string | null;
+  aiDescription: string;
+  aiTags: string[];
 }
 @Injectable()
 export class IaService {
@@ -34,9 +35,10 @@ export class IaService {
       },
       color: { type: 'string', nullable: true },
       breed: { type: 'string', nullable: true },
-      description: { type: 'string', nullable: true },
+      aiDescription: { type: 'string' },
+      aiTags: { type: 'array', items: { type: 'string' } },
     },
-    required: ['type'],
+    required: ['type', 'aiDescription', 'aiTags'],
   };
 
   readonly #promptPetImageGenerate = `You are a pet expert. Generate a description and data for the following pet image`;

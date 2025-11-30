@@ -1,11 +1,12 @@
 import { DatePipe, SlicePipe } from '@angular/common';
 import { Component, input, output, signal } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
+import { TranslatePipe } from '@ngx-translate/core';
 import { PetDto, PetStatus } from '@pawdar/shared';
 
 @Component({
   selector: 'pawdar-pet-card',
-  imports: [DatePipe, SlicePipe, MatIcon],
+  imports: [DatePipe, SlicePipe, MatIcon, TranslatePipe],
   template: `
     <article
       (click)="cardClick.emit(pet())"
@@ -21,7 +22,10 @@ import { PetDto, PetStatus } from '@pawdar/shared';
         class="absolute top-4 left-4 z-10 px-3 py-1.5 text-xs font-bold tracking-wider uppercase shadow-md rounded-full transition-transform group-hover:scale-105"
         [style]="getStatusStyle(pet().status)"
       >
-        {{ pet().status === 'MISSING' ? 'Perdido' : 'Encontrado' }}
+        {{
+          (pet().status === 'MISSING' ? 'PET_CARD.STATUS_MISSING' : 'PET_CARD.STATUS_FOUND')
+            | translate
+        }}
       </div>
 
       <div class="absolute top-4 right-4 z-10 flex gap-2">
@@ -29,7 +33,7 @@ import { PetDto, PetStatus } from '@pawdar/shared';
           (click)="$event.stopPropagation(); reportClick.emit(pet())"
           class="w-9 h-9 rounded-full backdrop-blur-md transition-colors flex items-center justify-center hover:bg-red-500 hover:text-white shadow-sm cursor-pointer"
           style="background-color: rgba(0,0,0,0.3); color: white;"
-          title="Reportar publicación"
+          [title]="'PET_CARD.REPORT_POST' | translate"
         >
           <mat-icon>flag</mat-icon>
         </button>
@@ -46,19 +50,19 @@ import { PetDto, PetStatus } from '@pawdar/shared';
           class="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent opacity-90"
         ></div>
 
-        @if(pet().imagesUrl.length > 1) {
+        @if (pet().imagesUrl.length > 1) {
           <div
             class="absolute bottom-28 right-4 flex gap-1 z-20"
             (click)="$event.stopPropagation()"
           >
-            @for(img of pet().imagesUrl; track $index) {
+            @for (img of pet().imagesUrl; track $index) {
               <span
                 class="block h-1.5 rounded-full transition-all duration-300 cursor-pointer hover:scale-125 shadow-sm"
                 (click)="currentIndex.set($index)"
                 [class.w-6]="currentIndex() === $index"
                 [class.w-1.5]="currentIndex() !== $index"
                 [class.bg-white]="currentIndex() === $index"
-                [class.bg-white/40]="currentIndex() !== $index"
+                [class.bg-gray-200]="currentIndex() !== $index"
               >
               </span>
             }
@@ -74,10 +78,13 @@ import { PetDto, PetStatus } from '@pawdar/shared';
               >
                 {{ pet().name }}
               </h2>
-              <p class="text-white/90 text-sm font-medium flex items-center gap-1 mt-1">
-                <mat-icon>location_on</mat-icon>
-                {{ pet().latitude ? 'A 1.2 km de ti' : 'Ubicación desconocida' }}
-              </p>
+
+              @if (pet().latitude && pet().longitude) {
+                <p class="text-white/90 text-sm font-medium flex items-center gap-1 mt-1">
+                  <mat-icon>location_on</mat-icon>
+                  {{ 'PET_CARD.NEAR_YOU' | translate }}
+                </p>
+              }
             </div>
             <div class="flex flex-col items-end text-xs font-medium text-white/80">
               <span>{{ pet().createdAt | date: 'MMM d' }}</span>
@@ -90,60 +97,45 @@ import { PetDto, PetStatus } from '@pawdar/shared';
       <div class="p-5 pt-4 grow flex flex-col">
         <div class="flex flex-wrap gap-2 mb-3">
           <span
-            class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium border"
-            style="
-                  background-color: var(--mat-sys-secondary-container);
-                  color: var(--mat-sys-on-secondary-container);
-                  border-color: var(--mat-sys-outline-variant);
-                "
+            class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium border bg-(--mat-sys-secondary-container) text-(--mat-sys-on-secondary-container) border-(--mat-sys-outline-variant)"
           >
-            {{ pet().breed || 'Raza desconocida' }}
+            {{ pet().breed || ('PET_CARD.UNKNOWN_BREED' | translate) }}
           </span>
           <span
-            class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium border"
-            style="background-color: var(--mat-sys-surface-container-high); border-color: var(--mat-sys-outline-variant);"
+            class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium border bg-(--mat-sys-surface-container-high) text-(--mat-sys-on-surface-container-high) border-(--mat-sys-outline-variant)"
           >
-            {{ pet().sex === 'MALE' ? 'Macho' : 'Hembra' }}
+            {{ (pet().sex === 'MALE' ? 'PET_CARD.MALE' : 'PET_CARD.FEMALE') | translate }}
           </span>
         </div>
 
         <div class="mb-4">
-          <p
-            class="line-clamp-2 transition-colors"
-            style="
-                color: var(--mat-sys-on-surface-variant);
-                font-family: var(--mat-sys-body-medium-font);
-                line-height: var(--mat-sys-body-medium-line-height);
-             "
-          >
-            {{ pet().aiDescription || pet().description || 'Sin descripción disponible.' }}
+          <p class="line-clamp-2 transition-colors text-sm text-white/70">
+            {{
+              pet().aiDescription || pet().description || ('PET_CARD.NO_DESCRIPTION' | translate)
+            }}
           </p>
         </div>
 
         <div class="mt-auto pt-2">
           <button
             (click)="$event.stopPropagation(); sightingClick.emit(pet())"
-            class="w-full py-3 px-4 rounded-xl font-bold text-sm transition-transform active:scale-95 flex items-center justify-center gap-2 group/btn shadow-md hover:shadow-lg"
-            style="
-                    background-color: var(--mat-sys-primary);
-                    color: var(--mat-sys-on-primary);
-                  "
+            class="w-full py-3 px-4 rounded-xl font-bold text-sm transition-transform active:scale-95 flex items-center justify-center gap-2 group/btn shadow-md hover:shadow-lg bg-(--mat-sys-primary) text-(--mat-sys-on-primary)"
           >
             <mat-icon>visibility</mat-icon>
-            Reportar Avistamiento
+            {{ 'PET_CARD.REPORT_SIGHTING' | translate }}
           </button>
 
           <div
             class="flex flex-wrap gap-1.5 mt-3 justify-center opacity-70 hover:opacity-100 transition-opacity"
           >
-          @for(tag of pet().aiTags | slice: 0 : 3; track tag) {
-            <span
-              class="text-[10px] uppercase tracking-wide"
-              style="color: var(--mat-sys-outline);"
-            >
-              #{{ tag }}
-            </span>
-          }
+            @for (tag of pet().aiTags | slice: 0 : 3; track tag) {
+              <span
+                class="text-[10px] uppercase tracking-wide"
+                style="color: var(--mat-sys-outline);"
+              >
+                #{{ tag }}
+              </span>
+            }
           </div>
         </div>
       </div>
@@ -183,6 +175,7 @@ export class PetCard {
     if (seconds < 60) return Math.floor(seconds) + ' s';
     if (seconds < 3600) return Math.floor(seconds / 60) + ' min';
     if (seconds < 86400) return Math.floor(seconds / 3600) + ' h';
+
     return Math.floor(seconds / 86400) + ' d';
   }
 }

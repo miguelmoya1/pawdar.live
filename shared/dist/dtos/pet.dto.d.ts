@@ -1,4 +1,4 @@
-import { PetSex, PetSize, PetStatus, PetType } from "../constants/pet.constants";
+import { PetSex, PetSize, PetStatus, PetType } from '../constants/pet.constants';
 export type PetDto = {
     id: string;
     name: string;
@@ -24,17 +24,18 @@ export type PetDto = {
     createdAt: Date;
     updatedAt: Date;
     deletedAt: Date | null;
+    distance?: number;
 };
 export type CreatePetDto = {
     name: string;
     birthDate: string;
     imageUrl: string;
 };
-export type UpdatePetDto = Partial<Pick<PetDto, "name" | "imagesUrl" | "birthDate" | "type" | "description" | "breed" | "color" | "sex" | "size">>;
+export type UpdatePetDto = Partial<Pick<PetDto, 'name' | 'imagesUrl' | 'birthDate' | 'type' | 'description' | 'breed' | 'color' | 'sex' | 'size'>>;
 export type GetNearbyPetsDto = {
     latitude?: number | null;
     longitude?: number | null;
     radiusKm?: number;
 };
-export type UpdateStatusPetDto = Pick<PetDto, "status"> & Partial<Pick<PetDto, "latitude" | "longitude">>;
+export type UpdateStatusPetDto = Pick<PetDto, 'status'> & Partial<Pick<PetDto, 'latitude' | 'longitude'>>;
 //# sourceMappingURL=pet.dto.d.ts.map

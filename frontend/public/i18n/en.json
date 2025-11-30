@@ -55,6 +55,38 @@
   },
   "EMPTY_PETS": {
     "LABEL": "No Pets Found",
-    "SUBTITLE": "It looks like there are no pets listed here yet. Be the first to add a lost or found pet and help reunite them with their family!"
+    "SUBTITLE": "It looks like there are no pets listed here yet. Be the first to add a lost or found pet and help reunite them with their family!",
+    "NO_PETS": "No Pets",
+    "NO_PETS_CREATE": "Create your first lost or found pet"
+  },
+  "PET_CARD": {
+    "STATUS_MISSING": "Missing",
+    "STATUS_FOUND": "Found",
+    "REPORT_POST": "Report post",
+    "NEAR_YOU": "1.2 km away",
+    "UNKNOWN_LOCATION": "Unknown location",
+    "UNKNOWN_BREED": "Unknown breed",
+    "MALE": "Male",
+    "FEMALE": "Female",
+    "NO_DESCRIPTION": "No description available.",
+    "REPORT_SIGHTING": "Report Sighting"
+  },
+  "PET_DETAIL": {
+    "STATUS_MISSING": "Missing",
+    "STATUS_FOUND": "Found",
+    "STATUS_ADOPTION": "For Adoption",
+    "VIEW_LOCATION": "View exact location on map",
+    "BREED": "Breed",
+    "SEX": "Sex",
+    "MALE": "Male",
+    "FEMALE": "Female",
+    "SIZE": "Size",
+    "COLOR": "Color",
+    "AI_ANALYSIS": "AI Analysis",
+    "OWNER_NOTE": "Owner's Note",
+    "PUBLISHED_BY": "Published by",
+    "VIEW_GOOGLE_MAPS": "View on Google Maps",
+    "REPORT_SIGHTING": "Have you seen it? Report sighting",
+    "REPORT_POST": "Report post"
   }
 }

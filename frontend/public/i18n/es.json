@@ -55,6 +55,38 @@
   },
   "EMPTY_PETS": {
     "LABEL": "No se encontraron mascotas",
-    "SUBTITLE": "Parece que aún no hay mascotas listadas aquí. ¡Sé el primero en agregar una mascota perdida o encontrada y ayuda a reunirla con su familia!"
+    "SUBTITLE": "Parece que aún no hay mascotas listadas aquí. ¡Sé el primero en agregar una mascota perdida o encontrada y ayuda a reunirla con su familia!",
+    "NO_PETS": "No tienes mascotas",
+    "NO_PETS_CREATE": "Crea tu primera mascota perdida o encontrada"
+  },
+  "PET_CARD": {
+    "STATUS_MISSING": "Perdido",
+    "STATUS_FOUND": "Encontrado",
+    "REPORT_POST": "Reportar publicación",
+    "NEAR_YOU": "A 1.2 km de ti",
+    "UNKNOWN_LOCATION": "Ubicación desconocida",
+    "UNKNOWN_BREED": "Raza desconocida",
+    "MALE": "Macho",
+    "FEMALE": "Hembra",
+    "NO_DESCRIPTION": "Sin descripción disponible.",
+    "REPORT_SIGHTING": "Reportar Avistamiento"
+  },
+  "PET_DETAIL": {
+    "STATUS_MISSING": "Perdido",
+    "STATUS_FOUND": "Encontrado",
+    "STATUS_ADOPTION": "En Adopción",
+    "VIEW_LOCATION": "Ver ubicación exacta en el mapa",
+    "BREED": "Raza",
+    "SEX": "Sexo",
+    "MALE": "Macho",
+    "FEMALE": "Hembra",
+    "SIZE": "Tamaño",
+    "COLOR": "Color",
+    "AI_ANALYSIS": "Análisis IA",
+    "OWNER_NOTE": "Nota del Dueño",
+    "PUBLISHED_BY": "Publicado por",
+    "VIEW_GOOGLE_MAPS": "Ver en Google Maps",
+    "REPORT_SIGHTING": "¿Lo has visto? Reportar avistamiento",
+    "REPORT_POST": "Reportar publicación"
   }
 }

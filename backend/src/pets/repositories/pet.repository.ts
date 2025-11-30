@@ -17,6 +17,7 @@ type PetWithOwner = Pet & {
     id: string;
     name: string;
   };
+  distance?: number;
 };
 
 @Injectable()
@@ -30,6 +31,10 @@ export class PetRepository {
         ...getTableColumns(pets),
         ownerId: users.id,
         ownerName: users.name,
+        distance: sql<number>`ST_Distance(
+          ${pets.location},
+          ST_MakePoint(${longitude}, ${latitude})::geography
+        )`,
       })
       .from(pets)
       .leftJoin(users, eq(pets.ownerId, users.id))
@@ -71,7 +76,41 @@ export class PetRepository {
     return result as PetWithOwner[];
   }
 
-  public async findById(petId: string) {
+  public async findById(
+    petId: string,
+    latitude?: number | null,
+    longitude?: number | null,
+  ) {
+    if (latitude && longitude) {
+      const result = await this._db.db
+        .select({
+          ...getTableColumns(pets),
+          ownerId: users.id,
+          ownerName: users.name,
+          distance: sql<number>`ST_Distance(
+            ${pets.location},
+            ST_MakePoint(${longitude}, ${latitude})::geography
+          )`,
+        })
+        .from(pets)
+        .leftJoin(users, eq(pets.ownerId, users.id))
+        .where(
+          and(
+            eq(pets.id, petId),
+            or(isNull(pets.deletedAt), gt(pets.deletedAt, new Date())),
+          ),
+        )
+        .limit(1);
+
+      if (result.length === 0) return undefined;
+
+      const pet = result[0];
+      return {
+        ...pet,
+        owner: { id: pet.ownerId!, name: pet.ownerName! },
+      } as PetWithOwner;
+    }
+
     const result = await this._db.db.query.pets.findFirst({
       where: and(
         eq(pets.id, petId),
@@ -122,12 +161,6 @@ export class PetRepository {
       .returning()
       .then((res) => res[0]);
 
-    // Fetch owner to return PetWithOwner
-    // Or just return Pet and let service handle it?
-    // The service expects Pet with owner for mapping?
-    // Service: return this._petMapper.toDto(pet);
-    // PetMapper likely needs owner.
-    // So I should fetch it.
     return this.findById(result.id) as Promise<PetWithOwner>;
   }
 

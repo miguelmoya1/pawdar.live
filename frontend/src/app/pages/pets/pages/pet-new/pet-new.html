@@ -26,8 +26,14 @@
   </mat-form-field>
 
   <div class="w-full flex justify-end">
-    <button type="submit" mat-button [disabled]="!form().valid()">
-      {{ 'COMMON.CREATE' | translate }}
+    <button type="submit" mat-button [disabled]="!form().valid() || isLoading()">
+      <div class="flex items-center gap-2">
+        @if (isLoading()) {
+          <mat-spinner class="inline" diameter="20" />
+        }
+
+        {{ 'COMMON.CREATE' | translate }}
+      </div>
     </button>
   </div>
 </form>
