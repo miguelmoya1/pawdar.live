@@ -2,11 +2,14 @@ import { APP_ROUTES } from '@/core/constants';
 import { AUTH, TOOLBAR_SERVICE } from '@/core/services';
 import { PETS, PetsList } from '@/pets';
 import { Loading, ResultState } from '@/shared';
+import { ReportCreate } from '@/sightings';
 import { Component, effect, inject } from '@angular/core';
 import { MatButton } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
+import { PetDto } from '@pawdar/shared';
 
 @Component({
   selector: 'pawdar-pets',
@@ -25,7 +28,11 @@ import { Router } from '@angular/router';
     }
 
     @if (petsResource.hasValue()) {
-      <pawdar-pets-list [pets]="petsResource.value()" />
+      <pawdar-pets-list
+        [pets]="petsResource.value()"
+        (sightingClick)="handleSightingClick($event)"
+        (reportClick)="handleReportClick($event)"
+      />
     }
 
     <button
@@ -44,6 +51,7 @@ class Pets {
   readonly #router = inject(Router);
   readonly #toolbarService = inject(TOOLBAR_SERVICE);
   readonly #auth = inject(AUTH);
+  readonly #dialog = inject(MatDialog);
   constructor() {
     // TODO: Translate
     this.#title.setTitle('PAWDAR - All Pets');
@@ -72,6 +80,17 @@ class Pets {
     if (isLoggedIn) {
       this.#router.navigate(APP_ROUTES.PETS.NEW());
     }
+  }
+
+  protected handleSightingClick(pet: PetDto) {
+    // ...
+  }
+
+  protected handleReportClick(pet: PetDto) {
+    this.#dialog.open(ReportCreate, {
+      data: { petId: pet.id },
+      width: '500px',
+    });
   }
 }
 

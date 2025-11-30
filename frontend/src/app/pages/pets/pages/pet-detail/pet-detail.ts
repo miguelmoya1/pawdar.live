@@ -1,7 +1,9 @@
 import { PET } from '@/pets';
+import { ReportCreate } from '@/sightings';
 import { DatePipe } from '@angular/common';
 import { Component, inject, input, signal } from '@angular/core';
 import { MatButton } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { MatProgressBar } from '@angular/material/progress-bar';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -15,6 +17,7 @@ export class PetDetail {
   public readonly petId = input.required<string>();
 
   readonly #pet = inject(PET);
+  readonly #dialog = inject(MatDialog);
 
   protected readonly petResource = this.#pet.getCurrent(this.petId);
 
@@ -43,5 +46,12 @@ export class PetDetail {
       return `${Math.round(meters)} m`;
     }
     return `${(meters / 1000).toFixed(1)} km`;
+  }
+
+  protected handleReportClick() {
+    this.#dialog.open(ReportCreate, {
+      data: { petId: this.petId() },
+      width: '500px',
+    });
   }
 }

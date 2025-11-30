@@ -12,6 +12,7 @@
       "@/core/interceptors": ["src/app/core/interceptors/index.ts"],
       "@/shared": ["src/app/shared/index.ts"],
       "@/pets": ["src/app/pets/index.ts"],
+      "@/sightings": ["src/app/sightings/index.ts"],
       "@/users": ["src/app/users/index.ts"]
     }
   },

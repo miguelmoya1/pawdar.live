@@ -1,0 +1,47 @@
+<h2 mat-dialog-title>{{ 'REPORT.TITLE' | translate }}</h2>
+
+<mat-dialog-content>
+  <form id="report-form" class="flex flex-col gap-4" (submit)="handleSubmit($event)">
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'REPORT.REASON' | translate }}</mat-label>
+      <mat-select [field]="form.reason">
+        @for (reason of reasons; track reason) {
+          <mat-option [value]="reason">
+            {{ 'REPORT.REASONS.' + (reason | uppercase) | translate }}
+          </mat-option>
+        }
+      </mat-select>
+      <mat-error>{{ form.reason().errors().at(0)?.message | translate }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'REPORT.MESSAGE' | translate }}</mat-label>
+      <textarea
+        matInput
+        [field]="form.message"
+        rows="4"
+        placeholder="{{ 'REPORT.MESSAGE_PLACEHOLDER' | translate }}"
+      ></textarea>
+      <mat-error>{{ form.message().errors().at(0)?.message | translate }}</mat-error>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close [disabled]="isLoading()">
+    {{ 'COMMON.CANCEL' | translate }}
+  </button>
+  <button
+    mat-flat-button
+    color="warn"
+    type="submit"
+    form="report-form"
+    [disabled]="isLoading() || form().invalid()"
+  >
+    @if (isLoading()) {
+      <mat-spinner diameter="20"></mat-spinner>
+    } @else {
+      {{ 'REPORT.SUBMIT' | translate }}
+    }
+  </button>
+</mat-dialog-actions>

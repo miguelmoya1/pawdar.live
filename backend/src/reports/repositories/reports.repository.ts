@@ -1,0 +1,41 @@
+import { DatabaseRepository } from '@/core';
+import { Injectable } from '@nestjs/common';
+import { eq } from 'drizzle-orm';
+import { NewReport, Report, reports } from '../../core/database/schema';
+
+type ReportWithReporter = Report & {
+  reporter: {
+    id: string;
+    name: string;
+  };
+};
+
+@Injectable()
+export class ReportsRepository {
+  constructor(private _db: DatabaseRepository) {}
+
+  public async create(data: Partial<NewReport>) {
+    const result = await this._db.db
+      .insert(reports)
+      .values(data as NewReport)
+      .returning()
+      .then((res) => res[0]);
+
+    return this.findById(result.id) as Promise<ReportWithReporter>;
+  }
+
+  public async findById(reportId: string) {
+    const result = await this._db.db.query.reports.findFirst({
+      where: eq(reports.id, reportId),
+      with: {
+        reporter: {
+          columns: {
+            id: true,
+            name: true,
+          },
+        },
+      },
+    });
+    return result as ReportWithReporter | undefined;
+  }
+}
