@@ -87,6 +87,7 @@
     "PUBLISHED_BY": "Published by",
     "VIEW_GOOGLE_MAPS": "View on Google Maps",
     "REPORT_SIGHTING": "Have you seen it? Report sighting",
-    "REPORT_POST": "Report post"
+    "REPORT_POST": "Report post",
+    "GENDER": "Gender"
   }
 }

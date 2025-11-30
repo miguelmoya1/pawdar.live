@@ -79,7 +79,14 @@ import { PetDto, PetStatus } from '@pawdar/shared';
                 {{ pet().name }}
               </h2>
 
-              @if (pet().latitude && pet().longitude) {
+              @if (pet().distance) {
+                <p class="text-white/90 text-sm font-medium flex items-center gap-1 mt-1">
+                  <mat-icon>location_on</mat-icon>
+                  {{
+                    'PET_CARD.DISTANCE' | translate: { distance: formatDistance(pet().distance!) }
+                  }}
+                </p>
+              } @else if (pet().latitude && pet().longitude) {
                 <p class="text-white/90 text-sm font-medium flex items-center gap-1 mt-1">
                   <mat-icon>location_on</mat-icon>
                   {{ 'PET_CARD.NEAR_YOU' | translate }}
@@ -177,5 +184,12 @@ export class PetCard {
     if (seconds < 86400) return Math.floor(seconds / 3600) + ' h';
 
     return Math.floor(seconds / 86400) + ' d';
+  }
+
+  protected formatDistance(meters: number): string {
+    if (meters < 1000) {
+      return `${Math.round(meters)} m`;
+    }
+    return `${(meters / 1000).toFixed(1)} km`;
   }
 }

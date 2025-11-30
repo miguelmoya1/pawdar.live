@@ -81,6 +81,9 @@
           <span class="font-medium underline cursor-pointer">{{
             'PET_DETAIL.VIEW_LOCATION' | translate
           }}</span>
+          @if (pet.distance) {
+            <span>• {{ formatDistance(pet.distance) }}</span>
+          }
         </div>
 
         <!-- Stats Grid -->
