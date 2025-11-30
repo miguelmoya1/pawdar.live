@@ -1,9 +1,8 @@
-import { DatabaseRepository } from '@/core';
+import { DatabaseRepository, users } from '@/core';
 import { Injectable } from '@nestjs/common';
 import type { UpdateUserDto } from '@pawdar/shared';
 import { and, eq, gt, isNull, or } from 'drizzle-orm';
 import { DecodedIdToken } from 'firebase-admin/auth';
-import { users } from '../../core/database/schema';
 
 @Injectable()
 export class UserRepository {

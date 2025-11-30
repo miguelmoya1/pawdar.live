@@ -29,14 +29,16 @@ import { PetDto, PetStatus } from '@pawdar/shared';
       </div>
 
       <div class="absolute top-4 right-4 z-10 flex gap-2">
-        <button
-          (click)="$event.stopPropagation(); reportClick.emit(pet())"
-          class="w-9 h-9 rounded-full backdrop-blur-md transition-colors flex items-center justify-center hover:bg-red-500 hover:text-white shadow-sm cursor-pointer"
-          style="background-color: rgba(0,0,0,0.3); color: white;"
-          [title]="'PET_CARD.REPORT_POST' | translate"
-        >
-          <mat-icon>flag</mat-icon>
-        </button>
+        @if (showReportButton()) {
+          <button
+            (click)="$event.stopPropagation(); reportClick.emit(pet())"
+            class="w-9 h-9 rounded-full backdrop-blur-md transition-colors flex items-center justify-center hover:bg-red-500 hover:text-white shadow-sm cursor-pointer"
+            style="background-color: rgba(0,0,0,0.3); color: white;"
+            [title]="'PET_CARD.REPORT_POST' | translate"
+          >
+            <mat-icon>flag</mat-icon>
+          </button>
+        }
       </div>
 
       <div class="relative aspect-4/5 bg-gray-200 overflow-hidden">
@@ -151,6 +153,7 @@ import { PetDto, PetStatus } from '@pawdar/shared';
 })
 export class PetCard {
   public readonly pet = input.required<PetDto>();
+  public readonly showReportButton = input(true);
 
   public readonly cardClick = output<PetDto>();
   public readonly sightingClick = output<PetDto>();

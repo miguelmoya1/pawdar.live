@@ -1,7 +1,6 @@
-import { DatabaseRepository } from '@/core';
+import { DatabaseRepository, NewReport, Report, reports } from '@/core';
 import { Injectable } from '@nestjs/common';
 import { eq } from 'drizzle-orm';
-import { NewReport, Report, reports } from '../../core/database/schema';
 
 type ReportWithReporter = Report & {
   reporter: {

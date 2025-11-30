@@ -13,7 +13,7 @@
       <div
         class="relative aspect-square md:aspect-4/3 rounded-[28px] overflow-hidden shadow-lg bg-(--mat-sys-surface-container-low) group"
       >
-        <img [src]="pet.imagesUrl[currentImageIndex()]" class="w-full h-full object-cover" />
+        <img [src]="images()[currentImageIndex()]" class="w-full h-full object-cover" />
 
         <!-- Status Overlay -->
         @if (pet.status === 'MISSING' || pet.status === 'FOUND') {
@@ -33,11 +33,11 @@
         }
 
         <!-- Carousel Controls -->
-        @if (pet.imagesUrl.length > 1) {
+        @if (images().length > 1) {
           <div
             class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 p-2 rounded-full bg-neutral/20 backdrop-blur-sm"
           >
-            @for (img of pet.imagesUrl; track i; let i = $index) {
+            @for (img of images(); track i; let i = $index) {
               <button
                 (click)="currentImageIndex.set(i)"
                 class="w-2.5 h-2.5 rounded-full transition-all"
@@ -50,13 +50,13 @@
 
           <!-- Arrows for Desktop -->
           <button
-            (click)="prevImage(pet.imagesUrl.length)"
+            (click)="prevImage(images().length)"
             class="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-surface/20 hover:bg-surface/40 backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity"
           >
             <mat-icon>chevron_left</mat-icon>
           </button>
           <button
-            (click)="nextImage(pet.imagesUrl.length)"
+            (click)="nextImage(images().length)"
             class="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-surface/20 hover:bg-surface/40 backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity"
           >
             <mat-icon>chevron_right</mat-icon>
@@ -205,10 +205,12 @@
       </button>
 
       <!-- Report Post Button -->
-      <button mat-button class="w-full" (click)="handleReportClick()">
-        <mat-icon>flag</mat-icon>
-        {{ 'PET_DETAIL.REPORT_POST' | translate }}
-      </button>
+      @if (!isOwner()) {
+        <button mat-button class="w-full" (click)="handleReportClick()">
+          <mat-icon>flag</mat-icon>
+          {{ 'PET_DETAIL.REPORT_POST' | translate }}
+        </button>
+      }
     </div>
   </div>
 }

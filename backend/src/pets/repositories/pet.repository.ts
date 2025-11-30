@@ -1,4 +1,4 @@
-import { DatabaseRepository } from '@/core';
+import { DatabaseRepository, NewPet, Pet, pets, users } from '@/core';
 import { Injectable } from '@nestjs/common';
 import {
   and,
@@ -10,7 +10,6 @@ import {
   or,
   sql,
 } from 'drizzle-orm';
-import { NewPet, Pet, pets, users } from '../../core/database/schema';
 
 type PetWithOwner = Pet & {
   owner: {

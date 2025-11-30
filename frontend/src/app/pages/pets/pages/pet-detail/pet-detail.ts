@@ -1,7 +1,8 @@
+import { CURRENT_USER } from '@/core/services';
 import { PET } from '@/pets';
 import { ReportCreate } from '@/sightings';
 import { DatePipe } from '@angular/common';
-import { Component, inject, input, signal } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
@@ -16,10 +17,15 @@ import { TranslatePipe } from '@ngx-translate/core';
 export class PetDetail {
   public readonly petId = input.required<string>();
 
+  readonly #currentUser = inject(CURRENT_USER);
   readonly #pet = inject(PET);
   readonly #dialog = inject(MatDialog);
 
   protected readonly petResource = this.#pet.getCurrent(this.petId);
+  protected readonly isOwner = computed(
+    () => this.#currentUser.current.value()?.id === this.petResource.value()?.ownerId,
+  );
+  protected readonly images = computed(() => this.petResource.value()?.imagesUrl || []);
 
   protected readonly currentImageIndex = signal(0);
 

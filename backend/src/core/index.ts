@@ -1,4 +1,5 @@
 export { CoreModule } from './core.module';
+export * from './database/schema';
 export { BaseAuthGuard } from './guards/base-auth.guard';
 export { DatabaseRepository } from './repositories/database.repository';
 export { FirebaseRepository } from './repositories/firebase.repository';
