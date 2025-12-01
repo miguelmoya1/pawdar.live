@@ -1,4 +1,4 @@
-import { AUTH } from '@/core/services';
+import { AUTH, CURRENT_USER } from '@/core/services';
 import { NgOptimizedImage } from '@angular/common';
 import { Component, computed, inject, output } from '@angular/core';
 import { MatIconButton } from '@angular/material/button';
@@ -39,6 +39,7 @@ import { TOOLBAR_SERVICE } from '../../services/toolbar/toolbar.service';
 export class Toolbar {
   readonly #toolbarService = inject(TOOLBAR_SERVICE);
   readonly #auth = inject(AUTH);
+  readonly #currentUser = inject(CURRENT_USER);
   readonly #router = inject(Router);
 
   public readonly onBackClick = output<void>();
@@ -48,7 +49,9 @@ export class Toolbar {
   protected readonly showProfileButton = this.#toolbarService.showProfileButton;
 
   protected readonly isLogged = this.#auth.isLoggedIn;
-  protected readonly userPhotoUrl = computed(() => this.#auth.user()?.photoURL ?? null);
+  protected readonly userPhotoUrl = computed(
+    () => this.#currentUser.current.value()?.image ?? null,
+  );
 
   protected handleBackClick() {
     this.onBackClick.emit();

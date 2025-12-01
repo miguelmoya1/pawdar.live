@@ -11,6 +11,7 @@ export class UserMapper {
       email: user.email,
       fcmTokens: user.fcmTokens,
       name: user.name,
+      image: user.image,
       role: user.role,
       createdAt: user.createdAt,
       updatedAt: user.updatedAt,

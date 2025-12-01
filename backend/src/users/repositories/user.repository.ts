@@ -33,11 +33,13 @@ export class UserRepository {
         uid: user.uid,
         email: user.email || '',
         name: user.email?.split('@')[0] || 'Unnamed',
+        image: user.picture,
         role: 'USER',
       })
       .onConflictDoUpdate({
         target: users.uid,
         set: {
+          image: user.picture,
           updatedAt: new Date(),
         },
       })

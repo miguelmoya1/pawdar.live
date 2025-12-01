@@ -1,4 +1,4 @@
-import { AUTH, CURRENT_USER } from '@/core/services';
+import { CURRENT_USER } from '@/core/services';
 import { OWNED_PETS, PetsList } from '@/pets';
 import { Loading } from '@/shared';
 import { ProfileView } from '@/users';
@@ -27,8 +27,6 @@ import { PetDto } from '@pawdar/shared';
         [emptySubtitle]="'EMPTY_PETS.NO_PETS_CREATE'"
         [showReportButton]="false"
         (petClick)="handlePetClick($event)"
-        (sightingClick)="handleSightingClick($event)"
-        (reportClick)="handleReportClick($event)"
       />
     }
   `,
@@ -39,21 +37,16 @@ import { PetDto } from '@pawdar/shared';
 class Profile {
   readonly #currentUser = inject(CURRENT_USER);
   readonly #ownedPets = inject(OWNED_PETS);
-  readonly #auth = inject(AUTH);
   readonly #router = inject(Router);
 
   protected readonly userResource = this.#currentUser.current;
-  protected readonly photoUrl = computed(() => this.#auth.user()?.photoURL || '');
+  protected readonly photoUrl = computed(() => this.userResource.value()?.image || '');
 
   protected readonly ownedPetsResource = this.#ownedPets.all;
 
   public handlePetClick(pet: PetDto) {
     this.#router.navigate(['/pets', pet.id]);
   }
-
-  public handleSightingClick(pet: PetDto) {}
-
-  public handleReportClick(pet: PetDto) {}
 }
 
 export default Profile;

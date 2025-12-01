@@ -3,7 +3,7 @@ import type { PetDto, PetSex, PetSize, PetType } from '@pawdar/shared';
 import { Pet } from '../../core/database/schema';
 
 type PetParam = Pet & {
-  owner: { id: string; name: string };
+  owner: { id: string; name: string; image: string | null };
   distance?: number;
 };
 
@@ -23,6 +23,7 @@ export class PetMapper {
       owner: {
         id: pet.owner.id,
         name: pet.owner.name,
+        image: pet.owner.image,
       },
       imagesUrl: pet.imagesUrl,
       ownerId: pet.ownerId,

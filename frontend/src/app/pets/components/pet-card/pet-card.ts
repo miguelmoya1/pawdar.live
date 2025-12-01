@@ -98,6 +98,24 @@ import { PetDto, PetStatus } from '@pawdar/shared';
             <div class="flex flex-col items-end text-xs font-medium text-white/80">
               <span>{{ pet().createdAt | date: 'MMM d' }}</span>
               <span>{{ getTimeAgo(pet().createdAt) }}</span>
+              <div class="flex items-center gap-1 mt-1">
+                @if (pet().owner.image) {
+                  <img
+                    [src]="pet().owner.image"
+                    class="w-5 h-5 rounded-full object-cover border border-white/50"
+                    [alt]="pet().owner.name"
+                  />
+                } @else {
+                  <div
+                    class="w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center text-[10px] font-bold border border-white/50"
+                  >
+                    {{ pet().owner.name.charAt(0) }}
+                  </div>
+                }
+                <span class="text-[10px] opacity-80 truncate max-w-[60px]">
+                  {{ pet().owner.name }}
+                </span>
+              </div>
             </div>
           </div>
         </div>

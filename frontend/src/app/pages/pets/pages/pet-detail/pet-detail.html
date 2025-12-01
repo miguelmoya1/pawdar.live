@@ -168,9 +168,17 @@
       >
         <div class="flex items-center gap-4 mb-4">
           <div
-            class="w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold bg-linear-to-br from-primary to-tertiary text-on-primary"
+            class="w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold bg-linear-to-br from-primary to-tertiary text-on-primary overflow-hidden"
           >
-            {{ pet.owner.name.charAt(0) }}
+            @if (pet.owner.image) {
+              <img
+                [src]="pet.owner.image"
+                [alt]="pet.owner.name"
+                class="w-full h-full object-cover"
+              />
+            } @else {
+              {{ pet.owner.name.charAt(0) }}
+            }
           </div>
           <div>
             <div class="text-sm opacity-60">{{ 'PET_DETAIL.PUBLISHED_BY' | translate }}</div>

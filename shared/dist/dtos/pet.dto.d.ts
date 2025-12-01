@@ -20,6 +20,7 @@ export type PetDto = {
     owner: {
         id: string;
         name: string;
+        image: string | null;
     };
     createdAt: Date;
     updatedAt: Date;

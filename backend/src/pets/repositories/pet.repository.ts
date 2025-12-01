@@ -15,6 +15,7 @@ type PetWithOwner = Pet & {
   owner: {
     id: string;
     name: string;
+    image: string | null;
   };
   distance?: number;
 };
@@ -30,6 +31,7 @@ export class PetRepository {
         ...getTableColumns(pets),
         ownerId: users.id,
         ownerName: users.name,
+        ownerImage: users.image,
         distance: sql<number>`ST_Distance(
           ${pets.location},
           ST_MakePoint(${longitude}, ${latitude})::geography
@@ -52,7 +54,7 @@ export class PetRepository {
 
     return petsWithOwners.map((pet) => ({
       ...pet,
-      owner: { id: pet.ownerId!, name: pet.ownerName! },
+      owner: { id: pet.ownerId!, name: pet.ownerName!, image: pet.ownerImage },
     })) as PetWithOwner[];
   }
 
@@ -67,6 +69,7 @@ export class PetRepository {
           columns: {
             id: true,
             name: true,
+            image: true,
           },
         },
       },
@@ -86,6 +89,7 @@ export class PetRepository {
           ...getTableColumns(pets),
           ownerId: users.id,
           ownerName: users.name,
+          ownerImage: users.image,
           distance: sql<number>`ST_Distance(
             ${pets.location},
             ST_MakePoint(${longitude}, ${latitude})::geography
@@ -106,7 +110,11 @@ export class PetRepository {
       const pet = result[0];
       return {
         ...pet,
-        owner: { id: pet.ownerId!, name: pet.ownerName! },
+        owner: {
+          id: pet.ownerId!,
+          name: pet.ownerName!,
+          image: pet.ownerImage,
+        },
       } as PetWithOwner;
     }
 
@@ -120,6 +128,7 @@ export class PetRepository {
           columns: {
             id: true,
             name: true,
+            image: true,
           },
         },
       },
@@ -138,6 +147,7 @@ export class PetRepository {
           columns: {
             id: true,
             name: true,
+            image: true,
           },
         },
       },

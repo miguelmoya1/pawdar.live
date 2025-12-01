@@ -6,7 +6,6 @@ import {
   idToken,
   signInWithPopup,
   signOut,
-  User,
   user,
 } from '@angular/fire/auth';
 
@@ -14,7 +13,6 @@ export interface Auth {
   readonly isLoggedIn: Signal<boolean>;
   readonly isReady: Signal<boolean>;
   readonly idToken: Signal<string | null | undefined>;
-  readonly user: Signal<User | null | undefined>;
 
   loginGoogle(): Promise<boolean>;
   logout(): Promise<void>;
@@ -26,11 +24,11 @@ class AuthImpl implements Auth {
   readonly #googleProvider = new GoogleAuthProvider();
   readonly #user$ = user(this.#auth);
   readonly #idToken$ = idToken(this.#auth);
+  readonly #user = toSignal(this.#user$);
 
-  public readonly user = toSignal(this.#user$);
   public readonly idToken = toSignal(this.#idToken$);
-  public readonly isReady = computed(() => this.user() !== undefined);
-  public readonly isLoggedIn = computed(() => !!this.user());
+  public readonly isReady = computed(() => this.#user() !== undefined);
+  public readonly isLoggedIn = computed(() => !!this.#user());
 
   constructor() {
     this.#initialize();

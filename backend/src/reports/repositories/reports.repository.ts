@@ -6,6 +6,7 @@ type ReportWithReporter = Report & {
   reporter: {
     id: string;
     name: string;
+    image: string | null;
   };
 };
 
@@ -31,6 +32,7 @@ export class ReportsRepository {
           columns: {
             id: true,
             name: true,
+            image: true,
           },
         },
       },
