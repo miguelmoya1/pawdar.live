@@ -2,7 +2,7 @@ import { APP_ROUTES } from '@/core/constants';
 import { AUTH, TOOLBAR_SERVICE } from '@/core/services';
 import { PETS, PetsList } from '@/pets';
 import { Loading, ResultState } from '@/shared';
-import { ReportCreate } from '@/sightings';
+import { ReportCreate, SightingCreate } from '@/sightings';
 import { Component, effect, inject } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
@@ -10,7 +10,6 @@ import { MatIcon } from '@angular/material/icon';
 import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { PetDto } from '@pawdar/shared';
-import { SightingCreate } from '../../sightings/components/sighting-create/sighting-create';
 
 @Component({
   selector: 'pawdar-pets',

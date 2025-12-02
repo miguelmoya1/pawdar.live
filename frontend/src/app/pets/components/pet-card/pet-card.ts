@@ -19,15 +19,17 @@ import { PetDto, PetStatus } from '@pawdar/shared';
         color: var(--mat-sys-on-surface);
       "
     >
-      <div
-        class="absolute top-4 left-4 z-10 px-3 py-1.5 text-xs font-bold tracking-wider uppercase shadow-md rounded-full transition-transform group-hover:scale-105"
-        [style]="getStatusStyle(pet().status)"
-      >
-        {{
-          (pet().status === 'MISSING' ? 'PET_CARD.STATUS_MISSING' : 'PET_CARD.STATUS_FOUND')
-            | translate
-        }}
-      </div>
+      @if (pet().status === 'MISSING' || pet().status === 'FOUND') {
+        <div
+          class="absolute top-4 left-4 z-10 px-3 py-1.5 text-xs font-bold tracking-wider uppercase shadow-md rounded-full transition-transform group-hover:scale-105"
+          [style]="getStatusStyle(pet().status)"
+        >
+          {{
+            (pet().status === 'MISSING' ? 'PET_CARD.STATUS_MISSING' : 'PET_CARD.STATUS_FOUND')
+              | translate
+          }}
+        </div>
+      }
 
       <div class="absolute top-4 right-4 z-10 flex gap-2">
         @if (showReportButton()) {

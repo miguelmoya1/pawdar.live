@@ -1,4 +1,5 @@
 import { PetSex, PetSize, PetStatus, PetType } from '../constants/pet.constants';
+import { SightingDto } from './sighting.dto';
 export type PetDto = {
     id: string;
     name: string;
@@ -26,6 +27,7 @@ export type PetDto = {
     updatedAt: Date;
     deletedAt: Date | null;
     distance?: number;
+    sightings?: SightingDto[];
 };
 export type CreatePetDto = {
     name: string;

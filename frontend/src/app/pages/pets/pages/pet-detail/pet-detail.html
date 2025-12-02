@@ -78,9 +78,11 @@
         </div>
         <div class="flex items-center gap-2 mb-6 text-primary">
           <mat-icon>location_on</mat-icon>
-          <span class="font-medium underline cursor-pointer">{{
-            'PET_DETAIL.VIEW_LOCATION' | translate
-          }}</span>
+          @if (hasLocation()) {
+            <span class="font-medium underline cursor-pointer">{{
+              'PET_DETAIL.VIEW_LOCATION' | translate
+            }}</span>
+          }
           @if (pet.distance) {
             <span>• {{ formatDistance(pet.distance) }}</span>
           }
@@ -188,23 +190,62 @@
       </div>
 
       <!-- Map Placeholder -->
-      <div
-        class="rounded-3xl overflow-hidden border relative h-48 bg-(--mat-sys-surface-container) flex items-center justify-center group cursor-pointer border-(--mat-sys-outline-variant)"
-      >
-        <!-- Background pattern to simulate map -->
+      @if (hasLocation()) {
         <div
-          class="absolute inset-0 opacity-10 bg-[radial-gradient(#000_1px,transparent_1px)] bg-size-[16px_16px]"
-        ></div>
-
-        <div
-          class="z-10 flex flex-col items-center gap-2 text-(--mat-sys-on-surface-variant) group-hover:scale-110 transition-transform"
+          class="rounded-3xl overflow-hidden border relative h-48 bg-(--mat-sys-surface-container) flex items-center justify-center group cursor-pointer border-(--mat-sys-outline-variant)"
         >
-          <mat-icon class="text-4xl text-error drop-shadow-md">location_on</mat-icon>
-          <span class="font-medium text-sm bg-surface/80 px-2 py-1 rounded-md backdrop-blur-sm">
-            {{ 'PET_DETAIL.VIEW_GOOGLE_MAPS' | translate }}
-          </span>
+          <!-- Background pattern to simulate map -->
+          <div
+            class="absolute inset-0 opacity-10 bg-[radial-gradient(#000_1px,transparent_1px)] bg-size-[16px_16px]"
+          ></div>
+
+          <div
+            class="z-10 flex flex-col items-center gap-2 text-(--mat-sys-on-surface-variant) group-hover:scale-110 transition-transform"
+          >
+            <mat-icon class="text-4xl text-error drop-shadow-md">location_on</mat-icon>
+            <span class="font-medium text-sm bg-surface/80 px-2 py-1 rounded-md backdrop-blur-sm">
+              {{ 'PET_DETAIL.VIEW_GOOGLE_MAPS' | translate }}
+            </span>
+          </div>
         </div>
-      </div>
+      }
+
+      <!-- Sightings List -->
+      @if (sightings().length > 0) {
+        <div class="space-y-4">
+          <h3 class="text-xl font-bold flex items-center gap-2">
+            <mat-icon class="text-primary">visibility</mat-icon>
+            {{ 'SIGHTING.TITLE' | translate }} ({{ sightings().length }})
+          </h3>
+
+          @for (sighting of sightings(); track sighting.id) {
+            <div class="p-4 rounded-2xl border bg-surface border-outline-variant space-y-3">
+              <div class="flex items-center gap-3">
+                @if (sighting.user?.image) {
+                  <img [src]="sighting.user?.image" class="w-8 h-8 rounded-full object-cover" />
+                } @else {
+                  <div
+                    class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold"
+                  >
+                    {{ sighting.user?.name?.charAt(0) || '?' }}
+                  </div>
+                }
+                <div class="flex-1 min-w-0">
+                  <div class="font-medium truncate">{{ sighting.user?.name || 'Unknown' }}</div>
+                  <div class="text-xs opacity-60">{{ sighting.createdAt | date: 'medium' }}</div>
+                </div>
+              </div>
+
+              <p class="text-sm opacity-80">{{ sighting.message }}</p>
+
+              <app-maps-view
+                [coords]="{ lat: sighting.latitude, lng: sighting.longitude }"
+                [zoom]="15"
+              />
+            </div>
+          }
+        </div>
+      }
 
       <!-- Alert Button -->
       <button mat-flat-button class="w-full py-6! text-lg!" (click)="handleSightingClick()">

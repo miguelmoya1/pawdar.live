@@ -16,6 +16,7 @@ export interface Auth {
 
   loginGoogle(): Promise<boolean>;
   logout(): Promise<void>;
+  waitForAuthReady(): Promise<void>;
 }
 
 @Injectable()
@@ -29,10 +30,6 @@ class AuthImpl implements Auth {
   public readonly idToken = toSignal(this.#idToken$);
   public readonly isReady = computed(() => this.#user() !== undefined);
   public readonly isLoggedIn = computed(() => !!this.#user());
-
-  constructor() {
-    this.#initialize();
-  }
 
   public async loginGoogle() {
     try {
@@ -55,7 +52,7 @@ class AuthImpl implements Auth {
     }
   }
 
-  async #initialize() {
+  public async waitForAuthReady() {
     await this.#auth.authStateReady();
   }
 }

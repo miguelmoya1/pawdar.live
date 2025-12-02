@@ -1,4 +1,11 @@
-import { DatabaseRepository, NewPet, Pet, pets, users } from '@/core';
+import {
+  DatabaseRepository,
+  NewPet,
+  Pet,
+  pets,
+  sightings,
+  users,
+} from '@/core';
 import { Injectable } from '@nestjs/common';
 import {
   and,
@@ -18,6 +25,7 @@ type PetWithOwner = Pet & {
     image: string | null;
   };
   distance?: number;
+  sightings?: any[];
 };
 
 @Injectable()
@@ -108,6 +116,22 @@ export class PetRepository {
       if (result.length === 0) return undefined;
 
       const pet = result[0];
+
+      // Fetch sightings separately for the raw SQL query path
+      const petSightings = await this._db.db.query.sightings.findMany({
+        where: eq(sightings.petId, petId),
+        orderBy: (sightings, { desc }) => [desc(sightings.createdAt)],
+        with: {
+          user: {
+            columns: {
+              id: true,
+              name: true,
+              image: true,
+            },
+          },
+        },
+      });
+
       return {
         ...pet,
         owner: {
@@ -115,6 +139,7 @@ export class PetRepository {
           name: pet.ownerName!,
           image: pet.ownerImage,
         },
+        sightings: petSightings,
       } as PetWithOwner;
     }
 
@@ -129,6 +154,18 @@ export class PetRepository {
             id: true,
             name: true,
             image: true,
+          },
+        },
+        sightings: {
+          orderBy: (sightings, { desc }) => [desc(sightings.createdAt)],
+          with: {
+            user: {
+              columns: {
+                id: true,
+                name: true,
+                image: true,
+              },
+            },
           },
         },
       },

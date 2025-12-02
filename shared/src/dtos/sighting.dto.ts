@@ -5,6 +5,11 @@ export type SightingDto = {
   latitude: number;
   longitude: number;
   userId: string;
+  user?: {
+    id: string;
+    name: string;
+    image: string | null;
+  };
   createdAt: Date;
 };
 

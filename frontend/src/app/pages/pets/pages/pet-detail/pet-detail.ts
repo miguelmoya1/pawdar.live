@@ -1,6 +1,7 @@
 import { CURRENT_USER } from '@/core/services';
 import { PET } from '@/pets';
-import { ReportCreate } from '@/sightings';
+import { MapsViewComponent } from '@/shared';
+import { ReportCreate, SightingCreate } from '@/sightings';
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { MatButton } from '@angular/material/button';
@@ -8,11 +9,10 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { MatProgressBar } from '@angular/material/progress-bar';
 import { TranslatePipe } from '@ngx-translate/core';
-import { SightingCreate } from '../../../../sightings/components/sighting-create/sighting-create';
 
 @Component({
   selector: 'pawdar-pet-detail',
-  imports: [MatIcon, DatePipe, TranslatePipe, MatProgressBar, MatButton],
+  imports: [MatIcon, DatePipe, TranslatePipe, MatProgressBar, MatButton, MapsViewComponent],
   templateUrl: './pet-detail.html',
 })
 export class PetDetail {
@@ -27,6 +27,11 @@ export class PetDetail {
     () => this.#currentUser.current.value()?.id === this.petResource.value()?.ownerId,
   );
   protected readonly images = computed(() => this.petResource.value()?.imagesUrl || []);
+  protected readonly sightings = computed(() => this.petResource.value()?.sightings || []);
+  protected readonly hasLocation = computed(() => {
+    const pet = this.petResource.value();
+    return !!(pet?.latitude && pet?.longitude);
+  });
 
   protected readonly currentImageIndex = signal(0);
 
