@@ -9,7 +9,7 @@ export type SightingDto = {
 };
 
 export type CreateSightingDto = Partial<
-  Pick<SightingDto, "petId" | "message" | "latitude" | "longitude">
+  Pick<SightingDto, 'petId' | 'message' | 'latitude' | 'longitude'>
 >;
 
 /*

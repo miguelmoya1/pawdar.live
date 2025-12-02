@@ -89,5 +89,17 @@
     "REPORT_SIGHTING": "¿Lo has visto? Reportar avistamiento",
     "REPORT_POST": "Reportar publicación",
     "GENDER": "Género"
+  },
+  "SIGHTING": {
+    "TITLE": "Reportar Avistamiento",
+    "MESSAGE": "Mensaje",
+    "MESSAGE_PLACEHOLDER": "Describe dónde y cuándo viste a la mascota...",
+    "SUBMIT": "Enviar Avistamiento"
+  },
+  "COMMON": {
+    "MESSAGE_REQUIRED": "El mensaje es obligatorio",
+    "LOCATION_REQUIRED": "La ubicación es obligatoria",
+    "REASON_REQUIRED": "La razón es obligatoria",
+    "CANCEL": "Cancelar"
   }
 }

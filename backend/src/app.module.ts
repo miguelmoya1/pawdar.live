@@ -3,6 +3,7 @@ import { ConfigModule } from '@nestjs/config';
 import { CoreModule } from './core';
 import { PetsModule } from './pets/pets.module';
 import { ReportsModule } from './reports/reports.module';
+import { SightingsModule } from './sightings/sightings.module';
 import { UsersModule } from './users';
 
 @Module({
@@ -12,6 +13,7 @@ import { UsersModule } from './users';
     UsersModule,
     PetsModule,
     ReportsModule,
+    SightingsModule,
   ],
 })
 export class AppModule {}

@@ -1,12 +1,13 @@
 import { DatePipe, SlicePipe } from '@angular/common';
 import { Component, input, output, signal } from '@angular/core';
+import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
 import { PetDto, PetStatus } from '@pawdar/shared';
 
 @Component({
   selector: 'pawdar-pet-card',
-  imports: [DatePipe, SlicePipe, MatIcon, TranslatePipe],
+  imports: [DatePipe, SlicePipe, MatIcon, TranslatePipe, MatButton],
   template: `
     <article
       (click)="cardClick.emit(pet())"
@@ -145,8 +146,10 @@ import { PetDto, PetStatus } from '@pawdar/shared';
 
         <div class="mt-auto pt-2">
           <button
+            mat-raised-button
+            color="primary"
             (click)="$event.stopPropagation(); sightingClick.emit(pet())"
-            class="w-full py-3 px-4 rounded-xl font-bold text-sm transition-transform active:scale-95 flex items-center justify-center gap-2 group/btn shadow-md hover:shadow-lg bg-(--mat-sys-primary) text-(--mat-sys-on-primary)"
+            class="w-full py-6! rounded-xl font-bold text-sm transition-transform active:scale-95 flex items-center justify-center gap-2 group/btn shadow-md hover:shadow-lg cursor-pointer"
           >
             <mat-icon>visibility</mat-icon>
             {{ 'PET_CARD.REPORT_SIGHTING' | translate }}

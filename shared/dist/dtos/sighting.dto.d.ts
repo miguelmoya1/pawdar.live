@@ -7,5 +7,5 @@ export type SightingDto = {
     userId: string;
     createdAt: Date;
 };
-export type CreateSightingDto = Partial<Pick<SightingDto, "petId" | "message" | "latitude" | "longitude">>;
+export type CreateSightingDto = Pick<SightingDto, 'petId' | 'message' | 'latitude' | 'longitude'>;
 //# sourceMappingURL=sighting.dto.d.ts.map

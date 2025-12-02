@@ -89,5 +89,17 @@
     "REPORT_SIGHTING": "Have you seen it? Report sighting",
     "REPORT_POST": "Report post",
     "GENDER": "Gender"
+  },
+  "SIGHTING": {
+    "TITLE": "Report Sighting",
+    "MESSAGE": "Message",
+    "MESSAGE_PLACEHOLDER": "Describe where and when you saw the pet...",
+    "SUBMIT": "Submit Sighting"
+  },
+  "COMMON": {
+    "MESSAGE_REQUIRED": "Message is required",
+    "LOCATION_REQUIRED": "Location is required",
+    "REASON_REQUIRED": "Reason is required",
+    "CANCEL": "Cancel"
   }
 }

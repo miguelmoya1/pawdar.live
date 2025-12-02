@@ -10,6 +10,7 @@ import { MatIcon } from '@angular/material/icon';
 import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { PetDto } from '@pawdar/shared';
+import { SightingCreate } from '../../sightings/components/sighting-create/sighting-create';
 
 @Component({
   selector: 'pawdar-pets',
@@ -83,7 +84,10 @@ class Pets {
   }
 
   protected handleSightingClick(pet: PetDto) {
-    // ...
+    this.#dialog.open(SightingCreate, {
+      data: { petId: pet.id },
+      width: '500px',
+    });
   }
 
   protected handleReportClick(pet: PetDto) {

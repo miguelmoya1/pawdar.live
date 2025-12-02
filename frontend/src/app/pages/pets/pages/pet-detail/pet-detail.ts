@@ -8,6 +8,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { MatProgressBar } from '@angular/material/progress-bar';
 import { TranslatePipe } from '@ngx-translate/core';
+import { SightingCreate } from '../../../../sightings/components/sighting-create/sighting-create';
 
 @Component({
   selector: 'pawdar-pet-detail',
@@ -56,6 +57,13 @@ export class PetDetail {
 
   protected handleReportClick() {
     this.#dialog.open(ReportCreate, {
+      data: { petId: this.petId() },
+      width: '500px',
+    });
+  }
+
+  protected handleSightingClick() {
+    this.#dialog.open(SightingCreate, {
       data: { petId: this.petId() },
       width: '500px',
     });
