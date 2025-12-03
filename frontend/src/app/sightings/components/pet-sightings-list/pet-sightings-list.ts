@@ -1,9 +1,7 @@
 import { MapsViewComponent } from '@/shared';
-import { SightingCreate } from '@/sightings';
 import { DatePipe } from '@angular/common';
-import { Component, inject, input, output } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { MatButton } from '@angular/material/button';
-import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
 import { SightingDto } from '@pawdar/shared';
@@ -21,24 +19,9 @@ export class PetSightingsList {
   public readonly petId = input.required<string>();
   public readonly isOwner = input.required<boolean>();
 
-  public readonly createSighting = output<{
-    message: string;
-    location: { lat: number; lng: number };
-  }>();
-
-  readonly #dialog = inject(MatDialog);
+  public readonly addSightingClick = output<void>();
 
   protected handleSightingClick() {
-    this.#dialog
-      .open(SightingCreate, {
-        data: { petId: this.petId() },
-        width: '500px',
-      })
-      .afterClosed()
-      .subscribe((result) => {
-        if (result) {
-          this.createSighting.emit(result);
-        }
-      });
+    this.addSightingClick.emit();
   }
 }

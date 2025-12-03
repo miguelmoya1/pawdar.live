@@ -1,7 +1,13 @@
 import { CURRENT_USER } from '@/core/services';
 import { PET } from '@/pets';
 import { ImagesCarousel, MapsViewComponent, UserDisplay } from '@/shared';
-import { CREATE_REPORT, CREATE_SIGHTING_API, PetSightingsList, ReportCreate } from '@/sightings';
+import {
+  CREATE_REPORT,
+  CREATE_SIGHTING_API,
+  PetSightingsList,
+  ReportCreate,
+  SightingCreate,
+} from '@/sightings';
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, input } from '@angular/core';
 import { MatButton } from '@angular/material/button';
@@ -87,19 +93,26 @@ export class PetDetail {
     });
   }
 
-  protected async handleCreateSighting(event: {
-    message: string;
-    location: { lat: number; lng: number };
-  }) {
-    try {
-      await this.#createSighting.create({
-        petId: this.petId(),
-        message: event.message,
-        latitude: event.location.lat,
-        longitude: event.location.lng,
+  protected handleAddSightingClick() {
+    this.#dialog
+      .open(SightingCreate, {
+        data: { petId: this.petId() },
+        width: '500px',
+      })
+      .afterClosed()
+      .subscribe(async (result) => {
+        if (result) {
+          try {
+            await this.#createSighting.create({
+              petId: this.petId(),
+              message: result.message,
+              latitude: result.location.lat,
+              longitude: result.location.lng,
+            });
+          } catch (error) {
+            console.error(error);
+          }
+        }
       });
-    } catch (error) {
-      console.error(error);
-    }
   }
 }

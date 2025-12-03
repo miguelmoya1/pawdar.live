@@ -1,6 +1,7 @@
 import { Toolbar } from '@/core/components';
 import { DEFAULT_LANG, LANG_STORAGE_KEY, SUPPORTED_LANGS, SupportedLang } from '@/core/constants';
-import { Component, effect, inject } from '@angular/core';
+import { AUTH, CURRENT_USER } from '@/core/services';
+import { Component, computed, effect, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router, RouterOutlet } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
@@ -11,7 +12,15 @@ import { TOOLBAR_SERVICE } from './core/services/toolbar/toolbar.service';
   selector: 'app-root',
   imports: [RouterOutlet, Toolbar],
   template: `
-    <app-toolbar (onBackClick)="handleBackClick()" />
+    <app-toolbar
+      [title]="title()"
+      [showBackButton]="showBackButton()"
+      [showProfileButton]="showProfileButton()"
+      [userPhotoUrl]="userPhotoUrl()"
+      [isLogged]="isLogged()"
+      (backClick)="handleBackClick()"
+      (profileClick)="handleProfileClick()"
+    />
 
     <router-outlet />
   `,
@@ -21,6 +30,17 @@ export class App {
   readonly #onLangChange = toSignal(this.#translate.onLangChange.pipe(take(1)));
   readonly #router = inject(Router);
   readonly #toolbar = inject(TOOLBAR_SERVICE);
+  readonly #auth = inject(AUTH);
+  readonly #currentUser = inject(CURRENT_USER);
+
+  protected readonly title = this.#toolbar.title;
+  protected readonly showBackButton = this.#toolbar.showBackButton;
+  protected readonly showProfileButton = this.#toolbar.showProfileButton;
+
+  protected readonly isLogged = this.#auth.isLoggedIn;
+  protected readonly userPhotoUrl = computed(
+    () => this.#currentUser.current.value()?.image ?? null,
+  );
 
   constructor() {
     const langs = SUPPORTED_LANGS;
@@ -61,5 +81,17 @@ export class App {
     if (navigation) {
       this.#router.navigate(navigation);
     }
+  }
+
+  protected async handleProfileClick() {
+    if (!this.isLogged()) {
+      const logged = await this.#auth.loginGoogle();
+
+      if (!logged) {
+        return;
+      }
+    }
+
+    return await this.#router.navigate(['/profile']);
   }
 }
