@@ -7,14 +7,14 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { SightingDto } from '@pawdar/shared';
 
 @Component({
-  selector: 'app-pet-sightings-list',
+  selector: 'app-sightings-list',
   imports: [MatIcon, DatePipe, TranslatePipe, MatButton, MapsViewComponent],
-  templateUrl: './pet-sightings-list.html',
+  templateUrl: './sightings-list.html',
   host: {
     class: 'block',
   },
 })
-export class PetSightingsList {
+export class SightingsList {
   public readonly sightings = input.required<SightingDto[]>();
   public readonly petId = input.required<string>();
   public readonly isOwner = input.required<boolean>();

@@ -4,9 +4,9 @@ import { ImagesCarousel, MapsViewComponent, UserDisplay } from '@/shared';
 import {
   CREATE_REPORT,
   CREATE_SIGHTING_API,
-  PetSightingsList,
   ReportCreate,
   SightingCreate,
+  SightingsList,
 } from '@/sightings';
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, input } from '@angular/core';
@@ -26,7 +26,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     MatButton,
     ImagesCarousel,
     UserDisplay,
-    PetSightingsList,
+    SightingsList,
     MapsViewComponent,
   ],
   templateUrl: './pet-detail.html',
