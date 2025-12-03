@@ -32,7 +32,9 @@
 }
 
 <!-- Alert Button -->
-<button mat-flat-button class="w-full py-6! text-lg!" (click)="handleSightingClick()">
-  <mat-icon>visibility</mat-icon>
-  {{ 'PET_DETAIL.REPORT_SIGHTING' | translate }}
-</button>
+@if (!isOwner()) {
+  <button mat-flat-button class="w-full py-6! text-lg!" (click)="handleSightingClick()">
+    <mat-icon>visibility</mat-icon>
+    {{ 'PET_DETAIL.REPORT_SIGHTING' | translate }}
+  </button>
+}

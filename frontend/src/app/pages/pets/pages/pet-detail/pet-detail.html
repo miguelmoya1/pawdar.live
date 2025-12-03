@@ -135,29 +135,13 @@
       <!-- Owner Card -->
       <app-user-display [user]="pet.owner" [label]="'PET_DETAIL.PUBLISHED_BY' | translate" />
 
-      <!-- Map Placeholder -->
+      <!-- Map -->
       @if (hasLocation()) {
-        <div
-          class="rounded-3xl overflow-hidden border relative h-48 bg-(--mat-sys-surface-container) flex items-center justify-center group cursor-pointer border-(--mat-sys-outline-variant)"
-        >
-          <!-- Background pattern to simulate map -->
-          <div
-            class="absolute inset-0 opacity-10 bg-[radial-gradient(#000_1px,transparent_1px)] bg-size-[16px_16px]"
-          ></div>
-
-          <div
-            class="z-10 flex flex-col items-center gap-2 text-(--mat-sys-on-surface-variant) group-hover:scale-110 transition-transform"
-          >
-            <mat-icon class="text-4xl text-error drop-shadow-md">location_on</mat-icon>
-            <span class="font-medium text-sm bg-surface/80 px-2 py-1 rounded-md backdrop-blur-sm">
-              {{ 'PET_DETAIL.VIEW_GOOGLE_MAPS' | translate }}
-            </span>
-          </div>
-        </div>
+        <app-maps-view [coords]="{ lat: pet.latitude!, lng: pet.longitude! }" [zoom]="15" />
       }
 
       <!-- Sightings List -->
-      <app-pet-sightings-list [sightings]="sightings()" [petId]="petId()" />
+      <app-pet-sightings-list [sightings]="sightings()" [petId]="petId()" [isOwner]="isOwner()" />
 
       <!-- Report Post Button -->
       @if (!isOwner()) {

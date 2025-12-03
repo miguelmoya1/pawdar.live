@@ -19,6 +19,7 @@ import { SightingDto } from '@pawdar/shared';
 export class PetSightingsList {
   public readonly sightings = input.required<SightingDto[]>();
   public readonly petId = input.required<string>();
+  public readonly isOwner = input.required<boolean>();
 
   readonly #dialog = inject(MatDialog);
 

@@ -1,6 +1,6 @@
 import { CURRENT_USER } from '@/core/services';
 import { PET } from '@/pets';
-import { ImagesCarousel, UserDisplay } from '@/shared';
+import { ImagesCarousel, MapsViewComponent, UserDisplay } from '@/shared';
 import { PetSightingsList, ReportCreate } from '@/sightings';
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, input } from '@angular/core';
@@ -21,6 +21,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     ImagesCarousel,
     UserDisplay,
     PetSightingsList,
+    MapsViewComponent,
   ],
   templateUrl: './pet-detail.html',
 })
