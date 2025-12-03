@@ -13,7 +13,8 @@
       "@/shared": ["src/app/shared/index.ts"],
       "@/pets": ["src/app/pets/index.ts"],
       "@/sightings": ["src/app/sightings/index.ts"],
-      "@/users": ["src/app/users/index.ts"]
+      "@/users": ["src/app/users/index.ts"],
+      "@pawdar/shared": ["../shared/src"]
     }
   },
   "include": ["src/**/*.ts"],

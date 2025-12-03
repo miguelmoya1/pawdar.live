@@ -1,0 +1,21 @@
+<div
+  class="p-5 pb-0 rounded-3xl border shadow-sm bg-(--mat-sys-surface-container-high) border-(--mat-sys-outline-variant)"
+>
+  <div class="flex items-center gap-4 mb-4">
+    <div
+      class="w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold bg-linear-to-br from-primary to-tertiary text-on-primary overflow-hidden"
+    >
+      @if (user().image) {
+        <img [src]="user().image" [alt]="user().name" class="w-full h-full object-cover" />
+      } @else {
+        {{ user().name.charAt(0) }}
+      }
+    </div>
+    <div>
+      @if (label()) {
+        <div class="text-sm opacity-60">{{ label() }}</div>
+      }
+      <div class="font-bold text-lg leading-none">{{ user().name }}</div>
+    </div>
+  </div>
+</div>

@@ -1,9 +1,9 @@
 import { CURRENT_USER } from '@/core/services';
 import { PET } from '@/pets';
-import { MapsViewComponent } from '@/shared';
-import { ReportCreate, SightingCreate } from '@/sightings';
+import { ImagesCarousel, UserDisplay } from '@/shared';
+import { PetSightingsList, ReportCreate } from '@/sightings';
 import { DatePipe } from '@angular/common';
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
@@ -12,7 +12,16 @@ import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'pawdar-pet-detail',
-  imports: [MatIcon, DatePipe, TranslatePipe, MatProgressBar, MatButton, MapsViewComponent],
+  imports: [
+    MatIcon,
+    DatePipe,
+    TranslatePipe,
+    MatProgressBar,
+    MatButton,
+    ImagesCarousel,
+    UserDisplay,
+    PetSightingsList,
+  ],
   templateUrl: './pet-detail.html',
 })
 export class PetDetail {
@@ -33,16 +42,6 @@ export class PetDetail {
     return !!(pet?.latitude && pet?.longitude);
   });
 
-  protected readonly currentImageIndex = signal(0);
-
-  protected nextImage(total: number) {
-    this.currentImageIndex.update((val) => (val + 1) % total);
-  }
-
-  protected prevImage(total: number) {
-    this.currentImageIndex.update((val) => (val - 1 + total) % total);
-  }
-
   protected getStatusClass(status: string) {
     switch (status) {
       case 'LOST':
@@ -62,13 +61,6 @@ export class PetDetail {
 
   protected handleReportClick() {
     this.#dialog.open(ReportCreate, {
-      data: { petId: this.petId() },
-      width: '500px',
-    });
-  }
-
-  protected handleSightingClick() {
-    this.#dialog.open(SightingCreate, {
       data: { petId: this.petId() },
       width: '500px',
     });

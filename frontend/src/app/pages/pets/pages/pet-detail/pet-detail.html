@@ -10,14 +10,11 @@
     <!-- LEFT COLUMN: Images & Description -->
     <div class="space-y-6">
       <!-- Image Carousel -->
-      <div
-        class="relative aspect-square md:aspect-4/3 rounded-[28px] overflow-hidden shadow-lg bg-(--mat-sys-surface-container-low) group"
-      >
-        <img [src]="images()[currentImageIndex()]" class="w-full h-full object-cover" />
-
+      <app-images-carousel [images]="images()">
         <!-- Status Overlay -->
         @if (pet.status === 'MISSING' || pet.status === 'FOUND') {
           <div
+            status-overlay
             class="absolute top-4 left-4 px-4 py-2 rounded-full text-sm font-bold tracking-wider uppercase shadow-lg backdrop-blur-md"
             [class]="getStatusClass(pet.status)"
           >
@@ -31,38 +28,7 @@
             }
           </div>
         }
-
-        <!-- Carousel Controls -->
-        @if (images().length > 1) {
-          <div
-            class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 p-2 rounded-full bg-neutral/20 backdrop-blur-sm"
-          >
-            @for (img of images(); track i; let i = $index) {
-              <button
-                (click)="currentImageIndex.set(i)"
-                class="w-2.5 h-2.5 rounded-full transition-all"
-                [class]="
-                  currentImageIndex() === i ? 'bg-surface w-6' : 'bg-surface/50 hover:bg-surface/80'
-                "
-              ></button>
-            }
-          </div>
-
-          <!-- Arrows for Desktop -->
-          <button
-            (click)="prevImage(images().length)"
-            class="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-surface/20 hover:bg-surface/40 backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity"
-          >
-            <mat-icon>chevron_left</mat-icon>
-          </button>
-          <button
-            (click)="nextImage(images().length)"
-            class="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-surface/20 hover:bg-surface/40 backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity"
-          >
-            <mat-icon>chevron_right</mat-icon>
-          </button>
-        }
-      </div>
+      </app-images-carousel>
 
       <!-- Main Info -->
       <div>
@@ -167,29 +133,7 @@
     <!-- RIGHT COLUMN: Map & Actions (Sticky on Desktop) -->
     <div class="space-y-6 md:sticky md:top-24">
       <!-- Owner Card -->
-      <div
-        class="p-5 pb-0 rounded-3xl border shadow-sm bg-(--mat-sys-surface-container-high) border-(--mat-sys-outline-variant)"
-      >
-        <div class="flex items-center gap-4 mb-4">
-          <div
-            class="w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold bg-linear-to-br from-primary to-tertiary text-on-primary overflow-hidden"
-          >
-            @if (pet.owner.image) {
-              <img
-                [src]="pet.owner.image"
-                [alt]="pet.owner.name"
-                class="w-full h-full object-cover"
-              />
-            } @else {
-              {{ pet.owner.name.charAt(0) }}
-            }
-          </div>
-          <div>
-            <div class="text-sm opacity-60">{{ 'PET_DETAIL.PUBLISHED_BY' | translate }}</div>
-            <div class="font-bold text-lg leading-none">{{ pet.owner.name }}</div>
-          </div>
-        </div>
-      </div>
+      <app-user-display [user]="pet.owner" [label]="'PET_DETAIL.PUBLISHED_BY' | translate" />
 
       <!-- Map Placeholder -->
       @if (hasLocation()) {
@@ -213,47 +157,7 @@
       }
 
       <!-- Sightings List -->
-      @if (sightings().length > 0) {
-        <div class="space-y-4">
-          <h3 class="text-xl font-bold flex items-center gap-2">
-            <mat-icon class="text-primary">visibility</mat-icon>
-            {{ 'SIGHTING.TITLE' | translate }} ({{ sightings().length }})
-          </h3>
-
-          @for (sighting of sightings(); track sighting.id) {
-            <div class="p-4 rounded-2xl border bg-surface border-outline-variant space-y-3">
-              <div class="flex items-center gap-3">
-                @if (sighting.user?.image) {
-                  <img [src]="sighting.user?.image" class="w-8 h-8 rounded-full object-cover" />
-                } @else {
-                  <div
-                    class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold"
-                  >
-                    {{ sighting.user?.name?.charAt(0) || '?' }}
-                  </div>
-                }
-                <div class="flex-1 min-w-0">
-                  <div class="font-medium truncate">{{ sighting.user?.name || 'Unknown' }}</div>
-                  <div class="text-xs opacity-60">{{ sighting.createdAt | date: 'medium' }}</div>
-                </div>
-              </div>
-
-              <p class="text-sm opacity-80">{{ sighting.message }}</p>
-
-              <app-maps-view
-                [coords]="{ lat: sighting.latitude, lng: sighting.longitude }"
-                [zoom]="15"
-              />
-            </div>
-          }
-        </div>
-      }
-
-      <!-- Alert Button -->
-      <button mat-flat-button class="w-full py-6! text-lg!" (click)="handleSightingClick()">
-        <mat-icon>visibility</mat-icon>
-        {{ 'PET_DETAIL.REPORT_SIGHTING' | translate }}
-      </button>
+      <app-pet-sightings-list [sightings]="sightings()" [petId]="petId()" />
 
       <!-- Report Post Button -->
       @if (!isOwner()) {

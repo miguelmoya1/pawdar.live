@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { CreateSightingDto, SightingDto } from '@pawdar/shared';
+import { CreateSightingDto } from '@pawdar/shared';
 import { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { DRIZZLE } from '../core/database/database.module';
 import * as schema from '../core/database/schema';
@@ -10,10 +10,7 @@ type DrizzleDB = NodePgDatabase<typeof schema>;
 export class SightingsService {
   constructor(@Inject(DRIZZLE) private readonly db: DrizzleDB) {}
 
-  async create(
-    userId: string,
-    createSightingDto: CreateSightingDto,
-  ): Promise<SightingDto> {
+  async create(userId: string, createSightingDto: CreateSightingDto) {
     const [sighting] = await this.db
       .insert(schema.sightings)
       .values({

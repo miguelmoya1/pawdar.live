@@ -1,0 +1,38 @@
+@if (sightings().length > 0) {
+  <div class="space-y-4 mb-6">
+    <h3 class="text-xl font-bold flex items-center gap-2">
+      <mat-icon class="text-primary">visibility</mat-icon>
+      {{ 'SIGHTING.TITLE' | translate }} ({{ sightings().length }})
+    </h3>
+
+    @for (sighting of sightings(); track sighting.id) {
+      <div class="p-4 rounded-2xl border bg-surface border-outline-variant space-y-3">
+        <div class="flex items-center gap-3">
+          @if (sighting.user?.image) {
+            <img [src]="sighting.user?.image" class="w-8 h-8 rounded-full object-cover" />
+          } @else {
+            <div
+              class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold"
+            >
+              {{ sighting.user?.name?.charAt(0) || '?' }}
+            </div>
+          }
+          <div class="flex-1 min-w-0">
+            <div class="font-medium truncate">{{ sighting.user?.name || 'Unknown' }}</div>
+            <div class="text-xs opacity-60">{{ sighting.createdAt | date: 'medium' }}</div>
+          </div>
+        </div>
+
+        <p class="text-sm opacity-80">{{ sighting.message }}</p>
+
+        <app-maps-view [coords]="{ lat: sighting.latitude, lng: sighting.longitude }" [zoom]="15" />
+      </div>
+    }
+  </div>
+}
+
+<!-- Alert Button -->
+<button mat-flat-button class="w-full py-6! text-lg!" (click)="handleSightingClick()">
+  <mat-icon>visibility</mat-icon>
+  {{ 'PET_DETAIL.REPORT_SIGHTING' | translate }}
+</button>

@@ -13,9 +13,7 @@ export type SightingDto = {
   createdAt: Date;
 };
 
-export type CreateSightingDto = Partial<
-  Pick<SightingDto, 'petId' | 'message' | 'latitude' | 'longitude'>
->;
+export type CreateSightingDto = Pick<SightingDto, 'petId' | 'message' | 'latitude' | 'longitude'>;
 
 /*
 export const SightingDtoSchema = z.object({

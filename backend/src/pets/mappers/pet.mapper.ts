@@ -5,6 +5,7 @@ import { Pet } from '../../core/database/schema';
 type PetParam = Pet & {
   owner: { id: string; name: string; image: string | null };
   distance?: number;
+  sightings?: any[];
 };
 
 @Injectable()
@@ -37,6 +38,7 @@ export class PetMapper {
       sex: pet.sex as PetSex,
       size: pet.size as PetSize,
       distance: pet.distance,
+      sightings: pet.sightings,
     } satisfies PetDto;
   }
 
