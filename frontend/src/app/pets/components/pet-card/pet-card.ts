@@ -131,11 +131,13 @@ import { PetDto, PetStatus } from '@pawdar/shared';
           >
             {{ pet().breed || ('PET_CARD.UNKNOWN_BREED' | translate) }}
           </span>
-          <span
-            class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium border bg-(--mat-sys-surface-container-high) text-(--mat-sys-on-surface-container-high) border-(--mat-sys-outline-variant)"
-          >
-            {{ (pet().sex === 'MALE' ? 'PET_CARD.MALE' : 'PET_CARD.FEMALE') | translate }}
-          </span>
+          @if (pet().sex === 'MALE' || pet().sex === 'FEMALE') {
+            <span
+              class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium border bg-(--mat-sys-surface-container-high) text-(--mat-sys-on-surface-container-high) border-(--mat-sys-outline-variant)"
+            >
+              {{ (pet().sex === 'MALE' ? 'PET_CARD.MALE' : 'PET_CARD.FEMALE') | translate }}
+            </span>
+          }
         </div>
 
         <div class="mb-4">

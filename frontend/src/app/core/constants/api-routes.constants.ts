@@ -6,5 +6,6 @@ export const APP_ROUTES = {
   PETS: {
     LIST: () => ['/pets'],
     NEW: () => ['/pets/new'],
+    DETAIL: (petId: string) => ['/pets', petId],
   },
 };

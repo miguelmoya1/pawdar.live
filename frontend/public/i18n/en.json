@@ -100,6 +100,20 @@
     "MESSAGE_REQUIRED": "Message is required",
     "LOCATION_REQUIRED": "Location is required",
     "REASON_REQUIRED": "Reason is required",
-    "CANCEL": "Cancel"
+    "CANCEL": "Cancel",
+    "NAME": "Name",
+    "BIRTHDATE": "Birthdate",
+    "CREATE": "Create",
+    "NAME_REQUIRED": "Name is required",
+    "BIRTHDATE_REQUIRED": "Birthdate is required",
+    "IMAGE_REQUIRED": "Image is required",
+    "INVALID_IMAGE_MIMETYPE": "Invalid image format",
+    "INVALID_IMAGE_SIZE": "Invalid image size",
+    "INVALID_BIRTHDATE_FUTURE": "Birthdate cannot be in the future",
+    "INVALID_BIRTHDATE_TOO_OLD": "Birthdate is too old",
+    "ADD_PHOTO": "Add photo"
+  },
+  "PET_NEW": {
+    "TITLE": "New Pet"
   }
 }

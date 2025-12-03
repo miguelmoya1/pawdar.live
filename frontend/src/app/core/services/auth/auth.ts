@@ -11,7 +11,6 @@ import {
 
 export interface Auth {
   readonly isLoggedIn: Signal<boolean>;
-  readonly isReady: Signal<boolean>;
   readonly idToken: Signal<string | null | undefined>;
 
   loginGoogle(): Promise<boolean>;
@@ -28,7 +27,6 @@ class AuthImpl implements Auth {
   readonly #user = toSignal(this.#user$);
 
   public readonly idToken = toSignal(this.#idToken$);
-  public readonly isReady = computed(() => this.#user() !== undefined);
   public readonly isLoggedIn = computed(() => !!this.#user());
 
   public async loginGoogle() {

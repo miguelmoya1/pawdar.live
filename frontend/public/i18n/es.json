@@ -100,6 +100,20 @@
     "MESSAGE_REQUIRED": "El mensaje es obligatorio",
     "LOCATION_REQUIRED": "La ubicación es obligatoria",
     "REASON_REQUIRED": "La razón es obligatoria",
-    "CANCEL": "Cancelar"
+    "CANCEL": "Cancelar",
+    "NAME": "Nombre",
+    "BIRTHDATE": "Fecha de Nacimiento",
+    "CREATE": "Crear",
+    "NAME_REQUIRED": "El nombre es obligatorio",
+    "BIRTHDATE_REQUIRED": "La fecha de nacimiento es obligatoria",
+    "IMAGE_REQUIRED": "La imagen es obligatoria",
+    "INVALID_IMAGE_MIMETYPE": "Formato de imagen inválido",
+    "INVALID_IMAGE_SIZE": "Tamaño de imagen inválido",
+    "INVALID_BIRTHDATE_FUTURE": "La fecha de nacimiento no puede ser futura",
+    "INVALID_BIRTHDATE_TOO_OLD": "La fecha de nacimiento es demasiado antigua",
+    "ADD_PHOTO": "Añadir foto"
+  },
+  "PET_NEW": {
+    "TITLE": "Nueva Mascota"
   }
 }

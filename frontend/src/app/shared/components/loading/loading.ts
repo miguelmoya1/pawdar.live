@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { MatProgressBar } from '@angular/material/progress-bar';
 
 @Component({
   selector: 'pawdar-loading',
-  imports: [MatProgressSpinner],
-  template: ` <mat-spinner /> `,
+  imports: [MatProgressBar],
+  template: ` <mat-progress-bar mode="indeterminate" /> `,
 })
 export class Loading {}

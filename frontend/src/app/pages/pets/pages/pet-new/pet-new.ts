@@ -29,7 +29,7 @@ import { MatInput } from '@angular/material/input';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { CreatePetDto } from '@pawdar/shared';
 
 interface FormType {
@@ -65,6 +65,7 @@ interface FormType {
 class PetNew {
   readonly #title = inject(Title);
   readonly #router = inject(Router);
+  readonly #translate = inject(TranslateService);
 
   readonly #toolbar = inject(TOOLBAR_SERVICE);
   readonly #createPet = inject(CREATE_PET);
@@ -126,8 +127,9 @@ class PetNew {
 
   constructor() {
     this.form.name().errors;
-    // TODO: Translate
-    this.#title.setTitle('PAWDAR - New Pet');
+    this.#translate.get('PET_NEW.TITLE').subscribe((title) => {
+      this.#title.setTitle(`PAWDAR - ${title}`);
+    });
 
     effect((cleanup) => {
       this.#toolbar.showBackButton.set(true);
@@ -182,10 +184,10 @@ class PetNew {
       };
 
       // TODO: Show loading, check try catch
-      await this.#createPet.create(createPetDto);
+      const pet = await this.#createPet.create(createPetDto);
       // TODO: refresh the list
 
-      await this.#router.navigate([this.#routes.PETS.LIST()]);
+      await this.#router.navigate([this.#routes.PETS.DETAIL(pet.id)]);
 
       this.isLoading.set(false);
       return null;
