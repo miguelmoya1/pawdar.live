@@ -141,7 +141,12 @@
       }
 
       <!-- Sightings List -->
-      <app-pet-sightings-list [sightings]="sightings()" [petId]="petId()" [isOwner]="isOwner()" />
+      <app-pet-sightings-list
+        [sightings]="sightings()"
+        [petId]="petId()"
+        [isOwner]="isOwner()"
+        (createSighting)="handleCreateSighting($event)"
+      />
 
       <!-- Report Post Button -->
       @if (!isOwner()) {

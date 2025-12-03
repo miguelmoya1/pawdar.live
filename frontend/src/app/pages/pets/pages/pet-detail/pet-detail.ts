@@ -1,7 +1,7 @@
 import { CURRENT_USER } from '@/core/services';
 import { PET } from '@/pets';
 import { ImagesCarousel, MapsViewComponent, UserDisplay } from '@/shared';
-import { PetSightingsList, ReportCreate } from '@/sightings';
+import { CREATE_REPORT, CREATE_SIGHTING_API, PetSightingsList, ReportCreate } from '@/sightings';
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, input } from '@angular/core';
 import { MatButton } from '@angular/material/button';
@@ -32,6 +32,9 @@ export class PetDetail {
   readonly #pet = inject(PET);
   readonly #dialog = inject(MatDialog);
 
+  readonly #createReport = inject(CREATE_REPORT);
+  readonly #createSighting = inject(CREATE_SIGHTING_API);
+
   protected readonly petResource = this.#pet.getCurrent(this.petId);
   protected readonly isOwner = computed(
     () => this.#currentUser.current.value()?.id === this.petResource.value()?.ownerId,
@@ -61,9 +64,42 @@ export class PetDetail {
   }
 
   protected handleReportClick() {
-    this.#dialog.open(ReportCreate, {
+    const dialogRef = this.#dialog.open(ReportCreate, {
       data: { petId: this.petId() },
       width: '500px',
     });
+
+    dialogRef.componentRef?.setInput('isLoading', false);
+
+    dialogRef.componentInstance.submitReport.subscribe(async (result) => {
+      dialogRef.componentRef?.setInput('isLoading', true);
+      try {
+        await this.#createReport.create({
+          petId: this.petId(),
+          reason: result.reason,
+          message: result.message,
+        });
+        dialogRef.close();
+      } catch (error) {
+        console.error(error);
+        dialogRef.componentRef?.setInput('isLoading', false);
+      }
+    });
+  }
+
+  protected async handleCreateSighting(event: {
+    message: string;
+    location: { lat: number; lng: number };
+  }) {
+    try {
+      await this.#createSighting.create({
+        petId: this.petId(),
+        message: event.message,
+        latitude: event.location.lat,
+        longitude: event.location.lng,
+      });
+    } catch (error) {
+      console.error(error);
+    }
   }
 }

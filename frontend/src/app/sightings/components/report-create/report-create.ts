@@ -1,9 +1,8 @@
 import { UpperCasePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, output, signal } from '@angular/core';
 import { Field, form, required, submit } from '@angular/forms/signals';
 import { MatButton } from '@angular/material/button';
 import {
-  MAT_DIALOG_DATA,
   MatDialogActions,
   MatDialogClose,
   MatDialogContent,
@@ -15,8 +14,7 @@ import { MatInput } from '@angular/material/input';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { MatOption, MatSelect } from '@angular/material/select';
 import { TranslatePipe } from '@ngx-translate/core';
-import { CreateReportDto, ReportReason } from '@pawdar/shared';
-import { CREATE_REPORT } from '../../services/create-report/create-report';
+import { ReportReason } from '@pawdar/shared';
 
 interface ReportForm {
   reason: ReportReason | null;
@@ -48,10 +46,13 @@ interface ReportForm {
 })
 export class ReportCreate {
   readonly #dialogRef = inject(MatDialogRef);
-  readonly #data = inject<{ petId: string }>(MAT_DIALOG_DATA);
-  readonly #createReport = inject(CREATE_REPORT);
+  public readonly isLoading = input.required<boolean>();
 
-  protected readonly isLoading = signal(false);
+  public readonly submitReport = output<{
+    reason: ReportReason;
+    message: string;
+  }>();
+
   protected readonly reasons: ReportReason[] = ['spam', 'inappropriate', 'duplicate', 'other'];
 
   protected readonly baseReport = signal<ReportForm>({
@@ -72,31 +73,18 @@ export class ReportCreate {
       return;
     }
 
-    this.isLoading.set(true);
-
     submit(this.form, async (formResult) => {
       const value = formResult().value();
 
       if (!value.reason) {
-        this.isLoading.set(false);
         return;
       }
 
-      const createReportDto: CreateReportDto = {
-        petId: this.#data.petId,
+      this.submitReport.emit({
         reason: value.reason,
         message: value.message,
-      };
+      });
 
-      try {
-        await this.#createReport.create(createReportDto);
-        this.#dialogRef.close(true);
-      } catch (error) {
-        console.error(error);
-        // TODO: Handle error
-      } finally {
-        this.isLoading.set(false);
-      }
       return null;
     });
   }
