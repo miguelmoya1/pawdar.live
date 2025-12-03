@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { GoogleMap, MapMarker } from '@angular/google-maps';
 
 @Component({
-  selector: 'app-maps-view',
+  selector: 'pawdar-maps-view',
   imports: [GoogleMap, MapMarker],
   template: `
     <google-map [center]="center()" [zoom]="zoom()" width="100%" height="100%">

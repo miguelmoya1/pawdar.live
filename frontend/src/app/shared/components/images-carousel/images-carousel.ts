@@ -2,7 +2,7 @@ import { Component, input, signal } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 
 @Component({
-  selector: 'app-images-carousel',
+  selector: 'pawdar-images-carousel',
   imports: [MatIcon],
   templateUrl: './images-carousel.html',
   host: {

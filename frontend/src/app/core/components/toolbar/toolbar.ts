@@ -5,7 +5,7 @@ import { MatIcon } from '@angular/material/icon';
 import { MatToolbar } from '@angular/material/toolbar';
 
 @Component({
-  selector: 'app-toolbar',
+  selector: 'pawdar-toolbar',
   imports: [MatToolbar, MatIcon, MatIconButton, NgOptimizedImage],
   template: `
     <mat-toolbar>

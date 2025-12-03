@@ -3,7 +3,7 @@ import { FormValueControl } from '@angular/forms/signals';
 import { GoogleMap, MapMarker } from '@angular/google-maps';
 
 @Component({
-  selector: 'app-maps-form',
+  selector: 'pawdar-maps-form',
   imports: [GoogleMap, MapMarker],
   template: `
     <google-map

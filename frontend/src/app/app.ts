@@ -9,10 +9,10 @@ import { take } from 'rxjs';
 import { TOOLBAR_SERVICE } from './core/services/toolbar/toolbar.service';
 
 @Component({
-  selector: 'app-root',
+  selector: 'pawdar-root',
   imports: [RouterOutlet, Toolbar],
   template: `
-    <app-toolbar
+    <pawdar-toolbar
       [title]="title()"
       [showBackButton]="showBackButton()"
       [showProfileButton]="showProfileButton()"

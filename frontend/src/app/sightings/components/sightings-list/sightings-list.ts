@@ -7,7 +7,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { SightingDto } from '@pawdar/shared';
 
 @Component({
-  selector: 'app-sightings-list',
+  selector: 'pawdar-sightings-list',
   imports: [MatIcon, DatePipe, TranslatePipe, MatButton, MapsViewComponent],
   templateUrl: './sightings-list.html',
   host: {

@@ -10,7 +10,7 @@
     <!-- LEFT COLUMN: Images & Description -->
     <div class="space-y-6">
       <!-- Image Carousel -->
-      <app-images-carousel [images]="images()">
+      <pawdar-images-carousel [images]="images()">
         <!-- Status Overlay -->
         @if (pet.status === 'MISSING' || pet.status === 'FOUND') {
           <div
@@ -28,7 +28,7 @@
             }
           </div>
         }
-      </app-images-carousel>
+      </pawdar-images-carousel>
 
       <!-- Main Info -->
       <div>
@@ -133,15 +133,15 @@
     <!-- RIGHT COLUMN: Map & Actions (Sticky on Desktop) -->
     <div class="space-y-6 md:sticky md:top-24">
       <!-- Owner Card -->
-      <app-user-display [user]="pet.owner" [label]="'PET_DETAIL.PUBLISHED_BY' | translate" />
+      <pawdar-user-display [user]="pet.owner" [label]="'PET_DETAIL.PUBLISHED_BY' | translate" />
 
       <!-- Map -->
       @if (hasLocation()) {
-        <app-maps-view [coords]="{ lat: pet.latitude!, lng: pet.longitude! }" [zoom]="15" />
+        <pawdar-maps-view [coords]="{ lat: pet.latitude!, lng: pet.longitude! }" [zoom]="15" />
       }
 
       <!-- Sightings List -->
-      <app-sightings-list
+      <pawdar-sightings-list
         [sightings]="sightings()"
         [petId]="petId()"
         [isOwner]="isOwner()"

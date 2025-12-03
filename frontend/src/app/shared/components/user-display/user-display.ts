@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core';
 
 @Component({
-  selector: 'app-user-display',
+  selector: 'pawdar-user-display',
   templateUrl: './user-display.html',
   host: {
     class: 'block',

@@ -11,7 +11,7 @@ import { MatIcon } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
-  selector: 'app-image-form',
+  selector: 'pawdar-image-form',
   imports: [TranslatePipe, MatIcon],
   host: {
     class:

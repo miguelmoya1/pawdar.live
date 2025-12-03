@@ -8,7 +8,7 @@ export interface MapFormValue {
 }
 
 @Component({
-  selector: 'app-map-form',
+  selector: 'pawdar-map-form',
   host: {
     class: 'block',
     'data-testid': 'common-map-form',

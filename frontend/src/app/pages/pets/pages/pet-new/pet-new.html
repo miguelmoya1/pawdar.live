@@ -2,7 +2,7 @@
   class="flex flex-col justify-center items-center gap-8 min-w-3xs w-10/12 max-w-3xl"
   (submit)="handleSubmit($event)"
 >
-  <app-image-form class="w-full" [field]="form.imageUrl" />
+  <pawdar-image-form class="w-full" [field]="form.imageUrl" />
   @if (imageError(); as error) {
     <mat-error>{{ error }}</mat-error>
   }

@@ -41,7 +41,7 @@ interface SightingForm {
 
     <mat-dialog-content>
       <form id="sighting-form" class="flex flex-col gap-4" (submit)="handleSubmit($event)">
-        <app-maps-form [field]="form.location" />
+        <pawdar-maps-form [field]="form.location" />
         @if (form.location().touched() || form.location().dirty()) {
           <mat-error>
             {{ form.location().errors().at(0)?.message | translate }}
