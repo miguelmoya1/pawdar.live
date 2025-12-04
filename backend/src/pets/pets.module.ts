@@ -9,5 +9,6 @@ import { PetService } from './services/pet.service';
   imports: [UsersModule],
   controllers: [PetController],
   providers: [PetService, PetRepository, PetMapper],
+  exports: [PetRepository],
 })
 export class PetsModule {}
