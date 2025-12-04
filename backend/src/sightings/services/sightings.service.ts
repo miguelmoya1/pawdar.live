@@ -1,6 +1,5 @@
 import { ForbiddenException, Injectable } from '@nestjs/common';
 import { CreateSightingDto, UserDto } from '@pawdar/shared';
-import { PetRepository } from '../../pets/repositories/pet.repository';
 import { SightingMapper } from '../mappers/sighting.mapper';
 import { SightingsRepository } from '../repositories/sightings.repository';
 
@@ -8,14 +7,15 @@ import { SightingsRepository } from '../repositories/sightings.repository';
 export class SightingsService {
   constructor(
     private readonly sightingsRepository: SightingsRepository,
-    private readonly petRepository: PetRepository,
     private readonly sightingMapper: SightingMapper,
   ) {}
 
   async create(createSightingDto: CreateSightingDto, user: UserDto) {
-    const pet = await this.petRepository.findById(createSightingDto.petId);
+    const ownerId = await this.sightingsRepository.getPetOwnerId(
+      createSightingDto.petId,
+    );
 
-    if (pet?.ownerId === user.id) {
+    if (ownerId === user.id) {
       throw new ForbiddenException('CANNOT_REPORT_OWN_PET');
     }
 

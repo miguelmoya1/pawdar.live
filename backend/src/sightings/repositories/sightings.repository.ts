@@ -1,6 +1,6 @@
-import { DatabaseRepository, sightings } from '@/core';
+import { DatabaseRepository, pets, sightings } from '@/core';
 import { Injectable } from '@nestjs/common';
-import { InferInsertModel } from 'drizzle-orm';
+import { InferInsertModel, eq } from 'drizzle-orm';
 
 type NewSighting = InferInsertModel<typeof sightings>;
 
@@ -15,5 +15,15 @@ export class SightingsRepository {
       .returning();
 
     return createdSighting;
+  }
+
+  async getPetOwnerId(petId: string) {
+    const pet = await this.db.db.query.pets.findFirst({
+      where: eq(pets.id, petId),
+      columns: {
+        ownerId: true,
+      },
+    });
+    return pet?.ownerId;
   }
 }
