@@ -1,0 +1,112 @@
+<div class="flex w-full flex-col gap-6 p-4">
+  <h1 class="text-center text-2xl font-bold text-primary">
+    {{ 'PET_EDIT.TITLE' | translate }}
+  </h1>
+
+  <form class="flex w-full flex-col gap-4" (submit)="handleSubmit($event)">
+    <div class="flex w-full justify-center">
+      <pawdar-image-form [field]="form.imageUrl" />
+    </div>
+
+    @if (imageError()) {
+      <mat-error class="text-center text-sm">
+        {{ imageError() | translate }}
+      </mat-error>
+    }
+
+    <mat-form-field appearance="outline" class="w-full">
+      <mat-label>{{ 'PET_NEW.TYPE_LABEL' | translate }}</mat-label>
+      <mat-select [field]="form.type">
+        @for (type of petTypes; track type) {
+          <mat-option [value]="type">
+            {{ 'PET_NEW.TYPE_' + type | translate }}
+          </mat-option>
+        }
+      </mat-select>
+      @if (typeError()) {
+        <mat-error>{{ typeError() | translate }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-full">
+      <mat-label>{{ 'COMMON.NAME' | translate }}</mat-label>
+      <input matInput [field]="form.name" [placeholder]="'COMMON.NAME_PLACEHOLDER' | translate" />
+      @if (nameError()) {
+        <mat-error>{{ nameError() | translate }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-full">
+      <mat-label>{{ 'PET_NEW.DESCRIPTION_LABEL' | translate }}</mat-label>
+      <textarea matInput [field]="form.description" rows="3"></textarea>
+    </mat-form-field>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>{{ 'PET_NEW.BREED_LABEL' | translate }}</mat-label>
+        <input matInput [field]="form.breed" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>{{ 'PET_NEW.COLOR_LABEL' | translate }}</mat-label>
+        <input matInput [field]="form.color" />
+      </mat-form-field>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>{{ 'PET_NEW.SEX_LABEL' | translate }}</mat-label>
+        <mat-select [field]="form.sex">
+          <mat-option [value]="null">{{ 'COMMON.NONE' | translate }}</mat-option>
+          @for (sex of petSexes; track sex) {
+            <mat-option [value]="sex">
+              {{ 'PET_NEW.SEX_' + sex | translate }}
+            </mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>{{ 'PET_NEW.SIZE_LABEL' | translate }}</mat-label>
+        <mat-select [field]="form.size">
+          <mat-option [value]="null">{{ 'COMMON.NONE' | translate }}</mat-option>
+          @for (size of petSizes; track size) {
+            <mat-option [value]="size">
+              {{ 'PET_NEW.SIZE_' + size | translate }}
+            </mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <mat-form-field appearance="outline" class="w-full">
+      <mat-label>{{ 'COMMON.BIRTHDATE' | translate }}</mat-label>
+      <input
+        matInput
+        [matDatepicker]="picker"
+        [field]="$any(form.birthDate)"
+        (click)="picker.open()"
+      />
+      <mat-datepicker-toggle matIconSuffix [for]="picker" />
+      <mat-datepicker #picker />
+      @if (birthdateError()) {
+        <mat-error> {{ birthdateError() | translate }} </mat-error>
+      }
+    </mat-form-field>
+
+    <button
+      mat-flat-button
+      color="primary"
+      type="submit"
+      class="w-full py-6 text-lg"
+      [disabled]="isLoading()"
+    >
+      <div class="flex items-center justify-center gap-2">
+        @if (isLoading()) {
+          <mat-spinner diameter="24" />
+        }
+        {{ 'COMMON.SAVE' | translate }}
+      </div>
+    </button>
+  </form>
+</div>

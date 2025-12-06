@@ -11,7 +11,7 @@ import { PetDto, PetStatus } from '@pawdar/shared';
   template: `
     <article
       (click)="cardClick.emit(pet())"
-      class="group relative flex flex-col h-full cursor-pointer transition-all duration-300 hover:shadow-xl border overflow-hidden min-h-[250px] min-w-[250px]"
+      class="group relative flex flex-col h-full cursor-pointer transition-all duration-300 hover:shadow-xl border overflow-hidden min-h-64 min-w-64 max-w-lg"
       style="
         background-color: var(--mat-sys-surface);
         border-radius: var(--mat-sys-corner-extra-large);

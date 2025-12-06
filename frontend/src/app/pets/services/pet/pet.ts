@@ -1,16 +1,20 @@
-import { httpResource, HttpResourceRef } from '@angular/common/http';
-import { Injectable, InjectionToken, Signal } from '@angular/core';
+import { httpResource } from '@angular/common/http';
+import { Injectable, InjectionToken, Resource, signal, WritableSignal } from '@angular/core';
 import { PetDto } from '@pawdar/shared';
 
 interface Pet {
-  getCurrent(petId: Signal<string>): HttpResourceRef<PetDto | undefined>;
+  readonly current: Resource<PetDto | undefined>;
+  readonly petId: WritableSignal<string | null>;
 }
 
 @Injectable()
 export class PetImpl implements Pet {
-  public getCurrent(petId: Signal<string>) {
-    return httpResource<PetDto>(() => `/pets/${petId()}`);
-  }
+  public readonly petId = signal<string | null>(null);
+
+  public readonly current = httpResource<PetDto>(() => {
+    const id = this.petId();
+    return id ? `/pets/${id}` : undefined;
+  });
 }
 
 export const PET = new InjectionToken<Pet>('PET', {

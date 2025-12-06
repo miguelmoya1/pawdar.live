@@ -1,6 +1,6 @@
 import { CURRENT_USER } from '@/core/services';
 import { PET } from '@/pets';
-import { ImagesCarousel, MapsViewComponent, UserDisplay } from '@/shared';
+import { ImagesCarousel, Loading, MapsViewComponent, UserDisplay } from '@/shared';
 import {
   CREATE_REPORT,
   CREATE_SIGHTING_API,
@@ -8,26 +8,25 @@ import {
   SightingCreate,
   SightingsList,
 } from '@/sightings';
-import { DatePipe } from '@angular/common';
-import { Component, computed, inject, input } from '@angular/core';
-import { MatButton } from '@angular/material/button';
+import { Component, computed, effect, inject, input } from '@angular/core';
+import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
-import { MatProgressBar } from '@angular/material/progress-bar';
+import { Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'pawdar-pet-detail',
   imports: [
     MatIcon,
-    DatePipe,
     TranslatePipe,
-    MatProgressBar,
     MatButton,
+    MatIconButton,
     ImagesCarousel,
     UserDisplay,
     SightingsList,
     MapsViewComponent,
+    Loading,
   ],
   templateUrl: './pet-detail.html',
 })
@@ -40,8 +39,9 @@ export class PetDetail {
 
   readonly #createReport = inject(CREATE_REPORT);
   readonly #createSighting = inject(CREATE_SIGHTING_API);
+  readonly #router = inject(Router);
 
-  protected readonly petResource = this.#pet.getCurrent(this.petId);
+  protected readonly petResource = this.#pet.current;
   protected readonly isOwner = computed(
     () => this.#currentUser.current.value()?.id === this.petResource.value()?.ownerId,
   );
@@ -51,6 +51,12 @@ export class PetDetail {
     const pet = this.petResource.value();
     return !!(pet?.latitude && pet?.longitude);
   });
+
+  constructor() {
+    effect(() => {
+      this.#pet.petId.set(this.petId());
+    });
+  }
 
   protected getStatusClass(status: string) {
     switch (status) {
@@ -114,5 +120,9 @@ export class PetDetail {
           }
         }
       });
+  }
+
+  protected handleEditClick() {
+    this.#router.navigate(['/pets', this.petId(), 'edit']);
   }
 }

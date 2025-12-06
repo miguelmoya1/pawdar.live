@@ -114,6 +114,22 @@
     "ADD_PHOTO": "Añadir foto"
   },
   "PET_NEW": {
-    "TITLE": "Nueva Mascota"
+    "TITLE": "Nueva Mascota",
+    "TYPE_LABEL": "Tipo de Mascota",
+    "DESCRIPTION_LABEL": "Descripción",
+    "BREED_LABEL": "Raza",
+    "COLOR_LABEL": "Color",
+    "SEX_LABEL": "Sexo",
+    "SIZE_LABEL": "Tamaño",
+    "TYPE_DOG": "Perro",
+    "TYPE_CAT": "Gato",
+    "TYPE_BIRD": "Pájaro",
+    "TYPE_RODENT": "Roedor",
+    "TYPE_OTHER": "Otro",
+    "SEX_MALE": "Macho",
+    "SEX_FEMALE": "Hembra",
+    "SIZE_SMALL": "Pequeño",
+    "SIZE_MEDIUM": "Mediano",
+    "SIZE_LARGE": "Grande"
   }
 }

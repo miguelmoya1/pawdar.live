@@ -1,6 +1,6 @@
 import { APP_ROUTES } from '@/core/constants';
 import { CURRENT_USER, FILE_MANAGER, TOOLBAR_SERVICE } from '@/core/services';
-import { CREATE_PET } from '@/pets';
+import { CREATE_PET, OWNED_PETS } from '@/pets';
 import {
   ImageForm,
   validateBirthdateNotInFuture,
@@ -69,6 +69,7 @@ class PetNew {
 
   readonly #toolbar = inject(TOOLBAR_SERVICE);
   readonly #createPet = inject(CREATE_PET);
+  readonly #ownedPets = inject(OWNED_PETS);
   readonly #fileManager = inject(FILE_MANAGER);
   readonly #currentUser = inject(CURRENT_USER);
   readonly #routes = APP_ROUTES;
@@ -183,9 +184,9 @@ class PetNew {
         name: value.name,
       };
 
-      // TODO: Show loading, check try catch
+      // TODO: check try catch
       const pet = await this.#createPet.create(createPetDto);
-      // TODO: refresh the list
+      this.#ownedPets.reload();
 
       await this.#router.navigate([this.#routes.PETS.DETAIL(pet.id)]);
 
