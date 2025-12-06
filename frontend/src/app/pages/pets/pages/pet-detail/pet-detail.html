@@ -36,7 +36,7 @@
             {{ pet.name }}
           </h1>
           @if (isOwner()) {
-            <button mat-icon-button (click)="handleEditClick()" class="cursor-pointer">
+            <button mat-icon-button (click)="handleEditClick()">
               <mat-icon>edit</mat-icon>
             </button>
           }
@@ -47,9 +47,9 @@
             <mat-icon>location_on</mat-icon>
           }
           @if (hasLocation()) {
-            <span class="font-medium underline cursor-pointer">{{
-              'PET_DETAIL.VIEW_LOCATION' | translate
-            }}</span>
+            <span class="font-medium underline cursor-pointer">
+              {{ 'PET_DETAIL.VIEW_LOCATION' | translate }}
+            </span>
           }
           @if (pet.distance) {
             <span>• {{ formatDistance(pet.distance) }}</span>

@@ -111,7 +111,11 @@
     "INVALID_IMAGE_SIZE": "Tamaño de imagen inválido",
     "INVALID_BIRTHDATE_FUTURE": "La fecha de nacimiento no puede ser futura",
     "INVALID_BIRTHDATE_TOO_OLD": "La fecha de nacimiento es demasiado antigua",
-    "ADD_PHOTO": "Añadir foto"
+    "ADD_PHOTO": "Añadir foto",
+    "SAVE": "Guardar",
+    "NONE": "Ninguno",
+    "NAME_PLACEHOLDER": "Ej. Firulais",
+    "TYPE_REQUIRED": "El tipo de mascota es obligatorio"
   },
   "PET_NEW": {
     "TITLE": "Nueva Mascota",

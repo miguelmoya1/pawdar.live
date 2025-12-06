@@ -26,6 +26,7 @@ import { PetDto } from '@pawdar/shared';
         [emptyLabel]="'EMPTY_PETS.NO_PETS'"
         [emptySubtitle]="'EMPTY_PETS.NO_PETS_CREATE'"
         [showReportButton]="false"
+        [showSightingButton]="false"
         (petClick)="handlePetClick($event)"
       />
     }

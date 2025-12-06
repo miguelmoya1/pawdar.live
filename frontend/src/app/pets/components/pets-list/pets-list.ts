@@ -15,6 +15,7 @@ import { PetCard } from '../pet-card/pet-card';
       <pawdar-pet-card
         [pet]="pet"
         [showReportButton]="showReportButton()"
+        [showSightingButton]="showSightingButton()"
         (cardClick)="handleCardClick(pet)"
         (sightingClick)="handleSightingClick(pet)"
         (reportClick)="handleReportClick(pet)"
@@ -34,6 +35,7 @@ export class PetsList {
   public readonly emptySubtitle = input<string>('EMPTY_PETS.SUBTITLE');
   public readonly emptyVariant = input<StatusVariant>('primary');
   public readonly showReportButton = input(true);
+  public readonly showSightingButton = input(true);
 
   public readonly petClick = output<PetDto>();
   public readonly sightingClick = output<PetDto>();

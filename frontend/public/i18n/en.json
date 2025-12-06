@@ -111,9 +111,29 @@
     "INVALID_IMAGE_SIZE": "Invalid image size",
     "INVALID_BIRTHDATE_FUTURE": "Birthdate cannot be in the future",
     "INVALID_BIRTHDATE_TOO_OLD": "Birthdate is too old",
-    "ADD_PHOTO": "Add photo"
+    "ADD_PHOTO": "Add photo",
+    "SAVE": "Save",
+    "NONE": "None",
+    "NAME_PLACEHOLDER": "Ex. Buddy",
+    "TYPE_REQUIRED": "Pet type is required"
   },
   "PET_NEW": {
-    "TITLE": "New Pet"
+    "TITLE": "New Pet",
+    "TYPE_LABEL": "Pet Type",
+    "DESCRIPTION_LABEL": "Description",
+    "BREED_LABEL": "Breed",
+    "COLOR_LABEL": "Color",
+    "SEX_LABEL": "Sex",
+    "SIZE_LABEL": "Size",
+    "TYPE_DOG": "Dog",
+    "TYPE_CAT": "Cat",
+    "TYPE_BIRD": "Bird",
+    "TYPE_RODENT": "Rodent",
+    "TYPE_OTHER": "Other",
+    "SEX_MALE": "Male",
+    "SEX_FEMALE": "Female",
+    "SIZE_SMALL": "Small",
+    "SIZE_MEDIUM": "Medium",
+    "SIZE_LARGE": "Large"
   }
 }

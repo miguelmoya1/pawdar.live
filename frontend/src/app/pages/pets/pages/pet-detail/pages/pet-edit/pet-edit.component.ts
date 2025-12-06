@@ -68,7 +68,7 @@ interface FormType {
   ],
   providers: [provideNativeDateAdapter()],
   host: {
-    class: 'flex flex-col justify-center items-center w-full gap-4 mt-16',
+    class: 'flex flex-col justify-center items-center w-full max-w-3xl mx-auto gap-4 mt-16',
   },
   templateUrl: './pet-edit.html',
 })
