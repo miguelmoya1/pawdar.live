@@ -1,3 +1,4 @@
+import { APP_ROUTES } from '@/core/constants';
 import { CURRENT_USER } from '@/core/services';
 import { OWNED_PETS, PetsList } from '@/pets';
 import { Loading } from '@/shared';
@@ -46,7 +47,7 @@ class Profile {
   protected readonly ownedPetsResource = this.#ownedPets.all;
 
   public handlePetClick(pet: PetDto) {
-    this.#router.navigate(['/pets', pet.id]);
+    this.#router.navigate(APP_ROUTES.PETS.DETAIL(pet.id));
   }
 }
 

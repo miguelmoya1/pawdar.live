@@ -1,12 +1,11 @@
 import { UpperCasePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject, input, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, model, output, signal } from '@angular/core';
 import { Field, form, required, submit } from '@angular/forms/signals';
 import { MatButton } from '@angular/material/button';
 import {
   MatDialogActions,
   MatDialogClose,
   MatDialogContent,
-  MatDialogRef,
   MatDialogTitle,
 } from '@angular/material/dialog';
 import { MatError, MatFormField, MatLabel } from '@angular/material/form-field';
@@ -45,8 +44,7 @@ interface ReportForm {
   templateUrl: './report-create.html',
 })
 export class ReportCreate {
-  readonly #dialogRef = inject(MatDialogRef);
-  public readonly isLoading = input.required<boolean>();
+  public readonly isLoading = model<boolean>(false);
 
   public readonly submitReport = output<{
     reason: ReportReason;

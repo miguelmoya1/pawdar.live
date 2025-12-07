@@ -30,6 +30,7 @@ import { PetDto } from '@pawdar/shared';
     @if (petsResource.hasValue()) {
       <pawdar-pets-list
         [pets]="petsResource.value()"
+        (petClick)="handleCardClick($event)"
         (sightingClick)="handleSightingClick($event)"
         (reportClick)="handleReportClick($event)"
       />
@@ -52,6 +53,7 @@ class Pets {
   readonly #toolbarService = inject(TOOLBAR_SERVICE);
   readonly #auth = inject(AUTH);
   readonly #dialog = inject(MatDialog);
+
   constructor() {
     // TODO: Translate
     this.#title.setTitle('PAWDAR - All Pets');
@@ -94,6 +96,10 @@ class Pets {
       data: { petId: pet.id },
       width: '500px',
     });
+  }
+
+  protected handleCardClick(pet: PetDto) {
+    this.#router.navigate(APP_ROUTES.PETS.DETAIL(pet.id));
   }
 }
 

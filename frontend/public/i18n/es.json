@@ -128,7 +128,21 @@
     "NONE": "Ninguno",
     "NAME_PLACEHOLDER": "Ej. Firulais",
     "TYPE_REQUIRED": "El tipo de mascota es obligatorio",
-    "REQUIRED": "Este campo es obligatorio"
+    "REQUIRED": "Este campo es obligatorio",
+    "SEND": "Enviar"
+  },
+  "REPORT": {
+    "TITLE": "Reportar Publicación",
+    "REASON": "Motivo",
+    "MESSAGE": "Mensaje",
+    "MESSAGE_PLACEHOLDER": "Describe el motivo...",
+    "SUBMIT": "Enviar Reporte",
+    "REASONS": {
+      "SPAM": "Spam",
+      "INAPPROPRIATE": "Contenido Inapropiado",
+      "DUPLICATE": "Duplicado",
+      "OTHER": "Otro"
+    }
   },
   "PET_NEW": {
     "TITLE": "Nueva Mascota",

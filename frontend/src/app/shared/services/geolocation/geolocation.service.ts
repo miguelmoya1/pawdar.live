@@ -5,7 +5,6 @@ import { GeolocationService } from './geolocation.service.contract';
 @Injectable()
 export class GeolocationServiceImpl implements GeolocationService {
   readonly #position = resource({
-    // Intentionally not pre-checking permissions to ensure the browser's prompt appears
     loader: async () => {
       try {
         const { location } = await Geolocation.checkPermissions();

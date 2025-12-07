@@ -128,7 +128,21 @@
     "NONE": "None",
     "NAME_PLACEHOLDER": "Ex. Buddy",
     "TYPE_REQUIRED": "Pet type is required",
-    "REQUIRED": "This field is required"
+    "REQUIRED": "This field is required",
+    "SEND": "Send"
+  },
+  "REPORT": {
+    "TITLE": "Report Post",
+    "REASON": "Reason",
+    "MESSAGE": "Message",
+    "MESSAGE_PLACEHOLDER": "Describe the reason...",
+    "SUBMIT": "Submit Report",
+    "REASONS": {
+      "SPAM": "Spam",
+      "INAPPROPRIATE": "Inappropriate Content",
+      "DUPLICATE": "Duplicate",
+      "OTHER": "Other"
+    }
   },
   "PET_NEW": {
     "TITLE": "New Pet",

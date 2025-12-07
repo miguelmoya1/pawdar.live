@@ -12,22 +12,11 @@
       <!-- Image Carousel -->
       <pawdar-images-carousel [images]="images()">
         <!-- Status Overlay -->
-        @if (pet.status === 'MISSING' || pet.status === 'FOUND') {
-          <div
-            status-overlay
-            class="absolute top-4 left-4 px-4 py-2 rounded-full text-sm font-bold tracking-wider uppercase shadow-lg backdrop-blur-md"
-            [class]="getStatusClass(pet.status)"
-          >
-            @switch (pet.status) {
-              @case ('MISSING') {
-                {{ 'PET_DETAIL.STATUS_MISSING' | translate }}
-              }
-              @case ('FOUND') {
-                {{ 'PET_DETAIL.STATUS_FOUND' | translate }}
-              }
-            }
-          </div>
-        }
+        <pawdar-pet-status-chip
+          status-overlay
+          [status]="pet.status"
+          class="absolute top-4 left-4 z-10 text-sm font-bold tracking-wider uppercase shadow-lg backdrop-blur-md"
+        />
       </pawdar-images-carousel>
 
       <div>

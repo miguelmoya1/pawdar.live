@@ -1,6 +1,6 @@
 import { APP_ROUTES } from '@/core/constants';
 import { CURRENT_USER, TOOLBAR_SERVICE } from '@/core/services';
-import { PET, PetStatusDialog, UPDATE_PET_STATUS } from '@/pets';
+import { PET, PetStatusChip, PetStatusDialog, UPDATE_PET_STATUS } from '@/pets';
 import { ImagesCarousel, Loading, MapsViewComponent, UserDisplay } from '@/shared';
 import {
   CREATE_REPORT,
@@ -28,6 +28,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     SightingsList,
     MapsViewComponent,
     Loading,
+    PetStatusChip,
   ],
   templateUrl: './pet-detail.html',
 })
@@ -98,16 +99,6 @@ export class PetDetail {
     });
   }
 
-  protected getStatusClass(status: string) {
-    switch (status) {
-      case 'LOST':
-        return 'bg-error text-on-error';
-      case 'FOUND':
-        return 'bg-primary text-on-primary';
-      default:
-        return 'bg-tertiary text-on-tertiary';
-    }
-  }
   protected formatDistance(meters: number): string {
     if (meters < 1000) {
       return `${Math.round(meters)} m`;
@@ -163,7 +154,7 @@ export class PetDetail {
   }
 
   protected handleEditClick() {
-    this.#router.navigate(['/pets', this.petId(), 'edit']);
+    this.#router.navigate(APP_ROUTES.PETS.EDIT(this.petId()));
   }
 
   protected handleStatusClick() {

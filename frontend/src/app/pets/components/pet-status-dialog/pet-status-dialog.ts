@@ -14,6 +14,7 @@ import { MatError } from '@angular/material/form-field';
 import { MatRadioModule } from '@angular/material/radio';
 import { TranslatePipe } from '@ngx-translate/core';
 import { PetStatus } from '@pawdar/shared';
+import { PetStatusChip } from '../pet-status-chip/pet-status-chip';
 
 interface StatusForm {
   status: PetStatus;
@@ -51,28 +52,34 @@ interface StatusForm {
         >
           <mat-radio-button value="MISSING" class="w-full">
             <div class="flex flex-col ml-2">
-              <span class="font-bold text-error">{{ 'PET_STATUS.MISSING' | translate }}</span>
-              <span class="text-xs text-on-surface-variant">{{
-                'PET_STATUS.MISSING_DESC' | translate
-              }}</span>
+              <span class="font-bold" [class]="textClasses.MISSING">
+                {{ 'PET_STATUS.MISSING' | translate }}
+              </span>
+              <span class="text-xs text-on-surface-variant">
+                {{ 'PET_STATUS.MISSING_DESC' | translate }}
+              </span>
             </div>
           </mat-radio-button>
 
           <mat-radio-button value="FOUND" class="w-full">
             <div class="flex flex-col ml-2">
-              <span class="font-bold text-primary">{{ 'PET_STATUS.FOUND' | translate }}</span>
-              <span class="text-xs text-on-surface-variant">{{
-                'PET_STATUS.FOUND_DESC' | translate
-              }}</span>
+              <span class="font-bold" [class]="textClasses.FOUND">
+                {{ 'PET_STATUS.FOUND' | translate }}
+              </span>
+              <span class="text-xs text-on-surface-variant">
+                {{ 'PET_STATUS.FOUND_DESC' | translate }}
+              </span>
             </div>
           </mat-radio-button>
 
           <mat-radio-button value="SAFE" class="w-full">
             <div class="flex flex-col ml-2">
-              <span class="font-bold text-tertiary">{{ 'PET_STATUS.SAFE' | translate }}</span>
-              <span class="text-xs text-on-surface-variant">{{
-                'PET_STATUS.SAFE_DESC' | translate
-              }}</span>
+              <span class="font-bold" [class]="textClasses.SAFE">
+                {{ 'PET_STATUS.SAFE' | translate }}
+              </span>
+              <span class="text-xs text-on-surface-variant">
+                {{ 'PET_STATUS.SAFE_DESC' | translate }}
+              </span>
             </div>
           </mat-radio-button>
         </mat-radio-group>
@@ -113,6 +120,8 @@ export class PetStatusDialog {
   readonly #dialogRef = inject(MatDialogRef);
   readonly #data = inject<{ status: PetStatus }>(MAT_DIALOG_DATA);
 
+  protected readonly textClasses = PetStatusChip.TEXT_CLASSES;
+
   protected readonly baseForm = signal<StatusForm>({
     status: this.#data.status,
     location: null,
@@ -140,7 +149,6 @@ export class PetStatusDialog {
     const formState = this.form() as any;
     let location: any;
 
-    // Check value access style
     if (typeof formState.value === 'function') {
       location = formState.value().location;
     } else {
@@ -156,7 +164,6 @@ export class PetStatusDialog {
     }
 
     submit(this.form, async (formResult: any) => {
-      // formResult is the form signal itself in this context based on usage
       const state = typeof formResult === 'function' ? formResult() : formResult;
       const value = typeof state.value === 'function' ? state.value() : state.value;
 
