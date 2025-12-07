@@ -188,7 +188,7 @@ class PetNew {
       const pet = await this.#createPet.create(createPetDto);
       this.#ownedPets.reload();
 
-      await this.#router.navigate([this.#routes.PETS.DETAIL(pet.id)]);
+      await this.#router.navigate(this.#routes.PETS.DETAIL(pet.id));
 
       this.isLoading.set(false);
       return null;
