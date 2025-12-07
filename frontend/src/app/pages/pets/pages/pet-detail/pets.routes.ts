@@ -10,7 +10,7 @@ const PETS_DETAILS_ROUTES: Routes = [
   {
     path: 'edit',
     canActivate: [isLoggedFn, editPetGuard],
-    loadComponent: () => import('./pages/pet-edit/pet-edit.component'),
+    loadComponent: () => import('./pages/pet-edit/pet-edit'),
   },
 ];
 

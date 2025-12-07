@@ -148,5 +148,8 @@
     "SIZE_SMALL": "Pequeño",
     "SIZE_MEDIUM": "Mediano",
     "SIZE_LARGE": "Grande"
+  },
+  "PET_EDIT": {
+    "TITLE": "Editar Mascota"
   }
 }

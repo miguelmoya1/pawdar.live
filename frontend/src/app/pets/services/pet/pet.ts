@@ -26,7 +26,8 @@ export class PetImpl implements Pet {
     const id = this.petId();
     if (!id) return undefined;
 
-    const position = this.#geolocation.position.value();
+    const positionResource = this.#geolocation.position;
+    const position = positionResource.hasValue() ? positionResource.value() : undefined;
     const coords = position?.coords;
 
     if (coords) {

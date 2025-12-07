@@ -246,7 +246,7 @@ export default class PetEdit {
 
       try {
         await this.#updatePetService.update(this.petId(), updatePetDto);
-        await this.#router.navigate([this.#routes.PETS.DETAIL(this.petId())]);
+        await this.#router.navigate(this.#routes.PETS.DETAIL(this.petId()));
       } catch (error) {
         console.error(error);
         // TODO: Show error

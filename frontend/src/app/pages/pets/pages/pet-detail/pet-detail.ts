@@ -1,4 +1,5 @@
-import { CURRENT_USER } from '@/core/services';
+import { APP_ROUTES } from '@/core/constants';
+import { CURRENT_USER, TOOLBAR_SERVICE } from '@/core/services';
 import { PET, PetStatusDialog, UPDATE_PET_STATUS } from '@/pets';
 import { ImagesCarousel, Loading, MapsViewComponent, UserDisplay } from '@/shared';
 import {
@@ -33,29 +34,67 @@ import { TranslatePipe } from '@ngx-translate/core';
 export class PetDetail {
   public readonly petId = input.required<string>();
 
+  readonly #dialog = inject(MatDialog);
+  readonly #router = inject(Router);
+  readonly #toolbar = inject(TOOLBAR_SERVICE);
   readonly #currentUser = inject(CURRENT_USER);
   readonly #pet = inject(PET);
-  readonly #dialog = inject(MatDialog);
-
   readonly #createReport = inject(CREATE_REPORT);
   readonly #createSighting = inject(CREATE_SIGHTING_API);
   readonly #updatePetStatus = inject(UPDATE_PET_STATUS);
-  readonly #router = inject(Router);
 
   protected readonly petResource = this.#pet.current;
-  protected readonly isOwner = computed(
-    () => this.#currentUser.current.value()?.id === this.petResource.value()?.ownerId,
-  );
-  protected readonly images = computed(() => this.petResource.value()?.imagesUrl || []);
-  protected readonly sightings = computed(() => this.petResource.value()?.sightings || []);
+  protected readonly isOwner = computed(() => {
+    if (!this.#currentUser.current.hasValue() && !this.petResource.hasValue()) {
+      return false;
+    }
+
+    return this.#currentUser.current.value()?.id === this.petResource.value()?.ownerId;
+  });
+  protected readonly images = computed(() => {
+    if (!this.petResource.hasValue()) {
+      return [];
+    }
+
+    return this.petResource.value()?.imagesUrl || [];
+  });
+  protected readonly sightings = computed(() => {
+    if (!this.petResource.hasValue()) {
+      return [];
+    }
+
+    return this.petResource.value()?.sightings || [];
+  });
   protected readonly hasLocation = computed(() => {
+    if (!this.petResource.hasValue()) {
+      return false;
+    }
+
     const pet = this.petResource.value();
+
     return !!(pet?.latitude && pet?.longitude);
   });
 
   constructor() {
     effect(() => {
       this.#pet.petId.set(this.petId());
+    });
+
+    effect((cleanup) => {
+      if (this.petResource.hasValue()) {
+        const pet = this.petResource.value();
+
+        if (pet?.name) {
+          this.#toolbar.title.set(pet?.name);
+        }
+      }
+
+      this.#toolbar.showBackButton.set(true);
+      this.#toolbar.backNavigation.set(APP_ROUTES.PETS.LIST());
+
+      cleanup(() => {
+        this.#toolbar.reset();
+      });
     });
   }
 

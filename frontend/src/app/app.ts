@@ -1,5 +1,11 @@
 import { Toolbar } from '@/core/components';
-import { DEFAULT_LANG, LANG_STORAGE_KEY, SUPPORTED_LANGS, SupportedLang } from '@/core/constants';
+import {
+  APP_ROUTES,
+  DEFAULT_LANG,
+  LANG_STORAGE_KEY,
+  SUPPORTED_LANGS,
+  SupportedLang,
+} from '@/core/constants';
 import { AUTH, CURRENT_USER } from '@/core/services';
 import { Component, computed, effect, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -92,6 +98,6 @@ export class App {
       }
     }
 
-    return await this.#router.navigate(['/profile']);
+    return await this.#router.navigate(APP_ROUTES.PROFILE.ME());
   }
 }

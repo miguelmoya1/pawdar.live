@@ -148,5 +148,8 @@
     "SIZE_SMALL": "Small",
     "SIZE_MEDIUM": "Medium",
     "SIZE_LARGE": "Large"
+  },
+  "PET_EDIT": {
+    "TITLE": "Edit Pet"
   }
 }

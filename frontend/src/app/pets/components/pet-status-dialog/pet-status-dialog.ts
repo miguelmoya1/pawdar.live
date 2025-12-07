@@ -39,7 +39,7 @@ interface StatusForm {
     <h2 mat-dialog-title>{{ 'PET_STATUS.TITLE' | translate }}</h2>
 
     <mat-dialog-content>
-      <form id="status-form" class="flex flex-col gap-4" (submit)="handleSubmit($event)">
+      <form id="status-form" class="flex flex-col gap-4 py-4" (submit)="handleSubmit($event)">
         <p class="text-on-surface-variant text-sm">
           {{ 'PET_STATUS.DESCRIPTION' | translate }}
         </p>
@@ -126,24 +126,9 @@ export class PetStatusDialog {
 
   constructor() {
     effect(() => {
-      // The form signal returns the form state-like object.
-      // Depending on the signal-forms version, .value might be a function (signal) or property.
-      // Based on sighting-create: form.location().touched(). form.location() returns FieldState.
-      // So this.form() returns FormState.
-      // Assuming FormState has a value property which is read directly or via function.
-      // Let's rely on `any` cast for the form object significantly to bypass strict type mismatch,
-      // but write code that handles both signal access patterns if possible.
-      const formState = this.form() as any;
+      const formState = this.baseForm();
 
-      // Try to read status from the value object
-      let status: any;
-      if (typeof formState.value === 'function') {
-        status = formState.value().status;
-      } else {
-        status = formState.value?.status;
-      }
-
-      const needsMap = status === 'MISSING' || status === 'FOUND';
+      const needsMap = formState.status === 'MISSING' || formState.status === 'FOUND';
       this.showMap.set(needsMap);
     });
   }
