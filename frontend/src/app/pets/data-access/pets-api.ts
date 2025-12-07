@@ -1,11 +1,12 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, InjectionToken } from '@angular/core';
-import { CreatePetDto, PetDto, UpdatePetDto } from '@pawdar/shared';
+import { CreatePetDto, PetDto, UpdatePetDto, UpdateStatusPetDto } from '@pawdar/shared';
 import { firstValueFrom } from 'rxjs';
 
 interface PetsApi {
   create(createPetDto: CreatePetDto): Promise<PetDto>;
   update(petId: string, updatePetDto: UpdatePetDto): Promise<PetDto>;
+  updateStatus(petId: string, updateStatusPetDto: UpdateStatusPetDto): Promise<PetDto>;
 }
 
 export const PETS_API = new InjectionToken<PetsApi>('PETS_API', {
@@ -23,5 +24,11 @@ class PetsApiImpl implements PetsApi {
 
   public async update(petId: string, updatePetDto: UpdatePetDto) {
     return await firstValueFrom(this.#httpClient.patch<PetDto>(`/pets/${petId}`, updatePetDto));
+  }
+
+  public async updateStatus(petId: string, updateStatusPetDto: UpdateStatusPetDto) {
+    return await firstValueFrom(
+      this.#httpClient.put<PetDto>(`/pets/${petId}/status`, updateStatusPetDto),
+    );
   }
 }

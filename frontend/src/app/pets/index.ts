@@ -1,6 +1,10 @@
-export { PetsList } from './components/pets-list/pets-list';
-export { CREATE_PET } from './services/create-pet/create-pet';
-export { OWNED_PETS } from './services/owned-pets/owned-pets';
-export { PET } from './services/pet/pet';
-export { PETS } from './services/pets/pets';
+export * from './components/pet-card/pet-card';
+export * from './components/pet-status-dialog/pet-status-dialog';
+export * from './components/pets-list/pets-list';
+export * from './services/create-pet/create-pet';
+export * from './services/owned-pets/owned-pets';
+export * from './services/pet/pet';
+export * from './services/pets/pets';
+export * from './services/update-pet-status/update-pet-status';
+export * from './services/update-pet/update-pet';
 export { UPDATE_PET } from './services/update-pet/update-pet';

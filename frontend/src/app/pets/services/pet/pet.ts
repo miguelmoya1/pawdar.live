@@ -1,20 +1,44 @@
+import { GEOLOCATION_SERVICE } from '@/shared';
 import { httpResource } from '@angular/common/http';
-import { Injectable, InjectionToken, Resource, signal, WritableSignal } from '@angular/core';
+import {
+  inject,
+  Injectable,
+  InjectionToken,
+  Resource,
+  signal,
+  WritableSignal,
+} from '@angular/core';
 import { PetDto } from '@pawdar/shared';
 
 interface Pet {
   readonly current: Resource<PetDto | undefined>;
   readonly petId: WritableSignal<string | null>;
+  reload(): void;
 }
 
 @Injectable()
 export class PetImpl implements Pet {
+  readonly #geolocation = inject(GEOLOCATION_SERVICE);
+
   public readonly petId = signal<string | null>(null);
 
   public readonly current = httpResource<PetDto>(() => {
     const id = this.petId();
-    return id ? `/pets/${id}` : undefined;
+    if (!id) return undefined;
+
+    const position = this.#geolocation.position.value();
+    const coords = position?.coords;
+
+    if (coords) {
+      return `/pets/${id}?latitude=${coords.latitude}&longitude=${coords.longitude}`;
+    }
+
+    return `/pets/${id}`;
   });
+
+  public reload(): void {
+    this.current.reload();
+  }
 }
 
 export const PET = new InjectionToken<Pet>('PET', {

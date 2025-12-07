@@ -212,9 +212,13 @@ export class PetRepository {
 
   public async update(petId: string, data: Partial<NewPet>) {
     const values = { ...data };
-    if (values.latitude && values.longitude) {
-      values.location =
-        sql`ST_SetSRID(ST_MakePoint(${values.longitude}, ${values.latitude}), 4326)` as unknown as string;
+    if (values.latitude !== undefined && values.longitude !== undefined) {
+      if (values.latitude === null || values.longitude === null) {
+        values.location = null;
+      } else {
+        values.location =
+          sql`ST_SetSRID(ST_MakePoint(${values.longitude}, ${values.latitude}), 4326)` as unknown as string;
+      }
     }
 
     await this._db.db

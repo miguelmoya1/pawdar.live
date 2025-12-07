@@ -150,10 +150,14 @@ export class PetService {
     }
 
     try {
-      const updatedPet = await this._petRepository.update(
-        petId,
-        updatePetStatusDto,
-      );
+      const updateData = { ...updatePetStatusDto };
+
+      if (updateData.status === 'SAFE') {
+        updateData.latitude = null;
+        updateData.longitude = null;
+      }
+
+      const updatedPet = await this._petRepository.update(petId, updateData);
       return this._petMapper.toDto(updatedPet);
     } catch {
       throw new InternalServerErrorException('ERROR_UPDATING_PET_STATUS');

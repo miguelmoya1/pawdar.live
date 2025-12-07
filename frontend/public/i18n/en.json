@@ -88,13 +88,25 @@
     "VIEW_GOOGLE_MAPS": "View on Google Maps",
     "REPORT_SIGHTING": "Have you seen it? Report sighting",
     "REPORT_POST": "Report post",
-    "GENDER": "Gender"
+    "GENDER": "Gender",
+    "CHANGE_STATUS": "Change Status"
   },
   "SIGHTING": {
     "TITLE": "Report Sighting",
     "MESSAGE": "Message",
     "MESSAGE_PLACEHOLDER": "Describe where and when you saw the pet...",
     "SUBMIT": "Submit Sighting"
+  },
+  "PET_STATUS": {
+    "TITLE": "Update Status",
+    "DESCRIPTION": "Select the new status of the pet.",
+    "MISSING": "Missing",
+    "MISSING_DESC": "The pet is missing and I need help finding it.",
+    "FOUND": "Found",
+    "FOUND_DESC": "I have found a lost pet and I am looking for its owner.",
+    "SAFE": "Safe with owner",
+    "SAFE_DESC": "The pet is safe with its owner. The map will be hidden.",
+    "LOCATION_REQUIRED": "Please indicate the location where the pet was seen or lost."
   },
   "COMMON": {
     "MESSAGE_REQUIRED": "Message is required",
@@ -115,7 +127,8 @@
     "SAVE": "Save",
     "NONE": "None",
     "NAME_PLACEHOLDER": "Ex. Buddy",
-    "TYPE_REQUIRED": "Pet type is required"
+    "TYPE_REQUIRED": "Pet type is required",
+    "REQUIRED": "This field is required"
   },
   "PET_NEW": {
     "TITLE": "New Pet",

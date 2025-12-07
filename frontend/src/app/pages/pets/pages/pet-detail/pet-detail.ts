@@ -1,5 +1,5 @@
 import { CURRENT_USER } from '@/core/services';
-import { PET } from '@/pets';
+import { PET, PetStatusDialog, UPDATE_PET_STATUS } from '@/pets';
 import { ImagesCarousel, Loading, MapsViewComponent, UserDisplay } from '@/shared';
 import {
   CREATE_REPORT,
@@ -39,6 +39,7 @@ export class PetDetail {
 
   readonly #createReport = inject(CREATE_REPORT);
   readonly #createSighting = inject(CREATE_SIGHTING_API);
+  readonly #updatePetStatus = inject(UPDATE_PET_STATUS);
   readonly #router = inject(Router);
 
   protected readonly petResource = this.#pet.current;
@@ -124,5 +125,28 @@ export class PetDetail {
 
   protected handleEditClick() {
     this.#router.navigate(['/pets', this.petId(), 'edit']);
+  }
+
+  protected handleStatusClick() {
+    this.#dialog
+      .open(PetStatusDialog, {
+        data: { status: this.petResource.value()?.status },
+        width: '500px',
+      })
+      .afterClosed()
+      .subscribe(async (result) => {
+        if (result) {
+          try {
+            await this.#updatePetStatus.updateStatus(this.petId(), {
+              status: result.status,
+              latitude: result.latitude,
+              longitude: result.longitude,
+            });
+            this.#pet.reload();
+          } catch (error) {
+            console.error(error);
+          }
+        }
+      });
   }
 }

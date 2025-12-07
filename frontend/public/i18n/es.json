@@ -88,13 +88,25 @@
     "VIEW_GOOGLE_MAPS": "Ver en Google Maps",
     "REPORT_SIGHTING": "¿Lo has visto? Reportar avistamiento",
     "REPORT_POST": "Reportar publicación",
-    "GENDER": "Género"
+    "GENDER": "Género",
+    "CHANGE_STATUS": "Cambiar Estado"
   },
   "SIGHTING": {
     "TITLE": "Reportar Avistamiento",
     "MESSAGE": "Mensaje",
     "MESSAGE_PLACEHOLDER": "Describe dónde y cuándo viste a la mascota...",
     "SUBMIT": "Enviar Avistamiento"
+  },
+  "PET_STATUS": {
+    "TITLE": "Actualizar Estado",
+    "DESCRIPTION": "Seleccione el nuevo estado de la mascota.",
+    "MISSING": "Perdida",
+    "MISSING_DESC": "La mascota está perdida y necesito ayuda para encontrarla.",
+    "FOUND": "Encontrada",
+    "FOUND_DESC": "He encontrado una mascota perdida y estoy buscando a su dueño.",
+    "SAFE": "A salvo con dueño",
+    "SAFE_DESC": "La mascota está a salvo con su dueño. Se ocultará el mapa.",
+    "LOCATION_REQUIRED": "Por favor, indique la ubicación donde se vio o perdió la mascota."
   },
   "COMMON": {
     "MESSAGE_REQUIRED": "El mensaje es obligatorio",
@@ -115,7 +127,8 @@
     "SAVE": "Guardar",
     "NONE": "Ninguno",
     "NAME_PLACEHOLDER": "Ej. Firulais",
-    "TYPE_REQUIRED": "El tipo de mascota es obligatorio"
+    "TYPE_REQUIRED": "El tipo de mascota es obligatorio",
+    "REQUIRED": "Este campo es obligatorio"
   },
   "PET_NEW": {
     "TITLE": "Nueva Mascota",
