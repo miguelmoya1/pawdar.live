@@ -1,9 +1,9 @@
 import { APP_ROUTES } from '@/core/constants';
-import { AUTH, TOOLBAR_SERVICE } from '@/core/services';
-import { PETS, PetsList } from '@/pets';
+import { AUTH, CURRENT_USER, TOOLBAR_SERVICE } from '@/core/services';
+import { PETS, PetCard } from '@/pets';
 import { Loading, ResultState, SNACKBAR_SERVICE } from '@/shared';
 import { CREATE_REPORT, CREATE_SIGHTING_API, ReportCreate, SightingCreate } from '@/sightings';
-import { Component, effect, inject } from '@angular/core';
+import { Component, computed, effect, inject } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
@@ -11,9 +11,11 @@ import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { PetDto } from '@pawdar/shared';
 
+import { TranslatePipe } from '@ngx-translate/core';
+
 @Component({
   selector: 'pawdar-pets',
-  imports: [ResultState, MatButton, MatIcon, Loading, PetsList],
+  imports: [ResultState, MatButton, MatIcon, Loading, PetCard, TranslatePipe],
   template: `
     @if (petsResource.error()) {
       <pawdar-result-state
@@ -28,12 +30,23 @@ import { PetDto } from '@pawdar/shared';
     }
 
     @if (petsResource.hasValue()) {
-      <pawdar-pets-list
-        [pets]="petsResource.value()"
-        (petClick)="handleCardClick($event)"
-        (sightingClick)="handleSightingClick($event)"
-        (reportClick)="handleReportClick($event)"
-      />
+      <div class="flex flex-col gap-4">
+        @for (pet of petsResource.value(); track pet.id) {
+          <pawdar-pet-card
+            [pet]="pet"
+            [showReportButton]="pet.ownerId !== userId()"
+            [showSightingButton]="pet.ownerId !== userId()"
+            (cardClick)="handleCardClick(pet)"
+            (sightingClick)="handleSightingClick(pet)"
+            (reportClick)="handleReportClick(pet)"
+          />
+        } @empty {
+          <pawdar-result-state
+            [label]="'EMPTY_PETS.LABEL' | translate"
+            [subtitle]="'EMPTY_PETS.SUBTITLE' | translate"
+          />
+        }
+      </div>
     }
 
     <button
@@ -56,6 +69,11 @@ class Pets {
   readonly #createReport = inject(CREATE_REPORT);
   readonly #createSighting = inject(CREATE_SIGHTING_API);
   readonly #snackbar = inject(SNACKBAR_SERVICE);
+  readonly #currentUser = inject(CURRENT_USER);
+
+  protected readonly userId = computed(() =>
+    this.#currentUser.current.hasValue() ? this.#currentUser.current.value()?.id : '',
+  );
 
   constructor() {
     // TODO: Translate

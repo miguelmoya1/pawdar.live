@@ -1,15 +1,16 @@
 import { APP_ROUTES } from '@/core/constants';
 import { CURRENT_USER } from '@/core/services';
-import { OWNED_PETS, PetsList } from '@/pets';
-import { Loading } from '@/shared';
+import { OWNED_PETS, PetCard } from '@/pets';
+import { Loading, ResultState } from '@/shared';
 import { ProfileView } from '@/users';
 import { Component, computed, inject } from '@angular/core';
 import { Router } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
 import { PetDto } from '@pawdar/shared';
 
 @Component({
   selector: 'pawdar-profile',
-  imports: [ProfileView, PetsList, Loading],
+  imports: [ProfileView, PetCard, Loading, ResultState, TranslatePipe],
   template: `
     @if (userResource.isLoading() || ownedPetsResource.isLoading()) {
       <pawdar-loading />
@@ -22,14 +23,21 @@ import { PetDto } from '@pawdar/shared';
 
     @if (ownedPetsResource.hasValue()) {
       <hr class="w-11/12 mx-auto my-4 border-neutral" />
-      <pawdar-pets-list
-        [pets]="ownedPetsResource.value()"
-        [emptyLabel]="'EMPTY_PETS.NO_PETS'"
-        [emptySubtitle]="'EMPTY_PETS.NO_PETS_CREATE'"
-        [showReportButton]="false"
-        [showSightingButton]="false"
-        (petClick)="handlePetClick($event)"
-      />
+      <div class="flex flex-col gap-4 w-full max-w-lg">
+        @for (pet of ownedPetsResource.value(); track pet.id) {
+          <pawdar-pet-card
+            [pet]="pet"
+            [showReportButton]="false"
+            [showSightingButton]="false"
+            (cardClick)="handlePetClick($event)"
+          />
+        } @empty {
+          <pawdar-result-state
+            [label]="'EMPTY_PETS.NO_PETS' | translate"
+            [subtitle]="'EMPTY_PETS.NO_PETS_CREATE' | translate"
+          />
+        }
+      </div>
     }
   `,
   host: {

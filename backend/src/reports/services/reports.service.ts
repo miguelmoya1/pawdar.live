@@ -1,4 +1,8 @@
-import { Injectable, InternalServerErrorException } from '@nestjs/common';
+import {
+  ForbiddenException,
+  Injectable,
+  InternalServerErrorException,
+} from '@nestjs/common';
 import { CreateReportDto, UserDto } from '@pawdar/shared';
 import { ReportsMapper } from '../mappers/reports.mapper';
 import { ReportsRepository } from '../repositories/reports.repository';
@@ -11,6 +15,14 @@ export class ReportsService {
   ) {}
 
   public async create(createReportDto: CreateReportDto, user: UserDto) {
+    const ownerId = await this._reportsRepository.getPetOwnerId(
+      createReportDto.petId!,
+    );
+
+    if (ownerId === user.id) {
+      throw new ForbiddenException('CANNOT_REPORT_OWN_PET');
+    }
+
     try {
       const report = await this._reportsRepository.create({
         ...createReportDto,

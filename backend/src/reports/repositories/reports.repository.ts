@@ -1,4 +1,4 @@
-import { DatabaseRepository, NewReport, Report, reports } from '@/core';
+import { DatabaseRepository, NewReport, Report, pets, reports } from '@/core';
 import { Injectable } from '@nestjs/common';
 import { eq } from 'drizzle-orm';
 
@@ -38,5 +38,15 @@ export class ReportsRepository {
       },
     });
     return result as ReportWithReporter | undefined;
+  }
+
+  public async getPetOwnerId(petId: string) {
+    const pet = await this._db.db.query.pets.findFirst({
+      where: eq(pets.id, petId),
+      columns: {
+        ownerId: true,
+      },
+    });
+    return pet?.ownerId;
   }
 }
