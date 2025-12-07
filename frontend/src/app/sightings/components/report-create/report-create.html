@@ -28,7 +28,7 @@
 </mat-dialog-content>
 
 <mat-dialog-actions align="end">
-  <button mat-button mat-dialog-close [disabled]="isLoading()">
+  <button mat-button mat-dialog-close>
     {{ 'COMMON.CANCEL' | translate }}
   </button>
   <button
@@ -36,12 +36,8 @@
     color="warn"
     type="submit"
     form="report-form"
-    [disabled]="isLoading() || form().invalid()"
+    [disabled]="form().invalid()"
   >
-    @if (isLoading()) {
-      <mat-spinner diameter="20"></mat-spinner>
-    } @else {
-      {{ 'COMMON.SEND' | translate }}
-    }
+    {{ 'COMMON.SEND' | translate }}
   </button>
 </mat-dialog-actions>

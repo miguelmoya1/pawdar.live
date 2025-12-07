@@ -95,7 +95,8 @@
     "TITLE": "Report Sighting",
     "MESSAGE": "Message",
     "MESSAGE_PLACEHOLDER": "Describe where and when you saw the pet...",
-    "SUBMIT": "Submit Sighting"
+    "SUBMIT": "Submit Sighting",
+    "SUCCESS": "Sighting submitted successfully"
   },
   "PET_STATUS": {
     "TITLE": "Update Status",
@@ -142,7 +143,8 @@
       "INAPPROPRIATE": "Inappropriate Content",
       "DUPLICATE": "Duplicate",
       "OTHER": "Other"
-    }
+    },
+    "SUCCESS": "Report sent successfully"
   },
   "PET_NEW": {
     "TITLE": "New Pet",

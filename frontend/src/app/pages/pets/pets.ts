@@ -1,8 +1,8 @@
 import { APP_ROUTES } from '@/core/constants';
 import { AUTH, TOOLBAR_SERVICE } from '@/core/services';
 import { PETS, PetsList } from '@/pets';
-import { Loading, ResultState } from '@/shared';
-import { ReportCreate, SightingCreate } from '@/sightings';
+import { Loading, ResultState, SNACKBAR_SERVICE } from '@/shared';
+import { CREATE_REPORT, CREATE_SIGHTING_API, ReportCreate, SightingCreate } from '@/sightings';
 import { Component, effect, inject } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
@@ -53,6 +53,9 @@ class Pets {
   readonly #toolbarService = inject(TOOLBAR_SERVICE);
   readonly #auth = inject(AUTH);
   readonly #dialog = inject(MatDialog);
+  readonly #createReport = inject(CREATE_REPORT);
+  readonly #createSighting = inject(CREATE_SIGHTING_API);
+  readonly #snackbar = inject(SNACKBAR_SERVICE);
 
   constructor() {
     // TODO: Translate
@@ -85,17 +88,52 @@ class Pets {
   }
 
   protected handleSightingClick(pet: PetDto) {
-    this.#dialog.open(SightingCreate, {
-      data: { petId: pet.id },
-      width: '500px',
-    });
+    this.#dialog
+      .open(SightingCreate, {
+        data: { petId: pet.id },
+        width: '500px',
+      })
+      .afterClosed()
+      .subscribe(async (result) => {
+        console.log(result);
+        if (result) {
+          try {
+            await this.#createSighting.create({
+              petId: pet.id,
+              message: result.message,
+              latitude: result.location.lat,
+              longitude: result.location.lng,
+            });
+            this.#snackbar.success('SIGHTING.SUCCESS');
+          } catch (error) {
+            console.error(error);
+          }
+        }
+      });
   }
 
   protected handleReportClick(pet: PetDto) {
-    this.#dialog.open(ReportCreate, {
-      data: { petId: pet.id },
-      width: '500px',
-    });
+    this.#dialog
+      .open(ReportCreate, {
+        data: { petId: pet.id },
+        width: '500px',
+      })
+      .afterClosed()
+      .subscribe(async (result) => {
+        if (result) {
+          try {
+            await this.#createReport.create({
+              petId: pet.id,
+              reason: result.reason,
+              message: result.message,
+            });
+            this.#snackbar.success('REPORT.SUCCESS');
+          } catch (error) {
+            // Error handling
+            console.error(error);
+          }
+        }
+      });
   }
 
   protected handleCardClick(pet: PetDto) {

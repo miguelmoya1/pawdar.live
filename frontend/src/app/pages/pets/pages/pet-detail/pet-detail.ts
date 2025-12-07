@@ -1,7 +1,13 @@
 import { APP_ROUTES } from '@/core/constants';
 import { CURRENT_USER, TOOLBAR_SERVICE } from '@/core/services';
 import { PET, PetStatusChip, PetStatusDialog, UPDATE_PET_STATUS } from '@/pets';
-import { ImagesCarousel, Loading, MapsViewComponent, UserDisplay } from '@/shared';
+import {
+  ImagesCarousel,
+  Loading,
+  MapsViewComponent,
+  SNACKBAR_SERVICE,
+  UserDisplay,
+} from '@/shared';
 import {
   CREATE_REPORT,
   CREATE_SIGHTING_API,
@@ -43,6 +49,7 @@ export class PetDetail {
   readonly #createReport = inject(CREATE_REPORT);
   readonly #createSighting = inject(CREATE_SIGHTING_API);
   readonly #updatePetStatus = inject(UPDATE_PET_STATUS);
+  readonly #snackbar = inject(SNACKBAR_SERVICE);
 
   protected readonly petResource = this.#pet.current;
   protected readonly isOwner = computed(() => {
@@ -107,27 +114,26 @@ export class PetDetail {
   }
 
   protected handleReportClick() {
-    const dialogRef = this.#dialog.open(ReportCreate, {
-      data: { petId: this.petId() },
-      width: '500px',
-    });
-
-    dialogRef.componentRef?.setInput('isLoading', false);
-
-    dialogRef.componentInstance.submitReport.subscribe(async (result) => {
-      dialogRef.componentRef?.setInput('isLoading', true);
-      try {
-        await this.#createReport.create({
-          petId: this.petId(),
-          reason: result.reason,
-          message: result.message,
-        });
-        dialogRef.close();
-      } catch (error) {
-        console.error(error);
-        dialogRef.componentRef?.setInput('isLoading', false);
-      }
-    });
+    this.#dialog
+      .open(ReportCreate, {
+        data: { petId: this.petId() },
+        width: '500px',
+      })
+      .afterClosed()
+      .subscribe(async (result) => {
+        if (result) {
+          try {
+            await this.#createReport.create({
+              petId: this.petId(),
+              reason: result.reason,
+              message: result.message,
+            });
+            this.#snackbar.success('REPORT.SUCCESS');
+          } catch (error) {
+            console.error(error);
+          }
+        }
+      });
   }
 
   protected handleAddSightingClick() {
@@ -146,6 +152,7 @@ export class PetDetail {
               latitude: result.location.lat,
               longitude: result.location.lng,
             });
+            this.#snackbar.success('SIGHTING.SUCCESS');
           } catch (error) {
             console.error(error);
           }

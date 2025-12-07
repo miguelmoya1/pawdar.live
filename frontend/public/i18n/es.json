@@ -95,7 +95,8 @@
     "TITLE": "Reportar Avistamiento",
     "MESSAGE": "Mensaje",
     "MESSAGE_PLACEHOLDER": "Describe dónde y cuándo viste a la mascota...",
-    "SUBMIT": "Enviar Avistamiento"
+    "SUBMIT": "Enviar Avistamiento",
+    "SUCCESS": "Avistamiento enviado correctamente"
   },
   "PET_STATUS": {
     "TITLE": "Actualizar Estado",
@@ -142,7 +143,8 @@
       "INAPPROPRIATE": "Contenido Inapropiado",
       "DUPLICATE": "Duplicado",
       "OTHER": "Otro"
-    }
+    },
+    "SUCCESS": "Reporte enviado correctamente"
   },
   "PET_NEW": {
     "TITLE": "Nueva Mascota",

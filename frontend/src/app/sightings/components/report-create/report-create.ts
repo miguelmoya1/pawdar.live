@@ -1,11 +1,12 @@
 import { UpperCasePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, model, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { Field, form, required, submit } from '@angular/forms/signals';
 import { MatButton } from '@angular/material/button';
 import {
   MatDialogActions,
   MatDialogClose,
   MatDialogContent,
+  MatDialogRef,
   MatDialogTitle,
 } from '@angular/material/dialog';
 import { MatError, MatFormField, MatLabel } from '@angular/material/form-field';
@@ -44,12 +45,10 @@ interface ReportForm {
   templateUrl: './report-create.html',
 })
 export class ReportCreate {
-  public readonly isLoading = model<boolean>(false);
+  readonly #dialogRef = inject(MatDialogRef);
 
-  public readonly submitReport = output<{
-    reason: ReportReason;
-    message: string;
-  }>();
+  // public readonly isLoading = model<boolean>(false); // No longer needed if we return data
+  // public readonly submitReport = output... removed
 
   protected readonly reasons: ReportReason[] = ['spam', 'inappropriate', 'duplicate', 'other'];
 
@@ -78,7 +77,7 @@ export class ReportCreate {
         return;
       }
 
-      this.submitReport.emit({
+      this.#dialogRef.close({
         reason: value.reason,
         message: value.message,
       });
