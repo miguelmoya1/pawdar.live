@@ -52,4 +52,9 @@ export class UserService {
 
     return this._userMapper.toDto(updatedUser);
   }
+
+  public async findById(userId: string) {
+    const user = await this._userRepository.findById(userId);
+    return user ? this._userMapper.toDto(user) : null;
+  }
 }

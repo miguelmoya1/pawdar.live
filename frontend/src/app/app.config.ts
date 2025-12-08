@@ -12,6 +12,7 @@ import {
 import { initializeApp, provideFirebaseApp } from '@angular/fire/app';
 import { connectAuthEmulator, getAuth, provideAuth } from '@angular/fire/auth';
 import { connectFirestoreEmulator, getFirestore, provideFirestore } from '@angular/fire/firestore';
+import { getMessaging, provideMessaging } from '@angular/fire/messaging';
 import { connectStorageEmulator, getStorage, provideStorage } from '@angular/fire/storage';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import {
@@ -95,5 +96,6 @@ export const appConfig: ApplicationConfig = {
 
       return storage;
     }),
+    provideMessaging(() => getMessaging()),
   ],
 };

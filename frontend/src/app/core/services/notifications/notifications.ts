@@ -8,7 +8,8 @@ import {
   Signal,
   signal,
 } from '@angular/core';
-import { NotificationDto } from '@pawdar/shared';
+import { getToken, Messaging, onMessage } from '@angular/fire/messaging';
+import { NotificationDto, UserDto } from '@pawdar/shared';
 import { firstValueFrom } from 'rxjs';
 import { io, Socket } from 'socket.io-client';
 import { environment } from '../../../../environments/environment';
@@ -27,6 +28,7 @@ export class NotificationsImpl implements Notifications {
   readonly #http = inject(HttpClient);
   readonly #currentUser = inject(CURRENT_USER);
   readonly #snackbar = inject(SNACKBAR_SERVICE);
+  readonly #messaging = inject(Messaging);
 
   readonly #notifications = signal<NotificationDto[]>([]);
   public readonly notifications = this.#notifications.asReadonly();
@@ -42,11 +44,55 @@ export class NotificationsImpl implements Notifications {
       if (user) {
         this.fetchNotifications();
         this.connectSocket(user.id);
+        this.requestPermissionAndSaveToken(user);
       } else {
         this.disconnectSocket();
         this.#notifications.set([]);
       }
     });
+
+    // Listen for foreground messages
+    this.listenForMessages();
+  }
+
+  private async requestPermissionAndSaveToken(user: UserDto) {
+    try {
+      const permission = await Notification.requestPermission();
+
+      if (permission === 'granted') {
+        const token = await getToken(this.#messaging);
+
+        if (token) {
+          // Save token if not exists
+          if (!user.fcmTokens?.includes(token)) {
+            // Append token
+            const tokens = [...(user.fcmTokens || []), token];
+            await this.#currentUser.update({ fcmTokens: tokens });
+          }
+        }
+      }
+    } catch (error) {
+      console.error('Error getting permission or token', error);
+    }
+  }
+
+  private listenForMessages() {
+    try {
+      onMessage(this.#messaging, (payload) => {
+        // Flatten payload or map to NotificationDto if possible
+        // For now just show snackbar and update list if logic allows
+        // But usually push notification is for when app is background/closed.
+        // Foreground messages:
+        const data = payload.notification;
+        if (data) {
+          this.#snackbar.info(data.body || 'New Notification');
+          // Optionally fetch notifications again
+          this.fetchNotifications();
+        }
+      });
+    } catch (e) {
+      console.error('Error listening for messages', e);
+    }
   }
 
   private connectSocket(userId: string) {

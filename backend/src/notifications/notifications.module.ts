@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { UsersModule } from '../users';
+import { UsersModule } from '../users/users.module';
 import { NotificationsController } from './controllers/notifications.controller';
 import { NotificationsGateway } from './gateways/notifications.gateway';
 import { NotificationMapper } from './mappers/notification.mapper';
