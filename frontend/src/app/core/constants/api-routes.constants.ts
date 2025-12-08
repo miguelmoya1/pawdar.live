@@ -3,6 +3,9 @@ export const APP_ROUTES = {
   PROFILE: {
     ME: () => ['/profile'],
   },
+  NOTIFICATIONS: {
+    LIST: () => ['/notifications'],
+  },
   PETS: {
     LIST: () => ['/pets'],
     NEW: () => ['pets', 'new'],

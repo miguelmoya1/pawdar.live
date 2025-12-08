@@ -11,7 +11,6 @@ import {
 } from '@angular/material/dialog';
 import { MatError, MatFormField, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
-import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { MatOption, MatSelect } from '@angular/material/select';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ReportReason } from '@pawdar/shared';
@@ -37,7 +36,6 @@ interface ReportForm {
     MatDialogActions,
     MatDialogClose,
     MatError,
-    MatProgressSpinner,
     TranslatePipe,
     Field,
     UpperCasePipe,
@@ -46,9 +44,6 @@ interface ReportForm {
 })
 export class ReportCreate {
   readonly #dialogRef = inject(MatDialogRef);
-
-  // public readonly isLoading = model<boolean>(false); // No longer needed if we return data
-  // public readonly submitReport = output... removed
 
   protected readonly reasons: ReportReason[] = ['spam', 'inappropriate', 'duplicate', 'other'];
 

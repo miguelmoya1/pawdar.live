@@ -1,4 +1,4 @@
-import { GEOLOCATION_SERVICE } from '@/shared';
+import { GEOLOCATION_SERVICE } from '@/core/services';
 import { httpResource } from '@angular/common/http';
 import {
   inject,

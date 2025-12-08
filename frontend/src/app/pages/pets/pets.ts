@@ -1,7 +1,7 @@
 import { APP_ROUTES } from '@/core/constants';
-import { AUTH, CURRENT_USER, TOOLBAR_SERVICE } from '@/core/services';
+import { AUTH, CURRENT_USER, SNACKBAR_SERVICE, TOOLBAR_SERVICE } from '@/core/services';
 import { PETS, PetCard } from '@/pets';
-import { Loading, ResultState, SNACKBAR_SERVICE } from '@/shared';
+import { Loading, ResultState } from '@/shared';
 import { CREATE_REPORT, CREATE_SIGHTING_API, ReportCreate, SightingCreate } from '@/sightings';
 import { Component, computed, effect, inject } from '@angular/core';
 import { MatButton } from '@angular/material/button';

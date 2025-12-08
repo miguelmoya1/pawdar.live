@@ -1,7 +1,6 @@
 export * from './components/pet-card/pet-card';
 export * from './components/pet-status-chip/pet-status-chip';
 export * from './components/pet-status-dialog/pet-status-dialog';
-
 export * from './services/create-pet/create-pet';
 export * from './services/owned-pets/owned-pets';
 export * from './services/pet/pet';

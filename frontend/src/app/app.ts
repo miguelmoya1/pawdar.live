@@ -6,13 +6,12 @@ import {
   SUPPORTED_LANGS,
   SupportedLang,
 } from '@/core/constants';
-import { AUTH, CURRENT_USER } from '@/core/services';
+import { AUTH, CURRENT_USER, NOTIFICATIONS, TOOLBAR_SERVICE } from '@/core/services';
 import { Component, computed, effect, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router, RouterOutlet } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { take } from 'rxjs';
-import { TOOLBAR_SERVICE } from './core/services/toolbar/toolbar.service';
 
 @Component({
   selector: 'pawdar-root',
@@ -24,8 +23,10 @@ import { TOOLBAR_SERVICE } from './core/services/toolbar/toolbar.service';
       [showProfileButton]="showProfileButton()"
       [userPhotoUrl]="userPhotoUrl()"
       [isLogged]="isLogged()"
+      [unreadCount]="unreadCount()"
       (backClick)="handleBackClick()"
       (profileClick)="handleProfileClick()"
+      (notificationsClick)="handleNotificationsClick()"
     />
 
     <router-outlet />
@@ -38,6 +39,7 @@ export class App {
   readonly #toolbar = inject(TOOLBAR_SERVICE);
   readonly #auth = inject(AUTH);
   readonly #currentUser = inject(CURRENT_USER);
+  readonly #notifications = inject(NOTIFICATIONS);
 
   protected readonly title = this.#toolbar.title;
   protected readonly showBackButton = this.#toolbar.showBackButton;
@@ -47,6 +49,7 @@ export class App {
   protected readonly userPhotoUrl = computed(
     () => this.#currentUser.current.value()?.image ?? null,
   );
+  protected readonly unreadCount = this.#notifications.unreadCount;
 
   constructor() {
     const langs = SUPPORTED_LANGS;
@@ -99,5 +102,9 @@ export class App {
     }
 
     return await this.#router.navigate(APP_ROUTES.PROFILE.ME());
+  }
+
+  protected handleNotificationsClick() {
+    this.#router.navigate(APP_ROUTES.NOTIFICATIONS.LIST());
   }
 }

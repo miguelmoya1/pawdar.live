@@ -16,6 +16,11 @@ export const routes: Routes = [
     loadChildren: () => import('./pages/profile/profile.routes'),
   },
   {
+    path: 'notifications',
+    canActivate: [isLoggedFn],
+    loadComponent: () => import('./pages/notifications/notifications'),
+  },
+  {
     path: '**',
     redirectTo: '',
     pathMatch: 'full',

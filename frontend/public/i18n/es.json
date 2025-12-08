@@ -167,5 +167,11 @@
   },
   "PET_EDIT": {
     "TITLE": "Editar Mascota"
+  },
+  "NOTIFICATIONS": {
+    "TITLE": "Notificaciones",
+    "MARK_ALL_READ": "Marcar todo como leído",
+    "SIGHTING_CREATED": "¡Nuevo avistamiento reportado para tu mascota!",
+    "EMPTY": "No tienes notificaciones."
   }
 }

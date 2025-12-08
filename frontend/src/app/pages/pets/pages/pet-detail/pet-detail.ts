@@ -1,13 +1,7 @@
 import { APP_ROUTES } from '@/core/constants';
-import { CURRENT_USER, TOOLBAR_SERVICE } from '@/core/services';
+import { CURRENT_USER, SNACKBAR_SERVICE, TOOLBAR_SERVICE } from '@/core/services';
 import { PET, PetStatusChip, PetStatusDialog, UPDATE_PET_STATUS } from '@/pets';
-import {
-  ImagesCarousel,
-  Loading,
-  MapsViewComponent,
-  SNACKBAR_SERVICE,
-  UserDisplay,
-} from '@/shared';
+import { ImagesCarousel, Loading, MapsViewComponent, UserDisplay } from '@/shared';
 import {
   CREATE_REPORT,
   CREATE_SIGHTING_API,

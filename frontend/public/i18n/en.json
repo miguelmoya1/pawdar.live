@@ -167,5 +167,11 @@
   },
   "PET_EDIT": {
     "TITLE": "Edit Pet"
+  },
+  "NOTIFICATIONS": {
+    "TITLE": "Notifications",
+    "MARK_ALL_READ": "Mark all as read",
+    "SIGHTING_CREATED": "New sighting reported for your pet!",
+    "EMPTY": "No notifications yet."
   }
 }
