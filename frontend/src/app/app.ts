@@ -23,6 +23,7 @@ import { take } from 'rxjs';
       [showProfileButton]="showProfileButton()"
       [userPhotoUrl]="userPhotoUrl()"
       [isLogged]="isLogged()"
+      [showNotificationButton]="showNotificationButton()"
       [unreadCount]="unreadCount()"
       (backClick)="handleBackClick()"
       (profileClick)="handleProfileClick()"
@@ -44,6 +45,7 @@ export class App {
   protected readonly title = this.#toolbar.title;
   protected readonly showBackButton = this.#toolbar.showBackButton;
   protected readonly showProfileButton = this.#toolbar.showProfileButton;
+  protected readonly showNotificationButton = this.#toolbar.showNotificationButton;
 
   protected readonly isLogged = this.#auth.isLoggedIn;
   protected readonly userPhotoUrl = computed(

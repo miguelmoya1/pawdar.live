@@ -5,7 +5,7 @@ import { GoogleMap, MapMarker } from '@angular/google-maps';
   selector: 'pawdar-maps-view',
   imports: [GoogleMap, MapMarker],
   template: `
-    <google-map [center]="center()" [zoom]="zoom()" width="100%" height="100%">
+    <google-map [center]="center()" [zoom]="zoom()" [options]="options" width="100%" height="100%">
       @if (center()) {
         <map-marker [position]="center()" />
       }
@@ -19,6 +19,11 @@ import { GoogleMap, MapMarker } from '@angular/google-maps';
 export class MapsViewComponent {
   readonly coords = input.required<{ lat: number; lng: number } | undefined>();
   readonly zoom = input(15);
+
+  readonly options: google.maps.MapOptions = {
+    disableDefaultUI: true,
+    clickableIcons: false,
+  };
 
   readonly center = computed(() => {
     const coords = this.coords();

@@ -3,19 +3,31 @@ import { AUTH, CURRENT_USER, SNACKBAR_SERVICE, TOOLBAR_SERVICE } from '@/core/se
 import { PETS, PetCard } from '@/pets';
 import { Loading, ResultState } from '@/shared';
 import { CREATE_REPORT, CREATE_SIGHTING_API, ReportCreate, SightingCreate } from '@/sightings';
-import { Component, computed, effect, inject } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { MatButton } from '@angular/material/button';
+import { MatButtonToggle, MatButtonToggleGroup } from '@angular/material/button-toggle';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { PetDto } from '@pawdar/shared';
+import { PetsMapComponent } from './components/pets-map/pets-map';
 
 import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'pawdar-pets',
-  imports: [ResultState, MatButton, MatIcon, Loading, PetCard, TranslatePipe],
+  imports: [
+    ResultState,
+    MatButton,
+    MatIcon,
+    Loading,
+    PetCard,
+    TranslatePipe,
+    PetsMapComponent,
+    MatButtonToggleGroup,
+    MatButtonToggle,
+  ],
   template: `
     @if (petsResource.error()) {
       <pawdar-result-state
@@ -30,28 +42,43 @@ import { TranslatePipe } from '@ngx-translate/core';
     }
 
     @if (petsResource.hasValue()) {
-      <div class="flex flex-col gap-4">
-        @for (pet of petsResource.value(); track pet.id) {
-          <pawdar-pet-card
-            [pet]="pet"
-            [showReportButton]="pet.ownerId !== userId()"
-            [showSightingButton]="pet.ownerId !== userId()"
-            (cardClick)="handleCardClick(pet)"
-            (sightingClick)="handleSightingClick(pet)"
-            (reportClick)="handleReportClick(pet)"
-          />
-        } @empty {
-          <pawdar-result-state
-            [label]="'EMPTY_PETS.LABEL' | translate"
-            [subtitle]="'EMPTY_PETS.SUBTITLE' | translate"
-          />
-        }
+      <div class="mb-4 flex justify-end px-4">
+        <mat-button-toggle-group [value]="viewMode()" (change)="viewMode.set($event.value)">
+          <mat-button-toggle value="list">
+            <mat-icon>list</mat-icon>
+          </mat-button-toggle>
+          <mat-button-toggle value="map">
+            <mat-icon>map</mat-icon>
+          </mat-button-toggle>
+        </mat-button-toggle-group>
       </div>
+
+      @if (viewMode() === 'list') {
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 px-4 pb-20">
+          @for (pet of petsResource.value(); track pet.id) {
+            <pawdar-pet-card
+              [pet]="pet"
+              [showReportButton]="pet.ownerId !== userId()"
+              [showSightingButton]="pet.ownerId !== userId()"
+              (cardClick)="handleCardClick(pet)"
+              (sightingClick)="handleSightingClick(pet)"
+              (reportClick)="handleReportClick(pet)"
+            />
+          } @empty {
+            <pawdar-result-state
+              [label]="'EMPTY_PETS.LABEL' | translate"
+              [subtitle]="'EMPTY_PETS.SUBTITLE' | translate"
+            />
+          }
+        </div>
+      } @else {
+        <pawdar-pets-map [pets]="petsResource.value()!" (petClick)="handleCardClick($event)" />
+      }
     }
 
     <button
       animate.enter="fade-in-up"
-      matButton="outlined"
+      mat-flat-button
       class="fixed! bottom-8 right-8"
       (click)="handleAddPet()"
     >
@@ -74,6 +101,8 @@ class Pets {
   protected readonly userId = computed(() =>
     this.#currentUser.current.hasValue() ? this.#currentUser.current.value()?.id : '',
   );
+
+  protected readonly viewMode = signal<'list' | 'map'>('list');
 
   constructor() {
     // TODO: Translate

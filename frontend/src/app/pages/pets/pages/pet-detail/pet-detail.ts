@@ -146,6 +146,7 @@ export class PetDetail {
               latitude: result.location.lat,
               longitude: result.location.lng,
             });
+            this.#pet.reload();
             this.#snackbar.success('SIGHTING.SUCCESS');
           } catch (error) {
             console.error(error);

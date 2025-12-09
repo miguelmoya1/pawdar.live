@@ -9,6 +9,11 @@ export interface GeolocationService {
 export class GeolocationServiceImpl implements GeolocationService {
   public readonly position = resource({
     loader: async () => {
+      // Check if code is running in browser context
+      if (typeof window === 'undefined' || !navigator.permissions) {
+        return undefined;
+      }
+
       try {
         const status = await Geolocation.checkPermissions();
 

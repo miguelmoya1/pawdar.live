@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { TOOLBAR_SERVICE } from '@/core/services';
+import { Component, effect, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -8,6 +9,18 @@ import { TranslatePipe } from '@ngx-translate/core';
   templateUrl: './landing.html',
   styleUrl: './landing.css',
 })
-class Landing {}
+class Landing {
+  readonly #toolbar = inject(TOOLBAR_SERVICE);
+
+  constructor() {
+    effect((onCleanup) => {
+      this.#toolbar.showNotificationButton.set(false);
+
+      onCleanup(() => {
+        this.#toolbar.reset();
+      });
+    });
+  }
+}
 
 export default Landing;

@@ -28,7 +28,7 @@ export class NotificationsImpl implements Notifications {
   readonly #http = inject(HttpClient);
   readonly #currentUser = inject(CURRENT_USER);
   readonly #snackbar = inject(SNACKBAR_SERVICE);
-  readonly #messaging = inject(Messaging);
+  readonly #messaging = inject(Messaging, { optional: true });
 
   readonly #notifications = signal<NotificationDto[]>([]);
   public readonly notifications = this.#notifications.asReadonly();
@@ -59,7 +59,7 @@ export class NotificationsImpl implements Notifications {
     try {
       const permission = await Notification.requestPermission();
 
-      if (permission === 'granted') {
+      if (permission === 'granted' && this.#messaging) {
         const token = await getToken(this.#messaging);
 
         if (token) {
@@ -77,6 +77,10 @@ export class NotificationsImpl implements Notifications {
   }
 
   private listenForMessages() {
+    if (!this.#messaging) {
+      return;
+    }
+
     try {
       onMessage(this.#messaging, (payload) => {
         // Flatten payload or map to NotificationDto if possible

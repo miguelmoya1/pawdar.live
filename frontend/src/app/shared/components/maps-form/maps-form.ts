@@ -9,6 +9,7 @@ import { GoogleMap, MapMarker } from '@angular/google-maps';
     <google-map
       [center]="center()"
       [zoom]="zoom()"
+      [options]="options"
       width="100%"
       height="100%"
       (mapClick)="onMapClick($event)"
@@ -26,6 +27,12 @@ import { GoogleMap, MapMarker } from '@angular/google-maps';
 export class MapsFormComponent implements FormValueControl<{ lat: number; lng: number } | null> {
   readonly zoom = input(15);
   readonly value = model<{ lat: number; lng: number } | null>(null);
+
+  readonly options: google.maps.MapOptions = {
+    disableDefaultUI: true,
+    clickableIcons: false,
+  };
+
   readonly disabled = input(false);
   readonly touched = model(false);
 

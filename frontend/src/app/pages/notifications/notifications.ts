@@ -31,8 +31,7 @@ import { NotificationDto } from '@pawdar/shared';
   ],
   template: `
     <div class="container mx-auto p-4 max-w-2xl">
-      <div class="flex justify-between items-center mb-4">
-        <h1 class="text-xl font-bold">{{ 'NOTIFICATIONS.TITLE' | translate }}</h1>
+      <div class="flex justify-end items-center mb-4">
         @if (unreadCount() > 0) {
           <button mat-button color="primary" (click)="markAllRead()">
             {{ 'NOTIFICATIONS.MARK_ALL_READ' | translate }}
@@ -81,10 +80,15 @@ export default class Notifications {
   protected readonly unreadCount = this.#notificationsService.unreadCount;
 
   constructor() {
-    effect(() => {
+    effect((onCleanup) => {
       this.#toolbar.title.set('NOTIFICATIONS.TITLE');
       this.#toolbar.showBackButton.set(true);
-      this.#toolbar.backNavigation.set(APP_ROUTES.HOME()); // Go back to Home
+      this.#toolbar.showNotificationButton.set(false);
+      this.#toolbar.backNavigation.set(APP_ROUTES.PETS.LIST());
+
+      onCleanup(() => {
+        this.#toolbar.reset();
+      });
     });
   }
 
