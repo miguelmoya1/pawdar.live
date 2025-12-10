@@ -7,7 +7,7 @@ import { PetStatus } from '@pawdar/shared';
   imports: [TranslatePipe],
   template: `
     <div
-      class="px-3 py-1.5 text-xs font-bold tracking-wider uppercase shadow-md rounded-full backdrop-blur-md transition-transform border border-white/30"
+      class="px-3 py-1.5 text-xs text-center font-bold tracking-wider uppercase shadow-md rounded-full backdrop-blur-md transition-transform border border-white/30"
       [class]="statusClass()"
     >
       {{ 'PET_CARD.STATUS_' + status() | translate }}

@@ -132,6 +132,7 @@ export const sightings = pgTable(
     latitude: doublePrecision('latitude').notNull(),
     longitude: doublePrecision('longitude').notNull(),
     createdAt: timestamp('createdAt').defaultNow().notNull(),
+    deletedAt: timestamp('deletedAt'),
   },
   (table) => [
     index('sightings_petId_idx').on(table.petId),

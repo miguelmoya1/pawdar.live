@@ -8,7 +8,6 @@ import {
   output,
   signal,
   viewChild,
-  ViewEncapsulation,
 } from '@angular/core';
 import { GoogleMap, MapInfoWindow, MapMarker } from '@angular/google-maps';
 import { MatButton } from '@angular/material/button';
@@ -35,9 +34,9 @@ import { PetDto } from '@pawdar/shared';
         />
       }
 
-      <map-info-window>
+      <map-info-window [options]="infoWindowOptions()">
         @if (selectedPet(); as pet) {
-          <div class="flex flex-col gap-2 min-w-[200px] text-gray-900">
+          <div class="flex flex-col gap-2 min-w-[200px] p-4 text-black">
             <div class="flex items-center gap-3">
               <img
                 [src]="pet.imagesUrl[0]"
@@ -45,8 +44,8 @@ import { PetDto } from '@pawdar/shared';
                 alt="Pet photo"
               />
               <div class="flex flex-col">
-                <span class="text-sm text-gray-600">{{ pet.breed || 'Unknown breed' }}</span>
-                <div class="mt-1">
+                <span class="text-sm text-gray-700">{{ pet.breed || 'Unknown breed' }}</span>
+                <div class="mt-1 origin-left scale-90">
                   <pawdar-pet-status-chip [status]="pet.status" />
                 </div>
               </div>
@@ -59,15 +58,18 @@ import { PetDto } from '@pawdar/shared';
     </google-map>
   `,
   styles: `
-    .gm-style-iw-ch {
-      display: none !important;
+    ::ng-deep .gm-style-iw-ch {
+      color: #000000 !important;
+      font-weight: 500 !important;
+      font-family: Roboto, sans-serif !important;
+      font-size: 1.2rem !important;
     }
-    .gm-style-iw-d {
+    ::ng-deep .gm-style-iw-chr > button > span {
+      background-color: #000000 !important;
+    }
+    ::ng-deep .gm-style-iw-d {
       overflow: hidden !important;
       max-height: none !important;
-    }
-    .gm-style-iw-c {
-      padding-top: 24px !important;
     }
   `,
   host: {
@@ -75,7 +77,6 @@ import { PetDto } from '@pawdar/shared';
       'block h-[calc(100vh-140px)] w-full -mx-4 w-[calc(100%+2rem)] sm:mx-0 sm:w-full sm:rounded-xl overflow-hidden shadow-sm',
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
-  encapsulation: ViewEncapsulation.None,
 })
 export class PetsMapComponent {
   readonly pets = input.required<PetDto[]>();
@@ -96,6 +97,13 @@ export class PetsMapComponent {
   readonly petsWithLocation = computed(() =>
     this.pets().filter((pet) => pet.latitude && pet.longitude),
   );
+
+  readonly infoWindowOptions = computed<google.maps.InfoWindowOptions>(() => {
+    const pet = this.selectedPet();
+    return {
+      headerContent: pet ? pet.name : '',
+    } as google.maps.InfoWindowOptions;
+  });
 
   readonly center = computed(() => {
     const pets = this.petsWithLocation();

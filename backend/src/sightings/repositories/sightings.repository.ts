@@ -26,4 +26,11 @@ export class SightingsRepository {
     });
     return pet?.ownerId;
   }
+
+  async softDeleteByPetId(petId: string) {
+    await this.db.db
+      .update(sightings)
+      .set({ deletedAt: new Date() })
+      .where(eq(sightings.petId, petId));
+  }
 }

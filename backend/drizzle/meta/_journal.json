@@ -15,6 +15,13 @@
       "when": 1764543756542,
       "tag": "0001_clever_the_fury",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1765324853647,
+      "tag": "0002_tough_ben_grimm",
+      "breakpoints": true
     }
   ]
 }

@@ -40,4 +40,8 @@ export class SightingsService {
 
     return this.sightingMapper.toDto({ ...sighting, user });
   }
+
+  async deleteByPetId(petId: string) {
+    return this.sightingsRepository.softDeleteByPetId(petId);
+  }
 }

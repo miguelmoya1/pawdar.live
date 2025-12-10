@@ -10,5 +10,6 @@ import { SightingsService } from './services/sightings.service';
   imports: [UsersModule, NotificationsModule],
   controllers: [SightingsController],
   providers: [SightingsService, SightingsRepository, SightingMapper],
+  exports: [SightingsService],
 })
 export class SightingsModule {}

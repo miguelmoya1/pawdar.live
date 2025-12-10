@@ -11,6 +11,7 @@ import type {
   UpdateStatusPetDto,
   UserDto,
 } from '@pawdar/shared';
+import { SightingsService } from '../../sightings/services/sightings.service';
 import { PetMapper } from '../mappers/pet.mapper';
 import { PetRepository } from '../repositories/pet.repository';
 
@@ -20,6 +21,7 @@ export class PetService {
     private _petRepository: PetRepository,
     private _petMapper: PetMapper,
     private _iaService: IaService,
+    private sightingsService: SightingsService,
   ) {}
 
   public async getNearby(
@@ -155,6 +157,15 @@ export class PetService {
       if (updateData.status === 'SAFE') {
         updateData.latitude = null;
         updateData.longitude = null;
+      }
+
+      // Only delete sightings if status CHANGED from MISSING to something else (FOUND, SAFE, etc.)
+      const isStatusChanging =
+        updateData.status && updateData.status !== pet.status;
+      const wasMissing = pet.status === 'MISSING';
+
+      if (isStatusChanging && wasMissing && updateData.status !== 'MISSING') {
+        await this.sightingsService.deleteByPetId(petId);
       }
 
       const updatedPet = await this._petRepository.update(petId, updateData);
