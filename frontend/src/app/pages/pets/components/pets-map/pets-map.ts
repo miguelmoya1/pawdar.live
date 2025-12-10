@@ -8,6 +8,7 @@ import {
   output,
   signal,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
 import { GoogleMap, MapInfoWindow, MapMarker } from '@angular/google-maps';
 import { MatButton } from '@angular/material/button';
@@ -36,17 +37,18 @@ import { PetDto } from '@pawdar/shared';
 
       <map-info-window>
         @if (selectedPet(); as pet) {
-          <div class="flex flex-col gap-2 p-2 min-w-[200px]">
+          <div class="flex flex-col gap-2 min-w-[200px] text-gray-900">
             <div class="flex items-center gap-3">
               <img
                 [src]="pet.imagesUrl[0]"
-                class="w-12 h-12 rounded-full object-cover"
+                class="w-12 h-12 rounded-full object-cover border border-gray-200"
                 alt="Pet photo"
               />
               <div class="flex flex-col">
-                <span class="font-bold text-lg">{{ pet.name }}</span>
-                <span class="text-sm text-gray-500">{{ pet.breed || 'Unknown breed' }}</span>
-                <pawdar-pet-status-chip [status]="pet.status" />
+                <span class="text-sm text-gray-600">{{ pet.breed || 'Unknown breed' }}</span>
+                <div class="mt-1">
+                  <pawdar-pet-status-chip [status]="pet.status" />
+                </div>
               </div>
             </div>
 
@@ -56,11 +58,24 @@ import { PetDto } from '@pawdar/shared';
       </map-info-window>
     </google-map>
   `,
+  styles: `
+    .gm-style-iw-ch {
+      display: none !important;
+    }
+    .gm-style-iw-d {
+      overflow: hidden !important;
+      max-height: none !important;
+    }
+    .gm-style-iw-c {
+      padding-top: 24px !important;
+    }
+  `,
   host: {
     class:
       'block h-[calc(100vh-140px)] w-full -mx-4 w-[calc(100%+2rem)] sm:mx-0 sm:w-full sm:rounded-xl overflow-hidden shadow-sm',
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
 })
 export class PetsMapComponent {
   readonly pets = input.required<PetDto[]>();
