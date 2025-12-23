@@ -1,9 +1,25 @@
 import { Provider } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import * as admin from 'firebase-admin';
-import googleCredentials from '../../../google.json';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 export const FIREBASE_APP = Symbol('FIREBASE_APP');
+
+const getGoogleCredentials = (): admin.ServiceAccount | null => {
+  // Try multiple paths to find the credentials file
+  const possiblePaths = [
+    join(process.cwd(), 'google.json'),
+    join(__dirname, '../../../google.json'),
+  ];
+
+  for (const credentialsPath of possiblePaths) {
+    if (existsSync(credentialsPath)) {
+      return JSON.parse(readFileSync(credentialsPath, 'utf-8'));
+    }
+  }
+  return null;
+};
 
 const factory = (configService: ConfigService) => {
   const nodeEnv = configService.get<string>('NODE_ENV');
@@ -18,10 +34,15 @@ const factory = (configService: ConfigService) => {
     });
   }
 
+  const credentials = getGoogleCredentials();
+  if (!credentials) {
+    throw new Error(
+      'google.json not found. Required for production environment.',
+    );
+  }
+
   return admin.initializeApp({
-    credential: admin.credential.cert(
-      googleCredentials as admin.ServiceAccount,
-    ),
+    credential: admin.credential.cert(credentials),
     storageBucket: `${configService.get('PROJECT_ID')}.appspot.com`,
   });
 };

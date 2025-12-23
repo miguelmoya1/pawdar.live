@@ -1,3 +1,4 @@
+import { API_ENDPOINTS } from '@/core/constants';
 import { HttpClient, httpResource } from '@angular/common/http';
 import { inject, Injectable, InjectionToken, Resource } from '@angular/core';
 import { UserDto } from '@pawdar/shared';
@@ -15,13 +16,13 @@ class CurrentUserImpl implements CurrentUser {
   readonly #http = inject(HttpClient);
 
   readonly #current = httpResource<UserDto>(() =>
-    this.#auth.isLoggedIn() ? '/users/me' : undefined,
+    this.#auth.isLoggedIn() ? API_ENDPOINTS.USERS.ME : undefined,
   );
 
   public readonly current = this.#current.asReadonly();
 
   async update(data: Partial<UserDto>) {
-    await firstValueFrom(this.#http.patch('/users/me', data));
+    await firstValueFrom(this.#http.patch(API_ENDPOINTS.USERS.UPDATE, data));
     this.#current.reload();
   }
 }

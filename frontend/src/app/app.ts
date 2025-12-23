@@ -48,8 +48,8 @@ export class App {
   protected readonly showNotificationButton = this.#toolbar.showNotificationButton;
 
   protected readonly isLogged = this.#auth.isLoggedIn;
-  protected readonly userPhotoUrl = computed(
-    () => this.#currentUser.current.value()?.image ?? null,
+  protected readonly userPhotoUrl = computed(() =>
+    this.#currentUser.current.hasValue() ? this.#currentUser.current.value()?.image : null,
   );
   protected readonly unreadCount = this.#notifications.unreadCount;
 

@@ -5,6 +5,7 @@ const BASE_API_PATH = isDevMode() ? 'http://localhost:3000' : 'https://api.pawda
 export const API_ENDPOINTS = {
   USERS: {
     ME: `${BASE_API_PATH}/users/me`,
+    UPDATE: `${BASE_API_PATH}/users/me`,
   },
   PETS: {
     LIST: `${BASE_API_PATH}/pets/nearby`,
