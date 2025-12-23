@@ -1,29 +1,29 @@
-import { isDevMode } from '@angular/core';
-
-const BASE_API_PATH = isDevMode() ? 'http://localhost:3000' : 'https://api.pawdar.live';
-
-export const API_ENDPOINTS = {
-  USERS: {
-    ME: `${BASE_API_PATH}/users/me`,
-    UPDATE: `${BASE_API_PATH}/users/me`,
+/**
+ * API endpoint paths.
+ * These are relative paths - the interceptor adds the base URL automatically.
+ */
+export const apiEndpoints = {
+  users: {
+    me: '/users/me',
   },
-  PETS: {
-    LIST: `${BASE_API_PATH}/pets/nearby`,
-    OWNED: `${BASE_API_PATH}/pets/owned`,
-    DETAILS: {
-      BY_ID: (petId: string) => `${BASE_API_PATH}/pets/${petId}` as const,
-      UPDATE: {
-        BY_ID: (petId: string) => `${BASE_API_PATH}/pets/${petId}` as const,
-        STATUS: {
-          BY_ID: (petId: string) => `${BASE_API_PATH}/pets/${petId}/status` as const,
-        },
-      },
-      DELETE: {
-        BY_ID: (petId: string) => `${BASE_API_PATH}/pets/${petId}` as const,
-      },
-    },
-    CREATE: {
-      BASE: `${BASE_API_PATH}/pets`,
-    },
+  pets: {
+    nearby: '/pets/nearby',
+    owned: '/pets/owned',
+    byId: (petId: string) => `/pets/${petId}`,
+    create: '/pets',
+    update: (petId: string) => `/pets/${petId}`,
+    updateStatus: (petId: string) => `/pets/${petId}/status`,
+    delete: (petId: string) => `/pets/${petId}`,
+  },
+  sightings: {
+    create: '/sightings',
+  },
+  reports: {
+    create: '/reports',
+  },
+  notifications: {
+    list: '/notifications',
+    markRead: (id: string) => `/notifications/${id}/read`,
+    markAllRead: '/notifications/read-all',
   },
 } as const;

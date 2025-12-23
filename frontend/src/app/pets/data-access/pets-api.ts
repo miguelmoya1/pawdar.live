@@ -1,3 +1,4 @@
+import { apiEndpoints } from '@/core/constants';
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, InjectionToken } from '@angular/core';
 import { CreatePetDto, PetDto, UpdatePetDto, UpdateStatusPetDto } from '@pawdar/shared';
@@ -19,16 +20,20 @@ class PetsApiImpl implements PetsApi {
   readonly #httpClient = inject(HttpClient);
 
   public async create(createPetDto: CreatePetDto) {
-    return await firstValueFrom(this.#httpClient.post<PetDto>('/pets', createPetDto));
+    return await firstValueFrom(
+      this.#httpClient.post<PetDto>(apiEndpoints.pets.create, createPetDto),
+    );
   }
 
   public async update(petId: string, updatePetDto: UpdatePetDto) {
-    return await firstValueFrom(this.#httpClient.patch<PetDto>(`/pets/${petId}`, updatePetDto));
+    return await firstValueFrom(
+      this.#httpClient.patch<PetDto>(apiEndpoints.pets.update(petId), updatePetDto),
+    );
   }
 
   public async updateStatus(petId: string, updateStatusPetDto: UpdateStatusPetDto) {
     return await firstValueFrom(
-      this.#httpClient.put<PetDto>(`/pets/${petId}/status`, updateStatusPetDto),
+      this.#httpClient.put<PetDto>(apiEndpoints.pets.updateStatus(petId), updateStatusPetDto),
     );
   }
 }

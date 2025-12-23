@@ -1,3 +1,4 @@
+import { apiEndpoints } from '@/core/constants';
 import { GEOLOCATION_SERVICE } from '@/core/services';
 import { httpResource } from '@angular/common/http';
 import {
@@ -31,10 +32,10 @@ export class PetImpl implements Pet {
     const coords = position?.coords;
 
     if (coords) {
-      return `/pets/${id}?latitude=${coords.latitude}&longitude=${coords.longitude}`;
+      return `${apiEndpoints.pets.byId(id)}?latitude=${coords.latitude}&longitude=${coords.longitude}`;
     }
 
-    return `/pets/${id}`;
+    return apiEndpoints.pets.byId(id);
   });
 
   public reload(): void {

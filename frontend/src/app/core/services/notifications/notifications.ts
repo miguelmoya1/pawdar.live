@@ -1,3 +1,4 @@
+import { apiEndpoints } from '@/core/constants';
 import { HttpClient } from '@angular/common/http';
 import {
   computed,
@@ -13,7 +14,7 @@ import { NotificationDto, UserDto } from '@pawdar/shared';
 import { firstValueFrom } from 'rxjs';
 import { io, Socket } from 'socket.io-client';
 import { environment } from '../../../../environments/environment';
-import { CURRENT_USER } from '../curret-user/current-user';
+import { CURRENT_USER } from '../current-user/current-user';
 import { SNACKBAR_SERVICE } from '../snackbar/snackbar';
 
 export interface Notifications {
@@ -40,6 +41,10 @@ export class NotificationsImpl implements Notifications {
 
   constructor() {
     effect(() => {
+      if (!this.#currentUser.current.hasValue()) {
+        return;
+      }
+
       const user = this.#currentUser.current.value();
       if (user) {
         this.fetchNotifications();
@@ -122,21 +127,21 @@ export class NotificationsImpl implements Notifications {
   }
 
   private fetchNotifications() {
-    this.#http.get<NotificationDto[]>(`${environment.apiUrl}/notifications`).subscribe({
+    this.#http.get<NotificationDto[]>(apiEndpoints.notifications.list).subscribe({
       next: (res) => this.#notifications.set(res),
       error: (err) => console.error('Failed to fetch notifications', err),
     });
   }
 
   async markAsRead(id: string) {
-    await firstValueFrom(this.#http.patch(`${environment.apiUrl}/notifications/${id}/read`, {}));
+    await firstValueFrom(this.#http.patch(apiEndpoints.notifications.markRead(id), {}));
     this.#notifications.update((prev) =>
       prev.map((n) => (n.id === id ? { ...n, isRead: true } : n)),
     );
   }
 
   async markAllAsRead() {
-    await firstValueFrom(this.#http.patch(`${environment.apiUrl}/notifications/read-all`, {}));
+    await firstValueFrom(this.#http.patch(apiEndpoints.notifications.markAllRead, {}));
     this.#notifications.update((prev) => prev.map((n) => ({ ...n, isRead: true })));
   }
 }

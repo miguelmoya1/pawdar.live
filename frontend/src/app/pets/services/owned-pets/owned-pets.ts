@@ -1,3 +1,4 @@
+import { apiEndpoints } from '@/core/constants';
 import { httpResource } from '@angular/common/http';
 import { Injectable, InjectionToken, Resource } from '@angular/core';
 import { PetDto } from '@pawdar/shared';
@@ -9,7 +10,7 @@ interface OwnedPets {
 
 @Injectable()
 export class OwnedPetsImpl implements OwnedPets {
-  readonly #all = httpResource<PetDto[]>(() => '/pets/owned');
+  readonly #all = httpResource<PetDto[]>(() => apiEndpoints.pets.owned);
 
   public readonly all = this.#all.asReadonly();
 

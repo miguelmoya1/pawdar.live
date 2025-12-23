@@ -1,3 +1,4 @@
+import { apiEndpoints } from '@/core/constants';
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, InjectionToken } from '@angular/core';
 import { CreateReportDto, ReportDto } from '@pawdar/shared';
@@ -17,6 +18,8 @@ class ReportsApiImpl implements ReportsApi {
   readonly #httpClient = inject(HttpClient);
 
   public async create(createReportDto: CreateReportDto) {
-    return await firstValueFrom(this.#httpClient.post<ReportDto>('/reports', createReportDto));
+    return await firstValueFrom(
+      this.#httpClient.post<ReportDto>(apiEndpoints.reports.create, createReportDto),
+    );
   }
 }

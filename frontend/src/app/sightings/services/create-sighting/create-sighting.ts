@@ -1,3 +1,4 @@
+import { apiEndpoints } from '@/core/constants';
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, InjectionToken } from '@angular/core';
 import { CreateSightingDto, SightingDto } from '@pawdar/shared';
@@ -17,6 +18,8 @@ class CreateSightingApiImpl implements CreateSightingApi {
   readonly #http = inject(HttpClient);
 
   async create(sighting: CreateSightingDto): Promise<SightingDto> {
-    return await firstValueFrom(this.#http.post<SightingDto>('/sightings', sighting));
+    return await firstValueFrom(
+      this.#http.post<SightingDto>(apiEndpoints.sightings.create, sighting),
+    );
   }
 }
