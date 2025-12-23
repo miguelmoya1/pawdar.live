@@ -15,7 +15,8 @@
     "dev:front": "cd frontend && npm run start:dev",
     "dev:back": "cd backend && npm run start:dev",
     "dev:shared": "cd shared && npm run start:dev",
-    "dev": "npm-run-all --parallel dev:*"
+    "dev": "npm-run-all --parallel dev:*",
+    "dev:firebase": "firebase emulators:start"
   },
   "devDependencies": {
     "npm-run-all": "^4.1.5"

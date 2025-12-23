@@ -5,6 +5,8 @@
     "types": ["vitest"],
     "baseUrl": ".",
     "paths": {
+      "@/api": ["src/app/api/index.ts"],
+      "@/environments": ["src/environments/environment.ts"],
       "@/core/constants": ["src/app/core/constants/index.ts"],
       "@/core/services": ["src/app/core/services/index.ts"],
       "@/core/components": ["src/app/core/components/index.ts"],
@@ -12,7 +14,9 @@
       "@/core/interceptors": ["src/app/core/interceptors/index.ts"],
       "@/shared": ["src/app/shared/index.ts"],
       "@/pets": ["src/app/pets/index.ts"],
-      "@/users": ["src/app/users/index.ts"]
+      "@/sightings": ["src/app/sightings/index.ts"],
+      "@/users": ["src/app/users/index.ts"],
+      "@pawdar/shared": ["../shared/src"]
     }
   },
   "include": ["src/**/*.ts"]

@@ -1,5 +1,6 @@
+import { apiInterceptor } from '@/api';
 import { DEFAULT_LANG, LANG_STORAGE_KEY } from '@/core/constants';
-import { apiInterceptor, authInterceptor } from '@/core/interceptors';
+import { authInterceptor } from '@/core/interceptors';
 import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
 import {
   ApplicationConfig,

@@ -1,4 +1,4 @@
-import { apiEndpoints } from '@/core/constants';
+import { apiEndpoints } from '@/api';
 import { httpResource } from '@angular/common/http';
 import { Injectable, InjectionToken, Resource } from '@angular/core';
 import { PetDto } from '@pawdar/shared';

@@ -1,4 +1,4 @@
-import { apiEndpoints } from '@/core/constants';
+import { apiEndpoints } from '@/api';
 import { GEOLOCATION_SERVICE } from '@/core/services';
 import { httpResource } from '@angular/common/http';
 import {

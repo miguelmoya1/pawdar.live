@@ -12,7 +12,6 @@ import {
 export interface Auth {
   readonly isLoggedIn: Signal<boolean>;
   readonly idToken: Signal<string | null | undefined>;
-
   loginGoogle(): Promise<boolean>;
   logout(): Promise<void>;
   waitForAuthReady(): Promise<void>;

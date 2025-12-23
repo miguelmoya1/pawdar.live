@@ -1,4 +1,4 @@
-import { apiEndpoints } from '@/core/constants';
+import { apiEndpoints } from '@/api';
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, InjectionToken } from '@angular/core';
 import { CreatePetDto, PetDto, UpdatePetDto, UpdateStatusPetDto } from '@pawdar/shared';
