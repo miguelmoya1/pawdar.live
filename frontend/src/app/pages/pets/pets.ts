@@ -54,23 +54,27 @@ import { TranslatePipe } from '@ngx-translate/core';
       </div>
 
       @if (viewMode() === 'list') {
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 px-4 pb-20">
-          @for (pet of petsResource.value(); track pet.id) {
-            <pawdar-pet-card
-              [pet]="pet"
-              [showReportButton]="pet.ownerId !== userId()"
-              [showSightingButton]="pet.ownerId !== userId()"
-              (cardClick)="handleCardClick(pet)"
-              (sightingClick)="handleSightingClick(pet)"
-              (reportClick)="handleReportClick(pet)"
-            />
-          } @empty {
-            <pawdar-result-state
-              [label]="'EMPTY_PETS.LABEL' | translate"
-              [subtitle]="'EMPTY_PETS.SUBTITLE' | translate"
-            />
-          }
-        </div>
+        @if (petsResource.value().length) {
+          <div
+            class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 px-4 pb-20"
+          >
+            @for (pet of petsResource.value(); track pet.id) {
+              <pawdar-pet-card
+                [pet]="pet"
+                [showReportButton]="pet.ownerId !== userId()"
+                [showSightingButton]="pet.ownerId !== userId()"
+                (cardClick)="handleCardClick(pet)"
+                (sightingClick)="handleSightingClick(pet)"
+                (reportClick)="handleReportClick(pet)"
+              />
+            }
+          </div>
+        } @else {
+          <pawdar-result-state
+            [label]="'EMPTY_PETS.LABEL' | translate"
+            [subtitle]="'EMPTY_PETS.SUBTITLE' | translate"
+          />
+        }
       } @else {
         <pawdar-pets-map [pets]="petsResource.value()!" (petClick)="handleCardClick($event)" />
       }

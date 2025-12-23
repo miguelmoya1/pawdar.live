@@ -1,5 +1,5 @@
-import { apiEndpoints } from '@/api';
-import { HttpClient } from '@angular/common/http';
+import { API_ERROR_HANDLER, apiEndpoints } from '@/api';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { inject, Injectable, InjectionToken } from '@angular/core';
 import { CreateSightingDto, SightingDto } from '@pawdar/shared';
 import { firstValueFrom } from 'rxjs';
@@ -16,10 +16,16 @@ export const CREATE_SIGHTING_API = new InjectionToken<CreateSightingApi>('CREATE
 @Injectable()
 class CreateSightingApiImpl implements CreateSightingApi {
   readonly #http = inject(HttpClient);
+  readonly #errorHandler = inject(API_ERROR_HANDLER);
 
   async create(sighting: CreateSightingDto): Promise<SightingDto> {
-    return await firstValueFrom(
-      this.#http.post<SightingDto>(apiEndpoints.sightings.create, sighting),
-    );
+    try {
+      return await firstValueFrom(
+        this.#http.post<SightingDto>(apiEndpoints.sightings.create, sighting),
+      );
+    } catch (error) {
+      this.#errorHandler.handle(error as HttpErrorResponse);
+      throw error;
+    }
   }
 }

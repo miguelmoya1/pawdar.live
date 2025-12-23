@@ -1,5 +1,5 @@
-import { apiEndpoints } from '@/api';
-import { HttpClient, httpResource } from '@angular/common/http';
+import { API_ERROR_HANDLER, apiEndpoints } from '@/api';
+import { HttpClient, HttpErrorResponse, httpResource } from '@angular/common/http';
 import { inject, Injectable, InjectionToken, Resource } from '@angular/core';
 import { UserDto } from '@pawdar/shared';
 import { firstValueFrom } from 'rxjs';
@@ -14,6 +14,7 @@ interface CurrentUser {
 class CurrentUserImpl implements CurrentUser {
   readonly #auth = inject(AUTH);
   readonly #http = inject(HttpClient);
+  readonly #errorHandler = inject(API_ERROR_HANDLER);
 
   readonly #current = httpResource<UserDto>(() =>
     this.#auth.isLoggedIn() ? apiEndpoints.users.me : undefined,
@@ -22,8 +23,13 @@ class CurrentUserImpl implements CurrentUser {
   public readonly current = this.#current.asReadonly();
 
   async update(data: Partial<UserDto>) {
-    await firstValueFrom(this.#http.patch(apiEndpoints.users.me, data));
-    this.#current.reload();
+    try {
+      await firstValueFrom(this.#http.patch(apiEndpoints.users.me, data));
+      this.#current.reload();
+    } catch (error) {
+      this.#errorHandler.handle(error as HttpErrorResponse);
+      throw error;
+    }
   }
 }
 

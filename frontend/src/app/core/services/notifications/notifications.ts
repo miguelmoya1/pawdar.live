@@ -1,5 +1,5 @@
-import { apiEndpoints } from '@/api';
-import { HttpClient } from '@angular/common/http';
+import { API_ERROR_HANDLER, apiEndpoints } from '@/api';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import {
   computed,
   effect,
@@ -30,6 +30,7 @@ export class NotificationsImpl implements Notifications {
   readonly #currentUser = inject(CURRENT_USER);
   readonly #snackbar = inject(SNACKBAR_SERVICE);
   readonly #messaging = inject(Messaging, { optional: true });
+  readonly #errorHandler = inject(API_ERROR_HANDLER);
 
   readonly #notifications = signal<NotificationDto[]>([]);
   public readonly notifications = this.#notifications.asReadonly();
@@ -134,15 +135,25 @@ export class NotificationsImpl implements Notifications {
   }
 
   async markAsRead(id: string) {
-    await firstValueFrom(this.#http.patch(apiEndpoints.notifications.markRead(id), {}));
-    this.#notifications.update((prev) =>
-      prev.map((n) => (n.id === id ? { ...n, isRead: true } : n)),
-    );
+    try {
+      await firstValueFrom(this.#http.patch(apiEndpoints.notifications.markRead(id), {}));
+      this.#notifications.update((prev) =>
+        prev.map((n) => (n.id === id ? { ...n, isRead: true } : n)),
+      );
+    } catch (error) {
+      this.#errorHandler.handle(error as HttpErrorResponse);
+      throw error;
+    }
   }
 
   async markAllAsRead() {
-    await firstValueFrom(this.#http.patch(apiEndpoints.notifications.markAllRead, {}));
-    this.#notifications.update((prev) => prev.map((n) => ({ ...n, isRead: true })));
+    try {
+      await firstValueFrom(this.#http.patch(apiEndpoints.notifications.markAllRead, {}));
+      this.#notifications.update((prev) => prev.map((n) => ({ ...n, isRead: true })));
+    } catch (error) {
+      this.#errorHandler.handle(error as HttpErrorResponse);
+      throw error;
+    }
   }
 }
 
