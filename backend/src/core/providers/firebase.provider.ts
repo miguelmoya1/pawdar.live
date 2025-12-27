@@ -26,7 +26,14 @@ const factory = (configService: ConfigService) => {
   const isDev = nodeEnv === 'development' || !nodeEnv;
 
   if (isDev) {
-    process.env['FIREBASE_AUTH_EMULATOR_HOST'] = 'localhost:9099';
+    // Use host.docker.internal when running in Docker, localhost otherwise
+    const emulatorHost = process.env['DOCKER_ENV']
+      ? 'host.docker.internal:9099'
+      : 'localhost:9099';
+    process.env['FIREBASE_AUTH_EMULATOR_HOST'] = emulatorHost;
+    console.log(
+      `[Firebase] Using emulator at ${emulatorHost} (DOCKER_ENV=${process.env['DOCKER_ENV'] || 'false'})`,
+    );
     // Initialize without credentials in dev to use emulator
     return admin.initializeApp({
       projectId: configService.get('PROJECT_ID') || 'pawdar-6379f',

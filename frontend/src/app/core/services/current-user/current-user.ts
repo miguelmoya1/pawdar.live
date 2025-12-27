@@ -16,9 +16,12 @@ class CurrentUserImpl implements CurrentUser {
   readonly #http = inject(HttpClient);
   readonly #errorHandler = inject(API_ERROR_HANDLER);
 
-  readonly #current = httpResource<UserDto>(() =>
-    this.#auth.isLoggedIn() ? apiEndpoints.users.me : undefined,
-  );
+  readonly #current = httpResource<UserDto>(() => {
+    // Wait for both auth state AND token to be ready to avoid race conditions
+    const isLoggedIn = this.#auth.isLoggedIn();
+    const hasToken = !!this.#auth.idToken();
+    return isLoggedIn && hasToken ? apiEndpoints.users.me : undefined;
+  });
 
   public readonly current = this.#current.asReadonly();
 
