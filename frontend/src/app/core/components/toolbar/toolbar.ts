@@ -21,7 +21,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 
       <span class="flex-1"></span>
 
-      @if (isLogged() && isAdmin()) {
+      @if (showAdminButton()) {
         <button mat-icon-button (click)="adminClick.emit()">
           <mat-icon>admin_panel_settings</mat-icon>
         </button>
@@ -57,9 +57,9 @@ export class Toolbar {
   public readonly title = input<string>('');
   public readonly showBackButton = input<boolean>(false);
   public readonly showProfileButton = input<boolean>(false);
+  public readonly showAdminButton = input<boolean>(false);
   public readonly userPhotoUrl = input<string | null>(null);
   public readonly isLogged = input<boolean>(false);
-  public readonly isAdmin = input<boolean>(false);
   public readonly unreadCount = input<number>(0);
   public readonly showNotificationButton = input<boolean>(true);
 

@@ -116,6 +116,8 @@ class Pets {
     effect((cleanup) => {
       this.#toolbarService.title.set('PAWDAR - All Pets');
       this.#toolbarService.showProfileButton.set(true);
+      this.#toolbarService.showNotificationButton.set(true);
+      this.#toolbarService.showAdminButton.set(true);
 
       cleanup(() => {
         this.#toolbarService.reset();

@@ -24,7 +24,7 @@ import { take } from 'rxjs';
       [showProfileButton]="showProfileButton()"
       [userPhotoUrl]="userPhotoUrl()"
       [isLogged]="isLogged()"
-      [isAdmin]="isAdmin()"
+      [showAdminButton]="showAdminButton()"
       [showNotificationButton]="showNotificationButton()"
       [unreadCount]="unreadCount()"
       (backClick)="handleBackClick()"
@@ -51,7 +51,10 @@ export class App {
   protected readonly showNotificationButton = this.#toolbar.showNotificationButton;
 
   protected readonly isLogged = this.#auth.isLoggedIn;
-  protected readonly isAdmin = computed(() => this.#currentUser.current.value()?.role === 'ADMIN');
+  protected readonly showAdminButton = computed(() => {
+    const isAdmin = this.#currentUser.current.value()?.role === 'ADMIN';
+    return isAdmin && this.#toolbar.showAdminButton();
+  });
   protected readonly userPhotoUrl = computed(() =>
     this.#currentUser.current.hasValue() ? this.#currentUser.current.value()?.image : null,
   );

@@ -5,6 +5,7 @@ export interface ToolbarService {
   readonly showBackButton: WritableSignal<boolean>;
   readonly showProfileButton: WritableSignal<boolean>;
   readonly showNotificationButton: WritableSignal<boolean>;
+  readonly showAdminButton: WritableSignal<boolean>;
   readonly backNavigation: WritableSignal<unknown[] | undefined>;
 
   reset(): void;
@@ -22,14 +23,16 @@ export class ToolbarServiceImpl implements ToolbarService {
   public readonly title = signal(this.#defaultTitle);
   public readonly showBackButton = signal(false);
   public readonly showProfileButton = signal(false);
-  public readonly showNotificationButton = signal(true);
+  public readonly showNotificationButton = signal(false);
+  public readonly showAdminButton = signal(false);
   public readonly backNavigation = signal<unknown[] | undefined>(undefined);
 
   public reset() {
     this.title.set(this.#defaultTitle);
     this.showBackButton.set(false);
     this.showProfileButton.set(false);
-    this.showNotificationButton.set(true);
+    this.showNotificationButton.set(false);
+    this.showAdminButton.set(false);
     this.backNavigation.set(undefined);
   }
 }

@@ -60,6 +60,7 @@ export default class Admin {
       this.#toolbar.backNavigation.set(['/']);
       this.#toolbar.showNotificationButton.set(false);
       this.#toolbar.showProfileButton.set(false);
+      this.#toolbar.showAdminButton.set(false);
 
       cleanup(() => {
         this.#toolbar.reset();

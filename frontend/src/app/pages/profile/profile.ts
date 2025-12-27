@@ -1,8 +1,9 @@
 import { APP_ROUTES } from '@/core/constants';
+import { TOOLBAR_SERVICE } from '@/core/services';
 import { OWNED_PETS, PetCard } from '@/pets';
 import { Loading, ResultState } from '@/shared';
 import { CURRENT_USER, ProfileView } from '@/users';
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, effect, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { PetDto } from '@pawdar/shared';
@@ -47,11 +48,26 @@ class Profile {
   readonly #currentUser = inject(CURRENT_USER);
   readonly #ownedPets = inject(OWNED_PETS);
   readonly #router = inject(Router);
+  readonly #toolbar = inject(TOOLBAR_SERVICE);
 
   protected readonly userResource = this.#currentUser.current;
   protected readonly photoUrl = computed(() => this.userResource.value()?.image || '');
 
   protected readonly ownedPetsResource = this.#ownedPets.all;
+
+  constructor() {
+    effect((cleanup) => {
+      this.#toolbar.title.set('Profile');
+      this.#toolbar.showBackButton.set(true);
+      this.#toolbar.backNavigation.set(['/pets']);
+      this.#toolbar.showNotificationButton.set(true);
+      this.#toolbar.showAdminButton.set(true);
+
+      cleanup(() => {
+        this.#toolbar.reset();
+      });
+    });
+  }
 
   public handlePetClick(pet: PetDto) {
     this.#router.navigate(APP_ROUTES.PETS.DETAIL(pet.id));
