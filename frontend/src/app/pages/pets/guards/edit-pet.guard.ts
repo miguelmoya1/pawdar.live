@@ -1,6 +1,6 @@
 import { APP_ROUTES } from '@/core/constants';
-import { CURRENT_USER } from '@/core/services';
 import { PET } from '@/pets';
+import { CURRENT_USER } from '@/users';
 import { computed, inject } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { CanActivateFn, Router } from '@angular/router';

@@ -1,5 +1,5 @@
 import { APP_ROUTES } from '@/core/constants';
-import { CURRENT_USER, SNACKBAR_SERVICE, TOOLBAR_SERVICE } from '@/core/services';
+import { SNACKBAR_SERVICE, TOOLBAR_SERVICE } from '@/core/services';
 import { PET, PetStatusChip, PetStatusDialog, UPDATE_PET_STATUS } from '@/pets';
 import { ImagesCarousel, Loading, MapsViewComponent, UserDisplay } from '@/shared';
 import {
@@ -9,6 +9,7 @@ import {
   SightingCreate,
   SightingsList,
 } from '@/sightings';
+import { CURRENT_USER } from '@/users';
 import { Component, computed, effect, inject, input } from '@angular/core';
 import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';

@@ -1,10 +1,7 @@
-/**
- * API endpoint paths.
- * These are relative paths - the interceptor adds the base URL automatically.
- */
 export const apiEndpoints = {
   users: {
     me: '/users/me',
+    update: (userId: string) => `/users/${userId}`,
   },
   pets: {
     nearby: '/pets/nearby',
@@ -25,5 +22,13 @@ export const apiEndpoints = {
     list: '/notifications',
     markRead: (id: string) => `/notifications/${id}/read`,
     markAllRead: '/notifications/read-all',
+  },
+  admin: {
+    stats: '/admin/stats',
+    reports: '/admin/reports',
+    reportById: (id: string) => `/admin/reports/${id}`,
+    resolveReport: (id: string) => `/admin/reports/${id}/resolve`,
+    users: '/admin/users',
+    pets: '/admin/pets',
   },
 } as const;

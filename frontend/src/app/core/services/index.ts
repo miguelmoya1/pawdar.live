@@ -1,5 +1,4 @@
 export { AUTH } from './auth/auth';
-export { CURRENT_USER } from './current-user/current-user';
 export { FILE_MANAGER } from './file-manager/file-manager';
 export { GEOLOCATION_SERVICE } from './geolocation/geolocation';
 export { NOTIFICATIONS, type Notifications } from './notifications/notifications';

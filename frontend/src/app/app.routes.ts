@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { isLoggedFn } from './core/guards';
+import { isAdminFn, isLoggedFn } from './core/guards';
 
 export const routes: Routes = [
   {
@@ -19,6 +19,11 @@ export const routes: Routes = [
     path: 'notifications',
     canActivate: [isLoggedFn],
     loadComponent: () => import('./pages/notifications/notifications'),
+  },
+  {
+    path: 'admin',
+    canMatch: [isAdminFn],
+    loadChildren: () => import('./pages/admin/admin.routes'),
   },
   {
     path: '**',

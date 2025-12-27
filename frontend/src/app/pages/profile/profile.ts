@@ -1,8 +1,7 @@
 import { APP_ROUTES } from '@/core/constants';
-import { CURRENT_USER } from '@/core/services';
 import { OWNED_PETS, PetCard } from '@/pets';
 import { Loading, ResultState } from '@/shared';
-import { ProfileView } from '@/users';
+import { CURRENT_USER, ProfileView } from '@/users';
 import { Component, computed, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';

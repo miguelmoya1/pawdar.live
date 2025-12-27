@@ -1,5 +1,5 @@
 import { APP_ROUTES } from '@/core/constants';
-import { CURRENT_USER, FILE_MANAGER, TOOLBAR_SERVICE } from '@/core/services';
+import { FILE_MANAGER, TOOLBAR_SERVICE } from '@/core/services';
 import { CREATE_PET, OWNED_PETS } from '@/pets';
 import {
   ImageForm,
@@ -8,6 +8,7 @@ import {
   validateImageSize,
   validatePetBirthdateNotTooOld,
 } from '@/shared';
+import { CURRENT_USER } from '@/users';
 import {
   ChangeDetectionStrategy,
   Component,

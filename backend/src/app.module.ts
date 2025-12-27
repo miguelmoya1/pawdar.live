@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { AdminModule } from './admin';
 import { CoreModule } from './core';
 import { NotificationsModule } from './notifications/notifications.module';
 import { PetsModule } from './pets/pets.module';
@@ -12,6 +13,7 @@ import { UsersModule } from './users';
     ConfigModule.forRoot({ isGlobal: true, cache: true }),
     CoreModule,
     UsersModule,
+    AdminModule,
     PetsModule,
     ReportsModule,
     SightingsModule,

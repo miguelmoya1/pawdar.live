@@ -5,6 +5,7 @@
     "types": ["node"],
     "baseUrl": ".",
     "paths": {
+      "@/admin": ["src/app/admin/index.ts"],
       "@/api": ["src/app/api/index.ts"],
       "@/environments": ["src/environments/environment.ts"],
       "@/core/constants": ["src/app/core/constants/index.ts"],
@@ -12,6 +13,7 @@
       "@/core/components": ["src/app/core/components/index.ts"],
       "@/core/guards": ["src/app/core/guards/index.ts"],
       "@/core/interceptors": ["src/app/core/interceptors/index.ts"],
+      "@/core/utils": ["src/app/core/utils/index.ts"],
       "@/shared": ["src/app/shared/index.ts"],
       "@/pets": ["src/app/pets/index.ts"],
       "@/sightings": ["src/app/sightings/index.ts"],

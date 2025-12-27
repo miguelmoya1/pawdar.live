@@ -6,7 +6,8 @@ import {
   SUPPORTED_LANGS,
   SupportedLang,
 } from '@/core/constants';
-import { AUTH, CURRENT_USER, NOTIFICATIONS, TOOLBAR_SERVICE } from '@/core/services';
+import { AUTH, NOTIFICATIONS, TOOLBAR_SERVICE } from '@/core/services';
+import { CURRENT_USER } from '@/users';
 import { Component, computed, effect, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router, RouterOutlet } from '@angular/router';
@@ -23,11 +24,13 @@ import { take } from 'rxjs';
       [showProfileButton]="showProfileButton()"
       [userPhotoUrl]="userPhotoUrl()"
       [isLogged]="isLogged()"
+      [isAdmin]="isAdmin()"
       [showNotificationButton]="showNotificationButton()"
       [unreadCount]="unreadCount()"
       (backClick)="handleBackClick()"
       (profileClick)="handleProfileClick()"
       (notificationsClick)="handleNotificationsClick()"
+      (adminClick)="handleAdminClick()"
     />
 
     <router-outlet />
@@ -48,6 +51,7 @@ export class App {
   protected readonly showNotificationButton = this.#toolbar.showNotificationButton;
 
   protected readonly isLogged = this.#auth.isLoggedIn;
+  protected readonly isAdmin = computed(() => this.#currentUser.current.value()?.role === 'ADMIN');
   protected readonly userPhotoUrl = computed(() =>
     this.#currentUser.current.hasValue() ? this.#currentUser.current.value()?.image : null,
   );
@@ -108,5 +112,9 @@ export class App {
 
   protected handleNotificationsClick() {
     this.#router.navigate(APP_ROUTES.NOTIFICATIONS.LIST());
+  }
+
+  protected handleAdminClick() {
+    this.#router.navigate(['/admin']);
   }
 }

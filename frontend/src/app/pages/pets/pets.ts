@@ -1,8 +1,9 @@
 import { APP_ROUTES } from '@/core/constants';
-import { AUTH, CURRENT_USER, SNACKBAR_SERVICE, TOOLBAR_SERVICE } from '@/core/services';
+import { AUTH, SNACKBAR_SERVICE, TOOLBAR_SERVICE } from '@/core/services';
 import { PETS, PetCard } from '@/pets';
 import { Loading, ResultState } from '@/shared';
 import { CREATE_REPORT, CREATE_SIGHTING_API, ReportCreate, SightingCreate } from '@/sightings';
+import { CURRENT_USER } from '@/users';
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatButtonToggle, MatButtonToggleGroup } from '@angular/material/button-toggle';

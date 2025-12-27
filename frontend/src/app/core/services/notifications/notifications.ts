@@ -1,4 +1,5 @@
 import { API_ERROR_HANDLER, apiEndpoints } from '@/api';
+import { CURRENT_USER, UPDATE_USER } from '@/users';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import {
   computed,
@@ -14,7 +15,6 @@ import { NotificationDto, UserDto } from '@pawdar/shared';
 import { firstValueFrom } from 'rxjs';
 import { io, Socket } from 'socket.io-client';
 import { environment } from '../../../../environments/environment';
-import { CURRENT_USER } from '../current-user/current-user';
 import { SNACKBAR_SERVICE } from '../snackbar/snackbar';
 
 export interface Notifications {
@@ -28,6 +28,7 @@ export interface Notifications {
 export class NotificationsImpl implements Notifications {
   readonly #http = inject(HttpClient);
   readonly #currentUser = inject(CURRENT_USER);
+  readonly #updateUser = inject(UPDATE_USER);
   readonly #snackbar = inject(SNACKBAR_SERVICE);
   readonly #messaging = inject(Messaging, { optional: true });
   readonly #errorHandler = inject(API_ERROR_HANDLER);
@@ -73,7 +74,7 @@ export class NotificationsImpl implements Notifications {
           if (!user.fcmTokens?.includes(token)) {
             // Append token
             const tokens = [...(user.fcmTokens || []), token];
-            await this.#currentUser.update({ fcmTokens: tokens });
+            await this.#updateUser.update(user.id, { fcmTokens: tokens });
           }
         }
       }
