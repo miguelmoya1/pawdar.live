@@ -21,6 +21,17 @@ services:
     ports:
       - '8080:8080'
 
+  firebase:
+    image: andreysenov/firebase-tools
+    ports:
+      - '4000:4000'
+      - '9099:9099'
+      - '9199:9199'
+    command: firebase emulators:start --project pawdar-6379f
+    volumes:
+      - ./firebase.json:/home/node/firebase.json
+      - ./storage.rules:/home/node/storage.rules
+
   api:
     build:
       context: .
@@ -36,12 +47,16 @@ services:
     environment:
       - NODE_ENV=development
       - DOCKER_ENV=true
+      - FIREBASE_AUTH_EMULATOR_HOST=firebase:9099
+      - FIRESTORE_EMULATOR_HOST=firebase:8080
     extra_hosts:
       - 'host.docker.internal:host-gateway'
     command: sh -c "cd /shared && npm install && npm run build && cd /app && npm install && npm run db:migrate && npm run start:dev"
     depends_on:
       db:
         condition: service_healthy
+      firebase:
+        condition: service_started
 
 volumes:
   postgres_data:

@@ -34,11 +34,39 @@ class AuthImpl implements Auth {
       this.#googleProvider.addScope('email');
 
       const credential = await signInWithPopup(this.#auth, this.#googleProvider);
-      return !!credential.user;
+
+      if (credential.user) {
+        await this.#waitForIdToken();
+        return true;
+      }
+
+      return false;
     } catch (error) {
       console.error('[Auth] Login failed', error);
       return false;
     }
+  }
+
+  async #waitForIdToken(timeoutMs = 5000): Promise<void> {
+    const startTime = Date.now();
+
+    return new Promise((resolve, reject) => {
+      const checkToken = () => {
+        if (this.idToken()) {
+          resolve();
+          return;
+        }
+
+        if (Date.now() - startTime > timeoutMs) {
+          reject(new Error('[Auth] Timeout waiting for idToken'));
+          return;
+        }
+
+        setTimeout(checkToken, 50);
+      };
+
+      checkToken();
+    });
   }
 
   public async logout() {

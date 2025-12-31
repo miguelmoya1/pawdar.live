@@ -1,7 +1,7 @@
-import { ReportResolutionStatus } from '../constants/report.constants';
-import { PetDto } from './pet.dto';
-import { ReportDto } from './report.dto';
-import { UserDto } from './user.dto';
+import type { ReportResolutionStatus } from '../constants/report.constants';
+import type { PetDto } from './pet.dto';
+import type { ReportDto } from './report.dto';
+import type { UserDto } from './user.dto';
 export type ReportWithDetailsDto = ReportDto & {
     pet: Pick<PetDto, 'id' | 'name' | 'imagesUrl' | 'status' | 'ownerId'>;
     reporter: Pick<UserDto, 'id' | 'name' | 'email' | 'image'>;
@@ -16,5 +16,6 @@ export type AdminStatsDto = {
     totalReports: number;
     pendingReports: number;
     missingPets: number;
+    foundPets: number;
 };
 //# sourceMappingURL=admin.dto.d.ts.map
