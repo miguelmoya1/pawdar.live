@@ -40,7 +40,7 @@ export class UserService {
       throw new NotFoundException('USER_NOT_FOUND');
     }
 
-    if (user.id !== userId || user.role !== 'ADMIN') {
+    if (user.id !== userId && user.role !== 'ADMIN') {
       throw new UnauthorizedException('UNAUTHORIZED');
     }
 

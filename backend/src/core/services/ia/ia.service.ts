@@ -12,6 +12,11 @@ export interface GeneratedPetData {
   aiDescription: string;
   aiTags: string[];
 }
+
+const models = {
+  petGenerate: 'gemma-3-4b-it',
+};
+
 @Injectable()
 export class IaService {
   readonly #genAI: GoogleGenAI;
@@ -50,12 +55,21 @@ export class IaService {
   }
 
   public async generatePetData(createPetDto: CreatePetDto) {
-    const response = await fetch(createPetDto.imageUrl);
+    // Transform localhost URLs to Firebase emulator host when running in Docker
+    let imageUrl = createPetDto.imageUrl;
+    const storageEmulatorHost = this._config.get<string>(
+      'FIREBASE_STORAGE_EMULATOR_HOST',
+    );
+    if (storageEmulatorHost && imageUrl.includes('localhost:9199')) {
+      imageUrl = imageUrl.replace('localhost:9199', storageEmulatorHost);
+    }
+
+    const response = await fetch(imageUrl);
     const imageArrayBuffer = await response.arrayBuffer();
     const base64ImageData = Buffer.from(imageArrayBuffer).toString('base64');
 
     const result = await this.#genAI.models.generateContent({
-      model: 'gemini-2.0-flash-lite',
+      model: models.petGenerate,
       config: {
         responseMimeType: 'application/json',
         responseJsonSchema: this.#petSchemaGenerate,

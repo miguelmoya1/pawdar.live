@@ -49,6 +49,7 @@ services:
       - DOCKER_ENV=true
       - FIREBASE_AUTH_EMULATOR_HOST=firebase:9099
       - FIRESTORE_EMULATOR_HOST=firebase:8080
+      - FIREBASE_STORAGE_EMULATOR_HOST=firebase:9199
     extra_hosts:
       - 'host.docker.internal:host-gateway'
     command: sh -c "cd /shared && npm install && npm run build && cd /app && npm install && npm run db:migrate && npm run start:dev"
