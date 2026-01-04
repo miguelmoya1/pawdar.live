@@ -12,12 +12,12 @@ export const routes: Routes = [
   },
   {
     path: 'profile',
-    canActivate: [isLoggedFn],
+    canMatch: [isLoggedFn],
     loadChildren: () => import('./pages/profile/profile.routes'),
   },
   {
     path: 'notifications',
-    canActivate: [isLoggedFn],
+    canMatch: [isLoggedFn],
     loadComponent: () => import('./pages/notifications/notifications'),
   },
   {

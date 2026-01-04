@@ -10,8 +10,12 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Client,
   },
   {
+    path: 'pets/new',
+    renderMode: RenderMode.Client,
+  },
+  {
     path: 'pets/:petId',
-    renderMode: RenderMode.Server,
+    renderMode: RenderMode.Client,
   },
   {
     path: '**',

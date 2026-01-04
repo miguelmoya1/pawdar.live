@@ -8,7 +8,7 @@ const PETS_ROUTES: Routes = [
   },
   {
     path: 'new',
-    canActivate: [isLoggedFn],
+    canMatch: [isLoggedFn],
     loadComponent: () => import('./pages/pet-new/pet-new'),
   },
   {
