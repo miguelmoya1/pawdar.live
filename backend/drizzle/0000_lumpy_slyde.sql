@@ -29,7 +29,7 @@ CREATE TABLE "pets" (
 	"size" "PetSize",
 	"type" "PetType",
 	"status" "PetStatus" DEFAULT 'SAFE' NOT NULL,
-	"location" geography(Point, 4326),
+	"location" "geography(Point, 4326)",
 	"latitude" double precision,
 	"longitude" double precision,
 	"isUnderReview" boolean DEFAULT false NOT NULL,
@@ -58,7 +58,8 @@ CREATE TABLE "sightings" (
 	"message" text NOT NULL,
 	"latitude" double precision NOT NULL,
 	"longitude" double precision NOT NULL,
-	"createdAt" timestamp DEFAULT now() NOT NULL
+	"createdAt" timestamp DEFAULT now() NOT NULL,
+	"deletedAt" timestamp
 );
 --> statement-breakpoint
 CREATE TABLE "users" (
@@ -66,6 +67,7 @@ CREATE TABLE "users" (
 	"uid" text NOT NULL,
 	"name" text NOT NULL,
 	"email" text NOT NULL,
+	"image" text,
 	"role" "UserRole" DEFAULT 'USER' NOT NULL,
 	"fcmTokens" text[] DEFAULT '{}' NOT NULL,
 	"createdAt" timestamp DEFAULT now() NOT NULL,

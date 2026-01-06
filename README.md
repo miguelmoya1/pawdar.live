@@ -138,6 +138,7 @@ This holds all **global, reusable, and "dumb"** code. This directory is the "sha
 To prevent chaos and circular dependencies, this architecture follows strict dependency rules:
 
 - **LEGAL (✅):**
+
   - **Domain** -> `core` (e.g., `PetsService` can inject `AuthService`)
   - **Domain** -> `shared` (e.g., `PetListComponent` can use `SpinnerComponent`)
   - **Domain** -> **Another Domain** (e.g., `users/feature` can import from `pets/data-access` or `pets/ui`)
@@ -260,3 +261,7 @@ ng serve
 ```
 
 The app will be available at `http://localhost:4200/`.
+
+gcloud builds submit --tag europe-west1-docker.pkg.dev/pawdar-6379f/pawdar-registry/backend:latest . --project=pawdar-6379f
+
+c

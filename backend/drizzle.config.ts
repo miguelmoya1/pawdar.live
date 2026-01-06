@@ -1,4 +1,3 @@
-import 'dotenv/config';
 import { defineConfig } from 'drizzle-kit';
 
 export default defineConfig({
@@ -8,5 +7,7 @@ export default defineConfig({
   dbCredentials: {
     url: process.env.DATABASE_URL!,
   },
-  tablesFilter: ['users', 'pets', 'reports', 'sightings', 'notifications'],
+  tablesFilter: ['!spatial_ref_sys'],
 });
+
+console.log(process.env.DATABASE_URL);

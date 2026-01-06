@@ -29,5 +29,8 @@
     "source.fixAll": "always",
     "source.removeUnusedImports": "always",
     "source.organizeImports": "always"
+  },
+  "[dockerfile]": {
+    "editor.defaultFormatter": "ms-azuretools.vscode-containers"
   }
 }
