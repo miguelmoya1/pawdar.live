@@ -14,7 +14,11 @@ async function bootstrap() {
 
   app.enableCors({
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS', 'PATCH'],
-    origin: ['http://localhost:4200', 'https://pawdar.live'],
+    origin: [
+      'http://localhost:4200',
+      'https://pawdar.live',
+      'https://pawdar-live-frontend-ecxedp6kc-miguelmoya1s-projects.vercel.app',
+    ],
   });
 
   app.useGlobalPipes(new ValidationPipe({ transform: true, whitelist: true }));
