@@ -2,10 +2,10 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { AdminModule } from './admin';
 import { CoreModule } from './core';
-import { NotificationsModule } from './notifications/notifications.module';
-import { PetsModule } from './pets/pets.module';
-import { ReportsModule } from './reports/reports.module';
-import { SightingsModule } from './sightings/sightings.module';
+import { NotificationsModule } from './notifications';
+import { PetsModule } from './pets';
+import { ReportsModule } from './reports';
+import { SightingsModule } from './sightings';
 import { UsersModule } from './users';
 
 @Module({
