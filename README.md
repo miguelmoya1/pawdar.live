@@ -264,4 +264,8 @@ The app will be available at `http://localhost:4200/`.
 
 gcloud builds submit --tag europe-west1-docker.pkg.dev/pawdar-6379f/pawdar-registry/backend:latest . --project=pawdar-6379f
 
-c
+gcloud run deploy pawdar-backend \
+ --image europe-west1-docker.pkg.dev/pawdar-6379f/pawdar-registry/backend:latest \
+ --region europe-west1 \
+ --allow-unauthenticated \
+ --project=pawdar-6379f
